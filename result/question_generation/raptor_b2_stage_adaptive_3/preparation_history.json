@@ -1,0 +1,235 @@
+[
+  {
+    "previous_manifest": {
+      "mode": "stage_adaptive_record_diagnostics",
+      "strategy": "dynamic",
+      "max_questions": 6,
+      "interview_protocol": "stage_adaptive_v1",
+      "source_sha256": "604c5a65186f50f8bcc310d0094817894891cf9035426049f10e3c05ce10eb71",
+      "inputs_sha256": "624a8c46bd7036edfc50da42eb1096e11d04141b21840425d678eab58f6fa38a",
+      "model_settings": {
+        "question_generation": {
+          "model": "openai/gpt-6-luna",
+          "max_completion_tokens": 2400,
+          "reasoning_effort": "low",
+          "prompt_sha256": "500a1036ac023483972a3dc47c43569ff932eebb02939c3938751d2f26e3c7f3"
+        },
+        "question_review": {
+          "model": "openai/gpt-6-luna",
+          "max_completion_tokens": 1600,
+          "reasoning_effort": "low",
+          "prompt_sha256": "6c352de6b7f1377cf23428dd19bbe527c9428011e53785cf70c31b59c181e3ac"
+        },
+        "record_answer": {
+          "model": "openai/gpt-6-luna",
+          "max_completion_tokens": 2400,
+          "reasoning_effort": "low",
+          "prompt_sha256": "e856016c15dc22f69d840fa023ea8f3f6b0fed2e040d492da74ae243a0d9f7ec"
+        },
+        "record_verification": {
+          "model": "openai/gpt-6-luna",
+          "max_completion_tokens": 6000,
+          "reasoning_effort": "low",
+          "prompt_sha256": "ac70190c15402ac924d45589fa2b7e5af7f90fbf4d2a9f2e7cf303d3e534edfb"
+        },
+        "diagnostic_screen": {
+          "model": "openai/gpt-6-luna",
+          "max_completion_tokens": 4000,
+          "reasoning_effort": "low",
+          "prompt_sha256": "22c7964a6ed573b953ab11781bd60f749be872adcc7fb3a3a03dcea8c2afb9ef"
+        }
+      },
+      "rubric": {
+        "E1": {
+          "name": "Overchunking",
+          "stage": "Chunking",
+          "check": "Small or broken chunks leave out meaning needed to answer. Compare the chunk with its source and nearby chunks.",
+          "need": [
+            "The needed text in Gold or Corpus",
+            "The original chunks showing where that text was cut apart"
+          ],
+          "missing": "Original chunk boundaries are missing. Selected passages alone cannot confirm a chunking error."
+        },
+        "E2": {
+          "name": "Underchunking",
+          "stage": "Chunking",
+          "check": "A large chunk mixes several topics. Unrelated text hides the needed facts or distracts the model.",
+          "need": [
+            "The large indexed chunk and its source",
+            "The useful facts and unrelated text mixed inside it"
+          ],
+          "missing": "Original chunk boundaries are missing. Selected passages alone cannot confirm a chunking error."
+        },
+        "E3": {
+          "name": "Context Mismatch",
+          "stage": "Chunking",
+          "check": "A split separates a name, definition, or explanation from text that depends on it. The chunks lose the connection needed to find or understand the answer.",
+          "need": [
+            "The source and the two chunks on either side of the split",
+            "The name or explanation that the next chunk needs"
+          ],
+          "missing": "Original chunk boundaries are missing. Selected passages alone cannot confirm a chunking error."
+        },
+        "E4": {
+          "name": "Missed Retrieval",
+          "stage": "Retrieval",
+          "check": "Usable answer evidence exists in the index, but search missed some needed evidence. Missing a gold document alone is not enough if other retrieved passages fully answer the question.",
+          "need": [
+            "Usable answer evidence in Gold or Corpus that was indexed",
+            "The retrieved passages before reranking, with the needed evidence missing"
+          ],
+          "missing": "The original retrieved list is missing. A new corpus search cannot show what the original search returned."
+        },
+        "E5": {
+          "name": "Low Relevance",
+          "stage": "Retrieval",
+          "check": "The retrieved passages are only loosely related to the question. They discuss the topic but give little help with the exact fact requested.",
+          "need": [
+            "The exact information requested",
+            "Retrieved passages that discuss the topic without giving that information"
+          ],
+          "missing": "The original retrieved list is missing. A new corpus search cannot show what the original search returned."
+        },
+        "E6": {
+          "name": "Semantic Drift",
+          "stage": "Retrieval",
+          "check": "Search matches names or words but misses what the question is asking for. A word can have the same meaning and still match the wrong information.",
+          "need": [
+            "The names or words that search matched",
+            "The requested meaning or detail that the matched passages fail to provide"
+          ],
+          "missing": "The original retrieved list is missing. A new corpus search cannot show what the original search returned."
+        },
+        "E7": {
+          "name": "Low Recall",
+          "stage": "Reranking",
+          "check": "Search retrieved a needed passage, but reranking put it below the cutoff and left it out of Selected context.",
+          "need": [
+            "The needed passage in Retrieved context before reranking",
+            "Its reranking result and its absence from Selected context"
+          ],
+          "missing": "Use E7 or E8 only if the system used a reranker and its before-and-after records show the ranking error."
+        },
+        "E8": {
+          "name": "Low Precision",
+          "stage": "Reranking",
+          "check": "Reranking places irrelevant passages high enough to enter Selected context. Those passages distract the model or lead it to a wrong conclusion.",
+          "need": [
+            "The question and the irrelevant passage",
+            "Its reranking result and inclusion in Selected context"
+          ],
+          "missing": "Use E7 or E8 only if the system used a reranker and its before-and-after records show the ranking error."
+        },
+        "E9": {
+          "name": "Abstention Failure",
+          "stage": "Generation",
+          "check": "The corpus cannot answer the question, or the question is too unclear. The model still gives an unjustified answer instead of saying it cannot answer or asking for clarification.",
+          "need": [
+            "The question, Gold answer, and relevant corpus evidence",
+            "The claim made despite missing information or an unclear question"
+          ],
+          "missing": "Missing selected evidence alone does not prove that the corpus has no answer. An unnecessary refusal is not E9."
+        },
+        "E10": {
+          "name": "Fabricated Content",
+          "stage": "Generation",
+          "check": "The question is answerable, but the answer adds an invented claim unsupported by Selected context or other verified evidence. The claim can still be about the same topic.",
+          "need": [
+            "The exact unsupported claim in the RAG answer",
+            "Selected context and verified Gold or Corpus evidence"
+          ],
+          "missing": "Different wording or a judge flag alone does not prove that a claim was made up."
+        },
+        "E11": {
+          "name": "Parametric Overreliance",
+          "stage": "Generation",
+          "check": "The answer relies on general model knowledge or assumptions instead of the supplied evidence. That knowledge may be true. Do not choose this only because a claim is missing from Selected context.",
+          "need": [
+            "The outside fact or assumption used in the answer",
+            "The supplied evidence and why it does not justify using that fact here"
+          ],
+          "missing": "If the record cannot distinguish model knowledge from invented content, flag the turn and explain what is unclear."
+        },
+        "E12": {
+          "name": "Incomplete Answer",
+          "stage": "Generation",
+          "check": "An otherwise supported answer leaves out an essential part of the question that Selected context could answer. A shorter answer than Gold is not automatically incomplete.",
+          "need": [
+            "The essential detail requested by the question",
+            "Evidence for that detail in Selected context and its absence from the answer"
+          ],
+          "missing": "Check whether the missing detail is needed. Extra detail in Gold is not always required."
+        },
+        "E13": {
+          "name": "Misinterpretation",
+          "stage": "Generation",
+          "check": "The answer misunderstands, incorrectly combines, or misstates Selected context. It may directly answer the question but get the facts or relationships wrong.",
+          "need": [
+            "The mistaken claim in the RAG answer",
+            "The selected passage and what it actually means"
+          ],
+          "missing": ""
+        },
+        "E14": {
+          "name": "Contextual Misalignment",
+          "stage": "Generation",
+          "check": "The answer gives supported facts but misses what the question asks. It can discuss the same person or topic while answering the wrong aspect.",
+          "need": [
+            "The exact information requested by the question",
+            "The answer and selected evidence showing its facts are true but do not answer that request"
+          ],
+          "missing": ""
+        },
+        "E15": {
+          "name": "Chronological Inconsistency",
+          "stage": "Generation",
+          "check": "The answer gives a wrong date, puts events in the wrong order, or mixes up past, present, and future.",
+          "need": [
+            "The date, order, or time claim in the RAG answer",
+            "Selected context and Gold evidence for the correct timeline"
+          ],
+          "missing": ""
+        },
+        "E16": {
+          "name": "Numerical Error",
+          "stage": "Generation",
+          "check": "The answer misreads a quantity, uses a wrong unit, or makes a calculation error. Check the source values and the calculation.",
+          "need": [
+            "The number, unit, or calculation in the RAG answer",
+            "The source values in Selected context and the supported result"
+          ],
+          "missing": ""
+        }
+      },
+      "rubric_version": "ragec-e1-e16-2026",
+      "implementation_sha256": "d9aa633743d55aefabc06b2e5beb4e13b88ddca4e3bfbdeb896a0882e36b96b0",
+      "human_failure_labels": "excluded",
+      "fresh_retrieval": false,
+      "access_policy": "gold_blind_interview_v1",
+      "reference_access": {
+        "question_generation": false,
+        "question_review": false,
+        "record_answer": false,
+        "record_verification": true
+      },
+      "adaptive_feedback": "Blind answers only; no gold-aware evaluator verdicts or verdict-based filtering.",
+      "question_policy": "One base per available stage; shared multi-label checks; blind follow-ups only for unresolved comparisons.",
+      "evaluated_codes": [
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ]
+    },
+    "reason": "Prepared-only setup updated before any model calls/checkpoints."
+  }
+]

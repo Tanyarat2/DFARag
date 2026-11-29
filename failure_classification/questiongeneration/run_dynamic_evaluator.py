@@ -67,7 +67,7 @@ class DragonballVectorSearch:
         from clients.local_embedding_client import LocalEmbeddingClient
         from clients.local_numpy_client import LocalNumpyVectorDBClient
         from failure_classification.evidence.dragonball_reconstruction import reconstruct_document_chunks
-        from failure_classification.rag.dragonball_rag_adapter import GTE_MODEL_REVISION, GTE_REMOTE_CODE_REVISION
+        from Question_generation.B2.dragonball_rag_adapter import GTE_MODEL_REVISION, GTE_REMOTE_CODE_REVISION
         config = SimpleNamespace(model='Alibaba-NLP/gte-large-en-v1.5', batch_size=20,
                                  device='cuda:0' if torch.cuda.is_available() else 'cpu',
                                  revision=GTE_MODEL_REVISION, code_revision=GTE_REMOTE_CODE_REVISION)

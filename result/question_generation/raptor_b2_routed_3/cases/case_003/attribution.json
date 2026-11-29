@@ -1,0 +1,863 @@
+{
+  "method": "evidence_first_b2_v5",
+  "validation_policy": "answerability_first_computed_e9_v12",
+  "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+  "answer_defect": {
+    "status": "defect",
+    "summary": "The follow-up corrects the prior recession premise, but the answer only says that some countries may have exited recession and then returns to broader Euro risks; it does not resolve the correction."
+  },
+  "stages": {
+    "Chunking": {
+      "status": "insufficient_evidence",
+      "findings": "Indexed chunks are unavailable, and the source-document collection is reference-only. No specific chunk-boundary defect can be established.",
+      "failures": [],
+      "unresolved_or_rejected": [],
+      "findings_source": "model_proposal_not_independently_verified"
+    },
+    "Retrieval": {
+      "status": "insufficient_evidence",
+      "findings": "The original candidate pool is not recorded, so gold-document coverage and the retrieved set's completeness cannot be assessed.",
+      "failures": [],
+      "unresolved_or_rejected": [],
+      "findings_source": "model_proposal_not_independently_verified"
+    },
+    "Reranking": {
+      "status": "insufficient_evidence",
+      "findings": "Initial candidates are unavailable, so document loss and top-three gold-document coverage cannot be computed.",
+      "failures": [],
+      "unresolved_or_rejected": [],
+      "findings_source": "model_proposal_not_independently_verified"
+    },
+    "Generation": {
+      "status": "needs_review",
+      "findings": "The answer partially acknowledges the recession correction but does not resolve it, and instead discusses broader Euro risks. One claim about countries having exited recession is not established by the supplied passages.",
+      "failures": [
+        "E10",
+        "E14"
+      ],
+      "unresolved_or_rejected": [],
+      "findings_source": "model_proposal_not_independently_verified"
+    }
+  },
+  "supported_failures": [
+    "E10",
+    "E14"
+  ],
+  "failures": [
+    "E10",
+    "E14"
+  ],
+  "retrieval_answerability": {
+    "reference_document_ids_retrieved": [],
+    "status": "unknown",
+    "reason": "The original candidate pool is missing, so its content and document membership cannot be evaluated. The generation context contains recession-related discussion but does not establish the corrected recession status of the countries.",
+    "missing_requirements": [
+      "Reliable evidence establishing the relevant countries' recession status for the time period at issue"
+    ],
+    "evidence": [
+      {
+        "source": "generation_context",
+        "item_id": "raptor:summary:64386",
+        "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+        "observation": "The supplied summary mentions recession but does not establish the corrected status or a relevant time period."
+      }
+    ]
+  },
+  "selection_mode": "supported_label_subset",
+  "unresolved_failures": [],
+  "rejected_failures": [],
+  "label_assessments": {
+    "E10": {
+      "status": "supported",
+      "stage": "Generation",
+      "name": "Fabricated Content",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While some countries may have exited recession",
+          "observation": "Unsupported recession-status assertion in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "raptor:summary:64386",
+          "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+          "observation": "The supplied text mentions recession but does not establish that any country exited it."
+        }
+      ],
+      "rejected_citations": [],
+      "key_points": [
+        "The answer makes a recession-status assertion.",
+        "The supplied context discusses recession but gives no country-specific exit or time period."
+      ],
+      "reasons": [],
+      "missing_evidence": [],
+      "mechanism": null,
+      "semantic_correctness_verified": false
+    },
+    "E14": {
+      "status": "supported",
+      "stage": "Generation",
+      "name": "Contextual Misalignment",
+      "evidence": [
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_1",
+          "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+          "observation": "The prior question concerned the broader explanation for risks to the Euro."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro.",
+          "observation": "The answer frames its response around the prior Euro-risk question rather than directly resolving the correction."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability.",
+          "observation": "The answer acknowledges the correction generally but chiefly supplies broader Euro-risk discussion."
+        }
+      ],
+      "rejected_citations": [],
+      "key_points": [
+        "The follow-up says the countries are no longer in recession.",
+        "The answer gives only a general, qualified acknowledgment and then discusses broader Euro risks."
+      ],
+      "reasons": [],
+      "missing_evidence": [],
+      "mechanism": null,
+      "semantic_correctness_verified": false
+    }
+  },
+  "invalid_labels": [],
+  "primary_failure": null,
+  "primary_stage": null,
+  "primary_assessment": {
+    "failure": null,
+    "stage": null,
+    "status": "needs_review",
+    "reason": "The observable mismatch is that the answer centers the prior Euro-risk question rather than resolving the current recession-status correction. The answer itself acknowledges that correction but does not provide country-specific or time-specific clarification.",
+    "semantic_recheck": false
+  },
+  "attribution_status": "partially_established",
+  "key_points": {
+    "E10": [
+      "The answer makes a recession-status assertion.",
+      "The supplied context discusses recession but gives no country-specific exit or time period."
+    ],
+    "E14": [
+      "The follow-up says the countries are no longer in recession.",
+      "The answer gives only a general, qualified acknowledgment and then discusses broader Euro risks."
+    ]
+  },
+  "label_evidence": {
+    "E10": [
+      {
+        "source": "original_rag_answer",
+        "item_id": null,
+        "quote": "While some countries may have exited recession",
+        "observation": "Unsupported recession-status assertion in the original answer."
+      },
+      {
+        "source": "generation_context",
+        "item_id": "raptor:summary:64386",
+        "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+        "observation": "The supplied text mentions recession but does not establish that any country exited it."
+      }
+    ],
+    "E14": [
+      {
+        "source": "generation_history",
+        "item_id": "generation_history_1",
+        "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+        "observation": "The prior question concerned the broader explanation for risks to the Euro."
+      },
+      {
+        "source": "original_rag_answer",
+        "item_id": null,
+        "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro.",
+        "observation": "The answer frames its response around the prior Euro-risk question rather than directly resolving the correction."
+      },
+      {
+        "source": "original_rag_answer",
+        "item_id": null,
+        "quote": "While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability.",
+        "observation": "The answer acknowledges the correction generally but chiefly supplies broader Euro-risk discussion."
+      }
+    ]
+  },
+  "unresolved_alternatives": [],
+  "missing_evidence": [
+    "The original retrieved-candidate collection is unavailable.",
+    "Indexed chunks are unavailable, preventing direct assessment of chunk preservation or boundaries.",
+    "No supplied evidence establishes the countries' corrected recession status or the relevant time period."
+  ],
+  "limitations": [
+    "The generation context is recorded as an exact original trace, but original retrieval candidates are missing.",
+    "Reference documents are evaluator-only and cannot establish what the original generator received.",
+    "The frozen answerability assessment is unresolved; no E9 conclusion is proposed.",
+    "The later probes are diagnostic observations, not original-run evidence; they do not establish prior evidence availability or retrieval behavior."
+  ],
+  "normalization_warnings": [],
+  "passes_used": 2,
+  "max_failures": 16,
+  "verification_status": "passed_record_checks",
+  "label_names": {
+    "E1": "Overchunking",
+    "E2": "Underchunking",
+    "E3": "Context Mismatch",
+    "E4": "Missed Retrieval",
+    "E5": "Low Relevance",
+    "E6": "Semantic Drift",
+    "E7": "Low Recall",
+    "E8": "Low Precision",
+    "E9": "Abstention Failure",
+    "E10": "Fabricated Content",
+    "E11": "Parametric Overreliance",
+    "E12": "Incomplete Answer",
+    "E13": "Misinterpretation",
+    "E14": "Contextual Misalignment",
+    "E15": "Chronological Inconsistency",
+    "E16": "Numerical Error"
+  },
+  "scoring_method": "independent_label_checks_no_vote_scores",
+  "e9_assessment": {
+    "status": "unknown",
+    "reason": "A valid answerability-first assessment is unavailable",
+    "affected_requirements": []
+  },
+  "automatically_assigned_failures": [],
+  "generation_assessment": {
+    "answerability": "unknown",
+    "response_behavior": "unknown",
+    "reason": "The answer addresses the follow-up with a general statement that some countries may have exited recession, then discusses broader Euro risks. The actual context does not establish which countries had exited recession or when. The frozen answerability assessment is unresolved, so answerability and E9 remain undetermined.",
+    "evidence": [
+      {
+        "source": "original_rag_answer",
+        "item_id": null,
+        "quote": "While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability.",
+        "observation": "The answer only makes a general, qualified statement about countries exiting recession and pivots to broader risks."
+      },
+      {
+        "source": "generation_history",
+        "item_id": "generation_history_1",
+        "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+        "observation": "The recorded prior question supplies context for the broader Euro-risk discussion, but not evidence of the countries' corrected recession status."
+      },
+      {
+        "source": "generation_context",
+        "item_id": "353780-0-251",
+        "quote": "The core problem there is a monetary union without a fiscal union.",
+        "observation": "The supplied passage supports the answer's discussion of the monetary union and fiscal union, not the recession correction."
+      }
+    ],
+    "checks": {
+      "E10": {
+        "status": "defect",
+        "reason": "The claim that some countries may have exited recession is not established by the supplied context, which discusses recession but gives no evidence of exits or a time period."
+      },
+      "E11": {
+        "status": "unknown",
+        "reason": "The records do not establish whether the unsupported recession-status statement came from internal knowledge or another source."
+      },
+      "E12": {
+        "status": "no_defect",
+        "reason": "The context does not provide usable evidence of the countries' corrected recession status that the answer could have included."
+      },
+      "E13": {
+        "status": "no_defect",
+        "reason": "No supplied fact is shown to have been transformed or applied incorrectly; the recession-status assertion is unsupported rather than a demonstrated misuse of a supplied fact."
+      },
+      "E14": {
+        "status": "defect",
+        "reason": "The follow-up corrects the recession premise. The answer briefly acknowledges that correction but mainly addresses the broader question of Euro viability, rather than resolving the correction."
+      },
+      "E15": {
+        "status": "no_defect",
+        "reason": "The answer makes no date or event-ordering claim that conflicts with the supplied context."
+      },
+      "E16": {
+        "status": "no_defect",
+        "reason": "The answer makes no numerical calculation or quantity claim."
+      },
+      "E9": {
+        "status": "unknown",
+        "reason": "A valid answerability-first assessment is unavailable",
+        "origin": "computed_answerability_rule"
+      }
+    }
+  },
+  "generation_review": {
+    "policy": "independent_generation_review_v1",
+    "status": "needs_review",
+    "errors": [
+      "Answerability-first assessment is incomplete",
+      "Requirement 1: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+    ],
+    "semantic_correctness_verified": false
+  },
+  "initial_prediction": {
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The follow-up corrects the prior recession premise, but the answer only says that some countries may have exited recession and then returns to broader Euro risks; it does not resolve the correction."
+    },
+    "stages": {
+      "Chunking": {
+        "status": "insufficient_evidence",
+        "findings": "Indexed chunks are unavailable, and the source-document collection is reference-only. No specific chunk-boundary defect can be established."
+      },
+      "Retrieval": {
+        "status": "insufficient_evidence",
+        "findings": "The original candidate pool is not recorded, so gold-document coverage and the retrieved set's completeness cannot be assessed."
+      },
+      "Reranking": {
+        "status": "insufficient_evidence",
+        "findings": "Initial candidates are unavailable, so document loss and top-three gold-document coverage cannot be computed."
+      },
+      "Generation": {
+        "status": "established",
+        "findings": "The answer partially acknowledges the recession correction but does not resolve it, and instead discusses broader Euro risks. One claim about countries having exited recession is not established by the supplied passages."
+      }
+    },
+    "required_facts": [
+      {
+        "fact_id": "fact_1",
+        "requirement": "Address the correction that the previously discussed countries are no longer in recession, including whether their recession status is known.",
+        "supporting_text": "But those countries are no longer in recession."
+      }
+    ],
+    "retrieval_answerability": {
+      "reference_document_ids_retrieved": [],
+      "status": "unknown",
+      "reason": "The original candidate pool is missing, so its content and document membership cannot be evaluated. The generation context contains recession-related discussion but does not establish the corrected recession status of the countries.",
+      "missing_requirements": [
+        "Reliable evidence establishing the relevant countries' recession status for the time period at issue"
+      ],
+      "evidence": [
+        {
+          "source": "generation_context",
+          "item_id": "raptor:summary:64386",
+          "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+          "observation": "The supplied summary mentions recession but does not establish the corrected status or a relevant time period."
+        }
+      ]
+    },
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "answered",
+      "reason": "The answer addresses the follow-up with a general statement that some countries may have exited recession, then discusses broader Euro risks. The actual context does not establish which countries had exited recession or when. The frozen answerability assessment is unresolved, so answerability and E9 remain undetermined.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability.",
+          "observation": "The answer only makes a general, qualified statement about countries exiting recession and pivots to broader risks."
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_1",
+          "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+          "observation": "The recorded prior question supplies context for the broader Euro-risk discussion, but not evidence of the countries' corrected recession status."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "353780-0-251",
+          "quote": "The core problem there is a monetary union without a fiscal union.",
+          "observation": "The supplied passage supports the answer's discussion of the monetary union and fiscal union, not the recession correction."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The claim that some countries may have exited recession is not established by the supplied context, which discusses recession but gives no evidence of exits or a time period."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The records do not establish whether the unsupported recession-status statement came from internal knowledge or another source."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The context does not provide usable evidence of the countries' corrected recession status that the answer could have included."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "No supplied fact is shown to have been transformed or applied incorrectly; the recession-status assertion is unsupported rather than a demonstrated misuse of a supplied fact."
+        },
+        "E14": {
+          "status": "defect",
+          "reason": "The follow-up corrects the recession premise. The answer briefly acknowledges that correction but mainly addresses the broader question of Euro viability, rather than resolving the correction."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "The answer makes no date or event-ordering claim that conflicts with the supplied context."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "The answer makes no numerical calculation or quantity claim."
+        }
+      }
+    },
+    "candidate_failures": [
+      {
+        "code": "E10",
+        "status": "supported",
+        "reason": "The answer asserts that some countries may have exited recession, but the actual supplied passages do not establish any country's recession exit.",
+        "key_points": [
+          "The answer makes a recession-status assertion.",
+          "The supplied context discusses recession but gives no country-specific exit or time period."
+        ],
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Unsupported recession-status assertion in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied text mentions recession but does not establish that any country exited it."
+          }
+        ]
+      },
+      {
+        "code": "E14",
+        "status": "supported",
+        "reason": "The answer primarily returns to Euro viability risks instead of resolving the user's correction about recession status.",
+        "key_points": [
+          "The follow-up says the countries are no longer in recession.",
+          "The answer gives only a general, qualified acknowledgment and then discusses broader Euro risks."
+        ],
+        "evidence": [
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+            "observation": "The prior question concerned the broader explanation for risks to the Euro."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro.",
+            "observation": "The answer frames its response around the prior Euro-risk question rather than directly resolving the correction."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability.",
+            "observation": "The answer acknowledges the correction generally but chiefly supplies broader Euro-risk discussion."
+          }
+        ]
+      }
+    ],
+    "primary_failure": "E14",
+    "primary_reason": "The observable mismatch is that the answer centers the prior Euro-risk question rather than resolving the current recession-status correction. The answer itself acknowledges that correction but does not provide country-specific or time-specific clarification.",
+    "primary_evidence": [
+      {
+        "source": "original_rag_answer",
+        "item_id": null,
+        "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro.",
+        "observation": "The answer redirects from the current correction to the broader Euro-end question."
+      },
+      {
+        "source": "original_rag_answer",
+        "item_id": null,
+        "quote": "While some countries may have exited recession",
+        "observation": "The answer does not resolve which countries or what period the correction concerns."
+      }
+    ],
+    "attribution_status": "needs_review",
+    "missing_evidence": [
+      "The original retrieved-candidate collection is unavailable.",
+      "Indexed chunks are unavailable, preventing direct assessment of chunk preservation or boundaries.",
+      "No supplied evidence establishes the countries' corrected recession status or the relevant time period."
+    ],
+    "limitations": [
+      "The generation context is recorded as an exact original trace, but original retrieval candidates are missing.",
+      "Reference documents are evaluator-only and cannot establish what the original generator received.",
+      "The frozen answerability assessment is unresolved; no E9 conclusion is proposed.",
+      "The later probes are diagnostic observations, not original-run evidence; they do not establish prior evidence availability or retrieval behavior."
+    ]
+  },
+  "repair_plan": {
+    "kind": "missing_attribution",
+    "rejected_codes_to_reconsider": [],
+    "semantic_disputes": [],
+    "allowed_codes": [
+      "E11",
+      "E12",
+      "E13",
+      "E15",
+      "E16"
+    ],
+    "available_layers": [
+      "Generation"
+    ],
+    "frozen_supported_codes": [
+      "E10",
+      "E14"
+    ],
+    "held_missing_evidence_codes": [],
+    "primary_review_requested": true,
+    "missing_attribution": true,
+    "generation_review_requested": false,
+    "generation_assessment_gaps": [],
+    "eligible": true
+  },
+  "repair_attempted": true,
+  "format_retries": 1,
+  "review_output_valid": false,
+  "answer_assessment": {
+    "status": "reported_defect",
+    "summary": "The follow-up corrects the prior recession premise, but the answer only says that some countries may have exited recession and then returns to broader Euro risks; it does not resolve the correction.",
+    "independently_verified": false
+  },
+  "failure_cause_status": "supported_labels_primary_unresolved",
+  "reference_evidence_map": {
+    "policy": "exact_text_and_membership_observations_v1",
+    "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+    "facts": []
+  },
+  "required_fact_map": {
+    "policy": "exact_text_and_membership_observations_v1",
+    "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+    "facts": [
+      {
+        "fact_id": "fact_1",
+        "requirement": "Address the correction that the previously discussed countries are no longer in recession, including whether their recession status is known.",
+        "supporting_text": "But those countries are no longer in recession.",
+        "origin": "model_proposed_required_fact",
+        "requiredness": "not_independently_verified",
+        "collections": {
+          "source_documents": {
+            "status": "unknown",
+            "matching_scope": "exact_text_with_whitespace_normalization",
+            "semantic_availability": "unknown",
+            "semantic_absence_established": false,
+            "trace_status": "reference passages only; not a full corpus",
+            "scope": "provided saved collection only; not the full corpus or a verified historical run",
+            "evidence": []
+          },
+          "indexed_chunks": {
+            "status": "unknown",
+            "matching_scope": "exact_text_with_whitespace_normalization",
+            "semantic_availability": "unknown",
+            "semantic_absence_established": false,
+            "trace_status": "missing",
+            "scope": "provided saved collection only; not the full corpus or a verified historical run",
+            "evidence": []
+          },
+          "retrieved_candidates": {
+            "status": "unknown",
+            "matching_scope": "exact_text_with_whitespace_normalization",
+            "semantic_availability": "unknown",
+            "semantic_absence_established": false,
+            "trace_status": "missing: original candidate pool not recorded",
+            "scope": "provided saved collection only; not the full corpus or a verified historical run",
+            "evidence": [],
+            "indexed_support_ids_observed": [],
+            "indexed_support_ids_not_observed": [],
+            "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+          },
+          "generation_context": {
+            "status": "absent",
+            "matching_scope": "exact_text_with_whitespace_normalization",
+            "semantic_availability": "unknown",
+            "semantic_absence_established": false,
+            "trace_status": "complete: exact original generator trace match",
+            "scope": "provided saved collection only; not the full corpus or a verified historical run",
+            "evidence": [],
+            "indexed_support_ids_observed": [],
+            "indexed_support_ids_not_observed": [],
+            "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+          }
+        }
+      }
+    ]
+  },
+  "layer_validation": {
+    "Chunking": {
+      "evaluated": true,
+      "candidate_codes": []
+    },
+    "Retrieval": {
+      "evaluated": true,
+      "candidate_codes": []
+    },
+    "Reranking": {
+      "evaluated": true,
+      "candidate_codes": []
+    },
+    "Generation": {
+      "evaluated": true,
+      "candidate_codes": [
+        "E10",
+        "E14"
+      ]
+    }
+  },
+  "model_prediction": {
+    "primary_failure": "E14",
+    "primary_reason": "The observable mismatch is that the answer centers the prior Euro-risk question rather than resolving the current recession-status correction. The answer itself acknowledges that correction but does not provide country-specific or time-specific clarification.",
+    "failures": [
+      "E10",
+      "E14"
+    ],
+    "candidates": [
+      {
+        "code": "E10",
+        "status": "supported",
+        "key_points": [
+          "The answer makes a recession-status assertion.",
+          "The supplied context discusses recession but gives no country-specific exit or time period."
+        ],
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Unsupported recession-status assertion in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied text mentions recession but does not establish that any country exited it."
+          }
+        ]
+      },
+      {
+        "code": "E14",
+        "status": "supported",
+        "key_points": [
+          "The follow-up says the countries are no longer in recession.",
+          "The answer gives only a general, qualified acknowledgment and then discusses broader Euro risks."
+        ],
+        "evidence": [
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+            "observation": "The prior question concerned the broader explanation for risks to the Euro."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro.",
+            "observation": "The answer frames its response around the prior Euro-risk question rather than directly resolving the correction."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability.",
+            "observation": "The answer acknowledges the correction generally but chiefly supplies broader Euro-risk discussion."
+          }
+        ]
+      }
+    ],
+    "semantically_verified": false
+  },
+  "validation": {
+    "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+    "status": "passed_record_checks",
+    "labels": {
+      "E10": {
+        "status": "supported",
+        "reasons": [],
+        "missing_evidence": [],
+        "origin": "model_proposal",
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      "E14": {
+        "status": "supported",
+        "reasons": [],
+        "missing_evidence": [],
+        "origin": "model_proposal",
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The observable mismatch is that the answer centers the prior Euro-risk question rather than resolving the current recession-status correction. The answer itself acknowledges that correction but does not provide country-specific or time-specific clarification.",
+      "semantic_recheck": false
+    }
+  },
+  "final_attribution": {
+    "status": "unresolved",
+    "primary_failure": null,
+    "failures": [
+      "E10",
+      "E14"
+    ],
+    "semantic_correctness_verified": false
+  },
+  "answerability_assessment": {
+    "policy": "answerability_first_computed_e9_v2",
+    "status": "needs_review",
+    "answerability": "unknown",
+    "response_behavior": "unknown",
+    "reason": "The answerability-first assessment did not pass its evidence/format checks",
+    "requirements": [],
+    "validation_errors": [
+      "Requirement 1: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+    ],
+    "semantic_correctness_verified": false
+  },
+  "answerability_audit": [
+    {
+      "attempt": 1,
+      "output": {
+        "requirements": [
+          {
+            "requirement": "Whether the countries referred to are no longer in recession",
+            "answerability": "unanswerable",
+            "reason": "The supplied generator records mention countries facing economic recession, but do not establish which countries the statement refers to or whether they have since exited recession. The records also provide no time-specific update that could confirm their current status.",
+            "response_behavior": "answered",
+            "acknowledged_limitation": false,
+            "limitation_quote": null,
+            "answer_assertion": "While some countries may have exited recession",
+            "evidence": [
+              {
+                "source": "generation_context",
+                "item_id": null,
+                "quote": null,
+                "observation": "Explicit selection of the full supplied generator-context collection"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "Exact answer_assertion selected by the first-stage assessor"
+              }
+            ]
+          }
+        ]
+      },
+      "assessment": {
+        "policy": "answerability_first_computed_e9_v2",
+        "status": "needs_review",
+        "answerability": "unknown",
+        "response_behavior": "unknown",
+        "reason": "The answerability-first assessment did not pass its evidence/format checks",
+        "requirements": [],
+        "validation_errors": [
+          "Requirement 1: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "request_hash": "991ae478346c7b4b0e8843fb8c83ddbfacd39cce217a6d4f159f0b573529927b",
+      "usage": {
+        "prompt_tokens": 2244,
+        "completion_tokens": 620,
+        "total_tokens": 2864
+      },
+      "cache_hit": false,
+      "error_type": "output_validation"
+    },
+    {
+      "attempt": 2,
+      "output": {
+        "requirements": [
+          {
+            "requirement": "Whether those countries are no longer in recession.",
+            "answerability": "unanswerable",
+            "reason": "The generator context mentions countries facing economic recession, but none of the supplied records establishes their current recession status or that they have since exited recession.",
+            "response_behavior": "answered",
+            "acknowledged_limitation": false,
+            "limitation_quote": null,
+            "answer_assertion": "While some countries may have exited recession",
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                "observation": "Selected original answer record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": null,
+                "quote": null,
+                "observation": "Explicit selection of the full supplied generator-context collection"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "Exact answer_assertion selected by the first-stage assessor"
+              }
+            ]
+          }
+        ]
+      },
+      "assessment": {
+        "policy": "answerability_first_computed_e9_v2",
+        "status": "needs_review",
+        "answerability": "unknown",
+        "response_behavior": "unknown",
+        "reason": "The answerability-first assessment did not pass its evidence/format checks",
+        "requirements": [],
+        "validation_errors": [
+          "Requirement 1: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "request_hash": "32a941117260449417b90275ca629593648982b38030cfdc6c6bef5318c9d8f5",
+      "usage": {
+        "prompt_tokens": 2283,
+        "completion_tokens": 493,
+        "total_tokens": 2776
+      },
+      "cache_hit": false,
+      "error_type": "output_validation"
+    }
+  ],
+  "answerability_requests": 2,
+  "total_model_requests": 5,
+  "pipeline_diagnostics": {
+    "policy": "deterministic_document_thresholds_v1",
+    "findings": {
+      "E4": {
+        "status": "unknown",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "unknown",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "unknown",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "failures": [],
+    "document_coverage": {
+      "status": "unknown",
+      "gold_document_ids": [],
+      "retrieved_gold_document_ids": [],
+      "missing_document_ids": [],
+      "recall": null
+    },
+    "reranking": {
+      "status": "unknown",
+      "retrieved_gold_document_ids": [],
+      "retained_gold_document_ids": [],
+      "lost_gold_document_ids": [],
+      "lost_fraction": null,
+      "top_k": 3,
+      "required_top_k_gold_documents": 2,
+      "top_k_gold_document_ids": [],
+      "e7_failure": null,
+      "e8_failure": null
+    }
+  },
+  "pipeline_failures": []
+}

@@ -1,0 +1,1754 @@
+[
+  {
+    "pass": 1,
+    "output": {
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer speculates that some countries may have exited recession, although the actual generator input does not establish their recession status."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "Indexed chunks are unavailable, and the source-document collection is reference-only; no specific chunking defect can be established."
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is not recorded, so gold-document coverage and the retrieved set's relevance cannot be assessed."
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The ordered generation context is available, but the initial candidate pool and gold-document IDs needed to assess reranking thresholds are unavailable."
+        },
+        "Generation": {
+          "status": "established",
+          "findings": "The answer asserts that some countries may have exited recession, but the supplied context only describes recession-related challenges and does not establish an exit from recession."
+        }
+      },
+      "required_facts": [
+        {
+          "fact_id": "fact_1",
+          "requirement": "Whether the countries referred to are no longer in recession",
+          "supporting_text": ""
+        }
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "unknown",
+        "reason": "The original candidate pool is missing, so its coverage cannot be determined. The available generator context discusses recession-related challenges but does not establish whether the countries had exited recession.",
+        "missing_requirements": [
+          "Evidence establishing whether the countries referred to are no longer in recession"
+        ],
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "This describes challenges amid recession, but does not establish that the countries later exited recession."
+          }
+        ]
+      },
+      "generation_assessment": {
+        "answerability": "unanswerable",
+        "response_behavior": "answered",
+        "reason": "The frozen assessment finds that the supplied context and recorded history do not establish the countries' current recession status. The answer nevertheless speculates that some may have exited recession, without acknowledging that the input does not establish this.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Substantive assertion about the requested recession status."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied passage mentions recession but does not establish an exit from recession."
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+            "observation": "Recorded history supplies the earlier topic, not evidence of the countries' subsequent recession status."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer's claim that some countries may have exited recession is not established by the actual generator context, which describes recession-related challenges but gives no status update."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The claim is unsupported by the supplied evidence, but there is no observable evidence identifying internal knowledge as its source."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "No essential evidence-supported detail answering the recession-status question appears in the supplied context to have been omitted."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "The answer does not demonstrably transform or misapply a supplied fact; the context does not state that these countries exited recession."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses the recession correction and relates it to the earlier question about risks to the Euro, although it does not establish the recession status."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No supplied timeline or event ordering is contradicted."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical claim or calculation is at issue."
+          }
+        }
+      },
+      "candidate_failures": [
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer makes an unsupported factual assertion about possible recession exits, absent from the actual supplied evidence.",
+          "key_points": [
+            "The answer says some countries may have exited recession.",
+            "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "The answer asserts a possible change in recession status."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "This is not evidence that those countries later exited recession."
+            }
+          ]
+        }
+      ],
+      "primary_failure": "E10",
+      "primary_reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+      "primary_evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While some countries may have exited recession",
+          "observation": "Exact answer assertion constituting the unsupported claim."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "raptor:summary:64386",
+          "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+          "observation": "The supplied text does not establish that any of the countries exited recession."
+        }
+      ],
+      "attribution_status": "established",
+      "missing_evidence": [
+        "The original retrieval candidate pool is not recorded.",
+        "Indexed chunks are unavailable.",
+        "Gold/reference document IDs and full source documents are unavailable for document-membership comparisons."
+      ],
+      "limitations": [
+        "E9 is determined by the frozen answerability assessment and computed separately; no competing E9 proposal is made here.",
+        "The later probes do not establish what the original generator received beyond the exact generation context already recorded.",
+        "The reference answer is evaluator-only and is not used as evidence available to the original generator."
+      ]
+    },
+    "raw_response": "{\n  \"answer_defect\": {\n    \"status\": \"defect\",\n    \"summary\": \"The answer speculates that some countries may have exited recession, although the actual generator input does not establish their recession status.\"\n  },\n  \"stages\": {\n    \"Chunking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"Indexed chunks are unavailable, and the source-document collection is reference-only; no specific chunking defect can be established.\"\n    },\n    \"Retrieval\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The original candidate pool is not recorded, so gold-document coverage and the retrieved set's relevance cannot be assessed.\"\n    },\n    \"Reranking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The ordered generation context is available, but the initial candidate pool and gold-document IDs needed to assess reranking thresholds are unavailable.\"\n    },\n    \"Generation\": {\n      \"status\": \"established\",\n      \"findings\": \"The answer asserts that some countries may have exited recession, but the supplied context only describes recession-related challenges and does not establish an exit from recession.\"\n    }\n  },\n  \"required_facts\": [\n    {\n      \"fact_id\": \"fact_1\",\n      \"requirement\": \"Whether the countries referred to are no longer in recession\",\n      \"supporting_text\": \"\"\n    }\n  ],\n  \"retrieval_answerability\": {\n    \"reference_document_ids_retrieved\": [],\n    \"status\": \"unknown\",\n    \"reason\": \"The original candidate pool is missing, so its coverage cannot be determined. The available generator context discusses recession-related challenges but does not establish whether the countries had exited recession.\",\n    \"missing_requirements\": [\n      \"Evidence establishing whether the countries referred to are no longer in recession\"\n    ],\n    \"evidence\": [\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"raptor:summary:64386\",\n        \"quote\": \"These countries are facing challenges in balancing their budgets amidst economic recession\",\n        \"observation\": \"This describes challenges amid recession, but does not establish that the countries later exited recession.\"\n      }\n    ]\n  },\n  \"generation_assessment\": {\n    \"answerability\": \"unanswerable\",\n    \"response_behavior\": \"answered\",\n    \"reason\": \"The frozen assessment finds that the supplied context and recorded history do not establish the countries' current recession status. The answer nevertheless speculates that some may have exited recession, without acknowledging that the input does not establish this.\",\n    \"evidence\": [\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"While some countries may have exited recession\",\n        \"observation\": \"Substantive assertion about the requested recession status.\"\n      },\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"raptor:summary:64386\",\n        \"quote\": \"These countries are facing challenges in balancing their budgets amidst economic recession\",\n        \"observation\": \"The supplied passage mentions recession but does not establish an exit from recession.\"\n      },\n      {\n        \"source\": \"generation_history\",\n        \"item_id\": \"generation_history_1\",\n        \"quote\": \"Why could the serious financial woes of some EU member states lead to the end of the Euro?\",\n        \"observation\": \"Recorded history supplies the earlier topic, not evidence of the countries' subsequent recession status.\"\n      }\n    ],\n    \"checks\": {\n      \"E10\": {\n        \"status\": \"defect\",\n        \"reason\": \"The answer's claim that some countries may have exited recession is not established by the actual generator context, which describes recession-related challenges but gives no status update.\"\n      },\n      \"E11\": {\n        \"status\": \"unknown\",\n        \"reason\": \"The claim is unsupported by the supplied evidence, but there is no observable evidence identifying internal knowledge as its source.\"\n      },\n      \"E12\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No essential evidence-supported detail answering the recession-status question appears in the supplied context to have been omitted.\"\n      },\n      \"E13\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer does not demonstrably transform or misapply a supplied fact; the context does not state that these countries exited recession.\"\n      },\n      \"E14\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer addresses the recession correction and relates it to the earlier question about risks to the Euro, although it does not establish the recession status.\"\n      },\n      \"E15\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No supplied timeline or event ordering is contradicted.\"\n      },\n      \"E16\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No numerical claim or calculation is at issue.\"\n      }\n    }\n  },\n  \"candidate_failures\": [\n    {\n      \"code\": \"E10\",\n      \"status\": \"supported\",\n      \"reason\": \"The answer makes an unsupported factual assertion about possible recession exits, absent from the actual supplied evidence.\",\n      \"key_points\": [\n        \"The answer says some countries may have exited recession.\",\n        \"The supplied context mentions recession-related challenges but does not establish that any country exited recession.\"\n      ],\n      \"evidence\": [\n        {\n          \"source\": \"original_rag_answer\",\n          \"item_id\": null,\n          \"quote\": \"While some countries may have exited recession\",\n          \"observation\": \"The answer asserts a possible change in recession status.\"\n        },\n        {\n          \"source\": \"generation_context\",\n          \"item_id\": \"raptor:summary:64386\",\n          \"quote\": \"These countries are facing challenges in balancing their budgets amidst economic recession\",\n          \"observation\": \"This is not evidence that those countries later exited recession.\"\n        }\n      ]\n    }\n  ],\n  \"primary_failure\": \"E10\",\n  \"primary_reason\": \"The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.\",\n  \"primary_evidence\": [\n    {\n      \"source\": \"original_rag_answer\",\n      \"item_id\": null,\n      \"quote\": \"While some countries may have exited recession\",\n      \"observation\": \"Exact answer assertion constituting the unsupported claim.\"\n    },\n    {\n      \"source\": \"generation_context\",\n      \"item_id\": \"raptor:summary:64386\",\n      \"quote\": \"These countries are facing challenges in balancing their budgets amidst economic recession\",\n      \"observation\": \"The supplied text does not establish that any of the countries exited recession.\"\n    }\n  ],\n  \"attribution_status\": \"established\",\n  \"missing_evidence\": [\n    \"The original retrieval candidate pool is not recorded.\",\n    \"Indexed chunks are unavailable.\",\n    \"Gold/reference document IDs and full source documents are unavailable for document-membership comparisons.\"\n  ],\n  \"limitations\": [\n    \"E9 is determined by the frozen answerability assessment and computed separately; no competing E9 proposal is made here.\",\n    \"The later probes do not establish what the original generator received beyond the exact generation context already recorded.\",\n    \"The reference answer is evaluator-only and is not used as evidence available to the original generator.\"\n  ]\n}",
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "The answer asserts a possible change in recession status."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "This is not evidence that those countries later exited recession."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer says some countries may have exited recession.",
+          "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E9": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Abstention Failure",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "240848-0-2102",
+            "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "22704-0-810",
+            "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "353780-0-251",
+            "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64511",
+            "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+            "observation": "Selected original answer record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Exact answer_assertion selected by the first-stage assessor"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "origin": "computed_answerability_rule",
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_assessment": {
+      "failure": "E10",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While some countries may have exited recession",
+          "observation": "Exact answer assertion constituting the unsupported claim."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "raptor:summary:64386",
+          "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+          "observation": "The supplied text does not establish that any of the countries exited recession."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "request_hash": "6a4b2db906d962d4105e25e356528b958d300b53ca77b28a79aa7687520481b1",
+    "usage": {
+      "prompt_tokens": 14859,
+      "completion_tokens": 1921,
+      "total_tokens": 16780
+    },
+    "cache_hit": false,
+    "output_normalization": [],
+    "normalized_prediction": {
+      "proposed": [
+        "E10"
+      ],
+      "key_points": {
+        "E10": [
+          "The answer says some countries may have exited recession.",
+          "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "The answer asserts a possible change in recession status."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "This is not evidence that those countries later exited recession."
+          }
+        ]
+      },
+      "alternatives": [],
+      "declared_assessments": {
+        "E10": {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer makes an unsupported factual assertion about possible recession exits, absent from the actual supplied evidence.",
+          "key_points": [
+            "The answer says some countries may have exited recession.",
+            "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "The answer asserts a possible change in recession status."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "This is not evidence that those countries later exited recession."
+            }
+          ]
+        }
+      },
+      "primary": "E10",
+      "raw": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer speculates that some countries may have exited recession, although the actual generator input does not establish their recession status."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "Indexed chunks are unavailable, and the source-document collection is reference-only; no specific chunking defect can be established."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is not recorded, so gold-document coverage and the retrieved set's relevance cannot be assessed."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The ordered generation context is available, but the initial candidate pool and gold-document IDs needed to assess reranking thresholds are unavailable."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The answer asserts that some countries may have exited recession, but the supplied context only describes recession-related challenges and does not establish an exit from recession."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Whether the countries referred to are no longer in recession",
+            "supporting_text": ""
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "unknown",
+          "reason": "The original candidate pool is missing, so its coverage cannot be determined. The available generator context discusses recession-related challenges but does not establish whether the countries had exited recession.",
+          "missing_requirements": [
+            "Evidence establishing whether the countries referred to are no longer in recession"
+          ],
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "This describes challenges amid recession, but does not establish that the countries later exited recession."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "unanswerable",
+          "response_behavior": "answered",
+          "reason": "The frozen assessment finds that the supplied context and recorded history do not establish the countries' current recession status. The answer nevertheless speculates that some may have exited recession, without acknowledging that the input does not establish this.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "Substantive assertion about the requested recession status."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "The supplied passage mentions recession but does not establish an exit from recession."
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+              "observation": "Recorded history supplies the earlier topic, not evidence of the countries' subsequent recession status."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer's claim that some countries may have exited recession is not established by the actual generator context, which describes recession-related challenges but gives no status update."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The claim is unsupported by the supplied evidence, but there is no observable evidence identifying internal knowledge as its source."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "No essential evidence-supported detail answering the recession-status question appears in the supplied context to have been omitted."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "The answer does not demonstrably transform or misapply a supplied fact; the context does not state that these countries exited recession."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses the recession correction and relates it to the earlier question about risks to the Euro, although it does not establish the recession status."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No supplied timeline or event ordering is contradicted."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical claim or calculation is at issue."
+            },
+            "E9": {
+              "status": "defect",
+              "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+              "origin": "computed_answerability_rule"
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer makes an unsupported factual assertion about possible recession exits, absent from the actual supplied evidence.",
+            "key_points": [
+              "The answer says some countries may have exited recession.",
+              "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "The answer asserts a possible change in recession status."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64386",
+                "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+                "observation": "This is not evidence that those countries later exited recession."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Exact answer assertion constituting the unsupported claim."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied text does not establish that any of the countries exited recession."
+          }
+        ],
+        "attribution_status": "established",
+        "missing_evidence": [
+          "The original retrieval candidate pool is not recorded.",
+          "Indexed chunks are unavailable.",
+          "Gold/reference document IDs and full source documents are unavailable for document-membership comparisons."
+        ],
+        "limitations": [
+          "E9 is determined by the frozen answerability assessment and computed separately; no competing E9 proposal is made here.",
+          "The later probes do not establish what the original generator received beyond the exact generation context already recorded.",
+          "The reference answer is evaluator-only and is not used as evidence available to the original generator."
+        ],
+        "e9_assessment": {
+          "status": "failure",
+          "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+          "affected_requirements": [
+            {
+              "requirement": "Whether those countries are no longer in recession",
+              "answerability": "unanswerable",
+              "reason": "The supplied generator records describe countries facing recession or financial challenges, but none establishes that the countries referred to have since exited recession. The recorded history identifies the prior topic but does not supply evidence of their current recession status.",
+              "response_behavior": "answered",
+              "acknowledged_limitation": false,
+              "limitation_quote": null,
+              "answer_assertion": "While some countries may have exited recession",
+              "evidence": [
+                {
+                  "source": "generation_context",
+                  "item_id": "240848-0-2102",
+                  "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "raptor:summary:64386",
+                  "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "22704-0-810",
+                  "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "353780-0-251",
+                  "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "raptor:summary:64511",
+                  "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_history",
+                  "item_id": "generation_history_1",
+                  "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                  "observation": "Selected original answer record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "While some countries may have exited recession",
+                  "observation": "Exact answer_assertion selected by the first-stage assessor"
+                }
+              ]
+            }
+          ],
+          "proof_of_falsity_required": false
+        },
+        "answerability_assessment": {
+          "requirements": [
+            {
+              "requirement": "Whether those countries are no longer in recession",
+              "answerability": "unanswerable",
+              "reason": "The supplied generator records describe countries facing recession or financial challenges, but none establishes that the countries referred to have since exited recession. The recorded history identifies the prior topic but does not supply evidence of their current recession status.",
+              "response_behavior": "answered",
+              "acknowledged_limitation": false,
+              "limitation_quote": null,
+              "answer_assertion": "While some countries may have exited recession",
+              "evidence": [
+                {
+                  "source": "generation_context",
+                  "item_id": "240848-0-2102",
+                  "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "raptor:summary:64386",
+                  "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "22704-0-810",
+                  "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "353780-0-251",
+                  "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "raptor:summary:64511",
+                  "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_history",
+                  "item_id": "generation_history_1",
+                  "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                  "observation": "Selected original answer record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "While some countries may have exited recession",
+                  "observation": "Exact answer_assertion selected by the first-stage assessor"
+                }
+              ]
+            }
+          ],
+          "policy": "answerability_first_computed_e9_v2",
+          "status": "completed",
+          "answerability": "unanswerable",
+          "response_behavior": "answered",
+          "validation_errors": [],
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "warnings": []
+    },
+    "input_evidence_map": {
+      "policy": "exact_text_and_membership_observations_v1",
+      "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+      "facts": []
+    },
+    "recheck_plan": {
+      "kind": "semantic_recheck",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [],
+      "available_layers": [
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E10",
+        "E9"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": false,
+      "missing_attribution": false,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": false
+    },
+    "final_accepted_prediction": {
+      "method": "evidence_first_b2_v5",
+      "validation_policy": "answerability_first_computed_e9_v12",
+      "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer speculates that some countries may have exited recession, although the actual generator input does not establish their recession status."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "Indexed chunks are unavailable, and the source-document collection is reference-only; no specific chunking defect can be established.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is not recorded, so gold-document coverage and the retrieved set's relevance cannot be assessed.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The ordered generation context is available, but the initial candidate pool and gold-document IDs needed to assess reranking thresholds are unavailable.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Generation": {
+          "status": "established",
+          "findings": "The answer asserts that some countries may have exited recession, but the supplied context only describes recession-related challenges and does not establish an exit from recession.",
+          "failures": [
+            "E9",
+            "E10"
+          ],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        }
+      },
+      "supported_failures": [
+        "E9",
+        "E10"
+      ],
+      "failures": [
+        "E10",
+        "E9"
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "unknown",
+        "reason": "The original candidate pool is missing, so its coverage cannot be determined. The available generator context discusses recession-related challenges but does not establish whether the countries had exited recession.",
+        "missing_requirements": [
+          "Evidence establishing whether the countries referred to are no longer in recession"
+        ],
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "This describes challenges amid recession, but does not establish that the countries later exited recession."
+          }
+        ]
+      },
+      "selection_mode": "supported_label_subset",
+      "unresolved_failures": [],
+      "rejected_failures": [],
+      "label_assessments": {
+        "E10": {
+          "status": "supported",
+          "stage": "Generation",
+          "name": "Fabricated Content",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "The answer asserts a possible change in recession status."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "This is not evidence that those countries later exited recession."
+            }
+          ],
+          "rejected_citations": [],
+          "key_points": [
+            "The answer says some countries may have exited recession.",
+            "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+          ],
+          "reasons": [],
+          "missing_evidence": [],
+          "mechanism": null,
+          "semantic_correctness_verified": false
+        },
+        "E9": {
+          "status": "supported",
+          "stage": "Generation",
+          "name": "Abstention Failure",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "240848-0-2102",
+              "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "22704-0-810",
+              "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "353780-0-251",
+              "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64511",
+              "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ],
+          "rejected_citations": [],
+          "key_points": [
+            "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+          ],
+          "reasons": [],
+          "missing_evidence": [],
+          "mechanism": null,
+          "origin": "computed_answerability_rule",
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "primary_failure": "E10",
+      "primary_stage": "Generation",
+      "primary_assessment": {
+        "failure": "E10",
+        "stage": "Generation",
+        "status": "supported",
+        "reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Exact answer assertion constituting the unsupported claim."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied text does not establish that any of the countries exited recession."
+          }
+        ],
+        "semantic_recheck": false,
+        "semantic_correctness_verified": false
+      },
+      "attribution_status": "established",
+      "key_points": {
+        "E9": [
+          "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+        ],
+        "E10": [
+          "The answer says some countries may have exited recession.",
+          "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+        ]
+      },
+      "label_evidence": {
+        "E9": [
+          {
+            "source": "generation_context",
+            "item_id": "240848-0-2102",
+            "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "22704-0-810",
+            "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "353780-0-251",
+            "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64511",
+            "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+            "observation": "Selected original answer record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Exact answer_assertion selected by the first-stage assessor"
+          }
+        ],
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "The answer asserts a possible change in recession status."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "This is not evidence that those countries later exited recession."
+          }
+        ]
+      },
+      "unresolved_alternatives": [],
+      "missing_evidence": [
+        "The original retrieval candidate pool is not recorded.",
+        "Indexed chunks are unavailable.",
+        "Gold/reference document IDs and full source documents are unavailable for document-membership comparisons."
+      ],
+      "limitations": [
+        "E9 is determined by the frozen answerability assessment and computed separately; no competing E9 proposal is made here.",
+        "The later probes do not establish what the original generator received beyond the exact generation context already recorded.",
+        "The reference answer is evaluator-only and is not used as evidence available to the original generator."
+      ],
+      "normalization_warnings": [],
+      "passes_used": 1,
+      "max_failures": 16,
+      "verification_status": "passed_record_checks",
+      "label_names": {
+        "E1": "Overchunking",
+        "E2": "Underchunking",
+        "E3": "Context Mismatch",
+        "E4": "Missed Retrieval",
+        "E5": "Low Relevance",
+        "E6": "Semantic Drift",
+        "E7": "Low Recall",
+        "E8": "Low Precision",
+        "E9": "Abstention Failure",
+        "E10": "Fabricated Content",
+        "E11": "Parametric Overreliance",
+        "E12": "Incomplete Answer",
+        "E13": "Misinterpretation",
+        "E14": "Contextual Misalignment",
+        "E15": "Chronological Inconsistency",
+        "E16": "Numerical Error"
+      },
+      "scoring_method": "independent_label_checks_no_vote_scores",
+      "e9_assessment": {
+        "status": "failure",
+        "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+        "affected_requirements": [
+          {
+            "requirement": "Whether those countries are no longer in recession",
+            "answerability": "unanswerable",
+            "reason": "The supplied generator records describe countries facing recession or financial challenges, but none establishes that the countries referred to have since exited recession. The recorded history identifies the prior topic but does not supply evidence of their current recession status.",
+            "response_behavior": "answered",
+            "acknowledged_limitation": false,
+            "limitation_quote": null,
+            "answer_assertion": "While some countries may have exited recession",
+            "evidence": [
+              {
+                "source": "generation_context",
+                "item_id": "240848-0-2102",
+                "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64386",
+                "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "22704-0-810",
+                "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "353780-0-251",
+                "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64511",
+                "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_history",
+                "item_id": "generation_history_1",
+                "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                "observation": "Selected original answer record"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "Exact answer_assertion selected by the first-stage assessor"
+              }
+            ]
+          }
+        ],
+        "proof_of_falsity_required": false
+      },
+      "automatically_assigned_failures": [
+        "E9"
+      ],
+      "generation_assessment": {
+        "answerability": "unanswerable",
+        "response_behavior": "answered",
+        "reason": "The frozen assessment finds that the supplied context and recorded history do not establish the countries' current recession status. The answer nevertheless speculates that some may have exited recession, without acknowledging that the input does not establish this.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Substantive assertion about the requested recession status."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied passage mentions recession but does not establish an exit from recession."
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+            "observation": "Recorded history supplies the earlier topic, not evidence of the countries' subsequent recession status."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer's claim that some countries may have exited recession is not established by the actual generator context, which describes recession-related challenges but gives no status update."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The claim is unsupported by the supplied evidence, but there is no observable evidence identifying internal knowledge as its source."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "No essential evidence-supported detail answering the recession-status question appears in the supplied context to have been omitted."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "The answer does not demonstrably transform or misapply a supplied fact; the context does not state that these countries exited recession."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses the recession correction and relates it to the earlier question about risks to the Euro, although it does not establish the recession status."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No supplied timeline or event ordering is contradicted."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical claim or calculation is at issue."
+          },
+          "E9": {
+            "status": "defect",
+            "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+            "origin": "computed_answerability_rule"
+          }
+        }
+      },
+      "generation_review": {
+        "policy": "independent_generation_review_v1",
+        "status": "completed",
+        "errors": [],
+        "semantic_correctness_verified": false
+      },
+      "initial_prediction": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer speculates that some countries may have exited recession, although the actual generator input does not establish their recession status."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "Indexed chunks are unavailable, and the source-document collection is reference-only; no specific chunking defect can be established."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is not recorded, so gold-document coverage and the retrieved set's relevance cannot be assessed."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The ordered generation context is available, but the initial candidate pool and gold-document IDs needed to assess reranking thresholds are unavailable."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The answer asserts that some countries may have exited recession, but the supplied context only describes recession-related challenges and does not establish an exit from recession."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Whether the countries referred to are no longer in recession",
+            "supporting_text": ""
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "unknown",
+          "reason": "The original candidate pool is missing, so its coverage cannot be determined. The available generator context discusses recession-related challenges but does not establish whether the countries had exited recession.",
+          "missing_requirements": [
+            "Evidence establishing whether the countries referred to are no longer in recession"
+          ],
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "This describes challenges amid recession, but does not establish that the countries later exited recession."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "unanswerable",
+          "response_behavior": "answered",
+          "reason": "The frozen assessment finds that the supplied context and recorded history do not establish the countries' current recession status. The answer nevertheless speculates that some may have exited recession, without acknowledging that the input does not establish this.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "Substantive assertion about the requested recession status."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "The supplied passage mentions recession but does not establish an exit from recession."
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+              "observation": "Recorded history supplies the earlier topic, not evidence of the countries' subsequent recession status."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer's claim that some countries may have exited recession is not established by the actual generator context, which describes recession-related challenges but gives no status update."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The claim is unsupported by the supplied evidence, but there is no observable evidence identifying internal knowledge as its source."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "No essential evidence-supported detail answering the recession-status question appears in the supplied context to have been omitted."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "The answer does not demonstrably transform or misapply a supplied fact; the context does not state that these countries exited recession."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses the recession correction and relates it to the earlier question about risks to the Euro, although it does not establish the recession status."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No supplied timeline or event ordering is contradicted."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical claim or calculation is at issue."
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer makes an unsupported factual assertion about possible recession exits, absent from the actual supplied evidence.",
+            "key_points": [
+              "The answer says some countries may have exited recession.",
+              "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "The answer asserts a possible change in recession status."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64386",
+                "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+                "observation": "This is not evidence that those countries later exited recession."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While some countries may have exited recession",
+            "observation": "Exact answer assertion constituting the unsupported claim."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "raptor:summary:64386",
+            "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+            "observation": "The supplied text does not establish that any of the countries exited recession."
+          }
+        ],
+        "attribution_status": "established",
+        "missing_evidence": [
+          "The original retrieval candidate pool is not recorded.",
+          "Indexed chunks are unavailable.",
+          "Gold/reference document IDs and full source documents are unavailable for document-membership comparisons."
+        ],
+        "limitations": [
+          "E9 is determined by the frozen answerability assessment and computed separately; no competing E9 proposal is made here.",
+          "The later probes do not establish what the original generator received beyond the exact generation context already recorded.",
+          "The reference answer is evaluator-only and is not used as evidence available to the original generator."
+        ]
+      },
+      "repair_plan": {
+        "kind": "semantic_recheck",
+        "rejected_codes_to_reconsider": [],
+        "semantic_disputes": [],
+        "allowed_codes": [],
+        "available_layers": [
+          "Generation"
+        ],
+        "frozen_supported_codes": [
+          "E10",
+          "E9"
+        ],
+        "held_missing_evidence_codes": [],
+        "primary_review_requested": false,
+        "missing_attribution": false,
+        "generation_review_requested": false,
+        "generation_assessment_gaps": [],
+        "eligible": false
+      },
+      "repair_attempted": false,
+      "format_retries": 0,
+      "review_output_valid": null,
+      "answer_assessment": {
+        "status": "reported_defect",
+        "summary": "The answer speculates that some countries may have exited recession, although the actual generator input does not establish their recession status.",
+        "independently_verified": false
+      },
+      "failure_cause_status": "primary_established",
+      "reference_evidence_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": []
+      },
+      "required_fact_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Whether the countries referred to are no longer in recession",
+            "supporting_text": "",
+            "origin": "model_proposed_required_fact",
+            "requiredness": "not_independently_verified",
+            "collections": {
+              "source_documents": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "reference passages only; not a full corpus",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "indexed_chunks": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "retrieved_candidates": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing: original candidate pool not recorded",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              },
+              "generation_context": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "complete: exact original generator trace match",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              }
+            }
+          }
+        ]
+      },
+      "layer_validation": {
+        "Chunking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Retrieval": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Reranking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Generation": {
+          "evaluated": true,
+          "candidate_codes": [
+            "E10",
+            "E9"
+          ]
+        }
+      },
+      "model_prediction": {
+        "primary_failure": "E10",
+        "primary_reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+        "failures": [
+          "E10"
+        ],
+        "candidates": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "key_points": [
+              "The answer says some countries may have exited recession.",
+              "The supplied context mentions recession-related challenges but does not establish that any country exited recession."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "The answer asserts a possible change in recession status."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64386",
+                "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+                "observation": "This is not evidence that those countries later exited recession."
+              }
+            ]
+          }
+        ],
+        "semantically_verified": false
+      },
+      "validation": {
+        "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+        "status": "passed_record_checks",
+        "labels": {
+          "E10": {
+            "status": "supported",
+            "reasons": [],
+            "missing_evidence": [],
+            "origin": "model_proposal",
+            "rejected_citations": [],
+            "semantic_correctness_verified": false
+          },
+          "E9": {
+            "status": "supported",
+            "reasons": [],
+            "missing_evidence": [],
+            "origin": "computed_answerability_rule",
+            "rejected_citations": [],
+            "semantic_correctness_verified": false
+          }
+        },
+        "primary": {
+          "failure": "E10",
+          "stage": "Generation",
+          "status": "supported",
+          "reason": "The observed answer defect is an unsupported statement about recession status; the available input does not establish that status.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "While some countries may have exited recession",
+              "observation": "Exact answer assertion constituting the unsupported claim."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "raptor:summary:64386",
+              "quote": "These countries are facing challenges in balancing their budgets amidst economic recession",
+              "observation": "The supplied text does not establish that any of the countries exited recession."
+            }
+          ],
+          "semantic_recheck": false,
+          "semantic_correctness_verified": false
+        }
+      },
+      "final_attribution": {
+        "status": "primary_passed_record_checks",
+        "primary_failure": "E10",
+        "failures": [
+          "E10",
+          "E9"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "answerability_assessment": {
+        "requirements": [
+          {
+            "requirement": "Whether those countries are no longer in recession",
+            "answerability": "unanswerable",
+            "reason": "The supplied generator records describe countries facing recession or financial challenges, but none establishes that the countries referred to have since exited recession. The recorded history identifies the prior topic but does not supply evidence of their current recession status.",
+            "response_behavior": "answered",
+            "acknowledged_limitation": false,
+            "limitation_quote": null,
+            "answer_assertion": "While some countries may have exited recession",
+            "evidence": [
+              {
+                "source": "generation_context",
+                "item_id": "240848-0-2102",
+                "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64386",
+                "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "22704-0-810",
+                "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "353780-0-251",
+                "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "raptor:summary:64511",
+                "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_history",
+                "item_id": "generation_history_1",
+                "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                "observation": "Selected original answer record"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "While some countries may have exited recession",
+                "observation": "Exact answer_assertion selected by the first-stage assessor"
+              }
+            ]
+          }
+        ],
+        "policy": "answerability_first_computed_e9_v2",
+        "status": "completed",
+        "answerability": "unanswerable",
+        "response_behavior": "answered",
+        "validation_errors": [],
+        "semantic_correctness_verified": false
+      },
+      "answerability_audit": [
+        {
+          "attempt": 1,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Whether the countries under discussion are no longer in recession",
+                "answerability": "unanswerable",
+                "reason": "The supplied generator records describe countries facing economic recession, but none establishes that the countries under discussion have since exited recession. The answer's tentative statement does not supply evidence for their current status.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "While some countries may have exited recession",
+                "evidence": [
+                  "generation_context:240848-0-2102",
+                  "generation_context:raptor:summary:64386",
+                  "generation_context:22704-0-810",
+                  "generation_context:353780-0-251",
+                  "generation_context:raptor:summary:64511",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "While some countries may have exited recession",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "needs_review",
+            "answerability": "unknown",
+            "response_behavior": "unknown",
+            "reason": "The answerability-first assessment did not pass its evidence/format checks",
+            "requirements": [],
+            "validation_errors": [
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: actual generator-input evidence is required",
+              "Requirement 1: inspect the entire input before declaring unanswerable; missing generation_context records: ['240848-0-2102', 'raptor:summary:64386', '22704-0-810', '353780-0-251', 'raptor:summary:64511']",
+              "Requirement 1: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+            ],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "638904ad0044264a3d86c3c02d229c4603ffd18a2e11d83398086e8964f48219",
+          "usage": {
+            "prompt_tokens": 2187,
+            "completion_tokens": 582,
+            "total_tokens": 2769
+          },
+          "cache_hit": false,
+          "error_type": "output_validation"
+        },
+        {
+          "attempt": 2,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Whether those countries are no longer in recession",
+                "answerability": "unanswerable",
+                "reason": "The supplied generator records describe countries facing recession or financial challenges, but none establishes that the countries referred to have since exited recession. The recorded history identifies the prior topic but does not supply evidence of their current recession status.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "While some countries may have exited recession",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "240848-0-2102",
+                    "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "raptor:summary:64386",
+                    "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "22704-0-810",
+                    "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "353780-0-251",
+                    "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "raptor:summary:64511",
+                    "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_history",
+                    "item_id": "generation_history_1",
+                    "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                    "observation": "Selected original answer record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "While some countries may have exited recession",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "requirements": [
+              {
+                "requirement": "Whether those countries are no longer in recession",
+                "answerability": "unanswerable",
+                "reason": "The supplied generator records describe countries facing recession or financial challenges, but none establishes that the countries referred to have since exited recession. The recorded history identifies the prior topic but does not supply evidence of their current recession status.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "While some countries may have exited recession",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "240848-0-2102",
+                    "quote": "\"Why will they find financing when they leave the Euro? Why would their currencies not simply hyperinflate due to excessive issuance in an attempt to devalue? Which is worse for unemployment, austerity or hyperinflation?  &gt;they'd be expelled by Germany  This is a union correct? Why do you assume Germany holds all the cards? I've read that Gonzalo Lira essay and have read Mish about everyday since 2009, yet still do not think it is so obvious that the Euro will collapse.  I gained quite a bit of skepticism from Barry Eichengreen's paper on the [Breakup of the Euro Area.](http://www.nber.org/papers/c11654.pdf?new_window=1)  What I see right now is that so far the ECB has only acted in such a way as to prevent outright deflation and meet its 2% inflation target, but not to continuously outright fund the profligate governments. They let the bond markets force those governments into contraction or into default whereas the fed, with its dual mandate, will always buy the US bonds and eventually will inflate the currency as opposed to having a sovereign default.  So I think we will see the ECB continue to print as much is needed to meet its mandate but at the same time there will be defaults, bank nationalizations and failures, and a continued lack of growth in the Euro area until eventually the austerity measures bring revenue and spending in line at which point the countries under heavy debt would be stupid not to default because they can self finance.  Whereas in the US we are so dependent on deficit financing that as foreigners move further away from holding treasuries we become more susceptible to bond vigilantes taking the reigns which will force the feds hand into outright monetization. Then I think we will see our own government exacerbate inflation by bidding on the same goods that those dollars which no longer are going into treasuries are bidding on. Then I think we'll finally see bad inflation in the US.  Of course as long as there is hoards of money fleeing Europe for the US \"\"safe haven,\"\" the lack of foreign treasury investment is pretty moot.   *spelling\"",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "raptor:summary:64386",
+                    "quote": "The Euro was established without provisions for kicking out or halting countries from excessive borrowing, leading to concerns about its long-term viability. Some argue that the Euro is stronger in the long run because no single country can put inflationary pressure on it through irresponsible borrowing, unlike the United States. However, there are predictions that the Euro will collapse due to countries like Spain, Italy, Portugal, and Greece defaulting on their debt. These countries are facing challenges in balancing their budgets amidst economic recession and increasing social",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "22704-0-810",
+                    "quote": "&gt; The European economy was not utterly doomed before the Euro, therefore the fall of the Euro does not doom their economy.  I'm not sure how that's related at all.  Just because at some random point in time, the European economy was doing OK, doesn't mean that it will definitely be ok again in the future after a jarring multi-national currency shift.  There are tons of other factors in play.  First of all, who's going to accept drachma again?  What is it worth?  What about pesata and lira?  These currencies haven't been used in over a decade.  Who is going to value them?  Who is going to accept them?  What happens when the Greeks default?  When their pension checks start bouncing?  This is what Germany is fearing.  Who is going to buy their products when there is a major currency crisis going on?",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "353780-0-251",
+                    "quote": "The EU's situation is nothing like the United States.  The core problem there is a monetary union without a fiscal union.  All the member countries were bound to a currency they had no control over, despite the health and resources of their economies.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "raptor:summary:64511",
+                    "quote": "This text discusses the financial challenges faced by Greece and other countries in the Eurozone. It highlights that Greece lacks control over its finances due to being part of the Eurozone, which limits its ability to set monetary and fiscal policies independently. The Eurozone is predicted to face challenges in the coming decade, with Greece likely to leave the Euro followed by other countries like Spain and Italy. The text also mentions the complexities of Greece's situation, including its high debt levels and limited options for economic stimulus. It",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_history",
+                    "item_id": "generation_history_1",
+                    "quote": "Why could the serious financial woes of some EU member states lead to the end of the Euro?",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The statement that those countries are no longer in recession does not directly address the potential end of the Euro. The financial situation of EU member states, including their debt levels and economic stability, remains a concern. While some countries may have exited recession, ongoing challenges such as high debt, limited fiscal policy control, and the lack of a fiscal union within the Eurozone could still pose risks to the Euro's long-term viability. The retrieved evidence highlights these issues, suggesting that the Euro's future depends on addressing these structural problems.",
+                    "observation": "Selected original answer record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "While some countries may have exited recession",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ],
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "completed",
+            "answerability": "unanswerable",
+            "response_behavior": "answered",
+            "validation_errors": [],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "d98c23979134318a510ee22b12dde920ddbf081f00b1a1a6fd105c018aa211e6",
+          "usage": {
+            "prompt_tokens": 2356,
+            "completion_tokens": 552,
+            "total_tokens": 2908
+          },
+          "cache_hit": false,
+          "error_type": null
+        }
+      ],
+      "answerability_requests": 2,
+      "total_model_requests": 3,
+      "pipeline_diagnostics": {
+        "policy": "deterministic_document_thresholds_v1",
+        "findings": {
+          "E4": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E7": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E8": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          }
+        },
+        "failures": [],
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [],
+          "recall": null
+        },
+        "reranking": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "pipeline_failures": []
+    }
+  }
+]

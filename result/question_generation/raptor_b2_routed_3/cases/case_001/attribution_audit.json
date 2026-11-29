@@ -1,0 +1,1794 @@
+[
+  {
+    "pass": 1,
+    "output": {
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer presents specific alternatives—bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits—as factual examples, although the supplied context does not establish them. It then says no specific alternative salary models are provided."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "Indexed chunks and full-corpus source documents are unavailable, so no chunk-boundary or preservation defect can be established."
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the complete candidate set cannot be determined; the generator context alone does not establish initial retrieval membership."
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "Although the ordered five-item generation context is recorded, initial retrieved candidates are missing, so E7/E8 document thresholds cannot be calculated."
+        },
+        "Generation": {
+          "status": "established",
+          "findings": "The exact generator context mentions a lower salary exchanged for fewer hours or a flexible schedule, but does not support the answer’s specific examples. The answer nevertheless states those examples and later acknowledges that specific models are not provided."
+        }
+      },
+      "required_facts": [
+        {
+          "fact_id": "fact_1",
+          "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+          "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?"
+        }
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "insufficient",
+        "reason": "The recorded generator context supports at least one arrangement involving a lower salary in exchange for fewer hours or a flexible schedule. It does not support the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The complete retrieved candidate set is missing, so its coverage and document membership are unknown.",
+        "missing_requirements": [
+          "Evidence in the recorded generator context establishing the answer’s specific listed compensation alternatives"
+        ],
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "This supports a flexible-hours arrangement associated with accepting a lower salary, but not the answer’s specific listed alternatives."
+          }
+        ]
+      },
+      "generation_assessment": {
+        "answerability": "answerable",
+        "response_behavior": "answered",
+        "reason": "The frozen assessment finds the request answerable from the context through the lower-salary/flexible-schedule example, and records that the answer acknowledged a limitation. Separately, the answer makes specific factual claims about alternatives not established by the exact generator input.",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "Actual generator input supports a flexible-schedule arrangement, not the specific examples asserted."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts specific alternatives absent from the recorded generator context."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The evidence does not provide specific alternative salary models",
+            "observation": "The answer itself acknowledges the lack of specific supporting models after asserting them."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits as alternatives, but none is established by the recorded generator context. The answer also says that specific alternative models are not provided. Outside-knowledge permission is unverified."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The unsupported examples do not establish whether they came from internal knowledge or another source; no observable knowledge-origin trace is available."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "The recorded context supplies a flexible-schedule example, and the answer gives other alternatives, though unsupported. No essential, supported requested fact is shown to have been omitted."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "The answer’s specific examples are unsupported by the supplied passages, but no supplied fact is shown to have been transformed or misapplied."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses alternative compensation and then adds discussion of transparency and wage fairness. The extra discussion does not establish that it substituted a different information need."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No timeline or event ordering is asserted in a way that conflicts with the supplied context."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical calculation or representation relevant to the requested answer is shown to be erroneous."
+          }
+        }
+      },
+      "candidate_failures": [
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents specific compensation alternatives as factual despite the recorded generator input not establishing them, and acknowledges that specific models are not provided.",
+          "key_points": [
+            "The answer lists five specific alternatives.",
+            "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+            "The answer states that specific alternative salary models are not provided."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "Specific alternatives are asserted."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The evidence does not provide specific alternative salary models",
+              "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+            }
+          ]
+        }
+      ],
+      "primary_failure": "E10",
+      "primary_reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+      "primary_evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+          "observation": "This is the unsupported claim constituting the observed answer defect."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "572846-0-769",
+          "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+          "observation": "The actual generator input supports a limited alternative arrangement but not the listed examples."
+        }
+      ],
+      "attribution_status": "needs_review",
+      "missing_evidence": [
+        "Original retrieved candidate collection",
+        "Indexed chunks",
+        "Full-corpus source documents",
+        "Verification of whether outside knowledge was permitted"
+      ],
+      "limitations": [
+        "The exact original generation context is available, but original retrieval candidates are not; E4, E7, and E8 remain unresolved rather than established.",
+        "Reference documents and later probe observations are evaluator-only and do not establish what the original generator received.",
+        "The frozen answerability assessment and computed E9 result are retained; no competing E9 decision is proposed."
+      ]
+    },
+    "raw_response": "{\n  \"answer_defect\": {\n    \"status\": \"defect\",\n    \"summary\": \"The answer presents specific alternatives—bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits—as factual examples, although the supplied context does not establish them. It then says no specific alternative salary models are provided.\"\n  },\n  \"stages\": {\n    \"Chunking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"Indexed chunks and full-corpus source documents are unavailable, so no chunk-boundary or preservation defect can be established.\"\n    },\n    \"Retrieval\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The original candidate pool is missing. Gold-document coverage and relevance of the complete candidate set cannot be determined; the generator context alone does not establish initial retrieval membership.\"\n    },\n    \"Reranking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"Although the ordered five-item generation context is recorded, initial retrieved candidates are missing, so E7/E8 document thresholds cannot be calculated.\"\n    },\n    \"Generation\": {\n      \"status\": \"established\",\n      \"findings\": \"The exact generator context mentions a lower salary exchanged for fewer hours or a flexible schedule, but does not support the answer’s specific examples. The answer nevertheless states those examples and later acknowledges that specific models are not provided.\"\n    }\n  },\n  \"required_facts\": [\n    {\n      \"fact_id\": \"fact_1\",\n      \"requirement\": \"Identify alternative ways to compensate employees instead of relying only on salary.\",\n      \"supporting_text\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\"\n    }\n  ],\n  \"retrieval_answerability\": {\n    \"reference_document_ids_retrieved\": [],\n    \"status\": \"insufficient\",\n    \"reason\": \"The recorded generator context supports at least one arrangement involving a lower salary in exchange for fewer hours or a flexible schedule. It does not support the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The complete retrieved candidate set is missing, so its coverage and document membership are unknown.\",\n    \"missing_requirements\": [\n      \"Evidence in the recorded generator context establishing the answer’s specific listed compensation alternatives\"\n    ],\n    \"evidence\": [\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"572846-0-769\",\n        \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n        \"observation\": \"This supports a flexible-hours arrangement associated with accepting a lower salary, but not the answer’s specific listed alternatives.\"\n      }\n    ]\n  },\n  \"generation_assessment\": {\n    \"answerability\": \"answerable\",\n    \"response_behavior\": \"answered\",\n    \"reason\": \"The frozen assessment finds the request answerable from the context through the lower-salary/flexible-schedule example, and records that the answer acknowledged a limitation. Separately, the answer makes specific factual claims about alternatives not established by the exact generator input.\",\n    \"evidence\": [\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"572846-0-769\",\n        \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n        \"observation\": \"Actual generator input supports a flexible-schedule arrangement, not the specific examples asserted.\"\n      },\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\n        \"observation\": \"The answer asserts specific alternatives absent from the recorded generator context.\"\n      },\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"The evidence does not provide specific alternative salary models\",\n        \"observation\": \"The answer itself acknowledges the lack of specific supporting models after asserting them.\"\n      }\n    ],\n    \"checks\": {\n      \"E10\": {\n        \"status\": \"defect\",\n        \"reason\": \"The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits as alternatives, but none is established by the recorded generator context. The answer also says that specific alternative models are not provided. Outside-knowledge permission is unverified.\"\n      },\n      \"E11\": {\n        \"status\": \"unknown\",\n        \"reason\": \"The unsupported examples do not establish whether they came from internal knowledge or another source; no observable knowledge-origin trace is available.\"\n      },\n      \"E12\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The recorded context supplies a flexible-schedule example, and the answer gives other alternatives, though unsupported. No essential, supported requested fact is shown to have been omitted.\"\n      },\n      \"E13\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer’s specific examples are unsupported by the supplied passages, but no supplied fact is shown to have been transformed or misapplied.\"\n      },\n      \"E14\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer addresses alternative compensation and then adds discussion of transparency and wage fairness. The extra discussion does not establish that it substituted a different information need.\"\n      },\n      \"E15\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No timeline or event ordering is asserted in a way that conflicts with the supplied context.\"\n      },\n      \"E16\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No numerical calculation or representation relevant to the requested answer is shown to be erroneous.\"\n      }\n    }\n  },\n  \"candidate_failures\": [\n    {\n      \"code\": \"E10\",\n      \"status\": \"supported\",\n      \"reason\": \"The answer presents specific compensation alternatives as factual despite the recorded generator input not establishing them, and acknowledges that specific models are not provided.\",\n      \"key_points\": [\n        \"The answer lists five specific alternatives.\",\n        \"The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.\",\n        \"The answer states that specific alternative salary models are not provided.\"\n      ],\n      \"evidence\": [\n        {\n          \"source\": \"original_rag_answer\",\n          \"item_id\": null,\n          \"quote\": \"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\n          \"observation\": \"Specific alternatives are asserted.\"\n        },\n        {\n          \"source\": \"generation_context\",\n          \"item_id\": \"572846-0-769\",\n          \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n          \"observation\": \"The recorded input provides a different, limited example and does not establish the listed alternatives.\"\n        },\n        {\n          \"source\": \"original_rag_answer\",\n          \"item_id\": null,\n          \"quote\": \"The evidence does not provide specific alternative salary models\",\n          \"observation\": \"The answer acknowledges the lack of specific models after making the unsupported assertion.\"\n        }\n      ]\n    }\n  ],\n  \"primary_failure\": \"E10\",\n  \"primary_reason\": \"The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.\",\n  \"primary_evidence\": [\n    {\n      \"source\": \"original_rag_answer\",\n      \"item_id\": null,\n      \"quote\": \"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\n      \"observation\": \"This is the unsupported claim constituting the observed answer defect.\"\n    },\n    {\n      \"source\": \"generation_context\",\n      \"item_id\": \"572846-0-769\",\n      \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n      \"observation\": \"The actual generator input supports a limited alternative arrangement but not the listed examples.\"\n    }\n  ],\n  \"attribution_status\": \"needs_review\",\n  \"missing_evidence\": [\n    \"Original retrieved candidate collection\",\n    \"Indexed chunks\",\n    \"Full-corpus source documents\",\n    \"Verification of whether outside knowledge was permitted\"\n  ],\n  \"limitations\": [\n    \"The exact original generation context is available, but original retrieval candidates are not; E4, E7, and E8 remain unresolved rather than established.\",\n    \"Reference documents and later probe observations are evaluator-only and do not establish what the original generator received.\",\n    \"The frozen answerability assessment and computed E9 result are retained; no competing E9 decision is proposed.\"\n  ]\n}",
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "Specific alternatives are asserted."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The evidence does not provide specific alternative salary models",
+            "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer lists five specific alternatives.",
+          "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+          "The answer states that specific alternative salary models are not provided."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+      "semantic_recheck": false
+    },
+    "request_hash": "91880e2b14d479d286ddbada9b032303e08e8ce1ed70d8a51ab0e397484bf098",
+    "usage": {},
+    "cache_hit": true,
+    "output_normalization": [],
+    "normalized_prediction": {
+      "proposed": [
+        "E10"
+      ],
+      "key_points": {
+        "E10": [
+          "The answer lists five specific alternatives.",
+          "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+          "The answer states that specific alternative salary models are not provided."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "Specific alternatives are asserted."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The evidence does not provide specific alternative salary models",
+            "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+          }
+        ]
+      },
+      "alternatives": [],
+      "declared_assessments": {
+        "E10": {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents specific compensation alternatives as factual despite the recorded generator input not establishing them, and acknowledges that specific models are not provided.",
+          "key_points": [
+            "The answer lists five specific alternatives.",
+            "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+            "The answer states that specific alternative salary models are not provided."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "Specific alternatives are asserted."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The evidence does not provide specific alternative salary models",
+              "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+            }
+          ]
+        }
+      },
+      "primary": "E10",
+      "raw": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer presents specific alternatives—bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits—as factual examples, although the supplied context does not establish them. It then says no specific alternative salary models are provided."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "Indexed chunks and full-corpus source documents are unavailable, so no chunk-boundary or preservation defect can be established."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the complete candidate set cannot be determined; the generator context alone does not establish initial retrieval membership."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "Although the ordered five-item generation context is recorded, initial retrieved candidates are missing, so E7/E8 document thresholds cannot be calculated."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The exact generator context mentions a lower salary exchanged for fewer hours or a flexible schedule, but does not support the answer’s specific examples. The answer nevertheless states those examples and later acknowledges that specific models are not provided."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+            "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?"
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "insufficient",
+          "reason": "The recorded generator context supports at least one arrangement involving a lower salary in exchange for fewer hours or a flexible schedule. It does not support the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The complete retrieved candidate set is missing, so its coverage and document membership are unknown.",
+          "missing_requirements": [
+            "Evidence in the recorded generator context establishing the answer’s specific listed compensation alternatives"
+          ],
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "This supports a flexible-hours arrangement associated with accepting a lower salary, but not the answer’s specific listed alternatives."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "reason": "The frozen assessment finds the request answerable from the context through the lower-salary/flexible-schedule example, and records that the answer acknowledged a limitation. Separately, the answer makes specific factual claims about alternatives not established by the exact generator input.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "Actual generator input supports a flexible-schedule arrangement, not the specific examples asserted."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts specific alternatives absent from the recorded generator context."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The evidence does not provide specific alternative salary models",
+              "observation": "The answer itself acknowledges the lack of specific supporting models after asserting them."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits as alternatives, but none is established by the recorded generator context. The answer also says that specific alternative models are not provided. Outside-knowledge permission is unverified."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The unsupported examples do not establish whether they came from internal knowledge or another source; no observable knowledge-origin trace is available."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "The recorded context supplies a flexible-schedule example, and the answer gives other alternatives, though unsupported. No essential, supported requested fact is shown to have been omitted."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "The answer’s specific examples are unsupported by the supplied passages, but no supplied fact is shown to have been transformed or misapplied."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses alternative compensation and then adds discussion of transparency and wage fairness. The extra discussion does not establish that it substituted a different information need."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No timeline or event ordering is asserted in a way that conflicts with the supplied context."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical calculation or representation relevant to the requested answer is shown to be erroneous."
+            },
+            "E9": {
+              "status": "no_defect",
+              "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+              "origin": "computed_answerability_rule"
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer presents specific compensation alternatives as factual despite the recorded generator input not establishing them, and acknowledges that specific models are not provided.",
+            "key_points": [
+              "The answer lists five specific alternatives.",
+              "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+              "The answer states that specific alternative salary models are not provided."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "Specific alternatives are asserted."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The evidence does not provide specific alternative salary models",
+                "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "This is the unsupported claim constituting the observed answer defect."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The actual generator input supports a limited alternative arrangement but not the listed examples."
+          }
+        ],
+        "attribution_status": "needs_review",
+        "missing_evidence": [
+          "Original retrieved candidate collection",
+          "Indexed chunks",
+          "Full-corpus source documents",
+          "Verification of whether outside knowledge was permitted"
+        ],
+        "limitations": [
+          "The exact original generation context is available, but original retrieval candidates are not; E4, E7, and E8 remain unresolved rather than established.",
+          "Reference documents and later probe observations are evaluator-only and do not establish what the original generator received.",
+          "The frozen answerability assessment and computed E9 result are retained; no competing E9 decision is proposed."
+        ],
+        "e9_assessment": {
+          "status": "no_failure",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "affected_requirements": []
+        },
+        "answerability_assessment": {
+          "requirements": [
+            {
+              "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+              "answerability": "answerable",
+              "reason": "Context 1 describes employees accepting a lower salary in exchange for fewer hours or a more flexible schedule, which supports at least one alternative compensation arrangement. The supplied passages do not establish performance-based bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+              "response_behavior": "answered",
+              "acknowledged_limitation": true,
+              "limitation_quote": "The evidence does not provide specific alternative salary models",
+              "answer_assertion": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "evidence": [
+                {
+                  "source": "generation_context",
+                  "item_id": "572846-0-769",
+                  "quote": "There are a lot of reasons why this is a mediocre idea. The first of which is that he is using salary.com and glassdoor as his sources for his software's salary information.The second problem is that it makes it easier for other companies to poach people because they will know what those people are being paid before headhunting. Third, his model assumes that people have the same incentives. Many people often forgo salary bumps and other things for reasons that aren't clear on the surface. Maybe in lieu of a promotion someone got a raise? Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule? This guys product looks like an untested idea that could create a lot of complications.",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "355244-0-483",
+                  "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "122987-0-302",
+                  "quote": "The idea is that paying your employees more confers benefits that are worth the cost. Paying employees more than they produce for you is (almost) always not a good idea. However, if paying higher wages has advantages, those advantages persist or are enhanced by other companies not paying higher wages.",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "551064-0-341",
+                  "quote": "My firm has more than five thousand employees globally, and this is how we pay people, except for the very top directors. We were one of glassdoor's top firms to work for last year, and have scored extremely highly on lots of other rankings for being a top place to work. So clearly it works well, and trust me we have no problem recruiting.",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "58906-0-952",
+                  "quote": "\"I can say from personal experience that, as an employee, I would prefer a system like this for determining pay scale. I had a situation happen to me that was similar to the Yak driver analogy in the article: I had been at a software company for a little while, and they were always hiring with a chronic shortage of talent. Finally they hired some new guys, but still had open positions. One of the new guys who came on was making a full $15k more in salary than me, for doing the exact same job-- and no, he wasn't a lead, Sr., or anything like that. No matter how I tried to not let this get to me, it was hard not to let it affect my morale, and I finally ended up leaving the company.   So yeah, I'm sure guys like Ntang would say it's my fault for not negotiating a better salary, but since that's impossible (due to the bureaucracy) in most jobs, the fact is that the best way to \"\"negotiate a better salary\"\" is usually to just look elsewhere.\"",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                  "observation": "Exact answer_assertion selected by the first-stage assessor"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "The evidence does not provide specific alternative salary models",
+                  "observation": "Exact limitation_quote selected by the first-stage assessor"
+                }
+              ]
+            }
+          ],
+          "policy": "answerability_first_computed_e9_v2",
+          "status": "completed",
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "validation_errors": [],
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "warnings": []
+    },
+    "input_evidence_map": {
+      "policy": "exact_text_and_membership_observations_v1",
+      "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+      "facts": []
+    },
+    "recheck_plan": {
+      "kind": "missing_attribution",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "available_layers": [
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E10"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": true,
+      "missing_attribution": true,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": true
+    }
+  },
+  {
+    "pass": 2,
+    "output": {},
+    "raw_response": "{\"candidate_updates\":[{\"code\":\"E12\",\"status\":\"supported\",\"reason\":\"The answer omits a usable compensation arrangement present in the actual generator context: accepting lower salary in exchange for fewer hours or a more flexible schedule.\",\"key_points\":[\"The question asks for alternative means of salary.\",\"The supplied passage describes a lower-salary arrangement tied to reduced hours or schedule flexibility.\",\"The answer lists other alternatives but does not mention this supplied arrangement.\"],\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"Alternative means of salary for my employees\",\"observation\":\"The user requests alternative compensation arrangements.\"},{\"source\":\"generation_context\",\"item_id\":\"572846-0-769\",\"quote\":\"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\"observation\":\"The actual input contains an example responsive to the request.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\"observation\":\"The answer gives other examples and omits the supplied arrangement.\"}],\"mechanism\":null}],\"primary_update\":null,\"answer_defect_update\":{\"status\":\"defect\",\"summary\":\"The answer asserts specific alternatives not established by its input and omits the supplied example of accepting lower salary for fewer hours or a more flexible schedule.\"},\"stage_findings\":{},\"retrieval_answerability_update\":null,\"generation_assessment_update\":{\"case_specific_reason\":\"The actual generator context supports a limited example of accepting lower salary for fewer hours or a more flexible schedule, but does not establish the answer’s listed alternatives. The answer omits that supported example. Its unsupported specific claims are independently retained as the frozen E10 finding; the available records do not establish their internal source.\",\"exact_answer\":\"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.\",\"actual_input_citations\":[{\"source\":\"generation_context\",\"item_id\":\"572846-0-769\",\"quote\":\"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\"observation\":\"Actual input supports a limited lower-salary arrangement responsive to the question.\"},{\"source\":\"generation_context\",\"item_id\":\"355244-0-483\",\"quote\":\"There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them.\",\"observation\":\"This passage discusses reactions to salary information, not the listed alternative compensation examples.\"},{\"source\":\"generation_context\",\"item_id\":\"122987-0-302\",\"quote\":\"Paying employees more than they produce for you is (almost) always not a good idea.\",\"observation\":\"This passage discusses higher wages and their justification, not the listed alternatives.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.\",\"observation\":\"The answer itself states that the evidence provides no specific alternative salary models, alongside its earlier specific examples.\"}],\"checks\":{\"E10\":{\"status\":\"defect\",\"reason\":\"The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits, which the complete actual generator context does not establish; it also says the evidence provides no specific alternative salary models.\"},\"E11\":{\"status\":\"unknown\",\"reason\":\"No observable trace establishes that the unsupported alternatives came from parametric knowledge rather than another source or process.\"},\"E12\":{\"status\":\"defect\",\"reason\":\"The answer omits the actual-input example of accepting lower salary in exchange for fewer hours or a more flexible schedule.\"},\"E13\":{\"status\":\"no_defect\",\"reason\":\"No supplied fact is demonstrably transformed into one of the listed alternatives; unsupported claims alone do not establish misuse of a supplied fact.\"},\"E14\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses alternative compensation, though it also discusses transparency and fairness; the available evidence does not establish substitution of a different information need.\"},\"E15\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no temporal or ordering claim that conflicts with supplied evidence.\"},\"E16\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no erroneous calculation or representation of a supplied quantity.\"}},\"answerability\":\"answerable\",\"response_behavior\":\"answered\"}}",
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "Specific alternatives are asserted."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The evidence does not provide specific alternative salary models",
+            "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer lists five specific alternatives.",
+          "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+          "The answer states that specific alternative salary models are not provided."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+      "semantic_recheck": false
+    },
+    "request_hash": "c4dcde684eb88102190d096fa86ca0c686850f193ab60a68ffd9fd8d95ae6dbf",
+    "usage": {
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0
+    },
+    "cache_hit": true,
+    "review_response_attempts": [
+      {
+        "output": {
+          "candidate_updates": [
+            {
+              "code": "E12",
+              "status": "supported",
+              "reason": "The answer omits a usable alternative present in the actual generator context: accepting lower salary in exchange for fewer hours or a more flexible schedule.",
+              "key_points": [
+                "The question asks for alternative means of salary.",
+                "The supplied passage describes a lower salary exchanged for fewer hours or a more flexible schedule.",
+                "The answer instead lists alternatives not established by the supplied passages and does not give this supported example."
+              ],
+              "evidence": [
+                {
+                  "source": "original_case.original_question",
+                  "item_id": null,
+                  "quote": "Alternative means of salary for my employees",
+                  "observation": "The requested information is alternative compensation arrangements."
+                },
+                {
+                  "source": "original_case.generation_context",
+                  "item_id": "572846-0-769",
+                  "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                  "observation": "The generator had an example of a lower-salary arrangement tied to reduced hours or schedule flexibility."
+                },
+                {
+                  "source": "original_case.original_rag_answer",
+                  "item_id": null,
+                  "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                  "observation": "The answer omits the supplied example and substitutes a list of alternatives not established by the context."
+                }
+              ],
+              "mechanism": null
+            }
+          ],
+          "primary_update": null,
+          "answer_defect_update": {
+            "status": "defect",
+            "summary": "The answer asserts specific compensation alternatives not established by its input, while omitting the input’s example of accepting lower salary for fewer hours or a more flexible schedule."
+          },
+          "stage_findings": {},
+          "retrieval_answerability_update": null,
+          "generation_assessment_update": {
+            "case_specific_reason": "The actual generator context supports a limited example of trading lower salary for fewer hours or schedule flexibility, but does not establish the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The answer also omits the supported example.",
+            "exact_answer": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.",
+            "actual_input_citations": [
+              {
+                "source": "original_case.generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "Actual input supports this limited example."
+              },
+              {
+                "source": "original_case.generation_context",
+                "item_id": "355244-0-483",
+                "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them.",
+                "observation": "Actual input discusses reactions to salary information, not the asserted alternative compensation examples."
+              },
+              {
+                "source": "original_case.generation_context",
+                "item_id": "122987-0-302",
+                "quote": "Paying employees more than they produce for you is (almost) always not a good idea.",
+                "observation": "Actual input concerns higher wages and their justification, not the asserted specific alternatives."
+              },
+              {
+                "source": "original_case.generation_context",
+                "item_id": "551064-0-341",
+                "quote": "We were one of glassdoor's top firms to work for last year",
+                "observation": "Actual input provides a workplace-ranking claim, not support for the asserted alternatives."
+              },
+              {
+                "source": "original_case.generation_context",
+                "item_id": "58906-0-952",
+                "quote": "the best way to \"\"negotiate a better salary\"\" is usually to just look elsewhere.",
+                "observation": "Actual input discusses seeking a better salary, not the asserted alternatives."
+              }
+            ],
+            "checks": {
+              "E10": {
+                "status": "defect",
+                "reason": "The listed specific alternatives are unsupported by the complete actual generator context; the answer itself later says no specific alternative salary models are provided."
+              },
+              "E11": {
+                "status": "unknown",
+                "reason": "No observable trace establishes that the unsupported list came from parametric knowledge rather than another source or generation process."
+              },
+              "E12": {
+                "status": "defect",
+                "reason": "The answer omits the supplied example of accepting lower salary for fewer hours or a more flexible schedule, which directly addresses the request."
+              },
+              "E13": {
+                "status": "no_defect",
+                "reason": "No supplied fact is demonstrably transformed or applied as one of the unsupported listed alternatives; unsupported assertion alone does not establish misinterpretation."
+              },
+              "E14": {
+                "status": "no_defect",
+                "reason": "The answer does address alternative compensation, although it also digresses into transparency and fairness; it does not wholly substitute a different information need."
+              },
+              "E15": {
+                "status": "no_defect",
+                "reason": "The answer makes no temporal or ordering claim that conflicts with supplied evidence."
+              },
+              "E16": {
+                "status": "no_defect",
+                "reason": "The answer makes no erroneous calculation or representation of a supplied quantity."
+              }
+            },
+            "answerability": "answerable",
+            "response_behavior": "answered"
+          }
+        },
+        "raw": "{\"candidate_updates\":[{\"code\":\"E12\",\"status\":\"supported\",\"reason\":\"The answer omits a usable alternative present in the actual generator context: accepting lower salary in exchange for fewer hours or a more flexible schedule.\",\"key_points\":[\"The question asks for alternative means of salary.\",\"The supplied passage describes a lower salary exchanged for fewer hours or a more flexible schedule.\",\"The answer instead lists alternatives not established by the supplied passages and does not give this supported example.\"],\"evidence\":[{\"source\":\"original_case.original_question\",\"item_id\":null,\"quote\":\"Alternative means of salary for my employees\",\"observation\":\"The requested information is alternative compensation arrangements.\"},{\"source\":\"original_case.generation_context\",\"item_id\":\"572846-0-769\",\"quote\":\"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\"observation\":\"The generator had an example of a lower-salary arrangement tied to reduced hours or schedule flexibility.\"},{\"source\":\"original_case.original_rag_answer\",\"item_id\":null,\"quote\":\"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\"observation\":\"The answer omits the supplied example and substitutes a list of alternatives not established by the context.\"}],\"mechanism\":null}],\"primary_update\":null,\"answer_defect_update\":{\"status\":\"defect\",\"summary\":\"The answer asserts specific compensation alternatives not established by its input, while omitting the input’s example of accepting lower salary for fewer hours or a more flexible schedule.\"},\"stage_findings\":{},\"retrieval_answerability_update\":null,\"generation_assessment_update\":{\"case_specific_reason\":\"The actual generator context supports a limited example of trading lower salary for fewer hours or schedule flexibility, but does not establish the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The answer also omits the supported example.\",\"exact_answer\":\"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.\",\"actual_input_citations\":[{\"source\":\"original_case.generation_context\",\"item_id\":\"572846-0-769\",\"quote\":\"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\"observation\":\"Actual input supports this limited example.\"},{\"source\":\"original_case.generation_context\",\"item_id\":\"355244-0-483\",\"quote\":\"There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them.\",\"observation\":\"Actual input discusses reactions to salary information, not the asserted alternative compensation examples.\"},{\"source\":\"original_case.generation_context\",\"item_id\":\"122987-0-302\",\"quote\":\"Paying employees more than they produce for you is (almost) always not a good idea.\",\"observation\":\"Actual input concerns higher wages and their justification, not the asserted specific alternatives.\"},{\"source\":\"original_case.generation_context\",\"item_id\":\"551064-0-341\",\"quote\":\"We were one of glassdoor's top firms to work for last year\",\"observation\":\"Actual input provides a workplace-ranking claim, not support for the asserted alternatives.\"},{\"source\":\"original_case.generation_context\",\"item_id\":\"58906-0-952\",\"quote\":\"the best way to \\\"\\\"negotiate a better salary\\\"\\\" is usually to just look elsewhere.\",\"observation\":\"Actual input discusses seeking a better salary, not the asserted alternatives.\"}],\"checks\":{\"E10\":{\"status\":\"defect\",\"reason\":\"The listed specific alternatives are unsupported by the complete actual generator context; the answer itself later says no specific alternative salary models are provided.\"},\"E11\":{\"status\":\"unknown\",\"reason\":\"No observable trace establishes that the unsupported list came from parametric knowledge rather than another source or generation process.\"},\"E12\":{\"status\":\"defect\",\"reason\":\"The answer omits the supplied example of accepting lower salary for fewer hours or a more flexible schedule, which directly addresses the request.\"},\"E13\":{\"status\":\"no_defect\",\"reason\":\"No supplied fact is demonstrably transformed or applied as one of the unsupported listed alternatives; unsupported assertion alone does not establish misinterpretation.\"},\"E14\":{\"status\":\"no_defect\",\"reason\":\"The answer does address alternative compensation, although it also digresses into transparency and fairness; it does not wholly substitute a different information need.\"},\"E15\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no temporal or ordering claim that conflicts with supplied evidence.\"},\"E16\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no erroneous calculation or representation of a supplied quantity.\"}}}}",
+        "errors": [
+          "Generation assessment needs an evidence-based explanation",
+          "Generation assessment needs actual input and answer citations"
+        ],
+        "request_hash": "03b504a3d8c00166f319c7bd0a41fd7e1a386df171add5519617e7ec25ef19f4",
+        "cache_hit": true,
+        "usage": {},
+        "output_normalization": [
+          "generation_assessment_update: read-only answerability copied from the frozen first stage"
+        ]
+      },
+      {
+        "output": {
+          "candidate_updates": [
+            {
+              "code": "E12",
+              "status": "supported",
+              "reason": "The answer omits a usable compensation arrangement present in the actual generator context: accepting lower salary in exchange for fewer hours or a more flexible schedule.",
+              "key_points": [
+                "The question asks for alternative means of salary.",
+                "The supplied passage describes a lower-salary arrangement tied to reduced hours or schedule flexibility.",
+                "The answer lists other alternatives but does not mention this supplied arrangement."
+              ],
+              "evidence": [
+                {
+                  "source": "original_question",
+                  "item_id": null,
+                  "quote": "Alternative means of salary for my employees",
+                  "observation": "The user requests alternative compensation arrangements."
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "572846-0-769",
+                  "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                  "observation": "The actual input contains an example responsive to the request."
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                  "observation": "The answer gives other examples and omits the supplied arrangement."
+                }
+              ],
+              "mechanism": null
+            }
+          ],
+          "primary_update": null,
+          "answer_defect_update": {
+            "status": "defect",
+            "summary": "The answer asserts specific alternatives not established by its input and omits the supplied example of accepting lower salary for fewer hours or a more flexible schedule."
+          },
+          "stage_findings": {},
+          "retrieval_answerability_update": null,
+          "generation_assessment_update": {
+            "case_specific_reason": "The actual generator context supports a limited example of accepting lower salary for fewer hours or a more flexible schedule, but does not establish the answer’s listed alternatives. The answer omits that supported example. Its unsupported specific claims are independently retained as the frozen E10 finding; the available records do not establish their internal source.",
+            "exact_answer": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.",
+            "actual_input_citations": [
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "Actual input supports a limited lower-salary arrangement responsive to the question."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "355244-0-483",
+                "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them.",
+                "observation": "This passage discusses reactions to salary information, not the listed alternative compensation examples."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "122987-0-302",
+                "quote": "Paying employees more than they produce for you is (almost) always not a good idea.",
+                "observation": "This passage discusses higher wages and their justification, not the listed alternatives."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.",
+                "observation": "The answer itself states that the evidence provides no specific alternative salary models, alongside its earlier specific examples."
+              }
+            ],
+            "checks": {
+              "E10": {
+                "status": "defect",
+                "reason": "The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits, which the complete actual generator context does not establish; it also says the evidence provides no specific alternative salary models."
+              },
+              "E11": {
+                "status": "unknown",
+                "reason": "No observable trace establishes that the unsupported alternatives came from parametric knowledge rather than another source or process."
+              },
+              "E12": {
+                "status": "defect",
+                "reason": "The answer omits the actual-input example of accepting lower salary in exchange for fewer hours or a more flexible schedule."
+              },
+              "E13": {
+                "status": "no_defect",
+                "reason": "No supplied fact is demonstrably transformed into one of the listed alternatives; unsupported claims alone do not establish misuse of a supplied fact."
+              },
+              "E14": {
+                "status": "no_defect",
+                "reason": "The answer addresses alternative compensation, though it also discusses transparency and fairness; the available evidence does not establish substitution of a different information need."
+              },
+              "E15": {
+                "status": "no_defect",
+                "reason": "The answer makes no temporal or ordering claim that conflicts with supplied evidence."
+              },
+              "E16": {
+                "status": "no_defect",
+                "reason": "The answer makes no erroneous calculation or representation of a supplied quantity."
+              }
+            },
+            "answerability": "answerable",
+            "response_behavior": "answered"
+          }
+        },
+        "raw": "{\"candidate_updates\":[{\"code\":\"E12\",\"status\":\"supported\",\"reason\":\"The answer omits a usable compensation arrangement present in the actual generator context: accepting lower salary in exchange for fewer hours or a more flexible schedule.\",\"key_points\":[\"The question asks for alternative means of salary.\",\"The supplied passage describes a lower-salary arrangement tied to reduced hours or schedule flexibility.\",\"The answer lists other alternatives but does not mention this supplied arrangement.\"],\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"Alternative means of salary for my employees\",\"observation\":\"The user requests alternative compensation arrangements.\"},{\"source\":\"generation_context\",\"item_id\":\"572846-0-769\",\"quote\":\"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\"observation\":\"The actual input contains an example responsive to the request.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\"observation\":\"The answer gives other examples and omits the supplied arrangement.\"}],\"mechanism\":null}],\"primary_update\":null,\"answer_defect_update\":{\"status\":\"defect\",\"summary\":\"The answer asserts specific alternatives not established by its input and omits the supplied example of accepting lower salary for fewer hours or a more flexible schedule.\"},\"stage_findings\":{},\"retrieval_answerability_update\":null,\"generation_assessment_update\":{\"case_specific_reason\":\"The actual generator context supports a limited example of accepting lower salary for fewer hours or a more flexible schedule, but does not establish the answer’s listed alternatives. The answer omits that supported example. Its unsupported specific claims are independently retained as the frozen E10 finding; the available records do not establish their internal source.\",\"exact_answer\":\"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.\",\"actual_input_citations\":[{\"source\":\"generation_context\",\"item_id\":\"572846-0-769\",\"quote\":\"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\"observation\":\"Actual input supports a limited lower-salary arrangement responsive to the question.\"},{\"source\":\"generation_context\",\"item_id\":\"355244-0-483\",\"quote\":\"There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them.\",\"observation\":\"This passage discusses reactions to salary information, not the listed alternative compensation examples.\"},{\"source\":\"generation_context\",\"item_id\":\"122987-0-302\",\"quote\":\"Paying employees more than they produce for you is (almost) always not a good idea.\",\"observation\":\"This passage discusses higher wages and their justification, not the listed alternatives.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.\",\"observation\":\"The answer itself states that the evidence provides no specific alternative salary models, alongside its earlier specific examples.\"}],\"checks\":{\"E10\":{\"status\":\"defect\",\"reason\":\"The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits, which the complete actual generator context does not establish; it also says the evidence provides no specific alternative salary models.\"},\"E11\":{\"status\":\"unknown\",\"reason\":\"No observable trace establishes that the unsupported alternatives came from parametric knowledge rather than another source or process.\"},\"E12\":{\"status\":\"defect\",\"reason\":\"The answer omits the actual-input example of accepting lower salary in exchange for fewer hours or a more flexible schedule.\"},\"E13\":{\"status\":\"no_defect\",\"reason\":\"No supplied fact is demonstrably transformed into one of the listed alternatives; unsupported claims alone do not establish misuse of a supplied fact.\"},\"E14\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses alternative compensation, though it also discusses transparency and fairness; the available evidence does not establish substitution of a different information need.\"},\"E15\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no temporal or ordering claim that conflicts with supplied evidence.\"},\"E16\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no erroneous calculation or representation of a supplied quantity.\"}},\"answerability\":\"answerable\",\"response_behavior\":\"answered\"}}",
+        "errors": [
+          "Generation assessment needs an evidence-based explanation",
+          "Generation assessment needs actual input and answer citations"
+        ],
+        "request_hash": "c4dcde684eb88102190d096fa86ca0c686850f193ab60a68ffd9fd8d95ae6dbf",
+        "cache_hit": true,
+        "usage": {},
+        "output_normalization": [
+          "generation_assessment_update: read-only answerability copied from the frozen first stage"
+        ]
+      }
+    ],
+    "format_retries": 1,
+    "review_output_valid": false,
+    "output_normalization": [
+      "generation_assessment_update: read-only answerability copied from the frozen first stage"
+    ],
+    "target_codes": [
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16"
+    ],
+    "recheck_kind": "missing_attribution",
+    "recheck_plan": {
+      "kind": "missing_attribution",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "available_layers": [
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E10"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": true,
+      "missing_attribution": true,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": true
+    },
+    "applied_codes": [],
+    "primary_review_requested": true,
+    "ignored_updates": [
+      "Discarded review patch after one unsuccessful format correction; prior assessments retained"
+    ],
+    "final_accepted_prediction": {
+      "method": "evidence_first_b2_v5",
+      "validation_policy": "answerability_first_computed_e9_v12",
+      "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer presents specific alternatives—bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits—as factual examples, although the supplied context does not establish them. It then says no specific alternative salary models are provided."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "Indexed chunks and full-corpus source documents are unavailable, so no chunk-boundary or preservation defect can be established.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the complete candidate set cannot be determined; the generator context alone does not establish initial retrieval membership.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "Although the ordered five-item generation context is recorded, initial retrieved candidates are missing, so E7/E8 document thresholds cannot be calculated.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Generation": {
+          "status": "established",
+          "findings": "The exact generator context mentions a lower salary exchanged for fewer hours or a flexible schedule, but does not support the answer’s specific examples. The answer nevertheless states those examples and later acknowledges that specific models are not provided.",
+          "failures": [
+            "E10"
+          ],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        }
+      },
+      "supported_failures": [
+        "E10"
+      ],
+      "failures": [
+        "E10"
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "insufficient",
+        "reason": "The recorded generator context supports at least one arrangement involving a lower salary in exchange for fewer hours or a flexible schedule. It does not support the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The complete retrieved candidate set is missing, so its coverage and document membership are unknown.",
+        "missing_requirements": [
+          "Evidence in the recorded generator context establishing the answer’s specific listed compensation alternatives"
+        ],
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "This supports a flexible-hours arrangement associated with accepting a lower salary, but not the answer’s specific listed alternatives."
+          }
+        ]
+      },
+      "selection_mode": "supported_label_subset",
+      "unresolved_failures": [],
+      "rejected_failures": [],
+      "label_assessments": {
+        "E10": {
+          "status": "supported",
+          "stage": "Generation",
+          "name": "Fabricated Content",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "Specific alternatives are asserted."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The evidence does not provide specific alternative salary models",
+              "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+            }
+          ],
+          "rejected_citations": [],
+          "key_points": [
+            "The answer lists five specific alternatives.",
+            "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+            "The answer states that specific alternative salary models are not provided."
+          ],
+          "reasons": [],
+          "missing_evidence": [],
+          "mechanism": null,
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "primary_failure": null,
+      "primary_stage": null,
+      "primary_assessment": {
+        "failure": null,
+        "stage": null,
+        "status": "needs_review",
+        "reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+        "semantic_recheck": false
+      },
+      "attribution_status": "partially_established",
+      "key_points": {
+        "E10": [
+          "The answer lists five specific alternatives.",
+          "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+          "The answer states that specific alternative salary models are not provided."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "Specific alternatives are asserted."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The evidence does not provide specific alternative salary models",
+            "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+          }
+        ]
+      },
+      "unresolved_alternatives": [],
+      "missing_evidence": [
+        "Original retrieved candidate collection",
+        "Indexed chunks",
+        "Full-corpus source documents",
+        "Verification of whether outside knowledge was permitted"
+      ],
+      "limitations": [
+        "The exact original generation context is available, but original retrieval candidates are not; E4, E7, and E8 remain unresolved rather than established.",
+        "Reference documents and later probe observations are evaluator-only and do not establish what the original generator received.",
+        "The frozen answerability assessment and computed E9 result are retained; no competing E9 decision is proposed."
+      ],
+      "normalization_warnings": [],
+      "passes_used": 2,
+      "max_failures": 16,
+      "verification_status": "passed_record_checks",
+      "label_names": {
+        "E1": "Overchunking",
+        "E2": "Underchunking",
+        "E3": "Context Mismatch",
+        "E4": "Missed Retrieval",
+        "E5": "Low Relevance",
+        "E6": "Semantic Drift",
+        "E7": "Low Recall",
+        "E8": "Low Precision",
+        "E9": "Abstention Failure",
+        "E10": "Fabricated Content",
+        "E11": "Parametric Overreliance",
+        "E12": "Incomplete Answer",
+        "E13": "Misinterpretation",
+        "E14": "Contextual Misalignment",
+        "E15": "Chronological Inconsistency",
+        "E16": "Numerical Error"
+      },
+      "scoring_method": "independent_label_checks_no_vote_scores",
+      "e9_assessment": {
+        "status": "no_failure",
+        "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+        "affected_requirements": []
+      },
+      "automatically_assigned_failures": [],
+      "generation_assessment": {
+        "answerability": "answerable",
+        "response_behavior": "answered",
+        "reason": "The frozen assessment finds the request answerable from the context through the lower-salary/flexible-schedule example, and records that the answer acknowledged a limitation. Separately, the answer makes specific factual claims about alternatives not established by the exact generator input.",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "Actual generator input supports a flexible-schedule arrangement, not the specific examples asserted."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts specific alternatives absent from the recorded generator context."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The evidence does not provide specific alternative salary models",
+            "observation": "The answer itself acknowledges the lack of specific supporting models after asserting them."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits as alternatives, but none is established by the recorded generator context. The answer also says that specific alternative models are not provided. Outside-knowledge permission is unverified."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The unsupported examples do not establish whether they came from internal knowledge or another source; no observable knowledge-origin trace is available."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "The recorded context supplies a flexible-schedule example, and the answer gives other alternatives, though unsupported. No essential, supported requested fact is shown to have been omitted."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "The answer’s specific examples are unsupported by the supplied passages, but no supplied fact is shown to have been transformed or misapplied."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses alternative compensation and then adds discussion of transparency and wage fairness. The extra discussion does not establish that it substituted a different information need."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No timeline or event ordering is asserted in a way that conflicts with the supplied context."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical calculation or representation relevant to the requested answer is shown to be erroneous."
+          },
+          "E9": {
+            "status": "no_defect",
+            "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+            "origin": "computed_answerability_rule"
+          }
+        }
+      },
+      "generation_review": {
+        "policy": "independent_generation_review_v1",
+        "status": "completed",
+        "errors": [],
+        "semantic_correctness_verified": false
+      },
+      "initial_prediction": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer presents specific alternatives—bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits—as factual examples, although the supplied context does not establish them. It then says no specific alternative salary models are provided."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "Indexed chunks and full-corpus source documents are unavailable, so no chunk-boundary or preservation defect can be established."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the complete candidate set cannot be determined; the generator context alone does not establish initial retrieval membership."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "Although the ordered five-item generation context is recorded, initial retrieved candidates are missing, so E7/E8 document thresholds cannot be calculated."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The exact generator context mentions a lower salary exchanged for fewer hours or a flexible schedule, but does not support the answer’s specific examples. The answer nevertheless states those examples and later acknowledges that specific models are not provided."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+            "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?"
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "insufficient",
+          "reason": "The recorded generator context supports at least one arrangement involving a lower salary in exchange for fewer hours or a flexible schedule. It does not support the answer’s listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits. The complete retrieved candidate set is missing, so its coverage and document membership are unknown.",
+          "missing_requirements": [
+            "Evidence in the recorded generator context establishing the answer’s specific listed compensation alternatives"
+          ],
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "This supports a flexible-hours arrangement associated with accepting a lower salary, but not the answer’s specific listed alternatives."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "reason": "The frozen assessment finds the request answerable from the context through the lower-salary/flexible-schedule example, and records that the answer acknowledged a limitation. Separately, the answer makes specific factual claims about alternatives not established by the exact generator input.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "Actual generator input supports a flexible-schedule arrangement, not the specific examples asserted."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts specific alternatives absent from the recorded generator context."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The evidence does not provide specific alternative salary models",
+              "observation": "The answer itself acknowledges the lack of specific supporting models after asserting them."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer asserts bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits as alternatives, but none is established by the recorded generator context. The answer also says that specific alternative models are not provided. Outside-knowledge permission is unverified."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The unsupported examples do not establish whether they came from internal knowledge or another source; no observable knowledge-origin trace is available."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "The recorded context supplies a flexible-schedule example, and the answer gives other alternatives, though unsupported. No essential, supported requested fact is shown to have been omitted."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "The answer’s specific examples are unsupported by the supplied passages, but no supplied fact is shown to have been transformed or misapplied."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses alternative compensation and then adds discussion of transparency and wage fairness. The extra discussion does not establish that it substituted a different information need."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No timeline or event ordering is asserted in a way that conflicts with the supplied context."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical calculation or representation relevant to the requested answer is shown to be erroneous."
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer presents specific compensation alternatives as factual despite the recorded generator input not establishing them, and acknowledges that specific models are not provided.",
+            "key_points": [
+              "The answer lists five specific alternatives.",
+              "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+              "The answer states that specific alternative salary models are not provided."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "Specific alternatives are asserted."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The evidence does not provide specific alternative salary models",
+                "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "This is the unsupported claim constituting the observed answer defect."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The actual generator input supports a limited alternative arrangement but not the listed examples."
+          }
+        ],
+        "attribution_status": "needs_review",
+        "missing_evidence": [
+          "Original retrieved candidate collection",
+          "Indexed chunks",
+          "Full-corpus source documents",
+          "Verification of whether outside knowledge was permitted"
+        ],
+        "limitations": [
+          "The exact original generation context is available, but original retrieval candidates are not; E4, E7, and E8 remain unresolved rather than established.",
+          "Reference documents and later probe observations are evaluator-only and do not establish what the original generator received.",
+          "The frozen answerability assessment and computed E9 result are retained; no competing E9 decision is proposed."
+        ]
+      },
+      "repair_plan": {
+        "kind": "missing_attribution",
+        "rejected_codes_to_reconsider": [],
+        "semantic_disputes": [],
+        "allowed_codes": [
+          "E11",
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "available_layers": [
+          "Generation"
+        ],
+        "frozen_supported_codes": [
+          "E10"
+        ],
+        "held_missing_evidence_codes": [],
+        "primary_review_requested": true,
+        "missing_attribution": true,
+        "generation_review_requested": false,
+        "generation_assessment_gaps": [],
+        "eligible": true
+      },
+      "repair_attempted": true,
+      "format_retries": 1,
+      "review_output_valid": false,
+      "answer_assessment": {
+        "status": "reported_defect",
+        "summary": "The answer presents specific alternatives—bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits—as factual examples, although the supplied context does not establish them. It then says no specific alternative salary models are provided.",
+        "independently_verified": false
+      },
+      "failure_cause_status": "supported_labels_primary_unresolved",
+      "reference_evidence_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": []
+      },
+      "required_fact_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+            "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "origin": "model_proposed_required_fact",
+            "requiredness": "not_independently_verified",
+            "collections": {
+              "source_documents": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "reference passages only; not a full corpus",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "indexed_chunks": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "retrieved_candidates": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing: original candidate pool not recorded",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              },
+              "generation_context": {
+                "status": "present",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "not_independently_verified",
+                "semantic_absence_established": false,
+                "trace_status": "complete: exact original generator trace match",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "572846-0-769",
+                    "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                    "observation": "Exact reference/fact span occurs in this saved record."
+                  }
+                ],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              }
+            }
+          }
+        ]
+      },
+      "layer_validation": {
+        "Chunking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Retrieval": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Reranking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Generation": {
+          "evaluated": true,
+          "candidate_codes": [
+            "E10"
+          ]
+        }
+      },
+      "model_prediction": {
+        "primary_failure": "E10",
+        "primary_reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+        "failures": [
+          "E10"
+        ],
+        "candidates": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "key_points": [
+              "The answer lists five specific alternatives.",
+              "The actual context supports a lower-salary/flexible-schedule arrangement, not those listed examples.",
+              "The answer states that specific alternative salary models are not provided."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "Specific alternatives are asserted."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "The recorded input provides a different, limited example and does not establish the listed alternatives."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The evidence does not provide specific alternative salary models",
+                "observation": "The answer acknowledges the lack of specific models after making the unsupported assertion."
+              }
+            ]
+          }
+        ],
+        "semantically_verified": false
+      },
+      "validation": {
+        "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+        "status": "passed_record_checks",
+        "labels": {
+          "E10": {
+            "status": "supported",
+            "reasons": [],
+            "missing_evidence": [],
+            "origin": "model_proposal",
+            "rejected_citations": [],
+            "semantic_correctness_verified": false
+          }
+        },
+        "primary": {
+          "failure": null,
+          "stage": null,
+          "status": "needs_review",
+          "reason": "The observed answer defect is the unsupported assertion of specific alternatives not established by the exact generator input. The candidate and generator-context records needed to attribute an earlier retrieval or reranking loss are unavailable.",
+          "semantic_recheck": false
+        }
+      },
+      "final_attribution": {
+        "status": "unresolved",
+        "primary_failure": null,
+        "failures": [
+          "E10"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "answerability_assessment": {
+        "requirements": [
+          {
+            "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+            "answerability": "answerable",
+            "reason": "Context 1 describes employees accepting a lower salary in exchange for fewer hours or a more flexible schedule, which supports at least one alternative compensation arrangement. The supplied passages do not establish performance-based bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+            "response_behavior": "answered",
+            "acknowledged_limitation": true,
+            "limitation_quote": "The evidence does not provide specific alternative salary models",
+            "answer_assertion": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "evidence": [
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "There are a lot of reasons why this is a mediocre idea. The first of which is that he is using salary.com and glassdoor as his sources for his software's salary information.The second problem is that it makes it easier for other companies to poach people because they will know what those people are being paid before headhunting. Third, his model assumes that people have the same incentives. Many people often forgo salary bumps and other things for reasons that aren't clear on the surface. Maybe in lieu of a promotion someone got a raise? Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule? This guys product looks like an untested idea that could create a lot of complications.",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "355244-0-483",
+                "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "122987-0-302",
+                "quote": "The idea is that paying your employees more confers benefits that are worth the cost. Paying employees more than they produce for you is (almost) always not a good idea. However, if paying higher wages has advantages, those advantages persist or are enhanced by other companies not paying higher wages.",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "551064-0-341",
+                "quote": "My firm has more than five thousand employees globally, and this is how we pay people, except for the very top directors. We were one of glassdoor's top firms to work for last year, and have scored extremely highly on lots of other rankings for being a top place to work. So clearly it works well, and trust me we have no problem recruiting.",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "generation_context",
+                "item_id": "58906-0-952",
+                "quote": "\"I can say from personal experience that, as an employee, I would prefer a system like this for determining pay scale. I had a situation happen to me that was similar to the Yak driver analogy in the article: I had been at a software company for a little while, and they were always hiring with a chronic shortage of talent. Finally they hired some new guys, but still had open positions. One of the new guys who came on was making a full $15k more in salary than me, for doing the exact same job-- and no, he wasn't a lead, Sr., or anything like that. No matter how I tried to not let this get to me, it was hard not to let it affect my morale, and I finally ended up leaving the company.   So yeah, I'm sure guys like Ntang would say it's my fault for not negotiating a better salary, but since that's impossible (due to the bureaucracy) in most jobs, the fact is that the best way to \"\"negotiate a better salary\"\" is usually to just look elsewhere.\"",
+                "observation": "Selected actual generator input record"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "Exact answer_assertion selected by the first-stage assessor"
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "The evidence does not provide specific alternative salary models",
+                "observation": "Exact limitation_quote selected by the first-stage assessor"
+              }
+            ]
+          }
+        ],
+        "policy": "answerability_first_computed_e9_v2",
+        "status": "completed",
+        "answerability": "answerable",
+        "response_behavior": "answered",
+        "validation_errors": [],
+        "semantic_correctness_verified": false
+      },
+      "answerability_audit": [
+        {
+          "attempt": 1,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Alternative ways to compensate employees instead of increasing salary, including any specific models offered",
+                "answerability": "answerable",
+                "reason": "The supplied conversation says an employee might accept a lower salary in exchange for fewer weekly hours or a more flexible schedule, establishing one alternative to a salary increase. It does not establish performance bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits; those specific examples in the answer are unsupported by these passages.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": true,
+                "limitation_quote": "The evidence does not provide specific alternative salary models",
+                "answer_assertion": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "evidence": [
+                  "generation_context:572846-0-769",
+                  "generation_context:355244-0-483",
+                  "generation_context:122987-0-302",
+                  "generation_context:551064-0-341",
+                  "generation_context:58906-0-952",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The evidence does not provide specific alternative salary models",
+                    "observation": "Exact limitation_quote selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "needs_review",
+            "answerability": "unknown",
+            "response_behavior": "unknown",
+            "reason": "The answerability-first assessment did not pass its evidence/format checks",
+            "requirements": [],
+            "validation_errors": [
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: actual generator-input evidence is required",
+              "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion"
+            ],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "3f0bc5067cae41ae8399ed364ce1e48be4693528b609846d18b43a6bdeb09bb7",
+          "usage": {},
+          "cache_hit": true,
+          "error_type": "output_validation"
+        },
+        {
+          "attempt": 2,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+                "answerability": "answerable",
+                "reason": "Context 1 describes employees accepting a lower salary in exchange for fewer hours or a more flexible schedule, which supports at least one alternative compensation arrangement. The supplied passages do not establish performance-based bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": true,
+                "limitation_quote": "The evidence does not provide specific alternative salary models",
+                "answer_assertion": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "572846-0-769",
+                    "quote": "There are a lot of reasons why this is a mediocre idea. The first of which is that he is using salary.com and glassdoor as his sources for his software's salary information.The second problem is that it makes it easier for other companies to poach people because they will know what those people are being paid before headhunting. Third, his model assumes that people have the same incentives. Many people often forgo salary bumps and other things for reasons that aren't clear on the surface. Maybe in lieu of a promotion someone got a raise? Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule? This guys product looks like an untested idea that could create a lot of complications.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "355244-0-483",
+                    "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "122987-0-302",
+                    "quote": "The idea is that paying your employees more confers benefits that are worth the cost. Paying employees more than they produce for you is (almost) always not a good idea. However, if paying higher wages has advantages, those advantages persist or are enhanced by other companies not paying higher wages.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "551064-0-341",
+                    "quote": "My firm has more than five thousand employees globally, and this is how we pay people, except for the very top directors. We were one of glassdoor's top firms to work for last year, and have scored extremely highly on lots of other rankings for being a top place to work. So clearly it works well, and trust me we have no problem recruiting.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "58906-0-952",
+                    "quote": "\"I can say from personal experience that, as an employee, I would prefer a system like this for determining pay scale. I had a situation happen to me that was similar to the Yak driver analogy in the article: I had been at a software company for a little while, and they were always hiring with a chronic shortage of talent. Finally they hired some new guys, but still had open positions. One of the new guys who came on was making a full $15k more in salary than me, for doing the exact same job-- and no, he wasn't a lead, Sr., or anything like that. No matter how I tried to not let this get to me, it was hard not to let it affect my morale, and I finally ended up leaving the company.   So yeah, I'm sure guys like Ntang would say it's my fault for not negotiating a better salary, but since that's impossible (due to the bureaucracy) in most jobs, the fact is that the best way to \"\"negotiate a better salary\"\" is usually to just look elsewhere.\"",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The evidence does not provide specific alternative salary models",
+                    "observation": "Exact limitation_quote selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "requirements": [
+              {
+                "requirement": "Identify alternative ways to compensate employees instead of relying only on salary.",
+                "answerability": "answerable",
+                "reason": "Context 1 describes employees accepting a lower salary in exchange for fewer hours or a more flexible schedule, which supports at least one alternative compensation arrangement. The supplied passages do not establish performance-based bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": true,
+                "limitation_quote": "The evidence does not provide specific alternative salary models",
+                "answer_assertion": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "572846-0-769",
+                    "quote": "There are a lot of reasons why this is a mediocre idea. The first of which is that he is using salary.com and glassdoor as his sources for his software's salary information.The second problem is that it makes it easier for other companies to poach people because they will know what those people are being paid before headhunting. Third, his model assumes that people have the same incentives. Many people often forgo salary bumps and other things for reasons that aren't clear on the surface. Maybe in lieu of a promotion someone got a raise? Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule? This guys product looks like an untested idea that could create a lot of complications.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "355244-0-483",
+                    "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "122987-0-302",
+                    "quote": "The idea is that paying your employees more confers benefits that are worth the cost. Paying employees more than they produce for you is (almost) always not a good idea. However, if paying higher wages has advantages, those advantages persist or are enhanced by other companies not paying higher wages.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "551064-0-341",
+                    "quote": "My firm has more than five thousand employees globally, and this is how we pay people, except for the very top directors. We were one of glassdoor's top firms to work for last year, and have scored extremely highly on lots of other rankings for being a top place to work. So clearly it works well, and trust me we have no problem recruiting.",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "58906-0-952",
+                    "quote": "\"I can say from personal experience that, as an employee, I would prefer a system like this for determining pay scale. I had a situation happen to me that was similar to the Yak driver analogy in the article: I had been at a software company for a little while, and they were always hiring with a chronic shortage of talent. Finally they hired some new guys, but still had open positions. One of the new guys who came on was making a full $15k more in salary than me, for doing the exact same job-- and no, he wasn't a lead, Sr., or anything like that. No matter how I tried to not let this get to me, it was hard not to let it affect my morale, and I finally ended up leaving the company.   So yeah, I'm sure guys like Ntang would say it's my fault for not negotiating a better salary, but since that's impossible (due to the bureaucracy) in most jobs, the fact is that the best way to \"\"negotiate a better salary\"\" is usually to just look elsewhere.\"",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The evidence does not provide specific alternative salary models",
+                    "observation": "Exact limitation_quote selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ],
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "completed",
+            "answerability": "answerable",
+            "response_behavior": "answered",
+            "validation_errors": [],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "4db919f06388711399aa75b868cf01942477b4d230e3d1db287af8b9d97561f1",
+          "usage": {},
+          "cache_hit": true,
+          "error_type": null
+        }
+      ],
+      "answerability_requests": 2,
+      "total_model_requests": 5,
+      "pipeline_diagnostics": {
+        "policy": "deterministic_document_thresholds_v1",
+        "findings": {
+          "E4": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E7": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E8": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          }
+        },
+        "failures": [],
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [
+            "280081-0-1578",
+            "582308-0-367"
+          ],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [
+            "280081-0-1578",
+            "582308-0-367"
+          ],
+          "recall": null
+        },
+        "reranking": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "pipeline_failures": []
+    }
+  }
+]

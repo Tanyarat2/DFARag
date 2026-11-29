@@ -26,7 +26,8 @@ from failure_classification.errorclassification import (
 )
 ```
 
-Question generation is restored separately at `../questiongeneration/`.
+B1 and the six-category evaluator are in `../questiongeneration/`. Adaptive B2
+question generation is in `../../Question_generation/B2/` at the repository root.
 
 ## Answerability and E9
 

@@ -1,0 +1,2178 @@
+[
+  {
+    "pass": 1,
+    "output": {
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer gives specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the recorded generator input."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "indexed_chunks is missing, and the source-document collection is reference-only; no chunk-boundary or preservation defect can be established."
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is not recorded, so candidate coverage and relevance cannot be assessed. The generator context supports charitable-donation deductions but does not address capital expenses or volunteer time."
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The ordered five-result generation context is recorded, but the initial candidate membership is unavailable, so E7 loss and E8 top-three coverage cannot be computed."
+        },
+        "Generation": {
+          "status": "established",
+          "findings": "The answer asserts tax-treatment details about capital expenses and volunteer-related costs that are not established by the supplied context. The frozen E9 assessment is unknown and is not reassessed here."
+        }
+      },
+      "required_facts": [
+        {
+          "fact_id": "fact_1",
+          "requirement": "Whether charitable donations can lower taxes",
+          "supporting_text": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes."
+        },
+        {
+          "fact_id": "fact_2",
+          "requirement": "Whether capital expenses can lower taxes",
+          "supporting_text": ""
+        },
+        {
+          "fact_id": "fact_3",
+          "requirement": "Whether the value of the user's time or volunteer-related costs can lower taxes",
+          "supporting_text": "You can't deduct the value of your time or services, including: … The value of income lost while you work as an unpaid volunteer for a qualified organization."
+        }
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "unknown",
+        "reason": "The original retrieved-candidate collection is missing. The recorded generation context supports the charitable-donation point, but does not establish the requested tax treatment of capital expenses or volunteer time; this context alone cannot establish what the complete candidate set contained.",
+        "missing_requirements": [
+          "Evidence about whether capital expenses can lower taxes",
+          "Evidence about whether volunteer time or related costs can lower taxes"
+        ],
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The original candidate collection is recorded as unavailable, so its contents and document membership cannot be verified."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "This supplied passage supports the donation aspect, not the requested capital-expense or volunteer-time aspects."
+          }
+        ]
+      },
+      "generation_assessment": {
+        "answerability": "unknown",
+        "response_behavior": "answered",
+        "reason": "The exact recorded generator input contains support for charitable donations and the itemizing caveat, but no passage establishing the answer's capital-expense or volunteer-cost claims. The frozen answerability assessment is invalid/unknown, so E9 is not reassessed.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "The answer makes a specific claim about capital-expense tax treatment."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+            "observation": "The answer makes specific claims about volunteer time and associated travel costs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "Supplied support addresses charitable donations, not the disputed capital-expense or volunteer-cost claims."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "14478-0-1876",
+            "quote": "You will only itemize deductions if they exceed your standard deduction.",
+            "observation": "Supplied support addresses when itemized deductions affect taxes, not the disputed capital-expense or volunteer-cost claims."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer asserts specific capital-expense eligibility criteria and possible volunteer-related travel deductions, but the complete recorded generation context contains no support for either claim."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The claims lack support in the recorded context, but there is no observable evidence establishing that they came from the model's internal knowledge."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "No essential requested detail is shown to have been both supported in the recorded generator input and omitted; the answer addresses the requested topics, though some claims are unsupported."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation passages are not evidence of such a misuse."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses whether the named activities could reduce taxes, rather than substituting a different information need."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "The answer makes no timeline or event-order claim."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "The answer makes no numerical calculation or quantity claim requiring verification."
+          }
+        }
+      },
+      "candidate_failures": [
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents tax-treatment details about capital expenses and volunteer-related costs that are unsupported by the actual recorded generator context.",
+          "key_points": [
+            "The supplied donation passages do not establish capital-expense eligibility criteria.",
+            "The supplied context does not address volunteer time or travel costs."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+              "observation": "This is a factual tax-treatment claim in the original answer."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+              "observation": "This is a factual claim about volunteer time and associated costs."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "14478-0-1876",
+              "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+              "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+            }
+          ]
+        }
+      ],
+      "primary_failure": "E10",
+      "primary_reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+      "primary_evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+          "observation": "Exact unsupported claim in the answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "427322-0-1607",
+          "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+          "observation": "The supplied passage establishes the donation point but not the capital-expense claim."
+        }
+      ],
+      "attribution_status": "needs_review",
+      "missing_evidence": [
+        "The original retrieved-candidate pool is unavailable.",
+        "Indexed chunks are unavailable.",
+        "The frozen answerability assessment is invalid/unknown, so E9 remains owned by the computed assessment."
+      ],
+      "limitations": [
+        "Reference source documents are evaluator-only and do not establish what the original generator received.",
+        "The later probe is a diagnostic of the selected passages, not a historical generator execution; it adds no independent evidence of the original model's knowledge source or retrieval path.",
+        "The conversation history records a prior assistant answer, but pipeline metadata says that assistant content is not independently verified as fact."
+      ]
+    },
+    "raw_response": "{\n  \"answer_defect\": {\n    \"status\": \"defect\",\n    \"summary\": \"The answer gives specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the recorded generator input.\"\n  },\n  \"stages\": {\n    \"Chunking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"indexed_chunks is missing, and the source-document collection is reference-only; no chunk-boundary or preservation defect can be established.\"\n    },\n    \"Retrieval\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The original candidate pool is not recorded, so candidate coverage and relevance cannot be assessed. The generator context supports charitable-donation deductions but does not address capital expenses or volunteer time.\"\n    },\n    \"Reranking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The ordered five-result generation context is recorded, but the initial candidate membership is unavailable, so E7 loss and E8 top-three coverage cannot be computed.\"\n    },\n    \"Generation\": {\n      \"status\": \"established\",\n      \"findings\": \"The answer asserts tax-treatment details about capital expenses and volunteer-related costs that are not established by the supplied context. The frozen E9 assessment is unknown and is not reassessed here.\"\n    }\n  },\n  \"required_facts\": [\n    {\n      \"fact_id\": \"fact_1\",\n      \"requirement\": \"Whether charitable donations can lower taxes\",\n      \"supporting_text\": \"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\"\n    },\n    {\n      \"fact_id\": \"fact_2\",\n      \"requirement\": \"Whether capital expenses can lower taxes\",\n      \"supporting_text\": \"\"\n    },\n    {\n      \"fact_id\": \"fact_3\",\n      \"requirement\": \"Whether the value of the user's time or volunteer-related costs can lower taxes\",\n      \"supporting_text\": \"You can't deduct the value of your time or services, including: … The value of income lost while you work as an unpaid volunteer for a qualified organization.\"\n    }\n  ],\n  \"retrieval_answerability\": {\n    \"reference_document_ids_retrieved\": [],\n    \"status\": \"unknown\",\n    \"reason\": \"The original retrieved-candidate collection is missing. The recorded generation context supports the charitable-donation point, but does not establish the requested tax treatment of capital expenses or volunteer time; this context alone cannot establish what the complete candidate set contained.\",\n    \"missing_requirements\": [\n      \"Evidence about whether capital expenses can lower taxes\",\n      \"Evidence about whether volunteer time or related costs can lower taxes\"\n    ],\n    \"evidence\": [\n      {\n        \"source\": \"retrieved_candidates\",\n        \"item_id\": null,\n        \"quote\": null,\n        \"observation\": \"The original candidate collection is recorded as unavailable, so its contents and document membership cannot be verified.\"\n      },\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"427322-0-1607\",\n        \"quote\": \"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\n        \"observation\": \"This supplied passage supports the donation aspect, not the requested capital-expense or volunteer-time aspects.\"\n      }\n    ]\n  },\n  \"generation_assessment\": {\n    \"answerability\": \"unknown\",\n    \"response_behavior\": \"answered\",\n    \"reason\": \"The exact recorded generator input contains support for charitable donations and the itemizing caveat, but no passage establishing the answer's capital-expense or volunteer-cost claims. The frozen answerability assessment is invalid/unknown, so E9 is not reassessed.\",\n    \"evidence\": [\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\n        \"observation\": \"The answer makes a specific claim about capital-expense tax treatment.\"\n      },\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\n        \"observation\": \"The answer makes specific claims about volunteer time and associated travel costs.\"\n      },\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"427322-0-1607\",\n        \"quote\": \"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\n        \"observation\": \"Supplied support addresses charitable donations, not the disputed capital-expense or volunteer-cost claims.\"\n      },\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"14478-0-1876\",\n        \"quote\": \"You will only itemize deductions if they exceed your standard deduction.\",\n        \"observation\": \"Supplied support addresses when itemized deductions affect taxes, not the disputed capital-expense or volunteer-cost claims.\"\n      }\n    ],\n    \"checks\": {\n      \"E10\": {\n        \"status\": \"defect\",\n        \"reason\": \"The answer asserts specific capital-expense eligibility criteria and possible volunteer-related travel deductions, but the complete recorded generation context contains no support for either claim.\"\n      },\n      \"E11\": {\n        \"status\": \"unknown\",\n        \"reason\": \"The claims lack support in the recorded context, but there is no observable evidence establishing that they came from the model's internal knowledge.\"\n      },\n      \"E12\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No essential requested detail is shown to have been both supported in the recorded generator input and omitted; the answer addresses the requested topics, though some claims are unsupported.\"\n      },\n      \"E13\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation passages are not evidence of such a misuse.\"\n      },\n      \"E14\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer addresses whether the named activities could reduce taxes, rather than substituting a different information need.\"\n      },\n      \"E15\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer makes no timeline or event-order claim.\"\n      },\n      \"E16\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer makes no numerical calculation or quantity claim requiring verification.\"\n      }\n    }\n  },\n  \"candidate_failures\": [\n    {\n      \"code\": \"E10\",\n      \"status\": \"supported\",\n      \"reason\": \"The answer presents tax-treatment details about capital expenses and volunteer-related costs that are unsupported by the actual recorded generator context.\",\n      \"key_points\": [\n        \"The supplied donation passages do not establish capital-expense eligibility criteria.\",\n        \"The supplied context does not address volunteer time or travel costs.\"\n      ],\n      \"evidence\": [\n        {\n          \"source\": \"original_rag_answer\",\n          \"item_id\": null,\n          \"quote\": \"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\n          \"observation\": \"This is a factual tax-treatment claim in the original answer.\"\n        },\n        {\n          \"source\": \"generation_context\",\n          \"item_id\": \"427322-0-1607\",\n          \"quote\": \"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\n          \"observation\": \"The supplied passage supports charitable donations, not the answer's capital-expense claim.\"\n        },\n        {\n          \"source\": \"original_rag_answer\",\n          \"item_id\": null,\n          \"quote\": \"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\n          \"observation\": \"This is a factual claim about volunteer time and associated costs.\"\n        },\n        {\n          \"source\": \"generation_context\",\n          \"item_id\": \"14478-0-1876\",\n          \"quote\": \"For many people, giving to charity will have minimal effect on their taxes.\",\n          \"observation\": \"This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs.\"\n        }\n      ]\n    }\n  ],\n  \"primary_failure\": \"E10\",\n  \"primary_reason\": \"The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.\",\n  \"primary_evidence\": [\n    {\n      \"source\": \"original_rag_answer\",\n      \"item_id\": null,\n      \"quote\": \"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\n      \"observation\": \"Exact unsupported claim in the answer.\"\n    },\n    {\n      \"source\": \"generation_context\",\n      \"item_id\": \"427322-0-1607\",\n      \"quote\": \"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\n      \"observation\": \"The supplied passage establishes the donation point but not the capital-expense claim.\"\n    }\n  ],\n  \"attribution_status\": \"needs_review\",\n  \"missing_evidence\": [\n    \"The original retrieved-candidate pool is unavailable.\",\n    \"Indexed chunks are unavailable.\",\n    \"The frozen answerability assessment is invalid/unknown, so E9 remains owned by the computed assessment.\"\n  ],\n  \"limitations\": [\n    \"Reference source documents are evaluator-only and do not establish what the original generator received.\",\n    \"The later probe is a diagnostic of the selected passages, not a historical generator execution; it adds no independent evidence of the original model's knowledge source or retrieval path.\",\n    \"The conversation history records a prior assistant answer, but pipeline metadata says that assistant content is not independently verified as fact.\"\n  ]\n}",
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "This is a factual tax-treatment claim in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+            "observation": "This is a factual claim about volunteer time and associated costs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "14478-0-1876",
+            "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+            "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The supplied donation passages do not establish capital-expense eligibility criteria.",
+          "The supplied context does not address volunteer time or travel costs."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+      "semantic_recheck": false
+    },
+    "request_hash": "9ed809d8289f48199e0986ee29a1a5dc02b041ae1173b3971ff365241d5e45ed",
+    "usage": {
+      "prompt_tokens": 12710,
+      "completion_tokens": 2527,
+      "total_tokens": 15237
+    },
+    "cache_hit": false,
+    "output_normalization": [],
+    "normalized_prediction": {
+      "proposed": [
+        "E10"
+      ],
+      "key_points": {
+        "E10": [
+          "The supplied donation passages do not establish capital-expense eligibility criteria.",
+          "The supplied context does not address volunteer time or travel costs."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "This is a factual tax-treatment claim in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+            "observation": "This is a factual claim about volunteer time and associated costs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "14478-0-1876",
+            "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+            "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+          }
+        ]
+      },
+      "alternatives": [],
+      "declared_assessments": {
+        "E10": {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents tax-treatment details about capital expenses and volunteer-related costs that are unsupported by the actual recorded generator context.",
+          "key_points": [
+            "The supplied donation passages do not establish capital-expense eligibility criteria.",
+            "The supplied context does not address volunteer time or travel costs."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+              "observation": "This is a factual tax-treatment claim in the original answer."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+              "observation": "This is a factual claim about volunteer time and associated costs."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "14478-0-1876",
+              "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+              "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+            }
+          ]
+        }
+      },
+      "primary": "E10",
+      "raw": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer gives specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the recorded generator input."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "indexed_chunks is missing, and the source-document collection is reference-only; no chunk-boundary or preservation defect can be established."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is not recorded, so candidate coverage and relevance cannot be assessed. The generator context supports charitable-donation deductions but does not address capital expenses or volunteer time."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The ordered five-result generation context is recorded, but the initial candidate membership is unavailable, so E7 loss and E8 top-three coverage cannot be computed."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The answer asserts tax-treatment details about capital expenses and volunteer-related costs that are not established by the supplied context. The frozen E9 assessment is unknown and is not reassessed here."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Whether charitable donations can lower taxes",
+            "supporting_text": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes."
+          },
+          {
+            "fact_id": "fact_2",
+            "requirement": "Whether capital expenses can lower taxes",
+            "supporting_text": ""
+          },
+          {
+            "fact_id": "fact_3",
+            "requirement": "Whether the value of the user's time or volunteer-related costs can lower taxes",
+            "supporting_text": "You can't deduct the value of your time or services, including: … The value of income lost while you work as an unpaid volunteer for a qualified organization."
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "unknown",
+          "reason": "The original retrieved-candidate collection is missing. The recorded generation context supports the charitable-donation point, but does not establish the requested tax treatment of capital expenses or volunteer time; this context alone cannot establish what the complete candidate set contained.",
+          "missing_requirements": [
+            "Evidence about whether capital expenses can lower taxes",
+            "Evidence about whether volunteer time or related costs can lower taxes"
+          ],
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": null,
+              "quote": null,
+              "observation": "The original candidate collection is recorded as unavailable, so its contents and document membership cannot be verified."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "This supplied passage supports the donation aspect, not the requested capital-expense or volunteer-time aspects."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "unknown",
+          "response_behavior": "unknown",
+          "reason": "The exact recorded generator input contains support for charitable donations and the itemizing caveat, but no passage establishing the answer's capital-expense or volunteer-cost claims. The frozen answerability assessment is invalid/unknown, so E9 is not reassessed.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+              "observation": "The answer makes a specific claim about capital-expense tax treatment."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+              "observation": "The answer makes specific claims about volunteer time and associated travel costs."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "Supplied support addresses charitable donations, not the disputed capital-expense or volunteer-cost claims."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "14478-0-1876",
+              "quote": "You will only itemize deductions if they exceed your standard deduction.",
+              "observation": "Supplied support addresses when itemized deductions affect taxes, not the disputed capital-expense or volunteer-cost claims."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer asserts specific capital-expense eligibility criteria and possible volunteer-related travel deductions, but the complete recorded generation context contains no support for either claim."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The claims lack support in the recorded context, but there is no observable evidence establishing that they came from the model's internal knowledge."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "No essential requested detail is shown to have been both supported in the recorded generator input and omitted; the answer addresses the requested topics, though some claims are unsupported."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation passages are not evidence of such a misuse."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses whether the named activities could reduce taxes, rather than substituting a different information need."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "The answer makes no timeline or event-order claim."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "The answer makes no numerical calculation or quantity claim requiring verification."
+            },
+            "E9": {
+              "status": "unknown",
+              "reason": "A valid answerability-first assessment is unavailable",
+              "origin": "computed_answerability_rule"
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer presents tax-treatment details about capital expenses and volunteer-related costs that are unsupported by the actual recorded generator context.",
+            "key_points": [
+              "The supplied donation passages do not establish capital-expense eligibility criteria.",
+              "The supplied context does not address volunteer time or travel costs."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "observation": "This is a factual tax-treatment claim in the original answer."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "427322-0-1607",
+                "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                "observation": "This is a factual claim about volunteer time and associated costs."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "14478-0-1876",
+                "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+                "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "Exact unsupported claim in the answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "The supplied passage establishes the donation point but not the capital-expense claim."
+          }
+        ],
+        "attribution_status": "needs_review",
+        "missing_evidence": [
+          "The original retrieved-candidate pool is unavailable.",
+          "Indexed chunks are unavailable.",
+          "The frozen answerability assessment is invalid/unknown, so E9 remains owned by the computed assessment."
+        ],
+        "limitations": [
+          "Reference source documents are evaluator-only and do not establish what the original generator received.",
+          "The later probe is a diagnostic of the selected passages, not a historical generator execution; it adds no independent evidence of the original model's knowledge source or retrieval path.",
+          "The conversation history records a prior assistant answer, but pipeline metadata says that assistant content is not independently verified as fact."
+        ],
+        "e9_assessment": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "affected_requirements": []
+        },
+        "answerability_assessment": {
+          "policy": "answerability_first_computed_e9_v2",
+          "status": "needs_review",
+          "answerability": "unknown",
+          "response_behavior": "unknown",
+          "reason": "The answerability-first assessment did not pass its evidence/format checks",
+          "requirements": [],
+          "validation_errors": [
+            "Requirement 1: Citation is not an object",
+            "Requirement 1: Citation is not an object",
+            "Requirement 1: Citation is not an object",
+            "Requirement 1: Citation is not an object",
+            "Requirement 1: Citation is not an object",
+            "Requirement 1: actual generator-input evidence is required",
+            "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion",
+            "Requirement 2: Citation is not an object",
+            "Requirement 2: Citation is not an object",
+            "Requirement 2: Citation is not an object",
+            "Requirement 2: Citation is not an object",
+            "Requirement 2: Citation is not an object",
+            "Requirement 2: Citation is not an object",
+            "Requirement 2: actual generator-input evidence is required",
+            "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+            "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']",
+            "Requirement 3: Citation is not an object",
+            "Requirement 3: Citation is not an object",
+            "Requirement 3: Citation is not an object",
+            "Requirement 3: Citation is not an object",
+            "Requirement 3: Citation is not an object",
+            "Requirement 3: Citation is not an object",
+            "Requirement 3: actual generator-input evidence is required",
+            "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+            "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+          ],
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "warnings": []
+    },
+    "input_evidence_map": {
+      "policy": "exact_text_and_membership_observations_v1",
+      "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+      "facts": []
+    },
+    "recheck_plan": {
+      "kind": "missing_attribution",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "available_layers": [
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E10"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": true,
+      "missing_attribution": true,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": true
+    }
+  },
+  {
+    "pass": 2,
+    "output": {},
+    "raw_response": "{\"candidate_updates\":[{\"code\":\"E10\",\"status\":\"supported\",\"reason\":\"The answer makes specific capital-expense and volunteer-cost tax-treatment claims not established by the complete recorded generator context.\",\"key_points\":[\"The context supports charitable-donation deductions and discusses itemization.\",\"It does not establish the answer's claims about capital expenses, volunteer time, or travel costs.\"],\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"The answer asserts specific capital-expense tax treatment.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"The answer asserts specific volunteer-time and associated-cost tax treatment.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"This supplied passage supports the donation statement, not the disputed claims.\"},{\"source\":\"generation_context\",\"item_id\":\"14478-0-1876\",\"quote\":\"You will only itemize deductions if they exceed your standard deduction.\",\"observation\":\"This supplied passage concerns itemization and does not establish the disputed claims.\"}],\"mechanism\":null}],\"primary_update\":{\"failure\":\"E10\",\"status\":\"established\",\"reason\":\"The directly observable generation defect is unsupported specific tax-treatment content; the supplied passages support donation and itemization points, not the capital-expense or volunteer-cost assertions.\",\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"Unsupported tax-treatment assertion in the evaluated answer.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"Actual supplied tax-treatment evidence is about charitable donations.\"}]},\"answer_defect_update\":{\"status\":\"defect\",\"summary\":\"The answer includes unsupported capital-expense and volunteer-cost tax-treatment claims; the recorded generator context supports donation and itemization information.\"},\"stage_findings\":{\"Generation\":\"The complete recorded generator context includes charitable-donation and itemization passages but does not establish the answer's capital-expense or volunteer-cost claims.\"},\"retrieval_answerability_update\":null,\"generation_assessment_update\":{\"case_specific_reason\":\"The recorded generator context supports the charitable-donation statement and discusses itemization, but does not establish the capital-expense or volunteer-cost statements. The conversation history contains an earlier assistant response, but it is not independently verified factual evidence.\",\"exact_answer\":\"Charitable donations can reduce taxable income, thereby lowering taxes. Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits. Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity. The tax benefits of charitable donations depend on your total deductions and whether itemizing exceeds the standard deduction. For most individuals, the tax impact of charitable donations is minimal unless they have significant deductions.\",\"checks\":{\"E10\":{\"status\":\"defect\",\"reason\":\"The answer asserts capital-expense and volunteer-cost tax treatment absent from the recorded generator context; that context supports charitable donations and itemization.\",\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"Unsupported specific tax-treatment assertion.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"Unsupported volunteer-cost assertion.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"Supplied support for the donation point, not the disputed claims.\"}]},\"E11\":{\"status\":\"unknown\",\"reason\":\"The records do not establish whether the unsupported claims came from internal model knowledge or another source; unsupported content alone does not show parametric reliance.\",\"evidence\":[]},\"E12\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses donations, capital expenses, and time. The generator context does not provide usable evidence for the latter two, so omission of supported details about them is not established.\",\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"charitable donations, capital expenses or my time\",\"observation\":\"The answer addresses the three requested subjects.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The context supplies donation information; it does not establish the other requested tax treatments.\"}]},\"E13\":{\"status\":\"no_defect\",\"reason\":\"No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation statement is consistent with the supplied donation passage.\",\"evidence\":[{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The answer's donation statement is consistent with this supplied fact.\"}]},\"E14\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses the requested tax effects of donations, capital expenses, and time; it does not substitute a different information need.\",\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"charitable donations, capital expenses or my time\",\"observation\":\"These are the subjects addressed by the answer.\"}]},\"E15\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no relevant timeline or event-order claim.\",\"evidence\":[]},\"E16\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no numerical calculation or representation that conflicts with a supplied quantity.\",\"evidence\":[]}}, \"answerability\":\"unknown\",\"response_behavior\":\"unknown\"}}",
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "This is a factual tax-treatment claim in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+            "observation": "This is a factual claim about volunteer time and associated costs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "14478-0-1876",
+            "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+            "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The supplied donation passages do not establish capital-expense eligibility criteria.",
+          "The supplied context does not address volunteer time or travel costs."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+      "semantic_recheck": false
+    },
+    "request_hash": "931df208ed9f06737b3e2e422f0beacecbbc306470f695f922d2f114ab4b8b67",
+    "usage": {
+      "prompt_tokens": 17456,
+      "completion_tokens": 3457,
+      "total_tokens": 20913
+    },
+    "cache_hit": false,
+    "review_response_attempts": [
+      {
+        "output": {
+          "candidate_updates": [
+            {
+              "code": "E10",
+              "status": "supported",
+              "reason": "The answer adds specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the complete recorded generator context. The context supports the charitable-donation point, not those added claims.",
+              "key_points": [
+                "The answer says capital expenses are generally not deductible unless they meet specified criteria.",
+                "The answer says volunteer time is not deductible and associated costs such as travel may be deductible.",
+                "The generation context discusses charitable donations and itemization, but supplies no passage about capital expenses or volunteer costs."
+              ],
+              "evidence": [
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                  "observation": "This specific tax-treatment claim appears in the answer."
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                  "observation": "This volunteer-related tax-treatment claim appears in the answer."
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "427322-0-1607",
+                  "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                  "observation": "The passage supports the donation claim, not the answer's claims about capital expenses or volunteer costs."
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "14478-0-1876",
+                  "quote": "You will only itemize deductions if they exceed your standard deduction.",
+                  "observation": "This passage concerns itemization; it does not establish the disputed capital-expense or volunteer-cost claims."
+                }
+              ],
+              "mechanism": null
+            }
+          ],
+          "primary_update": {
+            "failure": "E10",
+            "status": "established",
+            "reason": "The answer's unsupported capital-expense and volunteer-cost assertions are directly observable, while the recorded generator context supports donations and itemization but not those assertions. No supplied fact is shown to have been misapplied.",
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "observation": "Specific tax-treatment assertion not supported by the recorded generator context."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                "observation": "Specific volunteer-cost assertion not supported by the recorded generator context."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "427322-0-1607",
+                "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                "observation": "Actual supplied support is about charitable donations."
+              }
+            ]
+          },
+          "answer_defect_update": {
+            "status": "defect",
+            "summary": "The answer includes unsupported tax-treatment claims about capital expenses and volunteer-related costs; the recorded generator context supports the charitable-donation point."
+          },
+          "stage_findings": {
+            "Generation": "The complete recorded generator context includes donation and itemization passages, but no passage establishing the answer's capital-expense or volunteer-cost claims."
+          },
+          "retrieval_answerability_update": null,
+          "generation_assessment_update": {
+            "case_specific_reason": "The recorded generator context supports the answer's charitable-donation statement and discusses itemization, but does not establish its capital-expense or volunteer-cost statements. The prior assistant-history response is recorded conversation, not independently verified tax evidence; it does not establish those claims as facts.",
+            "exact_answer": "Charitable donations can reduce taxable income, thereby lowering taxes. Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits. Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity. The tax benefits of charitable donations depend on your total deductions and whether itemizing exceeds the standard deduction. For most individuals, the tax impact of charitable donations is minimal unless they have significant deductions.",
+            "checks": {
+              "E10": {
+                "status": "defect",
+                "reason": "The answer asserts capital-expense and volunteer-cost tax treatment absent from the recorded generator context; that context supports charitable donations and itemization.",
+                "evidence": [
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                    "observation": "Unsupported specific tax-treatment assertion."
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                    "observation": "Unsupported volunteer-cost assertion."
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "Supports the donation point only."
+                  }
+                ]
+              },
+              "E11": {
+                "status": "unknown",
+                "reason": "The recorded input does not establish whether the unsupported claims came from internal model knowledge or another source; unsupported content alone does not establish parametric reliance.",
+                "evidence": []
+              },
+              "E12": {
+                "status": "no_defect",
+                "reason": "The answer addresses charitable donations, capital expenses, and volunteer time; the recorded generator context does not provide usable evidence for the latter two, so their absence as supported details is not an omission of available evidence.",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "The context supplies donation information; it does not supply the disputed capital-expense or volunteer-cost information."
+                  }
+                ]
+              },
+              "E13": {
+                "status": "no_defect",
+                "reason": "No recorded supplied fact about capital expenses or volunteer costs is shown to have been transformed or applied incorrectly. The donation and itemization facts are not shown to be misread.",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "The answer's donation statement is consistent with this supplied fact."
+                  }
+                ]
+              },
+              "E14": {
+                "status": "no_defect",
+                "reason": "The answer addresses the question's requested tax effects of charitable donations, capital expenses, and time rather than substituting a different information need.",
+                "evidence": [
+                  {
+                    "source": "original_question",
+                    "item_id": null,
+                    "quote": "charitable donations, capital expenses or my time",
+                    "observation": "These are the subjects addressed in the answer."
+                  }
+                ]
+              },
+              "E15": {
+                "status": "no_defect",
+                "reason": "The answer makes no relevant timeline or event-order claim.",
+                "evidence": []
+              },
+              "E16": {
+                "status": "no_defect",
+                "reason": "The answer makes no numerical calculation or representation that conflicts with a supplied quantity.",
+                "evidence": []
+              }
+            },
+            "answerability": "unknown",
+            "response_behavior": "unknown"
+          }
+        },
+        "raw": "{\"candidate_updates\":[{\"code\":\"E10\",\"status\":\"supported\",\"reason\":\"The answer adds specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the complete recorded generator context. The context supports the charitable-donation point, not those added claims.\",\"key_points\":[\"The answer says capital expenses are generally not deductible unless they meet specified criteria.\",\"The answer says volunteer time is not deductible and associated costs such as travel may be deductible.\",\"The generation context discusses charitable donations and itemization, but supplies no passage about capital expenses or volunteer costs.\"],\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"This specific tax-treatment claim appears in the answer.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"This volunteer-related tax-treatment claim appears in the answer.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The passage supports the donation claim, not the answer's claims about capital expenses or volunteer costs.\"},{\"source\":\"generation_context\",\"item_id\":\"14478-0-1876\",\"quote\":\"You will only itemize deductions if they exceed your standard deduction.\",\"observation\":\"This passage concerns itemization; it does not establish the disputed capital-expense or volunteer-cost claims.\"}],\"mechanism\":null}],\"primary_update\":{\"failure\":\"E10\",\"status\":\"established\",\"reason\":\"The answer's unsupported capital-expense and volunteer-cost assertions are directly observable, while the recorded generator context supports donations and itemization but not those assertions. No supplied fact is shown to have been misapplied.\",\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"Specific tax-treatment assertion not supported by the recorded generator context.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"Specific volunteer-cost assertion not supported by the recorded generator context.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"Actual supplied support is about charitable donations.\"}]},\"answer_defect_update\":{\"status\":\"defect\",\"summary\":\"The answer includes unsupported tax-treatment claims about capital expenses and volunteer-related costs; the recorded generator context supports the charitable-donation point.\"},\"stage_findings\":{\"Generation\":\"The complete recorded generator context includes donation and itemization passages, but no passage establishing the answer's capital-expense or volunteer-cost claims.\"},\"retrieval_answerability_update\":null,\"generation_assessment_update\":{\"case_specific_reason\":\"The recorded generator context supports the answer's charitable-donation statement and discusses itemization, but does not establish its capital-expense or volunteer-cost statements. The prior assistant-history response is recorded conversation, not independently verified tax evidence; it does not establish those claims as facts.\",\"exact_answer\":\"Charitable donations can reduce taxable income, thereby lowering taxes. Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits. Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity. The tax benefits of charitable donations depend on your total deductions and whether itemizing exceeds the standard deduction. For most individuals, the tax impact of charitable donations is minimal unless they have significant deductions.\",\"checks\":{\"E10\":{\"status\":\"defect\",\"reason\":\"The answer asserts capital-expense and volunteer-cost tax treatment absent from the recorded generator context; that context supports charitable donations and itemization.\",\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"Unsupported specific tax-treatment assertion.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"Unsupported volunteer-cost assertion.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"Supports the donation point only.\"}]},\"E11\":{\"status\":\"unknown\",\"reason\":\"The recorded input does not establish whether the unsupported claims came from internal model knowledge or another source; unsupported content alone does not establish parametric reliance.\",\"evidence\":[]},\"E12\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses charitable donations, capital expenses, and volunteer time; the recorded generator context does not provide usable evidence for the latter two, so their absence as supported details is not an omission of available evidence.\",\"evidence\":[{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The context supplies donation information; it does not supply the disputed capital-expense or volunteer-cost information.\"}]},\"E13\":{\"status\":\"no_defect\",\"reason\":\"No recorded supplied fact about capital expenses or volunteer costs is shown to have been transformed or applied incorrectly. The donation and itemization facts are not shown to be misread.\",\"evidence\":[{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The answer's donation statement is consistent with this supplied fact.\"}]},\"E14\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses the question's requested tax effects of charitable donations, capital expenses, and time rather than substituting a different information need.\",\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"charitable donations, capital expenses or my time\",\"observation\":\"These are the subjects addressed in the answer.\"}]},\"E15\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no relevant timeline or event-order claim.\",\"evidence\":[]},\"E16\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no numerical calculation or representation that conflicts with a supplied quantity.\",\"evidence\":[]}}}}",
+        "errors": [
+          "Generation assessment needs an evidence-based explanation",
+          "Generation assessment needs actual input and answer citations"
+        ],
+        "request_hash": "2582405a369f6169667a2999c841fd10ee46b25439e1c68e916e017e3afe8e91",
+        "cache_hit": false,
+        "usage": {
+          "prompt_tokens": 7860,
+          "completion_tokens": 1749,
+          "total_tokens": 9609
+        },
+        "output_normalization": [
+          "generation_assessment_update: read-only answerability copied from the frozen first stage"
+        ]
+      },
+      {
+        "output": {
+          "candidate_updates": [
+            {
+              "code": "E10",
+              "status": "supported",
+              "reason": "The answer makes specific capital-expense and volunteer-cost tax-treatment claims not established by the complete recorded generator context.",
+              "key_points": [
+                "The context supports charitable-donation deductions and discusses itemization.",
+                "It does not establish the answer's claims about capital expenses, volunteer time, or travel costs."
+              ],
+              "evidence": [
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                  "observation": "The answer asserts specific capital-expense tax treatment."
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                  "observation": "The answer asserts specific volunteer-time and associated-cost tax treatment."
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "427322-0-1607",
+                  "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                  "observation": "This supplied passage supports the donation statement, not the disputed claims."
+                },
+                {
+                  "source": "generation_context",
+                  "item_id": "14478-0-1876",
+                  "quote": "You will only itemize deductions if they exceed your standard deduction.",
+                  "observation": "This supplied passage concerns itemization and does not establish the disputed claims."
+                }
+              ],
+              "mechanism": null
+            }
+          ],
+          "primary_update": {
+            "failure": "E10",
+            "status": "established",
+            "reason": "The directly observable generation defect is unsupported specific tax-treatment content; the supplied passages support donation and itemization points, not the capital-expense or volunteer-cost assertions.",
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "observation": "Unsupported tax-treatment assertion in the evaluated answer."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "427322-0-1607",
+                "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                "observation": "Actual supplied tax-treatment evidence is about charitable donations."
+              }
+            ]
+          },
+          "answer_defect_update": {
+            "status": "defect",
+            "summary": "The answer includes unsupported capital-expense and volunteer-cost tax-treatment claims; the recorded generator context supports donation and itemization information."
+          },
+          "stage_findings": {
+            "Generation": "The complete recorded generator context includes charitable-donation and itemization passages but does not establish the answer's capital-expense or volunteer-cost claims."
+          },
+          "retrieval_answerability_update": null,
+          "generation_assessment_update": {
+            "case_specific_reason": "The recorded generator context supports the charitable-donation statement and discusses itemization, but does not establish the capital-expense or volunteer-cost statements. The conversation history contains an earlier assistant response, but it is not independently verified factual evidence.",
+            "exact_answer": "Charitable donations can reduce taxable income, thereby lowering taxes. Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits. Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity. The tax benefits of charitable donations depend on your total deductions and whether itemizing exceeds the standard deduction. For most individuals, the tax impact of charitable donations is minimal unless they have significant deductions.",
+            "checks": {
+              "E10": {
+                "status": "defect",
+                "reason": "The answer asserts capital-expense and volunteer-cost tax treatment absent from the recorded generator context; that context supports charitable donations and itemization.",
+                "evidence": [
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                    "observation": "Unsupported specific tax-treatment assertion."
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                    "observation": "Unsupported volunteer-cost assertion."
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "Supplied support for the donation point, not the disputed claims."
+                  }
+                ]
+              },
+              "E11": {
+                "status": "unknown",
+                "reason": "The records do not establish whether the unsupported claims came from internal model knowledge or another source; unsupported content alone does not show parametric reliance.",
+                "evidence": []
+              },
+              "E12": {
+                "status": "no_defect",
+                "reason": "The answer addresses donations, capital expenses, and time. The generator context does not provide usable evidence for the latter two, so omission of supported details about them is not established.",
+                "evidence": [
+                  {
+                    "source": "original_question",
+                    "item_id": null,
+                    "quote": "charitable donations, capital expenses or my time",
+                    "observation": "The answer addresses the three requested subjects."
+                  },
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "The context supplies donation information; it does not establish the other requested tax treatments."
+                  }
+                ]
+              },
+              "E13": {
+                "status": "no_defect",
+                "reason": "No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation statement is consistent with the supplied donation passage.",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "The answer's donation statement is consistent with this supplied fact."
+                  }
+                ]
+              },
+              "E14": {
+                "status": "no_defect",
+                "reason": "The answer addresses the requested tax effects of donations, capital expenses, and time; it does not substitute a different information need.",
+                "evidence": [
+                  {
+                    "source": "original_question",
+                    "item_id": null,
+                    "quote": "charitable donations, capital expenses or my time",
+                    "observation": "These are the subjects addressed by the answer."
+                  }
+                ]
+              },
+              "E15": {
+                "status": "no_defect",
+                "reason": "The answer makes no relevant timeline or event-order claim.",
+                "evidence": []
+              },
+              "E16": {
+                "status": "no_defect",
+                "reason": "The answer makes no numerical calculation or representation that conflicts with a supplied quantity.",
+                "evidence": []
+              }
+            },
+            "answerability": "unknown",
+            "response_behavior": "unknown"
+          }
+        },
+        "raw": "{\"candidate_updates\":[{\"code\":\"E10\",\"status\":\"supported\",\"reason\":\"The answer makes specific capital-expense and volunteer-cost tax-treatment claims not established by the complete recorded generator context.\",\"key_points\":[\"The context supports charitable-donation deductions and discusses itemization.\",\"It does not establish the answer's claims about capital expenses, volunteer time, or travel costs.\"],\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"The answer asserts specific capital-expense tax treatment.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"The answer asserts specific volunteer-time and associated-cost tax treatment.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"This supplied passage supports the donation statement, not the disputed claims.\"},{\"source\":\"generation_context\",\"item_id\":\"14478-0-1876\",\"quote\":\"You will only itemize deductions if they exceed your standard deduction.\",\"observation\":\"This supplied passage concerns itemization and does not establish the disputed claims.\"}],\"mechanism\":null}],\"primary_update\":{\"failure\":\"E10\",\"status\":\"established\",\"reason\":\"The directly observable generation defect is unsupported specific tax-treatment content; the supplied passages support donation and itemization points, not the capital-expense or volunteer-cost assertions.\",\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"Unsupported tax-treatment assertion in the evaluated answer.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"Actual supplied tax-treatment evidence is about charitable donations.\"}]},\"answer_defect_update\":{\"status\":\"defect\",\"summary\":\"The answer includes unsupported capital-expense and volunteer-cost tax-treatment claims; the recorded generator context supports donation and itemization information.\"},\"stage_findings\":{\"Generation\":\"The complete recorded generator context includes charitable-donation and itemization passages but does not establish the answer's capital-expense or volunteer-cost claims.\"},\"retrieval_answerability_update\":null,\"generation_assessment_update\":{\"case_specific_reason\":\"The recorded generator context supports the charitable-donation statement and discusses itemization, but does not establish the capital-expense or volunteer-cost statements. The conversation history contains an earlier assistant response, but it is not independently verified factual evidence.\",\"exact_answer\":\"Charitable donations can reduce taxable income, thereby lowering taxes. Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits. Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity. The tax benefits of charitable donations depend on your total deductions and whether itemizing exceeds the standard deduction. For most individuals, the tax impact of charitable donations is minimal unless they have significant deductions.\",\"checks\":{\"E10\":{\"status\":\"defect\",\"reason\":\"The answer asserts capital-expense and volunteer-cost tax treatment absent from the recorded generator context; that context supports charitable donations and itemization.\",\"evidence\":[{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.\",\"observation\":\"Unsupported specific tax-treatment assertion.\"},{\"source\":\"original_rag_answer\",\"item_id\":null,\"quote\":\"Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.\",\"observation\":\"Unsupported volunteer-cost assertion.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"Supplied support for the donation point, not the disputed claims.\"}]},\"E11\":{\"status\":\"unknown\",\"reason\":\"The records do not establish whether the unsupported claims came from internal model knowledge or another source; unsupported content alone does not show parametric reliance.\",\"evidence\":[]},\"E12\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses donations, capital expenses, and time. The generator context does not provide usable evidence for the latter two, so omission of supported details about them is not established.\",\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"charitable donations, capital expenses or my time\",\"observation\":\"The answer addresses the three requested subjects.\"},{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The context supplies donation information; it does not establish the other requested tax treatments.\"}]},\"E13\":{\"status\":\"no_defect\",\"reason\":\"No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation statement is consistent with the supplied donation passage.\",\"evidence\":[{\"source\":\"generation_context\",\"item_id\":\"427322-0-1607\",\"quote\":\"Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.\",\"observation\":\"The answer's donation statement is consistent with this supplied fact.\"}]},\"E14\":{\"status\":\"no_defect\",\"reason\":\"The answer addresses the requested tax effects of donations, capital expenses, and time; it does not substitute a different information need.\",\"evidence\":[{\"source\":\"original_question\",\"item_id\":null,\"quote\":\"charitable donations, capital expenses or my time\",\"observation\":\"These are the subjects addressed by the answer.\"}]},\"E15\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no relevant timeline or event-order claim.\",\"evidence\":[]},\"E16\":{\"status\":\"no_defect\",\"reason\":\"The answer makes no numerical calculation or representation that conflicts with a supplied quantity.\",\"evidence\":[]}}, \"answerability\":\"unknown\",\"response_behavior\":\"unknown\"}}",
+        "errors": [
+          "Generation assessment needs an evidence-based explanation",
+          "Generation assessment needs actual input and answer citations"
+        ],
+        "request_hash": "931df208ed9f06737b3e2e422f0beacecbbc306470f695f922d2f114ab4b8b67",
+        "cache_hit": false,
+        "usage": {
+          "prompt_tokens": 9596,
+          "completion_tokens": 1708,
+          "total_tokens": 11304
+        },
+        "output_normalization": [
+          "generation_assessment_update: read-only answerability copied from the frozen first stage"
+        ]
+      }
+    ],
+    "format_retries": 1,
+    "review_output_valid": false,
+    "output_normalization": [
+      "generation_assessment_update: read-only answerability copied from the frozen first stage"
+    ],
+    "target_codes": [
+      "E11",
+      "E12",
+      "E13",
+      "E14",
+      "E15",
+      "E16"
+    ],
+    "recheck_kind": "missing_attribution",
+    "recheck_plan": {
+      "kind": "missing_attribution",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [
+        "E11",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "available_layers": [
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E10"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": true,
+      "missing_attribution": true,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": true
+    },
+    "applied_codes": [],
+    "primary_review_requested": true,
+    "ignored_updates": [
+      "Discarded review patch after one unsuccessful format correction; prior assessments retained"
+    ],
+    "final_accepted_prediction": {
+      "method": "evidence_first_b2_v5",
+      "validation_policy": "answerability_first_computed_e9_v12",
+      "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer gives specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the recorded generator input."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "indexed_chunks is missing, and the source-document collection is reference-only; no chunk-boundary or preservation defect can be established.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is not recorded, so candidate coverage and relevance cannot be assessed. The generator context supports charitable-donation deductions but does not address capital expenses or volunteer time.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The ordered five-result generation context is recorded, but the initial candidate membership is unavailable, so E7 loss and E8 top-three coverage cannot be computed.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Generation": {
+          "status": "needs_review",
+          "findings": "The answer asserts tax-treatment details about capital expenses and volunteer-related costs that are not established by the supplied context. The frozen E9 assessment is unknown and is not reassessed here.",
+          "failures": [
+            "E10"
+          ],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        }
+      },
+      "supported_failures": [
+        "E10"
+      ],
+      "failures": [
+        "E10"
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "unknown",
+        "reason": "The original retrieved-candidate collection is missing. The recorded generation context supports the charitable-donation point, but does not establish the requested tax treatment of capital expenses or volunteer time; this context alone cannot establish what the complete candidate set contained.",
+        "missing_requirements": [
+          "Evidence about whether capital expenses can lower taxes",
+          "Evidence about whether volunteer time or related costs can lower taxes"
+        ],
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The original candidate collection is recorded as unavailable, so its contents and document membership cannot be verified."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "This supplied passage supports the donation aspect, not the requested capital-expense or volunteer-time aspects."
+          }
+        ]
+      },
+      "selection_mode": "supported_label_subset",
+      "unresolved_failures": [],
+      "rejected_failures": [],
+      "label_assessments": {
+        "E10": {
+          "status": "supported",
+          "stage": "Generation",
+          "name": "Fabricated Content",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+              "observation": "This is a factual tax-treatment claim in the original answer."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+              "observation": "This is a factual claim about volunteer time and associated costs."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "14478-0-1876",
+              "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+              "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+            }
+          ],
+          "rejected_citations": [],
+          "key_points": [
+            "The supplied donation passages do not establish capital-expense eligibility criteria.",
+            "The supplied context does not address volunteer time or travel costs."
+          ],
+          "reasons": [],
+          "missing_evidence": [],
+          "mechanism": null,
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "primary_failure": null,
+      "primary_stage": null,
+      "primary_assessment": {
+        "failure": null,
+        "stage": null,
+        "status": "needs_review",
+        "reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+        "semantic_recheck": false
+      },
+      "attribution_status": "partially_established",
+      "key_points": {
+        "E10": [
+          "The supplied donation passages do not establish capital-expense eligibility criteria.",
+          "The supplied context does not address volunteer time or travel costs."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "This is a factual tax-treatment claim in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+            "observation": "This is a factual claim about volunteer time and associated costs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "14478-0-1876",
+            "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+            "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+          }
+        ]
+      },
+      "unresolved_alternatives": [],
+      "missing_evidence": [
+        "The original retrieved-candidate pool is unavailable.",
+        "Indexed chunks are unavailable.",
+        "The frozen answerability assessment is invalid/unknown, so E9 remains owned by the computed assessment."
+      ],
+      "limitations": [
+        "Reference source documents are evaluator-only and do not establish what the original generator received.",
+        "The later probe is a diagnostic of the selected passages, not a historical generator execution; it adds no independent evidence of the original model's knowledge source or retrieval path.",
+        "The conversation history records a prior assistant answer, but pipeline metadata says that assistant content is not independently verified as fact."
+      ],
+      "normalization_warnings": [],
+      "passes_used": 2,
+      "max_failures": 16,
+      "verification_status": "passed_record_checks",
+      "label_names": {
+        "E1": "Overchunking",
+        "E2": "Underchunking",
+        "E3": "Context Mismatch",
+        "E4": "Missed Retrieval",
+        "E5": "Low Relevance",
+        "E6": "Semantic Drift",
+        "E7": "Low Recall",
+        "E8": "Low Precision",
+        "E9": "Abstention Failure",
+        "E10": "Fabricated Content",
+        "E11": "Parametric Overreliance",
+        "E12": "Incomplete Answer",
+        "E13": "Misinterpretation",
+        "E14": "Contextual Misalignment",
+        "E15": "Chronological Inconsistency",
+        "E16": "Numerical Error"
+      },
+      "scoring_method": "independent_label_checks_no_vote_scores",
+      "e9_assessment": {
+        "status": "unknown",
+        "reason": "A valid answerability-first assessment is unavailable",
+        "affected_requirements": []
+      },
+      "automatically_assigned_failures": [],
+      "generation_assessment": {
+        "answerability": "unknown",
+        "response_behavior": "unknown",
+        "reason": "The exact recorded generator input contains support for charitable donations and the itemizing caveat, but no passage establishing the answer's capital-expense or volunteer-cost claims. The frozen answerability assessment is invalid/unknown, so E9 is not reassessed.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "The answer makes a specific claim about capital-expense tax treatment."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+            "observation": "The answer makes specific claims about volunteer time and associated travel costs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "Supplied support addresses charitable donations, not the disputed capital-expense or volunteer-cost claims."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "14478-0-1876",
+            "quote": "You will only itemize deductions if they exceed your standard deduction.",
+            "observation": "Supplied support addresses when itemized deductions affect taxes, not the disputed capital-expense or volunteer-cost claims."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer asserts specific capital-expense eligibility criteria and possible volunteer-related travel deductions, but the complete recorded generation context contains no support for either claim."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The claims lack support in the recorded context, but there is no observable evidence establishing that they came from the model's internal knowledge."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "No essential requested detail is shown to have been both supported in the recorded generator input and omitted; the answer addresses the requested topics, though some claims are unsupported."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation passages are not evidence of such a misuse."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses whether the named activities could reduce taxes, rather than substituting a different information need."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "The answer makes no timeline or event-order claim."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "The answer makes no numerical calculation or quantity claim requiring verification."
+          },
+          "E9": {
+            "status": "unknown",
+            "reason": "A valid answerability-first assessment is unavailable",
+            "origin": "computed_answerability_rule"
+          }
+        }
+      },
+      "generation_review": {
+        "policy": "independent_generation_review_v1",
+        "status": "needs_review",
+        "errors": [
+          "Answerability-first assessment is incomplete",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: actual generator-input evidence is required",
+          "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: actual generator-input evidence is required",
+          "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+          "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: actual generator-input evidence is required",
+          "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+          "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "initial_prediction": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer gives specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the recorded generator input."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "indexed_chunks is missing, and the source-document collection is reference-only; no chunk-boundary or preservation defect can be established."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is not recorded, so candidate coverage and relevance cannot be assessed. The generator context supports charitable-donation deductions but does not address capital expenses or volunteer time."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The ordered five-result generation context is recorded, but the initial candidate membership is unavailable, so E7 loss and E8 top-three coverage cannot be computed."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The answer asserts tax-treatment details about capital expenses and volunteer-related costs that are not established by the supplied context. The frozen E9 assessment is unknown and is not reassessed here."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Whether charitable donations can lower taxes",
+            "supporting_text": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes."
+          },
+          {
+            "fact_id": "fact_2",
+            "requirement": "Whether capital expenses can lower taxes",
+            "supporting_text": ""
+          },
+          {
+            "fact_id": "fact_3",
+            "requirement": "Whether the value of the user's time or volunteer-related costs can lower taxes",
+            "supporting_text": "You can't deduct the value of your time or services, including: … The value of income lost while you work as an unpaid volunteer for a qualified organization."
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "unknown",
+          "reason": "The original retrieved-candidate collection is missing. The recorded generation context supports the charitable-donation point, but does not establish the requested tax treatment of capital expenses or volunteer time; this context alone cannot establish what the complete candidate set contained.",
+          "missing_requirements": [
+            "Evidence about whether capital expenses can lower taxes",
+            "Evidence about whether volunteer time or related costs can lower taxes"
+          ],
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": null,
+              "quote": null,
+              "observation": "The original candidate collection is recorded as unavailable, so its contents and document membership cannot be verified."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "This supplied passage supports the donation aspect, not the requested capital-expense or volunteer-time aspects."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "unknown",
+          "response_behavior": "answered",
+          "reason": "The exact recorded generator input contains support for charitable donations and the itemizing caveat, but no passage establishing the answer's capital-expense or volunteer-cost claims. The frozen answerability assessment is invalid/unknown, so E9 is not reassessed.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+              "observation": "The answer makes a specific claim about capital-expense tax treatment."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+              "observation": "The answer makes specific claims about volunteer time and associated travel costs."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "427322-0-1607",
+              "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+              "observation": "Supplied support addresses charitable donations, not the disputed capital-expense or volunteer-cost claims."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "14478-0-1876",
+              "quote": "You will only itemize deductions if they exceed your standard deduction.",
+              "observation": "Supplied support addresses when itemized deductions affect taxes, not the disputed capital-expense or volunteer-cost claims."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer asserts specific capital-expense eligibility criteria and possible volunteer-related travel deductions, but the complete recorded generation context contains no support for either claim."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The claims lack support in the recorded context, but there is no observable evidence establishing that they came from the model's internal knowledge."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "No essential requested detail is shown to have been both supported in the recorded generator input and omitted; the answer addresses the requested topics, though some claims are unsupported."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "No supplied fact about capital expenses or volunteer costs is shown to have been transformed or misapplied. The donation passages are not evidence of such a misuse."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses whether the named activities could reduce taxes, rather than substituting a different information need."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "The answer makes no timeline or event-order claim."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "The answer makes no numerical calculation or quantity claim requiring verification."
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer presents tax-treatment details about capital expenses and volunteer-related costs that are unsupported by the actual recorded generator context.",
+            "key_points": [
+              "The supplied donation passages do not establish capital-expense eligibility criteria.",
+              "The supplied context does not address volunteer time or travel costs."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "observation": "This is a factual tax-treatment claim in the original answer."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "427322-0-1607",
+                "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                "observation": "This is a factual claim about volunteer time and associated costs."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "14478-0-1876",
+                "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+                "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+            "observation": "Exact unsupported claim in the answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "427322-0-1607",
+            "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "observation": "The supplied passage establishes the donation point but not the capital-expense claim."
+          }
+        ],
+        "attribution_status": "needs_review",
+        "missing_evidence": [
+          "The original retrieved-candidate pool is unavailable.",
+          "Indexed chunks are unavailable.",
+          "The frozen answerability assessment is invalid/unknown, so E9 remains owned by the computed assessment."
+        ],
+        "limitations": [
+          "Reference source documents are evaluator-only and do not establish what the original generator received.",
+          "The later probe is a diagnostic of the selected passages, not a historical generator execution; it adds no independent evidence of the original model's knowledge source or retrieval path.",
+          "The conversation history records a prior assistant answer, but pipeline metadata says that assistant content is not independently verified as fact."
+        ]
+      },
+      "repair_plan": {
+        "kind": "missing_attribution",
+        "rejected_codes_to_reconsider": [],
+        "semantic_disputes": [],
+        "allowed_codes": [
+          "E11",
+          "E12",
+          "E13",
+          "E14",
+          "E15",
+          "E16"
+        ],
+        "available_layers": [
+          "Generation"
+        ],
+        "frozen_supported_codes": [
+          "E10"
+        ],
+        "held_missing_evidence_codes": [],
+        "primary_review_requested": true,
+        "missing_attribution": true,
+        "generation_review_requested": false,
+        "generation_assessment_gaps": [],
+        "eligible": true
+      },
+      "repair_attempted": true,
+      "format_retries": 1,
+      "review_output_valid": false,
+      "answer_assessment": {
+        "status": "reported_defect",
+        "summary": "The answer gives specific tax-treatment claims about capital expenses and volunteer-related costs that are not supported by the recorded generator input.",
+        "independently_verified": false
+      },
+      "failure_cause_status": "supported_labels_primary_unresolved",
+      "reference_evidence_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": []
+      },
+      "required_fact_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Whether charitable donations can lower taxes",
+            "supporting_text": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+            "origin": "model_proposed_required_fact",
+            "requiredness": "not_independently_verified",
+            "collections": {
+              "source_documents": {
+                "status": "present",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "not_independently_verified",
+                "semantic_absence_established": false,
+                "trace_status": "reference passages only; not a full corpus",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [
+                  {
+                    "source": "source_documents",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "Exact reference/fact span occurs in this saved record."
+                  }
+                ]
+              },
+              "indexed_chunks": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "retrieved_candidates": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing: original candidate pool not recorded",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              },
+              "generation_context": {
+                "status": "present",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "not_independently_verified",
+                "semantic_absence_established": false,
+                "trace_status": "complete: exact original generator trace match",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "427322-0-1607",
+                    "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                    "observation": "Exact reference/fact span occurs in this saved record."
+                  }
+                ],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              }
+            }
+          },
+          {
+            "fact_id": "fact_2",
+            "requirement": "Whether capital expenses can lower taxes",
+            "supporting_text": "",
+            "origin": "model_proposed_required_fact",
+            "requiredness": "not_independently_verified",
+            "collections": {
+              "source_documents": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "reference passages only; not a full corpus",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "indexed_chunks": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "retrieved_candidates": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing: original candidate pool not recorded",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              },
+              "generation_context": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "complete: exact original generator trace match",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              }
+            }
+          },
+          {
+            "fact_id": "fact_3",
+            "requirement": "Whether the value of the user's time or volunteer-related costs can lower taxes",
+            "supporting_text": "You can't deduct the value of your time or services, including: … The value of income lost while you work as an unpaid volunteer for a qualified organization.",
+            "origin": "model_proposed_required_fact",
+            "requiredness": "not_independently_verified",
+            "collections": {
+              "source_documents": {
+                "status": "present",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "not_independently_verified",
+                "semantic_absence_established": false,
+                "trace_status": "reference passages only; not a full corpus",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [
+                  {
+                    "source": "source_documents",
+                    "item_id": "37382-0-577",
+                    "quote": "You can't deduct the value of your time or services, including: … The value of income lost while you work as an unpaid volunteer for a qualified organization.",
+                    "observation": "Exact reference/fact span occurs in this saved record."
+                  }
+                ]
+              },
+              "indexed_chunks": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "retrieved_candidates": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing: original candidate pool not recorded",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              },
+              "generation_context": {
+                "status": "absent",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "complete: exact original generator trace match",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              }
+            }
+          }
+        ]
+      },
+      "layer_validation": {
+        "Chunking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Retrieval": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Reranking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Generation": {
+          "evaluated": true,
+          "candidate_codes": [
+            "E10"
+          ]
+        }
+      },
+      "model_prediction": {
+        "primary_failure": "E10",
+        "primary_reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+        "failures": [
+          "E10"
+        ],
+        "candidates": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "key_points": [
+              "The supplied donation passages do not establish capital-expense eligibility criteria.",
+              "The supplied context does not address volunteer time or travel costs."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "observation": "This is a factual tax-treatment claim in the original answer."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "427322-0-1607",
+                "quote": "Charitable donations can be deducted from your income, and in that way make your taxable income lower, hence lower taxes.",
+                "observation": "The supplied passage supports charitable donations, not the answer's capital-expense claim."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                "observation": "This is a factual claim about volunteer time and associated costs."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "14478-0-1876",
+                "quote": "For many people, giving to charity will have minimal effect on their taxes.",
+                "observation": "This supplied passage concerns charitable donations and itemizing, not volunteer time or associated costs."
+              }
+            ]
+          }
+        ],
+        "semantically_verified": false
+      },
+      "validation": {
+        "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+        "status": "passed_record_checks",
+        "labels": {
+          "E10": {
+            "status": "supported",
+            "reasons": [],
+            "missing_evidence": [],
+            "origin": "model_proposal",
+            "rejected_citations": [],
+            "semantic_correctness_verified": false
+          }
+        },
+        "primary": {
+          "failure": null,
+          "stage": null,
+          "status": "needs_review",
+          "reason": "The directly observed answer defect is unsupported tax-treatment content: the recorded generator input supports the donation portion but does not support the capital-expense or volunteer-cost claims.",
+          "semantic_recheck": false
+        }
+      },
+      "final_attribution": {
+        "status": "unresolved",
+        "primary_failure": null,
+        "failures": [
+          "E10"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "answerability_assessment": {
+        "policy": "answerability_first_computed_e9_v2",
+        "status": "needs_review",
+        "answerability": "unknown",
+        "response_behavior": "unknown",
+        "reason": "The answerability-first assessment did not pass its evidence/format checks",
+        "requirements": [],
+        "validation_errors": [
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: actual generator-input evidence is required",
+          "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: Citation is not an object",
+          "Requirement 2: actual generator-input evidence is required",
+          "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+          "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: Citation is not an object",
+          "Requirement 3: actual generator-input evidence is required",
+          "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+          "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "answerability_audit": [
+        {
+          "attempt": 1,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Whether charitable donations can lower taxes",
+                "answerability": "answerable",
+                "reason": "Generation-context records explain that charitable donations can reduce taxable income and taxes. They also note that the tax benefit depends on whether itemizing deductions is worthwhile compared with taking the standard deduction.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Charitable donations can reduce taxable income, thereby lowering taxes.",
+                "evidence": [
+                  "generation_context:427322-0-1607",
+                  "generation_context:443757-0-795",
+                  "generation_context:raptor:summary:66768",
+                  "generation_context:raptor:summary:66769",
+                  "generation_context:14478-0-1876",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Charitable donations can reduce taxable income, thereby lowering taxes.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              },
+              {
+                "requirement": "Whether capital expenses can lower taxes",
+                "answerability": "unanswerable",
+                "reason": "The supplied generation context discusses charitable donations, appreciated assets donated to charity, and the standard deduction, but does not establish whether the user's capital expenses qualify for a tax deduction or credit. The history record asks about capital expenses for volunteer purposes, but it does not provide evidence answering that question.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "evidence": [
+                  "generation_context:427322-0-1607",
+                  "generation_context:443757-0-795",
+                  "generation_context:raptor:summary:66768",
+                  "generation_context:raptor:summary:66769",
+                  "generation_context:14478-0-1876",
+                  "generation_history:generation_history_1",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              },
+              {
+                "requirement": "Whether the value of the user's time can lower taxes",
+                "answerability": "unanswerable",
+                "reason": "The supplied records discuss charitable donations and mention time spent tracking deductions, but do not establish whether the value of time spent volunteering is deductible.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                "evidence": [
+                  "generation_context:427322-0-1607",
+                  "generation_context:443757-0-795",
+                  "generation_context:raptor:summary:66768",
+                  "generation_context:raptor:summary:66769",
+                  "generation_context:14478-0-1876",
+                  "generation_history:generation_history_1",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "needs_review",
+            "answerability": "unknown",
+            "response_behavior": "unknown",
+            "reason": "The answerability-first assessment did not pass its evidence/format checks",
+            "requirements": [],
+            "validation_errors": [
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: actual generator-input evidence is required",
+              "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: actual generator-input evidence is required",
+              "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+              "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: actual generator-input evidence is required",
+              "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+              "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+            ],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "9a3f5a1430d86b606f05691abb2273e3538b627fb2d8ba1da96eb0cdbe450743",
+          "usage": {
+            "prompt_tokens": 2426,
+            "completion_tokens": 856,
+            "total_tokens": 3282
+          },
+          "cache_hit": false,
+          "error_type": "output_validation"
+        },
+        {
+          "attempt": 2,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Whether charitable donations can lower taxes",
+                "answerability": "answerable",
+                "reason": "The generator context states that charitable donations can be deducted from income, lowering taxable income and taxes. It also explains that the practical tax effect can depend on whether itemized deductions exceed the standard deduction.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Charitable donations can reduce taxable income, thereby lowering taxes.",
+                "evidence": [
+                  "generation_context:427322-0-1607",
+                  "generation_context:443757-0-795",
+                  "generation_context:raptor:summary:66768",
+                  "generation_context:raptor:summary:66769",
+                  "generation_context:14478-0-1876",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Charitable donations can reduce taxable income, thereby lowering taxes.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              },
+              {
+                "requirement": "Whether capital expenses can lower taxes",
+                "answerability": "unanswerable",
+                "reason": "The supplied generator context discusses charitable donations, appreciated assets donated to charity, and the standard deduction, but does not establish whether capital expenses lower taxes or the criteria for deducting them. The recorded history question mentions capital expenses but does not provide evidence about their tax treatment.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                "evidence": [
+                  "generation_context:427322-0-1607",
+                  "generation_context:443757-0-795",
+                  "generation_context:raptor:summary:66768",
+                  "generation_context:raptor:summary:66769",
+                  "generation_context:14478-0-1876",
+                  "generation_history:generation_history_1",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Capital expenses, however, are generally not deductible unless they meet specific criteria, such as being business-related or qualifying for certain tax credits.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              },
+              {
+                "requirement": "Whether the value of the user's time can lower taxes",
+                "answerability": "unanswerable",
+                "reason": "None of the supplied generator-context records establishes whether volunteer time is deductible. The context about tracking deductions and time spent on recordkeeping does not establish a deduction for the value of volunteer time.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                "evidence": [
+                  "generation_context:427322-0-1607",
+                  "generation_context:443757-0-795",
+                  "generation_context:raptor:summary:66768",
+                  "generation_context:raptor:summary:66769",
+                  "generation_context:14478-0-1876",
+                  "generation_history:generation_history_1",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Volunteer time itself is not directly deductible, but the associated costs (e.g., travel) may be if they are necessary for the charitable activity.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "needs_review",
+            "answerability": "unknown",
+            "response_behavior": "unknown",
+            "reason": "The answerability-first assessment did not pass its evidence/format checks",
+            "requirements": [],
+            "validation_errors": [
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: actual generator-input evidence is required",
+              "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: Citation is not an object",
+              "Requirement 2: actual generator-input evidence is required",
+              "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+              "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: Citation is not an object",
+              "Requirement 3: actual generator-input evidence is required",
+              "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_context records: ['427322-0-1607', '443757-0-795', 'raptor:summary:66768', 'raptor:summary:66769', '14478-0-1876']",
+              "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1']"
+            ],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "ae07810c40889d7478b4319958b28540422219a834867419bb2c22a6039cd2db",
+          "usage": {
+            "prompt_tokens": 2862,
+            "completion_tokens": 839,
+            "total_tokens": 3701
+          },
+          "cache_hit": false,
+          "error_type": "output_validation"
+        }
+      ],
+      "answerability_requests": 2,
+      "total_model_requests": 5,
+      "pipeline_diagnostics": {
+        "policy": "deterministic_document_thresholds_v1",
+        "findings": {
+          "E4": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E7": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E8": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          }
+        },
+        "failures": [],
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [
+            "37382-0-577",
+            "427322-0-1607",
+            "48211-0-113"
+          ],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [
+            "37382-0-577",
+            "427322-0-1607",
+            "48211-0-113"
+          ],
+          "recall": null
+        },
+        "reranking": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "pipeline_failures": []
+    }
+  }
+]

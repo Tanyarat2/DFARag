@@ -3,7 +3,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from failure_classification.questiongeneration.dynamic_followup_q import run_dynamic_method
+from Question_generation.B2.dynamic_followup_q import run_dynamic_method
 
 
 def draft(question):

@@ -92,6 +92,7 @@ budgets, recovery, and the authoritative score definitions.
 | `judge_run/gold_support.json` | Shared gold answers and reference documents |
 | `judge_run/runs/<name>/` | Inputs, canonical results, recovery files, checkpoints, and human annotations |
 | `annotate_server/` | Live server, static HTML generator/template, annotation storage, and tests |
+| `Question_generation/B2/` | Adaptive B2 follow-up generation, diagnostic answer verification, and RAG adapter; see its README for commands |
 
 Judging code stays in `judge_run/`; human review code stays in `annotate_server/`.
 `judge_run/judge_mtrag.py` owns mtRAG scoring and resume/checkpoint validation.

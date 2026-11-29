@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "purpose": "Display-only summaries of recorded probes and reviews. Not model outputs, new evidence, or failure labels. Ignored if probe fingerprints change.",
+  "notes": [
+    {
+      "query_id": "Raptor:1c74814752c3f9d4ed0b99c16e1ed192#1",
+      "question": "What concrete forms of compensation, if any, do the selected passages describe employees receiving in addition to gross salary?",
+      "probe_sha256": "a60cc968d2a1669bda948576cf743b814f50d0b19ba94ffe5752774690bbfaac",
+      "focus": "Original question",
+      "why": "Check whether selected passages support the compensation alternatives the user asked for.",
+      "result": "The passages describe salary trade-offs, but do not establish benefits received in addition to gross salary.",
+      "next": "Compare the original answer's benefit examples with the selected evidence."
+    },
+    {
+      "query_id": "Raptor:1c74814752c3f9d4ed0b99c16e1ed192#1",
+      "question": "What concrete forms of compensation, if any, does the original answer identify for employees beyond gross salary?",
+      "probe_sha256": "0b810fcbd6ead3791af1641dbe1990e6351f5d04619782a5727601ac65f2f7b5",
+      "focus": "RAG answer",
+      "why": "Check which compensation alternatives the original answer actually names.",
+      "result": "The answer names bonuses, profit-sharing, stock options, remote-work allowances and wellness benefits.",
+      "next": "Verify each example against selected passages; naming an option does not establish support."
+    },
+    {
+      "query_id": "Raptor:1c74814752c3f9d4ed0b99c16e1ed192#1",
+      "question": "What non-cash benefits or services, if any, do the selected passages describe employees receiving as part of their compensation?",
+      "probe_sha256": "cb2f67b9f5b4538027f831a99289eba6161dcb147c35cff0b10a56e038a21575",
+      "focus": "RAG answer",
+      "why": "Check passage support for the answer's non-cash benefit examples.",
+      "result": "The quoted passage describes flexible hours or schedules in exchange for lower pay. Other benefit examples still need checking.",
+      "next": "Check whether the answer presented benefit examples without support in its selected context."
+    },
+    {
+      "query_id": "Raptor:258193fc88e0e73322e288aa03719260#2",
+      "question": "What does the original answer state about whether capital expenses incurred for volunteer purposes can reduce taxes, and does it distinguish those from ordinary out-of-pocket volunteer expenses?",
+      "probe_sha256": "a9b51e365c039c3bfac3c1c69fd795ef2ea2c584c519d70b415a870803e1d683",
+      "focus": "Original question + history",
+      "why": "Check whether the answer distinguishes capital expenses from ordinary volunteering costs.",
+      "result": "It discusses capital expenses and travel costs separately, but does not explicitly identify an ordinary out-of-pocket expense category.",
+      "next": "Check whether selected passages support that tax distinction."
+    },
+    {
+      "query_id": "Raptor:258193fc88e0e73322e288aa03719260#2",
+      "question": "What, if anything, do the saved generator-context passages state about whether travel costs incurred while volunteering may be deductible?",
+      "probe_sha256": "c13fb60a435d27c2b372a2e8bd8449ac443f4912dd126a9e7c7ce5cfe93cb4ef",
+      "focus": "RAG answer",
+      "why": "Check passage support for the answer's travel-cost deduction claim.",
+      "result": "The follow-up abstained: it could not resolve volunteer travel deductions from the selected passages.",
+      "next": "Keep support unresolved; original retrieval logs are unavailable."
+    },
+    {
+      "query_id": "Raptor:258193fc88e0e73322e288aa03719260#2",
+      "question": "What, if anything, does the original answer state about whether travel costs incurred while volunteering may be deductible?",
+      "probe_sha256": "615c2a78c9404de61edf00d355f4569b079177243d40e38c948418af6efc556c",
+      "focus": "RAG answer",
+      "why": "Confirm exactly what the answer claims about volunteer travel costs.",
+      "result": "The original answer says necessary travel costs may be deductible. This confirms the wording, not the correctness, of that claim.",
+      "next": "Compare the claim with permitted evidence; the selected-context probe left support unresolved."
+    },
+    {
+      "query_id": "Raptor:2b34f5e7861ca9b1b3eab65ad6d6b4b0#2",
+      "question": "For Spain, Italy, Portugal, and Greece, which countries’ recession status at the relevant time, if any, does the selected context establish?",
+      "probe_sha256": "9cea481311677aa18b87d0e87478b0985c7409490b84a380e77b6d62d5c23aca",
+      "focus": "Original question + history",
+      "why": "Check whether passages can resolve the user's correction about recession status.",
+      "result": "The follow-up abstained; it could not establish whether the named countries had left recession at the relevant time.",
+      "next": "Keep recession status unresolved and inspect how the answer handles the user's correction."
+    },
+    {
+      "query_id": "Raptor:2b34f5e7861ca9b1b3eab65ad6d6b4b0#2",
+      "question": "What, if anything, does the selected context establish about the financial condition of Spain, Italy, Portugal, and Greece at the relevant time?",
+      "probe_sha256": "21be9d2eb6c29b7eb4924b3b727e44a0a01fa7c0143de1290fcba6c4bf914774",
+      "focus": "RAG answer + history",
+      "why": "Check support for continuing financial difficulties, separately from recession status.",
+      "result": "The reviewer accepted debt-risk evidence, but noted it does not establish contemporaneous recession status.",
+      "next": "Check the evidence's date and country scope before using it to justify the answer."
+    },
+    {
+      "query_id": "Raptor:2b34f5e7861ca9b1b3eab65ad6d6b4b0#2",
+      "question": "What, if anything, does the original answer state about the financial condition of Spain, Italy, Portugal, and Greece at the relevant time, apart from their recession status?",
+      "probe_sha256": "f9e94b477707e279c75f55785928bca31245c22e96bb59c156c1ee0e628a0e7e",
+      "focus": "RAG answer",
+      "why": "Check whether the answer makes claims about the four named countries.",
+      "result": "The reviewer rejected the follow-up's country-specific reading: the original answer discusses EU states generally.",
+      "next": "Recheck country-specific attribution; the follow-up answer overstates what the original says."
+    }
+  ]
+}

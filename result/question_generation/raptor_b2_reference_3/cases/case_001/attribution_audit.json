@@ -1,0 +1,1288 @@
+[
+  {
+    "pass": 1,
+    "output": {
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer presents specific compensation options as possible alternatives despite the supplied context not supporting those options; the context instead mentions schedule flexibility or fewer hours as a possible tradeoff."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "Indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the initial retrieval therefore cannot be determined."
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The five-item generation context is available, but initial retrieved-candidate membership is missing; E7/E8 thresholds cannot be calculated."
+        },
+        "Generation": {
+          "status": "established",
+          "findings": "The answer asserts particular compensation options not supported by its actual context. The frozen E9 assessment remains unknown."
+        }
+      },
+      "required_facts": [
+        {
+          "fact_id": "fact_1",
+          "requirement": "Identify possible alternatives or forms of compensation for employees.",
+          "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?"
+        }
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "insufficient",
+        "reason": "The candidate collection is missing, so its content cannot be assessed. The actual generation context mentions a flexible schedule or fewer hours as a possible tradeoff, but does not substantiate the answer's listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+        "missing_requirements": [
+          "Original retrieved-candidate contents and document membership"
+        ],
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied passage gives a possible schedule-related tradeoff, not support for the answer's listed benefits and financial options."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The original candidate pool is recorded as missing; no candidate membership or content can be verified."
+          }
+        ]
+      },
+      "generation_assessment": {
+        "answerability": "unknown",
+        "response_behavior": "answered",
+        "reason": "The actual context contains a possible schedule-related tradeoff but does not support the specific compensation options asserted. The frozen answerability-first assessment is invalid and E9 is computed as unknown; this assessment does not replace it.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts specific alternatives."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied text mentions a possible schedule-related tradeoff, not the asserted options."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer's specific list of bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits is not supported by the actual generator context."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The unsupported options do not establish that the model relied on internal knowledge; their origin is not observable."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "The context's schedule-related possibility is not established as an essential answer detail that the answer was required to include."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "No specific supplied fact is shown to have been transformed or applied incorrectly in the answer's list."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer attempts to address possible compensation alternatives, the information need expressed by the original question; unsupported content is assessed under E10."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No temporal claim or contradiction is at issue."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical calculation or supplied quantity is misrepresented."
+          }
+        }
+      },
+      "candidate_failures": [
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents specific compensation forms as factual possibilities without support in the actual generator context.",
+          "key_points": [
+            "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+            "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts these specific compensation options."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied context does not substantiate the answer's listed options."
+            }
+          ]
+        }
+      ],
+      "primary_failure": "E10",
+      "primary_reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+      "primary_evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+          "observation": "This is the unsupported content in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "572846-0-769",
+          "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+          "observation": "The actual context offers a different, tentative schedule-related possibility."
+        }
+      ],
+      "attribution_status": "established",
+      "missing_evidence": [
+        "Original retrieved-candidate collection",
+        "Indexed chunks"
+      ],
+      "limitations": [
+        "The original candidate pool is missing, so gold-document recall and initial retrieval relevance are unresolved. The gold source documents are evaluator references and do not establish what was available to the original generator.",
+        "The exact generation context is available, but the frozen answerability-first assessment is invalid; E9 remains unknown.",
+        "Later probes are diagnostic observations, not original-run inputs, and do not establish prior availability."
+      ]
+    },
+    "raw_response": "{\n  \"answer_defect\": {\n    \"status\": \"defect\",\n    \"summary\": \"The answer presents specific compensation options as possible alternatives despite the supplied context not supporting those options; the context instead mentions schedule flexibility or fewer hours as a possible tradeoff.\"\n  },\n  \"stages\": {\n    \"Chunking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"Indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed.\"\n    },\n    \"Retrieval\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The original candidate pool is missing. Gold-document coverage and relevance of the initial retrieval therefore cannot be determined.\"\n    },\n    \"Reranking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The five-item generation context is available, but initial retrieved-candidate membership is missing; E7/E8 thresholds cannot be calculated.\"\n    },\n    \"Generation\": {\n      \"status\": \"established\",\n      \"findings\": \"The answer asserts particular compensation options not supported by its actual context. The frozen E9 assessment remains unknown.\"\n    }\n  },\n  \"required_facts\": [\n    {\n      \"fact_id\": \"fact_1\",\n      \"requirement\": \"Identify possible alternatives or forms of compensation for employees.\",\n      \"supporting_text\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\"\n    }\n  ],\n  \"retrieval_answerability\": {\n    \"reference_document_ids_retrieved\": [],\n    \"status\": \"insufficient\",\n    \"reason\": \"The candidate collection is missing, so its content cannot be assessed. The actual generation context mentions a flexible schedule or fewer hours as a possible tradeoff, but does not substantiate the answer's listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.\",\n    \"missing_requirements\": [\n      \"Original retrieved-candidate contents and document membership\"\n    ],\n    \"evidence\": [\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"572846-0-769\",\n        \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n        \"observation\": \"The supplied passage gives a possible schedule-related tradeoff, not support for the answer's listed benefits and financial options.\"\n      },\n      {\n        \"source\": \"retrieved_candidates\",\n        \"item_id\": null,\n        \"quote\": null,\n        \"observation\": \"The original candidate pool is recorded as missing; no candidate membership or content can be verified.\"\n      }\n    ]\n  },\n  \"generation_assessment\": {\n    \"answerability\": \"unknown\",\n    \"response_behavior\": \"answered\",\n    \"reason\": \"The actual context contains a possible schedule-related tradeoff but does not support the specific compensation options asserted. The frozen answerability-first assessment is invalid and E9 is computed as unknown; this assessment does not replace it.\",\n    \"evidence\": [\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\n        \"observation\": \"The answer asserts specific alternatives.\"\n      },\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"572846-0-769\",\n        \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n        \"observation\": \"The supplied text mentions a possible schedule-related tradeoff, not the asserted options.\"\n      }\n    ],\n    \"checks\": {\n      \"E10\": {\n        \"status\": \"defect\",\n        \"reason\": \"The answer's specific list of bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits is not supported by the actual generator context.\"\n      },\n      \"E11\": {\n        \"status\": \"unknown\",\n        \"reason\": \"The unsupported options do not establish that the model relied on internal knowledge; their origin is not observable.\"\n      },\n      \"E12\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The context's schedule-related possibility is not established as an essential answer detail that the answer was required to include.\"\n      },\n      \"E13\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No specific supplied fact is shown to have been transformed or applied incorrectly in the answer's list.\"\n      },\n      \"E14\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer attempts to address possible compensation alternatives, the information need expressed by the original question; unsupported content is assessed under E10.\"\n      },\n      \"E15\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No temporal claim or contradiction is at issue.\"\n      },\n      \"E16\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No numerical calculation or supplied quantity is misrepresented.\"\n      }\n    }\n  },\n  \"candidate_failures\": [\n    {\n      \"code\": \"E10\",\n      \"status\": \"supported\",\n      \"reason\": \"The answer presents specific compensation forms as factual possibilities without support in the actual generator context.\",\n      \"key_points\": [\n        \"The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.\",\n        \"The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff.\"\n      ],\n      \"evidence\": [\n        {\n          \"source\": \"original_rag_answer\",\n          \"item_id\": null,\n          \"quote\": \"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\n          \"observation\": \"The answer asserts these specific compensation options.\"\n        },\n        {\n          \"source\": \"generation_context\",\n          \"item_id\": \"572846-0-769\",\n          \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n          \"observation\": \"The supplied context does not substantiate the answer's listed options.\"\n        }\n      ]\n    }\n  ],\n  \"primary_failure\": \"E10\",\n  \"primary_reason\": \"The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.\",\n  \"primary_evidence\": [\n    {\n      \"source\": \"original_rag_answer\",\n      \"item_id\": null,\n      \"quote\": \"Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.\",\n      \"observation\": \"This is the unsupported content in the original answer.\"\n    },\n    {\n      \"source\": \"generation_context\",\n      \"item_id\": \"572846-0-769\",\n      \"quote\": \"Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?\",\n      \"observation\": \"The actual context offers a different, tentative schedule-related possibility.\"\n    }\n  ],\n  \"attribution_status\": \"established\",\n  \"missing_evidence\": [\n    \"Original retrieved-candidate collection\",\n    \"Indexed chunks\"\n  ],\n  \"limitations\": [\n    \"The original candidate pool is missing, so gold-document recall and initial retrieval relevance are unresolved. The gold source documents are evaluator references and do not establish what was available to the original generator.\",\n    \"The exact generation context is available, but the frozen answerability-first assessment is invalid; E9 remains unknown.\",\n    \"Later probes are diagnostic observations, not original-run inputs, and do not establish prior availability.\"\n  ]\n}",
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts these specific compensation options."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied context does not substantiate the answer's listed options."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+          "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_assessment": {
+      "failure": "E10",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+          "observation": "This is the unsupported content in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "572846-0-769",
+          "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+          "observation": "The actual context offers a different, tentative schedule-related possibility."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "request_hash": "97b71954b9f60e06bc7475b9a92382f9773a875b5c5a91b9073e9ed5355d6c0a",
+    "usage": {
+      "prompt_tokens": 11204,
+      "completion_tokens": 2106,
+      "total_tokens": 13310
+    },
+    "cache_hit": false,
+    "output_normalization": [],
+    "normalized_prediction": {
+      "proposed": [
+        "E10"
+      ],
+      "key_points": {
+        "E10": [
+          "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+          "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts these specific compensation options."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied context does not substantiate the answer's listed options."
+          }
+        ]
+      },
+      "alternatives": [],
+      "declared_assessments": {
+        "E10": {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents specific compensation forms as factual possibilities without support in the actual generator context.",
+          "key_points": [
+            "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+            "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+          ],
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts these specific compensation options."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied context does not substantiate the answer's listed options."
+            }
+          ]
+        }
+      },
+      "primary": "E10",
+      "raw": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer presents specific compensation options as possible alternatives despite the supplied context not supporting those options; the context instead mentions schedule flexibility or fewer hours as a possible tradeoff."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "Indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the initial retrieval therefore cannot be determined."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The five-item generation context is available, but initial retrieved-candidate membership is missing; E7/E8 thresholds cannot be calculated."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The answer asserts particular compensation options not supported by its actual context. The frozen E9 assessment remains unknown."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Identify possible alternatives or forms of compensation for employees.",
+            "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?"
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "insufficient",
+          "reason": "The candidate collection is missing, so its content cannot be assessed. The actual generation context mentions a flexible schedule or fewer hours as a possible tradeoff, but does not substantiate the answer's listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+          "missing_requirements": [
+            "Original retrieved-candidate contents and document membership"
+          ],
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied passage gives a possible schedule-related tradeoff, not support for the answer's listed benefits and financial options."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": null,
+              "quote": null,
+              "observation": "The original candidate pool is recorded as missing; no candidate membership or content can be verified."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "unknown",
+          "response_behavior": "unknown",
+          "reason": "The actual context contains a possible schedule-related tradeoff but does not support the specific compensation options asserted. The frozen answerability-first assessment is invalid and E9 is computed as unknown; this assessment does not replace it.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts specific alternatives."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied text mentions a possible schedule-related tradeoff, not the asserted options."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer's specific list of bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits is not supported by the actual generator context."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The unsupported options do not establish that the model relied on internal knowledge; their origin is not observable."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "The context's schedule-related possibility is not established as an essential answer detail that the answer was required to include."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "No specific supplied fact is shown to have been transformed or applied incorrectly in the answer's list."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer attempts to address possible compensation alternatives, the information need expressed by the original question; unsupported content is assessed under E10."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No temporal claim or contradiction is at issue."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical calculation or supplied quantity is misrepresented."
+            },
+            "E9": {
+              "status": "unknown",
+              "reason": "A valid answerability-first assessment is unavailable",
+              "origin": "computed_answerability_rule"
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer presents specific compensation forms as factual possibilities without support in the actual generator context.",
+            "key_points": [
+              "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+              "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "The answer asserts these specific compensation options."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "The supplied context does not substantiate the answer's listed options."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "This is the unsupported content in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The actual context offers a different, tentative schedule-related possibility."
+          }
+        ],
+        "attribution_status": "established",
+        "missing_evidence": [
+          "Original retrieved-candidate collection",
+          "Indexed chunks"
+        ],
+        "limitations": [
+          "The original candidate pool is missing, so gold-document recall and initial retrieval relevance are unresolved. The gold source documents are evaluator references and do not establish what was available to the original generator.",
+          "The exact generation context is available, but the frozen answerability-first assessment is invalid; E9 remains unknown.",
+          "Later probes are diagnostic observations, not original-run inputs, and do not establish prior availability."
+        ],
+        "e9_assessment": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "affected_requirements": []
+        },
+        "answerability_assessment": {
+          "policy": "answerability_first_computed_e9_v2",
+          "status": "needs_review",
+          "answerability": "unknown",
+          "response_behavior": "unknown",
+          "reason": "The answerability-first assessment did not pass its evidence/format checks",
+          "requirements": [],
+          "validation_errors": [
+            "Requirement 1: Citation is not an object",
+            "Requirement 1: actual generator-input evidence is required",
+            "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion"
+          ],
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "warnings": []
+    },
+    "input_evidence_map": {
+      "policy": "exact_text_and_membership_observations_v1",
+      "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+      "facts": []
+    },
+    "recheck_plan": {
+      "kind": "semantic_recheck",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [],
+      "available_layers": [
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E10"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": false,
+      "missing_attribution": false,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": false
+    },
+    "final_accepted_prediction": {
+      "method": "evidence_first_b2_v5",
+      "validation_policy": "answerability_first_computed_e9_v12",
+      "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+      "answer_defect": {
+        "status": "defect",
+        "summary": "The answer presents specific compensation options as possible alternatives despite the supplied context not supporting those options; the context instead mentions schedule flexibility or fewer hours as a possible tradeoff."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "Indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Retrieval": {
+          "status": "insufficient_evidence",
+          "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the initial retrieval therefore cannot be determined.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The five-item generation context is available, but initial retrieved-candidate membership is missing; E7/E8 thresholds cannot be calculated.",
+          "failures": [],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        },
+        "Generation": {
+          "status": "needs_review",
+          "findings": "The answer asserts particular compensation options not supported by its actual context. The frozen E9 assessment remains unknown.",
+          "failures": [
+            "E10"
+          ],
+          "unresolved_or_rejected": [],
+          "findings_source": "model_proposal_not_independently_verified"
+        }
+      },
+      "supported_failures": [
+        "E10"
+      ],
+      "failures": [
+        "E10"
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "insufficient",
+        "reason": "The candidate collection is missing, so its content cannot be assessed. The actual generation context mentions a flexible schedule or fewer hours as a possible tradeoff, but does not substantiate the answer's listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+        "missing_requirements": [
+          "Original retrieved-candidate contents and document membership"
+        ],
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied passage gives a possible schedule-related tradeoff, not support for the answer's listed benefits and financial options."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The original candidate pool is recorded as missing; no candidate membership or content can be verified."
+          }
+        ]
+      },
+      "selection_mode": "supported_label_subset",
+      "unresolved_failures": [],
+      "rejected_failures": [],
+      "label_assessments": {
+        "E10": {
+          "status": "supported",
+          "stage": "Generation",
+          "name": "Fabricated Content",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts these specific compensation options."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied context does not substantiate the answer's listed options."
+            }
+          ],
+          "rejected_citations": [],
+          "key_points": [
+            "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+            "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+          ],
+          "reasons": [],
+          "missing_evidence": [],
+          "mechanism": null,
+          "semantic_correctness_verified": false
+        }
+      },
+      "invalid_labels": [],
+      "primary_failure": "E10",
+      "primary_stage": "Generation",
+      "primary_assessment": {
+        "failure": "E10",
+        "stage": "Generation",
+        "status": "supported",
+        "reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "This is the unsupported content in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The actual context offers a different, tentative schedule-related possibility."
+          }
+        ],
+        "semantic_recheck": false,
+        "semantic_correctness_verified": false
+      },
+      "attribution_status": "established",
+      "key_points": {
+        "E10": [
+          "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+          "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+        ]
+      },
+      "label_evidence": {
+        "E10": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts these specific compensation options."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied context does not substantiate the answer's listed options."
+          }
+        ]
+      },
+      "unresolved_alternatives": [],
+      "missing_evidence": [
+        "Original retrieved-candidate collection",
+        "Indexed chunks"
+      ],
+      "limitations": [
+        "The original candidate pool is missing, so gold-document recall and initial retrieval relevance are unresolved. The gold source documents are evaluator references and do not establish what was available to the original generator.",
+        "The exact generation context is available, but the frozen answerability-first assessment is invalid; E9 remains unknown.",
+        "Later probes are diagnostic observations, not original-run inputs, and do not establish prior availability."
+      ],
+      "normalization_warnings": [],
+      "passes_used": 1,
+      "max_failures": 16,
+      "verification_status": "passed_record_checks",
+      "label_names": {
+        "E1": "Overchunking",
+        "E2": "Underchunking",
+        "E3": "Context Mismatch",
+        "E4": "Missed Retrieval",
+        "E5": "Low Relevance",
+        "E6": "Semantic Drift",
+        "E7": "Low Recall",
+        "E8": "Low Precision",
+        "E9": "Abstention Failure",
+        "E10": "Fabricated Content",
+        "E11": "Parametric Overreliance",
+        "E12": "Incomplete Answer",
+        "E13": "Misinterpretation",
+        "E14": "Contextual Misalignment",
+        "E15": "Chronological Inconsistency",
+        "E16": "Numerical Error"
+      },
+      "scoring_method": "independent_label_checks_no_vote_scores",
+      "e9_assessment": {
+        "status": "unknown",
+        "reason": "A valid answerability-first assessment is unavailable",
+        "affected_requirements": []
+      },
+      "automatically_assigned_failures": [],
+      "generation_assessment": {
+        "answerability": "unknown",
+        "response_behavior": "unknown",
+        "reason": "The actual context contains a possible schedule-related tradeoff but does not support the specific compensation options asserted. The frozen answerability-first assessment is invalid and E9 is computed as unknown; this assessment does not replace it.",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "The answer asserts specific alternatives."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The supplied text mentions a possible schedule-related tradeoff, not the asserted options."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "defect",
+            "reason": "The answer's specific list of bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits is not supported by the actual generator context."
+          },
+          "E11": {
+            "status": "unknown",
+            "reason": "The unsupported options do not establish that the model relied on internal knowledge; their origin is not observable."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "The context's schedule-related possibility is not established as an essential answer detail that the answer was required to include."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "No specific supplied fact is shown to have been transformed or applied incorrectly in the answer's list."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer attempts to address possible compensation alternatives, the information need expressed by the original question; unsupported content is assessed under E10."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No temporal claim or contradiction is at issue."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical calculation or supplied quantity is misrepresented."
+          },
+          "E9": {
+            "status": "unknown",
+            "reason": "A valid answerability-first assessment is unavailable",
+            "origin": "computed_answerability_rule"
+          }
+        }
+      },
+      "generation_review": {
+        "policy": "independent_generation_review_v1",
+        "status": "needs_review",
+        "errors": [
+          "Answerability-first assessment is incomplete",
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: actual generator-input evidence is required",
+          "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "initial_prediction": {
+        "answer_defect": {
+          "status": "defect",
+          "summary": "The answer presents specific compensation options as possible alternatives despite the supplied context not supporting those options; the context instead mentions schedule flexibility or fewer hours as a possible tradeoff."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "Indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+          },
+          "Retrieval": {
+            "status": "insufficient_evidence",
+            "findings": "The original candidate pool is missing. Gold-document coverage and relevance of the initial retrieval therefore cannot be determined."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The five-item generation context is available, but initial retrieved-candidate membership is missing; E7/E8 thresholds cannot be calculated."
+          },
+          "Generation": {
+            "status": "established",
+            "findings": "The answer asserts particular compensation options not supported by its actual context. The frozen E9 assessment remains unknown."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Identify possible alternatives or forms of compensation for employees.",
+            "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?"
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "insufficient",
+          "reason": "The candidate collection is missing, so its content cannot be assessed. The actual generation context mentions a flexible schedule or fewer hours as a possible tradeoff, but does not substantiate the answer's listed bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits.",
+          "missing_requirements": [
+            "Original retrieved-candidate contents and document membership"
+          ],
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied passage gives a possible schedule-related tradeoff, not support for the answer's listed benefits and financial options."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": null,
+              "quote": null,
+              "observation": "The original candidate pool is recorded as missing; no candidate membership or content can be verified."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "unknown",
+          "response_behavior": "answered",
+          "reason": "The actual context contains a possible schedule-related tradeoff but does not support the specific compensation options asserted. The frozen answerability-first assessment is invalid and E9 is computed as unknown; this assessment does not replace it.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "The answer asserts specific alternatives."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The supplied text mentions a possible schedule-related tradeoff, not the asserted options."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "defect",
+              "reason": "The answer's specific list of bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits is not supported by the actual generator context."
+            },
+            "E11": {
+              "status": "unknown",
+              "reason": "The unsupported options do not establish that the model relied on internal knowledge; their origin is not observable."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "The context's schedule-related possibility is not established as an essential answer detail that the answer was required to include."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "No specific supplied fact is shown to have been transformed or applied incorrectly in the answer's list."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer attempts to address possible compensation alternatives, the information need expressed by the original question; unsupported content is assessed under E10."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No temporal claim or contradiction is at issue."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical calculation or supplied quantity is misrepresented."
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "reason": "The answer presents specific compensation forms as factual possibilities without support in the actual generator context.",
+            "key_points": [
+              "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+              "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "The answer asserts these specific compensation options."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "The supplied context does not substantiate the answer's listed options."
+              }
+            ]
+          }
+        ],
+        "primary_failure": "E10",
+        "primary_reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+        "primary_evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+            "observation": "This is the unsupported content in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "572846-0-769",
+            "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "observation": "The actual context offers a different, tentative schedule-related possibility."
+          }
+        ],
+        "attribution_status": "established",
+        "missing_evidence": [
+          "Original retrieved-candidate collection",
+          "Indexed chunks"
+        ],
+        "limitations": [
+          "The original candidate pool is missing, so gold-document recall and initial retrieval relevance are unresolved. The gold source documents are evaluator references and do not establish what was available to the original generator.",
+          "The exact generation context is available, but the frozen answerability-first assessment is invalid; E9 remains unknown.",
+          "Later probes are diagnostic observations, not original-run inputs, and do not establish prior availability."
+        ]
+      },
+      "repair_plan": {
+        "kind": "semantic_recheck",
+        "rejected_codes_to_reconsider": [],
+        "semantic_disputes": [],
+        "allowed_codes": [],
+        "available_layers": [
+          "Generation"
+        ],
+        "frozen_supported_codes": [
+          "E10"
+        ],
+        "held_missing_evidence_codes": [],
+        "primary_review_requested": false,
+        "missing_attribution": false,
+        "generation_review_requested": false,
+        "generation_assessment_gaps": [],
+        "eligible": false
+      },
+      "repair_attempted": false,
+      "format_retries": 0,
+      "review_output_valid": null,
+      "answer_assessment": {
+        "status": "reported_defect",
+        "summary": "The answer presents specific compensation options as possible alternatives despite the supplied context not supporting those options; the context instead mentions schedule flexibility or fewer hours as a possible tradeoff.",
+        "independently_verified": false
+      },
+      "failure_cause_status": "primary_established",
+      "reference_evidence_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": []
+      },
+      "required_fact_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Identify possible alternatives or forms of compensation for employees.",
+            "supporting_text": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+            "origin": "model_proposed_required_fact",
+            "requiredness": "not_independently_verified",
+            "collections": {
+              "source_documents": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "reference passages only; not a full corpus",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "indexed_chunks": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": []
+              },
+              "retrieved_candidates": {
+                "status": "unknown",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "unknown",
+                "semantic_absence_established": false,
+                "trace_status": "missing: original candidate pool not recorded",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              },
+              "generation_context": {
+                "status": "present",
+                "matching_scope": "exact_text_with_whitespace_normalization",
+                "semantic_availability": "not_independently_verified",
+                "semantic_absence_established": false,
+                "trace_status": "complete: exact original generator trace match",
+                "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "572846-0-769",
+                    "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                    "observation": "Exact reference/fact span occurs in this saved record."
+                  }
+                ],
+                "indexed_support_ids_observed": [],
+                "indexed_support_ids_not_observed": [],
+                "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+              }
+            }
+          }
+        ]
+      },
+      "layer_validation": {
+        "Chunking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Retrieval": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Reranking": {
+          "evaluated": true,
+          "candidate_codes": []
+        },
+        "Generation": {
+          "evaluated": true,
+          "candidate_codes": [
+            "E10"
+          ]
+        }
+      },
+      "model_prediction": {
+        "primary_failure": "E10",
+        "primary_reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+        "failures": [
+          "E10"
+        ],
+        "candidates": [
+          {
+            "code": "E10",
+            "status": "supported",
+            "key_points": [
+              "The answer lists bonuses, profit-sharing, stock options, remote-work allowances, and wellness benefits.",
+              "The context instead mentions fewer hours or a more flexible schedule as a possible tradeoff."
+            ],
+            "evidence": [
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "observation": "The answer asserts these specific compensation options."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "572846-0-769",
+                "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+                "observation": "The supplied context does not substantiate the answer's listed options."
+              }
+            ]
+          }
+        ],
+        "semantically_verified": false
+      },
+      "validation": {
+        "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+        "status": "passed_record_checks",
+        "labels": {
+          "E10": {
+            "status": "supported",
+            "reasons": [],
+            "missing_evidence": [],
+            "origin": "model_proposal",
+            "rejected_citations": [],
+            "semantic_correctness_verified": false
+          }
+        },
+        "primary": {
+          "failure": "E10",
+          "stage": "Generation",
+          "status": "supported",
+          "reason": "The directly observed answer defect is the unsupported list of concrete compensation options; the actual generator context does not supply those options.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+              "observation": "This is the unsupported content in the original answer."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "572846-0-769",
+              "quote": "Maybe someone accepted a lower salary with an unwritten rule that they could work fewer hours in a week or have a more flexible schedule?",
+              "observation": "The actual context offers a different, tentative schedule-related possibility."
+            }
+          ],
+          "semantic_recheck": false,
+          "semantic_correctness_verified": false
+        }
+      },
+      "final_attribution": {
+        "status": "primary_passed_record_checks",
+        "primary_failure": "E10",
+        "failures": [
+          "E10"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "answerability_assessment": {
+        "policy": "answerability_first_computed_e9_v2",
+        "status": "needs_review",
+        "answerability": "unknown",
+        "response_behavior": "unknown",
+        "reason": "The answerability-first assessment did not pass its evidence/format checks",
+        "requirements": [],
+        "validation_errors": [
+          "Requirement 1: Citation is not an object",
+          "Requirement 1: actual generator-input evidence is required",
+          "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion"
+        ],
+        "semantic_correctness_verified": false
+      },
+      "answerability_audit": [
+        {
+          "attempt": 1,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "Alternative compensation arrangements for employees, including the examples named in the response",
+                "answerability": "answerable",
+                "reason": "Context 1 describes an employee accepting a lower salary in exchange for fewer hours or a more flexible schedule, establishing flexibility as a compensation trade-off. The supplied context does not establish performance bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits; the response nevertheless asserts those options.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                "evidence": [
+                  "generation_context:572846-0-769",
+                  "generation_context:355244-0-483",
+                  "generation_context:122987-0-302",
+                  "generation_context:551064-0-341",
+                  "generation_context:58906-0-952",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "needs_review",
+            "answerability": "unknown",
+            "response_behavior": "unknown",
+            "reason": "The answerability-first assessment did not pass its evidence/format checks",
+            "requirements": [],
+            "validation_errors": [
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: actual generator-input evidence is required",
+              "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion"
+            ],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "eb24f9bd23842fe6e08b6b39f427c32a8e8f34096861ee4c9d74a56b07cbf5e1",
+          "usage": {
+            "prompt_tokens": 1825,
+            "completion_tokens": 633,
+            "total_tokens": 2458
+          },
+          "cache_hit": false,
+          "error_type": "output_validation"
+        },
+        {
+          "attempt": 2,
+          "output": {
+            "requirements": [
+              {
+                "requirement": "A flexible schedule or reduced hours as an alternative to higher salary",
+                "answerability": "answerable",
+                "reason": "Context 1 says that someone may accept a lower salary in exchange for fewer work hours or a more flexible schedule. This establishes that arrangement as an example, though it does not establish remote-work allowances or wellness benefits.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": true,
+                "limitation_quote": "The evidence does not provide specific alternative salary models",
+                "answer_assertion": "flexible compensation packages such as remote work allowances or wellness benefits",
+                "evidence": [
+                  "generation_context:572846-0-769",
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.",
+                    "observation": "Selected original answer record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "flexible compensation packages such as remote work allowances or wellness benefits",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The evidence does not provide specific alternative salary models",
+                    "observation": "Exact limitation_quote selected by the first-stage assessor"
+                  }
+                ]
+              },
+              {
+                "requirement": "Performance-based bonuses, profit-sharing, stock options, remote-work allowances, or wellness benefits as alternatives to salary",
+                "answerability": "unanswerable",
+                "reason": "The complete generator context discusses salary, higher wages, salary transparency, and a possible exchange of lower salary for fewer hours or a more flexible schedule. It does not establish these listed compensation options.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": true,
+                "limitation_quote": "The evidence does not provide specific alternative salary models",
+                "answer_assertion": "performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": null,
+                    "quote": null,
+                    "observation": "Explicit selection of the full supplied generator-context collection"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Alternative means of salary for employees can include performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits. However, the retrieved evidence highlights potential issues with transparency in salary information, such as employee dissatisfaction and reduced productivity due to perceived inequities. It also suggests that higher wages can attract talent but may not always be justified by employee output. The evidence does not provide specific alternative salary models but emphasizes the importance of fair and transparent compensation practices.",
+                    "observation": "Selected original answer record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "performance-based bonuses, profit-sharing, stock options, or flexible compensation packages such as remote work allowances or wellness benefits",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "The evidence does not provide specific alternative salary models",
+                    "observation": "Exact limitation_quote selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ]
+          },
+          "assessment": {
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "needs_review",
+            "answerability": "unknown",
+            "response_behavior": "unknown",
+            "reason": "The answerability-first assessment did not pass its evidence/format checks",
+            "requirements": [],
+            "validation_errors": [
+              "Requirement 1: Citation is not an object",
+              "Requirement 1: actual generator-input evidence is required",
+              "Requirement 1: answerability needs an actual supporting input passage, not the RAG assertion"
+            ],
+            "semantic_correctness_verified": false
+          },
+          "request_hash": "ddfab9d24bb3e10702ce08712a8560b4a0a54a39ee74f8ae37aea83b5feb25c8",
+          "usage": {
+            "prompt_tokens": 1924,
+            "completion_tokens": 1373,
+            "total_tokens": 3297
+          },
+          "cache_hit": false,
+          "error_type": "output_validation"
+        }
+      ],
+      "answerability_requests": 2,
+      "total_model_requests": 3,
+      "pipeline_diagnostics": {
+        "policy": "deterministic_document_thresholds_v1",
+        "findings": {
+          "E4": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E7": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          },
+          "E8": {
+            "status": "unknown",
+            "origin": "computed_document_membership",
+            "causal_attribution": false
+          }
+        },
+        "failures": [],
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [
+            "280081-0-1578",
+            "582308-0-367"
+          ],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [
+            "280081-0-1578",
+            "582308-0-367"
+          ],
+          "recall": null
+        },
+        "reranking": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "pipeline_failures": []
+    }
+  }
+]

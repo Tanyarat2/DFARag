@@ -18,7 +18,7 @@ import sys
 from typing import List, Optional
 
 from prepare_input import prepare_records, write_input
-from judge_mtrag import split_turns
+from judge_mtrag import DEFAULT_MTRAG_THRESHOLD, split_turns
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent
@@ -76,7 +76,7 @@ def validate_contexts(records: list) -> None:
 
 
 def resolve_source(value: str) -> pathlib.Path:
-    """Accept a file path or a filename/stem in the project's conversation folder."""
+    """Accept a JSON/JSONL file path or a filename/stem in conversation/."""
     path = pathlib.Path(value)
     if path.is_file():
         return path.resolve()
@@ -90,7 +90,7 @@ def resolve_source(value: str) -> pathlib.Path:
                              ", ".join(str(match.relative_to(ROOT / "conversation")) for match in matches))
         if matches:
             candidate = matches[0]
-    require_file(candidate, "Give a JSON filename from conversation/ or a full file path.")
+    require_file(candidate, "Give a JSON filename from conversation/ or a JSON/JSONL file path.")
     return candidate.resolve()
 
 
@@ -131,7 +131,7 @@ def main(argv: Optional[List[str]] = None, runs_dir: Optional[pathlib.Path] = No
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=STAGES)
     parser.add_argument("--name", help="run folder name; judge defaults to source name + model")
-    parser.add_argument("--src", help="judge/prepare: JSON path or filename in conversation/")
+    parser.add_argument("--src", help="judge/prepare: JSON/JSONL path or JSON filename in conversation/")
     parser.add_argument("--reference", type=pathlib.Path,
                         help="judge/prepare: optional gold reference; otherwise auto-detected")
     parser.add_argument("--model", help="judge: model ID (default qwen/qwen3-32b; alias qwen3)")
@@ -209,9 +209,9 @@ def main(argv: Optional[List[str]] = None, runs_dir: Optional[pathlib.Path] = No
             raise SystemExit("Run already exists: %s. Add --fresh to archive it, or choose another --name." % run_dir)
         base_url = args.base_url or "https://openrouter.ai/api/v1"
         key_env = args.api_key_env or "OPENROUTER_API_KEY"
-        print("Source: %s\nModel: %s\nRun: %s\nThreshold: 0.7\n"
+        print("Source: %s\nModel: %s\nRun: %s\nThreshold: %s\n"
               "Reasoning budget: %s; completion budget: %s" % (
-                  source, model, run_dir, args.reasoning_max_tokens,
+                  source, model, run_dir, DEFAULT_MTRAG_THRESHOLD, args.reasoning_max_tokens,
                   "provider default" if args.no_max_tokens else (args.max_tokens or 1024)), flush=True)
         if args.dry_run:
             print("Validated %d conversations, %d turns. No files changed; no API calls." % (

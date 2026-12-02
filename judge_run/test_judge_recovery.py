@@ -144,12 +144,12 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(json.loads(self.output.read_text()), [first])
 
     def test_new_default_cutoff_preserves_old_recovery_threshold(self):
-        self.assertEqual(judge.parse_args(self.base).mtrag_threshold, .7)
+        self.assertEqual(judge.parse_args(self.base).mtrag_threshold, .8)
         old = self.evaluated(0)
-        old['judge']['thresholds']['mtrag'] = .8
+        old['judge']['thresholds']['mtrag'] = .7
         self.output.write_text(json.dumps([old]))
         before = self.output.read_bytes()
-        self.assertEqual(queue.saved_threshold_arguments(self.output), ['--mtrag-threshold', '0.8'])
+        self.assertEqual(queue.saved_threshold_arguments(self.output), ['--mtrag-threshold', '0.7'])
         source, completed, total = queue.recovery_state(self.folder, 32768)
         self.assertEqual((source, completed, total), (self.output, 1, 3))
         self.assertEqual(self.output.read_bytes(), before)

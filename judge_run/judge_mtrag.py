@@ -28,7 +28,7 @@ from typing import Any, Callable, Dict, List, Optional, Tuple
 
 DEFAULT_BASE_URL = "http://127.0.0.1:8080/v1"
 DEFAULT_MODEL = "qwen3.8-27b-q4_k_m"   # legacy direct-CLI default; run.py judge selects Qwen3-32B
-DEFAULT_MTRAG_THRESHOLD = 0.8
+DEFAULT_MTRAG_THRESHOLD = 0.7
 PROMPT_VERSION = "paper-ragas-mtrag-v1"  # retained so previous mtRAG results can resume
 
 # --------------------------------------------------------------------------- #

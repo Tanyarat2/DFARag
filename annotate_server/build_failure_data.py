@@ -12,7 +12,7 @@ from pathlib import Path
 from conversation_numbers import numbers_for
 from make_annotation import (conversation_exports, conversation_snapshot, find_turn,
                              gold_evidence, load_input_records, load_output, turn_texts)
-from make_result_review import ANNOTATORS, ROOT, RUNS, labelled, read_annotations
+from make_result_review import ANNOTATORS, ROOT, LEGACY_RUNS as RUNS, labelled, read_annotations
 
 
 def rejected(record):

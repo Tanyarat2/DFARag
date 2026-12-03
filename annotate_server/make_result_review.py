@@ -5,13 +5,22 @@ import json
 from pathlib import Path
 
 from make_annotation import build_data
-from failure_taxonomy import DEFINITIONS, EXTRA_TYPES
+from failure_taxonomy import DEFINITIONS, EXTRA_TYPES, LEGACY_TYPES
 from conversation_numbers import registry
 
 ROOT = Path(__file__).resolve().parents[1]
-RUNS = {"Vector": "convos_vector_q3_32b", "HippoRag": "convos_hipporag_q3_32b",
-        "Raptor": "convos_raptor_q3_32b", "SelfRAG": "convos_selfrag_q3_32b"}
+LEGACY_RUNS = {"Vector": "convos_vector_q3_32b", "HippoRag": "convos_hipporag_q3_32b",
+               "Raptor": "convos_raptor_q3_32b", "SelfRAG": "convos_selfrag_q3_32b"}
+RUNS = {method: f"C_{method}_q3_32b" for method in LEGACY_RUNS}
 ANNOTATORS = ("PS", "KH", "WN")
+
+
+def runs_for_dataset(dataset='C_'):
+    if dataset == 'C_':
+        return RUNS
+    if dataset == 'convos_':
+        return LEGACY_RUNS
+    raise ValueError('Choose dataset C_ or convos_.')
 
 
 def labelled(record):
@@ -31,8 +40,16 @@ def annotation_version(record):
 
 def read_annotations(folder, run):
     profiles, warnings = {name: {} for name in ANNOTATORS}, []
+    # Both datasets can keep exports in the same method folder. Never combine them.
+    inactive = set()
+    for method, legacy in LEGACY_RUNS.items():
+        current = RUNS.get(method)
+        if run in (current, legacy):
+            inactive.update(candidate for candidate in (current, legacy) if candidate and candidate != run)
     for path in sorted(folder.glob("*.json")):
         if not path.name.startswith("annotations_" + run + "_"):
+            if any(path.name.startswith("annotations_" + other + "_") for other in inactive):
+                continue
             warnings.append(f"Skipped {folder.name}/{path.name}: filename belongs to another run.")
             continue
         name = path.stem.rsplit("_", 1)[-1]
@@ -49,7 +66,8 @@ def read_annotations(folder, run):
     return profiles, warnings
 
 
-def build_review(results, runs, load_data=None):
+def build_review(results, runs, load_data=None, dataset='C_'):
+    selected_runs = runs_for_dataset(dataset)
     rows, warnings, sources = [], [], []
     overview = {"annotators": {name: {"total": 0, "by_method": {}, "error_turns": 0,
                 "label_counts": dict.fromkeys(DEFINITIONS, 0),
@@ -57,7 +75,7 @@ def build_review(results, runs, load_data=None):
                 for name in ANNOTATORS},
                 "cohort": "all_annotators", "total_annotations": 0,
                 "annotated_turns": 0, "all_annotators": 0}
-    for method, run in RUNS.items():
+    for method, run in selected_runs.items():
         profiles, messages = read_annotations(results / method, run)
         warnings.extend(messages)
         decided = {name: {key for key, record in profiles[name].items() if labelled(record)}
@@ -85,7 +103,7 @@ def build_review(results, runs, load_data=None):
         overview['annotated_turns'] += shared_count
         overview['all_annotators'] += shared_count
         data = load_data(runs / run) if load_data else build_data(runs / run, live=True)
-        sources.append({"method": method, "judge": data["coverage"]["mtrag"]["source"]})
+        sources.append({"method": method, "run": run, "judge": data["coverage"]["mtrag"]["source"]})
         first_incorrect = {}
         targets = {name: {} for name in ANNOTATORS}
         for row in sorted(data['rows'], key=lambda row: row['turn']):
@@ -101,8 +119,6 @@ def build_review(results, runs, load_data=None):
             is_first = first_incorrect.get(row['id']) == row['turn']
             queue_annotators = [name for name in ANNOTATORS
                                 if targets[name].get(row['id']) == row['turn']]
-            if not count and not queue_annotators:
-                continue
             rows.append({**{k: row[k] for k in (
                 "id", "conversation_number", "turn", "question", "answer", "gold", "gold_support",
                 "retrieval_context", "selected_passages", "contexts", "corpus_collection")},
@@ -113,9 +129,10 @@ def build_review(results, runs, load_data=None):
                 "annotations": annotations, "labelled_count": count,
                 "annotation_versions": {name: annotation_version(annotations[name] or None)
                                         for name in ANNOTATORS}})
-    return {"rows": rows, "warnings": warnings, "sources": sources,
+    return {"rows": rows, "warnings": warnings, "sources": sources, "dataset": dataset,
             "overview": overview,
             "annotators": ANNOTATORS,
+            "legacy_failure_labels": LEGACY_TYPES,
             "labels": {code: value["name"] for code, value in DEFINITIONS.items()}}
 
 
@@ -123,7 +140,8 @@ def annotation_snapshot(data):
     snapshot = {"rows": [{key: row[key] for key in (
         'key', 'id', 'turn', 'method', 'conversation_number', 'annotations',
         'annotation_versions', 'labelled_count', 'judge_label', 'first_incorrect', 'queue_annotators')} for row in data['rows']],
-        "warnings": data['warnings'], "sources": data['sources'], "overview": data['overview']}
+        "warnings": data['warnings'], "sources": data['sources'], "overview": data['overview'],
+        "dataset": data.get('dataset', 'C_')}
     snapshot['version'] = annotation_version(snapshot)
     return snapshot
 
@@ -140,13 +158,14 @@ def main():
     parser.add_argument("--results", type=Path, default=ROOT / "Annotate_result")
     parser.add_argument("--runs", type=Path, default=ROOT / "judge_run" / "runs")
     parser.add_argument("--output", type=Path, default=ROOT / "Annotate_result" / "review.html")
+    parser.add_argument("--dataset", choices=('C_', 'convos_'), default='C_')
     args = parser.parse_args()
-    data = build_review(args.results, args.runs)
+    data = build_review(args.results, args.runs, dataset=args.dataset)
     args.output.write_text(render(data), encoding="utf-8")
     args.output.with_name('conversation_numbers.json').write_text(
         json.dumps(registry(), indent=2) + '\n', encoding='utf-8')
     print(f"Created {args.output}")
-    for method in RUNS:
+    for method in runs_for_dataset(args.dataset):
         rows = [r for r in data["rows"] if r["method"] == method]
         print(f"{method}: {sum(r['first_incorrect'] for r in rows)} first incorrect, "
               f"{sum(r['labelled_count'] > 0 for r in rows)} annotated, {len(rows)} review turns")

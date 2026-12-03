@@ -44,6 +44,21 @@ use `python3 -B judge_run/run.py` and `--src dataset/multi-turn/Vector.jsonl`.
 Other backend files are `SelfRAG.jsonl`, `Raptor.jsonl`, and `HippoRag.jsonl`;
 choose a corresponding new `--name` for each run.
 
+The existing `C_*_q3_32b` runs also include original conversations whose saved
+first-turn label in the corresponding `convos_*_q3_32b` run is `incorrect`.
+Their complete original inputs and saved evaluations are copied into `input.json`
+and `out.mtrag.json`, retaining the original IDs and shared `Cxx` display numbers.
+Existing generated conversations with the same ID are preserved. Each run's
+`imported_first_turn_failures.json` records the imported IDs, numbers, scores,
+original thresholds, source hashes, and any conversations still missing a judgment.
+No model calls were made for this import. Historical scores and thresholds are
+unchanged; the annotation page continues to screen at 0.7.
+
+These combined review inputs intentionally include records beyond
+`dataset/multi-turn/`. Use a new run name for fresh judging of that dataset.
+The existing `runs/C_remaining_queue.py` validates dataset-only inputs and must
+not be used to resume these combined review runs.
+
 Each JSONL line contains one turn. Preparation groups by `conversation_id`,
 sorts by `turn`, and requires unique consecutive turns starting at 1. All turns
 are judged, including those before `review_target_turn`; `--limit` counts whole

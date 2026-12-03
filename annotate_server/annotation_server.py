@@ -27,7 +27,7 @@ from annotation_store import AnnotationStore  # noqa: E402
 from corpus_store import CORPUS_DIR, CorpusIndex, CorpusSearch  # noqa: E402
 from conversation_numbers import REGISTRY_PATH  # noqa: E402
 from agreement_results import build_results, results_page  # noqa: E402
-from make_result_review import RUNS, annotation_snapshot, annotation_version, build_review, render as render_review  # noqa: E402
+from make_result_review import annotation_snapshot, annotation_version, build_review, render as render_review, runs_for_dataset  # noqa: E402
 from result_store import ResultStore, ReviewConflict  # noqa: E402
 
 NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
@@ -189,18 +189,25 @@ def make_handler(runs_dir, results_dir=None):
     result_store = ResultStore(results_dir)
     pages = RunPages()
 
-    def review_data():
+    def review_data(dataset='C_'):
         def load_data(work_dir):
             cached = pages.get(work_dir)
             return {'rows': list(cached['rows'].values()), 'coverage': cached['coverage']}
-        return build_review(results_dir, runs_dir, load_data)
+        return build_review(results_dir, runs_dir, load_data, dataset)
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             path = unquote(urlparse(self.path).path)
             if path in ('/review', '/api/review/annotations', '/api/review/turn'):
+                query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
+                dataset = query.get('dataset', ['C_'])[0]
                 try:
-                    data = review_data()
+                    runs_for_dataset(dataset)
+                except ValueError as exc:
+                    self.respond_json(400, {'error': str(exc)})
+                    return
+                try:
+                    data = review_data(dataset)
                     if path == '/review':
                         data['review_api'] = '/api/review'
                         data['review_version'] = annotation_snapshot(data)['version']
@@ -217,16 +224,23 @@ def make_handler(runs_dir, results_dir=None):
                     self.respond_json(500, {'error': 'Could not load annotation review: ' + str(exc)})
                 return
             if path == '/results':
+                dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', ['C_'])[0]
+                try:
+                    runs_for_dataset(dataset)
+                except ValueError as exc:
+                    self.respond_json(400, {'error': str(exc)})
+                    return
                 self.respond(200, results_page())
                 return
             if path == '/api/results':
-                query = parse_qs(urlparse(self.path).query)
+                query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
                 source, cohort = query.get('source', ['exports'])[0], query.get('cohort', ['union'])[0]
-                if source not in ('exports', 'live') or cohort not in ('wn', 'union'):
-                    self.respond_json(400, {'error': 'Choose a valid source and cohort.'})
+                dataset = query.get('dataset', ['C_'])[0]
+                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in ('C_', 'convos_'):
+                    self.respond_json(400, {'error': 'Choose a valid dataset, source and cohort.'})
                     return
                 try:
-                    result = build_results(results_dir, runs_dir, source, cohort)
+                    result = build_results(results_dir, runs_dir, source, cohort, dataset)
                 except (OSError, ValueError, KeyError, TypeError, RuntimeError) as exc:
                     self.respond_json(500, {'error': 'Could not read annotation results: ' + str(exc)})
                 else:
@@ -332,13 +346,14 @@ def make_handler(runs_dir, results_dir=None):
                     if not isinstance(payload['id'], str) or type(payload['turn']) is not int or payload['turn'] < 1:
                         raise ValueError('Choose a valid conversation ID and turn.')
                     method, annotator_name = review_match.groups()
-                    result_store.path(method, annotator_name)
-                    cached = pages.get(runs_dir / RUNS[method])
+                    dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', ['C_'])[0]
+                    result_store.path(method, annotator_name, dataset)
+                    cached = pages.get(runs_dir / runs_for_dataset(dataset)[method])
                     row = cached['rows'].get(payload['id'] + '#' + str(payload['turn']))
                     if row is None:
                         raise FileNotFoundError('Turn not found.')
                     saved_review = result_store.save(method, annotator_name, row,
-                                                     payload['changes'], payload['expected_version'])
+                                                     payload['changes'], payload['expected_version'], dataset)
                 else:
                     if not isinstance(payload, dict) or set(payload) != {"changes"}:
                         raise ValueError("Send a changes object.")

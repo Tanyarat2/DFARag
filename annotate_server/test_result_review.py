@@ -34,7 +34,7 @@ try{
  for(const name of D.annotators)assert(Number(document.querySelector('[data-overview-annotator="'+name+'"]').textContent)===D.overview.annotators[name].total,'Overall total matches exported decisions');
  for(const name of D.annotators){const card=document.querySelector('.overview-card[data-person="'+name+'"]');assert(card.querySelectorAll('.distribution-row').length===16,'Every annotator has E1 to E16');for(const row of card.querySelectorAll('.distribution-row'))assert(Number(row.dataset.count)===D.overview.annotators[name].label_counts[row.dataset.code],'Chart counts belong to that annotator');}
  const overviewText=$('overview-cards').textContent;
- assert($('coverage').value==='all'&&$('scope').value==='annotated','Shared annotated turns visible by default');
+ assert(D.dataset==='C_'?$('coverage').value==='any'&&$('scope').value==='everything':$('coverage').value==='all'&&$('scope').value==='annotated','Dataset defaults show all C turns and shared annotated convos turns');
  assert(filtered.every(row=>row.labelled_count===D.annotators.length),'Turns missing an annotator are hidden initially');
  const requestedRow=D.rows.find(row=>row.method==='HippoRag'&&row.conversation_number==='C58'&&row.turn===5);
  assert(requestedRow&&openRequestedTurn(new URLSearchParams({method:'HippoRag',conversation:'C58',turn:'5'})),'C58 HippoRAG is accessible through a direct link');
@@ -195,9 +195,9 @@ class ResultReviewTests(unittest.TestCase):
                 data = review.build_review(root, root, lambda _: {
                     'rows': rows, 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
             self.assertEqual([(r['turn'], r['queue_annotators']) for r in data['rows']],
-                             [(1, ['KH']), (3, ['WN']), (4, ['PS'])])
+                             [(1, ['KH']), (2, []), (3, ['WN']), (4, ['PS'])])
             self.assertEqual(data['rows'][0]['annotations']['PS']['failure_types'], ['not_a_failure'])
-            self.assertEqual(data['rows'][2]['labelled_count'], 0)
+            self.assertEqual(data['rows'][3]['labelled_count'], 0)
 
     def test_selfrag_keeps_all_saved_decisions_regardless_of_judge_status(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -223,9 +223,11 @@ class ResultReviewTests(unittest.TestCase):
             with mock.patch.dict(review.RUNS, {'SelfRAG': run}, clear=True):
                 data = review.build_review(root, root, lambda _: {
                     'rows': list(reversed(rows)), 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
-            self.assertEqual([(r['conversation_number'],r['turn']) for r in data['rows']], [('C01',1),('C01',2),('C10',2)])
-            self.assertEqual([r['judge_label'] for r in data['rows']], ['incorrect', 'correct', 'incorrect'])
-            self.assertEqual([r['first_incorrect'] for r in data['rows']], [True, False, True])
+            self.assertEqual([(r['conversation_number'],r['turn']) for r in data['rows']],
+                             [('C01',1),('C01',2),('C01',3),('C10',1),('C10',2),('C10',3)])
+            self.assertEqual([r['judge_label'] for r in data['rows']],
+                             ['incorrect', 'correct', 'incorrect', 'correct', 'incorrect', 'incorrect'])
+            self.assertEqual([r['first_incorrect'] for r in data['rows']], [True, False, False, False, True, False])
             self.assertEqual(data['rows'][2]['labelled_count'], 0)
             self.assertEqual(data['rows'][1]['annotations']['WN'], {})
             self.assertEqual(review.annotation_snapshot(data)['rows'][1]['judge_label'], 'correct')

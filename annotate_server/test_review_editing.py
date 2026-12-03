@@ -137,7 +137,7 @@ CHECKS = r"""<pre id="test-result"></pre><script>
   assert(D.review_api==='/api/review','Live review API');
   assert(document.querySelectorAll('.overview-card').length===3,'All annotators share one overview');
   assert([...document.querySelectorAll('.overview-card')].every(card=>card.getBoundingClientRect().height>0),'All live dashboard panels are visible');
-  assert($('coverage').value==='all'&&filtered.every(row=>row.labelled_count===3),'Default queue excludes incomplete turns');
+  assert($('coverage').value==='any'&&$('scope').value==='everything'&&filtered.length===D.rows.length,'C default queue includes every turn');
   $('scope').value='first';$('coverage').value='any';applyFilters();
   let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{copied=text;}}});
   const copyRow=filtered[index],originalContexts=copyRow.contexts;copyRow.contexts=['First full selected passage.','Second full selected passage.'];

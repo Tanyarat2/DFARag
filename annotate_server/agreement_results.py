@@ -7,7 +7,7 @@ from pathlib import Path
 from annotation_store import AnnotationStore
 from conversation_numbers import numbers_for
 from failure_taxonomy import DEFINITIONS
-from make_result_review import ANNOTATORS, RUNS, read_annotations
+from make_result_review import ANNOTATORS, RUNS, read_annotations, runs_for_dataset
 
 ERRORS = tuple(f'E{i}' for i in range(1, 17))
 PAIRS = (('PS', 'KH'), ('PS', 'WN'), ('KH', 'WN'))
@@ -97,11 +97,13 @@ def compare(profiles, cohort='wn'):
             'below_all': [e for e in ERRORS if all(e in pair['below'] for pair in pairs)]}
 
 
-def build_results(results_dir, runs_dir, source='exports', cohort='union'):
+def build_results(results_dir, runs_dir, source='exports', cohort='union', dataset='C_'):
+    selected_runs = runs_for_dataset(dataset)
     if source not in ('exports', 'live') or cohort not in ('wn', 'union'):
         raise ValueError('Choose a valid source and cohort.')
     methods, warnings = {}, []
-    for method, run in RUNS.items():
+    for method, run in selected_runs.items():
+        errors = {}
         if source == 'exports':
             profiles, messages = read_annotations(Path(results_dir) / method, run)
             warnings.extend(messages)
@@ -110,10 +112,22 @@ def build_results(results_dir, runs_dir, source='exports', cohort='union'):
             if (Path(runs_dir) / run).is_dir():
                 store = AnnotationStore(runs_dir)
                 for name in ANNOTATORS:
-                    profiles[name] = store.read(run, name)['annotations']
+                    try:
+                        profiles[name] = store.read(run, name)['annotations']
+                    except RuntimeError as exc:
+                        errors[name] = str(exc)
+        counts = {name: None if name in errors else len(profiles[name]) for name in ANNOTATORS}
+        if errors:
+            message = 'Live saves could not be read for ' + ', '.join(errors) + '. Agreement is unavailable for this method; the saved files were left unchanged.'
+            methods[method] = {'run': run, 'available': False, 'error': message,
+                               'profile_counts': counts, 'profile_errors': errors}
+            warnings.append(method + ' / ' + run + ': ' + message)
+            continue
         methods[method] = compare(profiles, cohort)
-        methods[method]['profile_counts'] = {name: len(profiles[name]) for name in ANNOTATORS}
-    data = {'methods': methods, 'source': source, 'cohort': cohort, 'warnings': warnings,
+        methods[method]['run'] = run
+        methods[method]['available'] = True
+        methods[method]['profile_counts'] = counts
+    data = {'methods': methods, 'source': source, 'cohort': cohort, 'warnings': warnings, 'dataset': dataset,
             'labels': {code: DEFINITIONS[code]['name'] for code in ERRORS}}
     data['version'] = hashlib.sha256(json.dumps(data, sort_keys=True).encode()).hexdigest()
     return data

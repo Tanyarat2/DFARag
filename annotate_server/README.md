@@ -2,6 +2,56 @@
 
 ## Annotator overview
 
+Both `/review` and `/results` have a **Dataset** selector for `C_ data` and
+`convos_ data`, defaulting to `C_`. The selection is kept in the page URL and in
+links between the two pages. For example, `/review?dataset=convos_` opens the
+historical dataset. Method and search filters survive switching datasets.
+The `C_` review opens with **All conversations and turns / Any coverage**, so
+every input turn is available, including correct and unjudged turns with no
+human decision. The backend supplies every turn for both datasets; the queue and
+decision filters control which ones are displayed. Shared annotator dashboard
+counts still include only turns labelled by all three people. Existing imported
+convos labels remain attached only to their matched first turns; later turns
+start unlabelled. Finish pending saves before switching datasets.
+
+The **Conversation progress (PS, KH and WN)** section has one bar per RAG in the
+selected dataset. A conversation counts as complete only when all three people
+have saved a decision on its earliest judge-incorrect turn; their labels need not
+agree. One or two completed people do not complete the conversation. The
+denominator counts conversations with at least one incorrect turn; the total
+number of conversations, including all-correct ones, is shown separately.
+Each person's decision uses the same completion rule as the run annotation page
+(failure labels, alternative outcomes, a correct human decision, a gold-answer
+error, or an incorrect human decision with a legacy label). Method selects which
+RAG bars are shown. Queue, coverage and search filters do not change the totals.
+Autosaves and external review edits update the bars automatically.
+
+The `C_` selection uses `C_Vector_q3_32b`, `C_HippoRag_q3_32b`,
+`C_Raptor_q3_32b`, and `C_SelfRAG_q3_32b`; `convos_` uses their original
+`convos_<method>_q3_32b` runs. Review edits, live polling, and both agreement
+sources follow the selected dataset. Saves write only the corresponding
+`annotations_<run>_<annotator>.json` export. The two datasets remain separate,
+and `Failure_data` rebuilds continue using the historical `convos_` dataset.
+
+If a historical live-save JSON file cannot be read, agreement for that method is
+shown as unavailable, with the affected annotator named. Other methods and
+Exported results remain available; the unreadable file is left unchanged.
+
+Original saved decisions for turn 1 of first-turn-incorrect `convos_`
+conversations can be imported with:
+
+```powershell
+python -B annotate_server/import_first_turn_annotations.py --apply
+```
+
+The import checks the exact first-turn question, answer, context, gold and
+answerability before copying. It preserves existing C decisions and the original
+convos files, and seeds both C exports and C live-run annotation saves. Decisions
+for regenerated answers with different evidence are skipped and recorded in
+`Annotate_result/C_first_turn_annotation_import.json`. Without `--apply`, the
+command previews the changes. Later review edits and live-run saves remain
+separate sources.
+
 Open `/review` to see three English dashboard panels for PS, KH and WN.
 All three panels are visible immediately, side by side on desktop and stacked
 on mobile. Each value counts turns, not saves or clicks. The shared cohort is

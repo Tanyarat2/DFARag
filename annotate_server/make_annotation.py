@@ -330,6 +330,54 @@ def retrieval_snapshot(folder):
                  for p in sorted(pathlib.Path(folder).rglob("candidates.jsonl")))
 
 
+def multi_turn_snapshot(folder):
+    """Recorded selected context for the generated multi-turn2 datasets."""
+    return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size)
+                 for p in sorted(pathlib.Path(folder).glob('*.jsonl')))
+
+
+@functools.lru_cache(maxsize=2)
+def multi_turn_records(snapshot):
+    records = {}
+    for filename, _mtime, _size in snapshot:
+        path = pathlib.Path(filename)
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        for number, line in enumerate(raw.decode('utf-8-sig').splitlines(), 1):
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            key = (record.get('method'), record.get('domain'), record.get('conversation_id'),
+                   str(record.get('turn')), record.get('task_id'))
+            records.setdefault(key, []).append((record, {
+                'file': 'dataset/multi-turn2/' + path.name, 'line': number, 'sha256': digest,
+                'inference_stage': 'recorded_selected_context',
+                'rewritten_query': record.get('rewritten_query')}))
+    return records
+
+
+def multi_turn_evidence(records, rag, collection, cid, turn_id, task_id, question, answer, selected):
+    """Never attach a regenerated turn's passages based on its ID alone."""
+    matches = [(record, provenance) for record, provenance in
+               records.get((rag, collection, cid, str(turn_id), task_id), [])
+               if record.get('question') == question and record.get('answer') == answer
+               and [p.get('text') for p in record.get('retrieved_passages', [])] == selected]
+    if len(matches) != 1:
+        return None
+    record, provenance = matches[0]
+    documents = record['retrieved_passages']
+    return {'selected_context_source': provenance,
+            'selected_passages': [{key: p.get(key, '') for key in ('id', 'title', 'text')}
+                                  for p in documents],
+            'retrieved_flag': None, 'retrieved_candidates': None, 'reranking_trace': None}
+
+
+def retrieval_backend(name):
+    """Resolve display names to candidate-file backends without mixing methods."""
+    normalized = name.casefold() if isinstance(name, str) else name
+    return 'hipporag2' if normalized == 'hipporag' else normalized
+
+
 @functools.lru_cache(maxsize=2)
 def retrieval_records(snapshot):
     """Read candidate pools separately from original generation evidence."""
@@ -341,7 +389,7 @@ def retrieval_records(snapshot):
                 if not line.strip():
                     continue
                 record = json.loads(line)
-                key = (record.get("method"), record.get("domain"), record.get("task_id"))
+                key = (retrieval_backend(record.get("method")), record.get("domain"), record.get("task_id"))
                 records.setdefault(key, []).append({
                     "question": record.get("question", ""),
                     "documents": record.get("candidates", []),
@@ -352,7 +400,7 @@ def retrieval_records(snapshot):
 
 
 def retrieval_evidence(records, rag, collection, task_id, question):
-    matches = [record for record in records.get((rag, collection, task_id), [])
+    matches = [record for record in records.get((retrieval_backend(rag), collection, task_id), [])
                if record["question"].strip() == question.strip()]
     return matches[0] if len(matches) == 1 else None
 
@@ -382,6 +430,7 @@ def build_data(work_dir, live=False):
     trace_snapshot = conversation_snapshot(conversation_folder)
     traces = generation_traces(trace_snapshot)
     retrieved = retrieval_records(retrieval_snapshot(conversation_folder))
+    multi_turn = multi_turn_records(multi_turn_snapshot(conversation_folder.parent / 'dataset' / 'multi-turn2'))
     for cid in ids:
         source = inputs.get(cid)
         if source is None:
@@ -403,6 +452,11 @@ def build_data(work_dir, live=False):
             gold = golds[k - 1] if k - 1 < len(golds) else ""
             turn_ids = source.get("metadata", {}).get("turn_ids") or []
             task_id = "%s<::>%s" % (cid, turn_ids[k - 1] if k - 1 < len(turn_ids) else k)
+            recorded = multi_turn_evidence(
+                multi_turn, source.get('metadata', {}).get('rag'),
+                source.get('metadata', {}).get('collection') or source.get('metadata', {}).get('dataset'),
+                cid, turn_ids[k - 1] if k - 1 < len(turn_ids) else k, task_id,
+                question, answer, selected)
             rows.append({
                 "key": "%s#%d" % (cid, k), "id": cid,
                 "conversation_number": conversation_numbers[cid], "turn": k, "n_turns": len(texts),
@@ -422,6 +476,7 @@ def build_data(work_dir, live=False):
                 **generation_evidence(traces, source.get("metadata", {}).get("rag"), cid,
                                       turn_ids[k - 1] if k - 1 < len(turn_ids) else k,
                                       question, answer, selected),
+                **(recorded or {}),
                 "judges": {"mtrag": view},
             })
     coverage = {"mtrag": {

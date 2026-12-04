@@ -59,6 +59,23 @@ These combined review inputs intentionally include records beyond
 The existing `runs/C_remaining_queue.py` validates dataset-only inputs and must
 not be used to resume these combined review runs.
 
+### Combined Conversation review data
+
+`runs/Conversation_HippoRag` and `runs/Conversation_Raptor` contain the existing
+`dataset/multi-turn2/` inputs plus missing original conversations whose saved
+`convos_` first-turn judge label is `incorrect`. Their canonical `out.mtrag.json`
+combines the available matching recovery judgments with the imported original
+judgments, retaining each record's original model settings and threshold.
+Inputs with the same ID but different content are preserved and reported as
+conflicts. Conversations without a complete saved judgment remain in the input.
+
+These runs currently cover HippoRag and Raptor only. Replaced files are preserved
+under `judge_run/.conversation_import_backups/`; per-run import manifests record
+IDs, stable C-numbers, source hashes, conflicts and missing judgments. They are
+combined review datasets, not dataset-only inputs for resuming an old judge job.
+The repeatable offline merge command is documented in
+[the annotation guide](../annotate_server/README.md).
+
 Each JSONL line contains one turn. Preparation groups by `conversation_id`,
 sorts by `turn`, and requires unique consecutive turns starting at 1. All turns
 are judged, including those before `review_target_turn`; `--limit` counts whole

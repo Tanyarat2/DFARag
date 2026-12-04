@@ -12,7 +12,7 @@ from http.server import ThreadingHTTPServer
 
 from annotation_server import make_handler
 from annotation_store import AnnotationStore
-from make_result_review import ANNOTATORS, LEGACY_RUNS, RUNS, runs_for_dataset
+from make_result_review import ANNOTATORS, CONVERSATION_RUNS, LEGACY_RUNS, RUNS, runs_for_dataset
 
 
 CID = '251e29286cef45d899d7889e94ae25d5'
@@ -31,8 +31,8 @@ BROWSER_CHECKS = r'''<!doctype html><meta charset="utf-8">
  try{
   await open('/review?dataset=C_');
   assert(doc().getElementById('dataset').value==='C_','Review starts on C_');
-  assert(doc().getElementById('scope').value==='everything'&&doc().getElementById('coverage').value==='any','C defaults to every conversation and turn');
-  assert(doc().querySelectorAll('.queue-item').length===16,'All labelled, correct, unlabelled and unjudged C turns are visible');
+  assert(doc().getElementById('scope').value==='first'&&doc().getElementById('coverage').value==='any','Default queue uses one shared incorrect turn per conversation');
+  assert(doc().querySelectorAll('.queue-item').length===4,'Each RAG conversation appears only once');
   assert(doc().getElementById('overview-summary').textContent.includes('8 conversations / 16 turns'),'Dataset size is separate from labelled totals');
   assert(doc().querySelectorAll('.first-incorrect-method').length===4&&progress('Raptor')==='1 / 1','Each RAG has one tracker for conversations completed by all three annotators');
   choose('method','Raptor');assert(progress('Raptor')==='1 / 1'&&doc().querySelectorAll('.first-incorrect-method').length===1,'Tracker follows the selected method');
@@ -40,7 +40,8 @@ BROWSER_CHECKS = r'''<!doctype html><meta charset="utf-8">
   choose('coverage','none');assert(progress('Raptor')==='1 / 1','Coverage filters do not change completion totals');
   const progressSearch=doc().getElementById('search');progressSearch.value='no matching question';progressSearch.dispatchEvent(new frame.contentWindow.Event('input'));
   assert(progress('Raptor')==='1 / 1','Search does not change completion totals');
-  progressSearch.value='';progressSearch.dispatchEvent(new frame.contentWindow.Event('input'));choose('method','');choose('coverage','any');
+  progressSearch.value='';progressSearch.dispatchEvent(new frame.contentWindow.Event('input'));choose('method','');choose('coverage','any');choose('scope','everything');
+  assert(doc().querySelectorAll('.queue-item').length===16,'Full turn history is still available explicitly');
   const secondTurn=[...doc().querySelectorAll('.queue-item')].find(button=>button.querySelector('.queue-method').textContent==='Vector'&&button.textContent.includes('Turn 2'));
   assert(secondTurn,'Unlabelled later turn is available');secondTurn.click();
   assert(!doc().querySelector('.inline-editor input:checked'),'First-turn labels are not copied onto later turns');
@@ -84,6 +85,15 @@ BROWSER_CHECKS = r'''<!doctype html><meta charset="utf-8">
   await waitFor(()=>doc().querySelector('.notice')?.textContent.includes('Agreement is unavailable'),'Unreadable historical live saves did not show a method-specific error');
   assert(!doc().querySelector('.stats'),'Unreadable profiles must not appear as healthy zero agreement');
   choose('method','Vector');assert(psLabel()==='E6','Other methods remain available');
+  choose('dataset','Conversation_');
+  await waitFor(()=>psLabel()==='E13','Conversation live saves did not load');
+  assert([...doc().getElementById('method').options].map(option=>option.value).join(',')==='HippoRag,Raptor','Only the available Conversation RAGs are selectable');
+  await open(doc().getElementById('review-link').href);
+  assert(doc().getElementById('dataset').value==='Conversation_','Conversation review is available');
+  assert(doc().getElementById('scope').value==='first'&&doc().getElementById('coverage').value==='any','Conversation review defaults to one shared incorrect turn');
+  assert(doc().querySelectorAll('.queue-item').length===2,'Only one active turn is shown for each Conversation RAG');
+  choose('scope','everything');assert(doc().querySelectorAll('.queue-item').length===8,'Both Conversation RAGs retain their full turn history');
+  assert(![...doc().getElementById('method').options].some(option=>option.value==='Vector'||option.value==='SelfRAG'),'Unavailable RAGs are not offered in Conversation review');
   report.dataset.status='pass';report.textContent='PASS';
  }catch(error){report.dataset.status='fail';report.textContent=error.stack;}
 })();
@@ -94,7 +104,8 @@ def prepare(root):
     results, runs = root / 'results', root / 'runs'
     results.mkdir(); runs.mkdir()
     for dataset, mapping, export_code, live_code in (
-            ('C_', RUNS, 'E4', 'E5'), ('convos_', LEGACY_RUNS, 'E9', 'E6')):
+            ('C_', RUNS, 'E4', 'E5'), ('convos_', LEGACY_RUNS, 'E9', 'E6'),
+            ('Conversation_', CONVERSATION_RUNS, 'E12', 'E13')):
         for method, run in mapping.items():
             folder = runs / run
             folder.mkdir()
@@ -202,27 +213,30 @@ class DatasetSelectionTests(unittest.TestCase):
                     return response.status, json.loads(text) if 'application/json' in response.headers['Content-Type'] else text
 
             try:
-                for dataset, export_code, live_code in [('C_', 'E4', 'E5'), ('convos_', 'E9', 'E6')]:
+                for dataset, export_code, live_code in [('C_', 'E4', 'E5'), ('convos_', 'E9', 'E6'),
+                                                         ('Conversation_', 'E12', 'E13')]:
+                    method = 'HippoRag' if dataset == 'Conversation_' else 'Vector'
+                    method_count = len(runs_for_dataset(dataset))
                     status, snapshot = request('/api/review/annotations?dataset=' + dataset)
                     self.assertEqual(status, 200)
                     self.assertEqual(snapshot['dataset'], dataset)
-                    self.assertEqual(len(snapshot['rows']), 16)
-                    self.assertEqual(snapshot['overview']['annotated_turns'], 4)
+                    self.assertEqual(len(snapshot['rows']), method_count * 4)
+                    self.assertEqual(snapshot['overview']['annotated_turns'], method_count)
                     later = [r for r in snapshot['rows'] if r['turn'] > 1]
-                    self.assertEqual(len(later), 8)
+                    self.assertEqual(len(later), method_count * 2)
                     self.assertTrue(all(r['labelled_count'] == 0 and not any(r['annotations'].values()) for r in later))
-                    self.assertEqual(sum(r['judge_label'] is None for r in snapshot['rows']), 4)
+                    self.assertEqual(sum(r['judge_label'] is None for r in snapshot['rows']), method_count)
                     self.assertEqual({s['run'] for s in snapshot['sources']}, set(runs_for_dataset(dataset).values()))
-                    row = next(r for r in snapshot['rows'] if r['method'] == 'Vector')
+                    row = next(r for r in snapshot['rows'] if r['method'] == method)
                     self.assertEqual(row['annotations']['WN']['failure_types'], [export_code])
-                    status, detail = request('/api/review/turn?method=Vector&id=' + CID + '&turn=1&dataset=' + dataset)
+                    status, detail = request('/api/review/turn?method=' + method + '&id=' + CID + '&turn=1&dataset=' + dataset)
                     self.assertEqual(status, 200)
                     self.assertEqual(detail['row']['answer'], dataset + ' answer')
                     for source, code in [('exports', export_code), ('live', live_code)]:
                         _, data = request('/api/results?dataset=' + dataset + '&source=' + source)
                         self.assertEqual(data['dataset'], dataset)
-                        self.assertEqual(data['methods']['Vector']['run'], runs_for_dataset(dataset)['Vector'])
-                        self.assertEqual(data['methods']['Vector']['rows'][0]['decisions']['WN']['labels'], [code])
+                        self.assertEqual(data['methods'][method]['run'], runs_for_dataset(dataset)[method])
+                        self.assertEqual(data['methods'][method]['rows'][0]['decisions']['WN']['labels'], [code])
                     status, page = request('/review?dataset=' + dataset)
                     self.assertEqual(status, 200)
                     self.assertIn('id="dataset"', page)
@@ -234,6 +248,15 @@ class DatasetSelectionTests(unittest.TestCase):
                           'expected_version': row['annotation_versions']['WN']}
                 self.assertEqual(request('/api/review/Vector/WN?dataset=convos_', update)[0], 200)
                 self.assertEqual(c_export.read_bytes(), c_before)
+                other_files = [results / 'HippoRag' / f'annotations_{mapping["HippoRag"]}_WN.json'
+                               for mapping in (RUNS, LEGACY_RUNS)]
+                before = {path: path.read_bytes() for path in other_files}
+                _, conversation = request('/api/review/annotations?dataset=Conversation_')
+                row = next(r for r in conversation['rows'] if r['method'] == 'HippoRag' and r['id'] == CID and r['turn'] == 1)
+                payload = {'id': CID, 'turn': 1, 'changes': {'notes': 'Only this Conversation run'},
+                           'expected_version': row['annotation_versions']['WN']}
+                self.assertEqual(request('/api/review/HippoRag/WN?dataset=Conversation_', payload)[0], 200)
+                self.assertTrue(all(path.read_bytes() == raw for path, raw in before.items()))
                 self.assertEqual(request('/api/review/Vector/WN?dataset=convos_', update)[0], 409)
                 for path in ['/review', '/results', '/api/review/annotations', '/api/review/turn', '/api/results']:
                     self.assertEqual(request(path + '?dataset=unknown')[0], 400)

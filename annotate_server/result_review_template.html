@@ -40,17 +40,17 @@
 <p class="overview-note">A turn is included only when all three annotators have a saved decision for the same method, conversation and turn. Their labels may differ. Each label counts once per turn; turns with multiple labels contribute to multiple bars. Notes and review marks alone do not count.</p>
 </section>
 <div class="filters">
-<label>Dataset <select id="dataset"><option value="C_">C_ data</option><option value="convos_">convos_ data</option></select></label>
+<label>Dataset <select id="dataset"><option value="C_">C_ data</option><option value="convos_">convos_ data</option><option value="Conversation_">Conversation_ data</option></select></label>
 <label>Method <select id="method"><option value="">All methods</option><option>Vector</option><option>HippoRag</option><option>Raptor</option><option>SelfRAG</option></select></label>
-<label>Queue <select id="scope"><option value="first">Next incorrect per conversation</option><option value="annotated" selected>All annotated turns</option><option value="everything">All conversations and turns</option></select></label>
-<label>Decisions <select id="coverage"><option value="any">Any coverage</option><option value="none">No decisions yet</option><option value="partial">Needs more reviewers</option><option value="all" selected>All 3 annotators</option></select></label>
+<label>Queue <select id="scope"><option value="first" selected>One incorrect turn per conversation</option><option value="annotated">All annotated turns</option><option value="everything">All conversations and turns</option></select></label>
+<label>Decisions <select id="coverage"><option value="any" selected>Any coverage</option><option value="none">No decisions yet</option><option value="partial">Needs more reviewers</option><option value="all">All 3 annotators</option></select></label>
 <label><span class="sr">Search conversations</span><input id="search" type="search" placeholder="Find question or conversation"></label>
 <nav class="navigation" aria-label="Turn navigation"><button id="prev" aria-label="Previous incorrect turn">← Previous</button><span id="position" class="muted" aria-live="polite"></span><button id="next" aria-label="Next incorrect turn">Next →</button></nav>
 </div>
 <section class="first-incorrect-progress" aria-labelledby="first-incorrect-title" title="Conversations whose first incorrect turn is annotated by PS, KH and WN">
 <div class="first-incorrect-heading"><h2 id="first-incorrect-title">All 3 annotated</h2><p id="first-incorrect-summary" class="sr"></p></div>
 <div id="first-incorrect-cards" class="first-incorrect-cards"></div>
-<p class="sr">A conversation is complete when PS, KH and WN have all saved a decision on its first incorrect turn. Labels may differ. Queue, decision and search filters do not change these totals.</p>
+<p class="sr">A conversation is complete when PS, KH and WN have all saved a decision on its current incorrect turn. It advances only when all three select Not a failure or Excluded. Queue, decision and search filters do not change these totals.</p>
 </section>
 <div class="progress" aria-hidden="true"><div id="progress"></div></div>
 <div class="workspace-grid"><aside class="conversation-rail" aria-label="Conversation queue"><div class="rail-heading"><span class="eyebrow">Conversations</span><span id="queue-count"></span></div><p class="rail-hint">Ordered by conversation, then turn</p><div id="conversation-queue"></div></aside><div class="review-workspace"><div id="queue-summary" class="queue-summary"></div><div id="content"></div></div></div>
@@ -79,14 +79,17 @@ const datasetQuery='dataset='+encodeURIComponent(D.dataset);
 const reviewURL=path=>D.review_api+path+(path.includes('?')?'&':'?')+datasetQuery;
 $('dataset').value=D.dataset;$('dataset-name').textContent=D.dataset;
 $('dataset').disabled=!D.review_api;$('dataset').title=D.review_api?'Choose the conversation dataset':'Open live review to switch datasets';
-if(D.dataset==='C_'){$('scope').value='everything';$('coverage').value='any';}
+$('scope').value='first';$('coverage').value='any';
+const availableMethods=new Set(D.sources.map(source=>source.method));
+for(const option of [...$('method').options])if(option.value&&!availableMethods.has(option.value))option.remove();
 // Punctuation is normalized for display only. Saved source files stay intact.
 const clean=s=>String(s??'').replace(/\u2014/g,', ').replace(/\u00b7/g,',');
 function el(tag,cls,text){const node=document.createElement(tag);if(cls)node.className=cls;if(text!==undefined)node.textContent=clean(text);return node;}
 const names={not_a_failure:'Not a failure',outside_taxonomy:'Outside taxonomy',insufficient_evidence:'Insufficient evidence',excluded:'Excluded'};
 let filtered=[],index=0;
 let pendingAdvance=null;
-function requestAdvance(row,name,changes){if(changes.failure_types?.length===1&&['not_a_failure','excluded'].includes(changes.failure_types[0])&&filtered[index]?.key===row.key)pendingAdvance={key:row.key,method:row.method,id:row.id,name,turn:row.turn,version:row.annotation_versions[name]};}
+function unanimouslyDismissed(row){return D.annotators.every(name=>{const a=row.annotations[name]||{},types=a.failure_types?.length?a.failure_types:[a.failure_type];return types.length===1&&['not_a_failure','excluded'].includes(types[0]);});}
+function requestAdvance(row,name,changes){if((Object.hasOwn(changes,'failure_types')||Object.hasOwn(changes,'failure_type'))&&filtered[index]?.key===row.key&&unanimouslyDismissed(row))pendingAdvance={key:row.key,method:row.method,id:row.id,name,turn:row.turn,version:row.annotation_versions[name]};}
 let editState=null,saving=false,dirty=false,polling=false,reviewVersion=D.review_version||'';
 function isLabelled(a){return !!(a.human_label||a.failure_type||a.failure_types?.length);}
 function adjustPersonLabels(person,record,delta){
@@ -164,7 +167,7 @@ function firstIncorrectComplete(record){
 }
 function renderFirstIncorrectProgress(){
  const method=$('method').value,rows=D.rows.filter(row=>!method||row.method===method);
- const totalConversations=new Set(rows.map(row=>row.method+':'+row.id)).size,targets=rows.filter(row=>row.first_incorrect);
+ const totalConversations=new Set(rows.map(row=>row.method+':'+row.id)).size,targets=rows.filter(row=>row.conversation_target??row.first_incorrect);
  $('first-incorrect-summary').textContent=(method||'All methods')+': '+targets.length+' with an incorrect turn / '+totalConversations+' conversations';
  const cards=$('first-incorrect-cards');cards.replaceChildren();
  const methods=method?[method]:[...new Set(D.sources.map(source=>source.method))];
@@ -175,7 +178,7 @@ function renderFirstIncorrectProgress(){
   const head=el('div','first-incorrect-method-heading'),count=el('span','first-incorrect-count',completed+' / '+ragTargets.length);count.setAttribute('aria-live','polite');head.append(el('strong','',rag),count);
   const track=el('div','first-incorrect-track'),fill=el('div','first-incorrect-fill');fill.style.width=(ragTargets.length?completed/ragTargets.length*100:0)+'%';track.append(fill);
   track.setAttribute('role','progressbar');track.setAttribute('aria-label',rag+' conversations completed by PS, KH and WN');track.setAttribute('aria-valuemin','0');track.setAttribute('aria-valuemax',Math.max(1,ragTargets.length));track.setAttribute('aria-valuenow',completed);track.setAttribute('aria-valuetext',completed+' of '+ragTargets.length+' conversations completed by all 3 annotators');
-  card.title=completed+' / '+ragTargets.length+' completed by all 3 annotators. '+(ragTargets.length-completed)+' remaining. '+allConversations+' conversations total.';
+  card.title=completed+' / '+ragTargets.length+' current conversation decisions completed by all 3 annotators. '+(ragTargets.length-completed)+' remaining. '+allConversations+' conversations total.';
   card.append(head,track);cards.append(card);
  }
 }
@@ -189,7 +192,7 @@ function acceptDecision(row,name,result){
 function applyFilters(){
  renderFirstIncorrectProgress();
  const key=filtered[index]?.key,q=$('search').value.toLowerCase().trim(),numberQuery=/^c\d+$/.test(q)?'C'+String(Number(q.slice(1))).padStart(2,'0'):null,coverage=$('coverage').value,scope=$('scope').value;
- filtered=D.rows.filter(r=>(!$('method').value||r.method===$('method').value)&&(scope==='everything'||(scope==='first'?r.queue_annotators?.length:r.labelled_count>0))&&(coverage==='any'||(coverage==='none'?r.labelled_count===0:coverage==='partial'?r.labelled_count<D.annotators.length:r.labelled_count===D.annotators.length))&&(!q||(numberQuery?r.conversation_number===numberQuery:[r.question,r.id,r.conversation_number,r.corpus_collection].join(' ').toLowerCase().includes(q))));
+ filtered=D.rows.filter(r=>(!$('method').value||r.method===$('method').value)&&(scope==='everything'||(scope==='first'?(r.conversation_target??!!r.queue_annotators?.length):r.labelled_count>0))&&(coverage==='any'||(coverage==='none'?r.labelled_count===0:coverage==='partial'?r.labelled_count<D.annotators.length:r.labelled_count===D.annotators.length))&&(!q||(numberQuery?r.conversation_number===numberQuery:[r.question,r.id,r.conversation_number,r.corpus_collection].join(' ').toLowerCase().includes(q))));
  index=Math.max(0,filtered.findIndex(r=>r.key===key));render();
 }
 function openRequestedTurn(params=new URLSearchParams(location.search)){
@@ -202,9 +205,10 @@ function openRequestedTurn(params=new URLSearchParams(location.search)){
  index=requested;render();document.querySelector('.workspace-grid').scrollIntoView({block:'start'});return true;
 }
 function renderQueue(){
+ document.querySelector('.rail-hint').textContent=$('scope').value==='first'?'One shared incorrect turn per conversation':'Ordered by conversation, then turn';
  const root=$('conversation-queue');root.replaceChildren();$('queue-count').textContent=new Set(filtered.map(r=>r.method+':'+r.id)).size;
  filtered.forEach((r,i)=>{const item=el('button','queue-item');item.type='button';item.setAttribute('aria-current',String(i===index));const decided=D.annotators.filter(name=>isLabelled(r.annotations[name]));item.append(el('strong','',r.conversation_number),el('span','queue-method',r.method),el('span','queue-dot',r.labelled_count===D.annotators.length?'✓':'○'),el('small','','Turn '+r.turn+' · '+(decided.length?decided.join(', '):'No decisions yet')));item.onclick=()=>{index=i;render();};root.append(item);});
- const summary=$('queue-summary'),complete=filtered.filter(r=>r.labelled_count===D.annotators.length).length;summary.replaceChildren(el('strong','',filtered.length+' turns in this queue'),el('span','summary-separator'),el('span','',complete+' fully reviewed'),el('span','summary-separator'),el('span','',filtered.filter(r=>!r.labelled_count).length+' awaiting decisions'));
+ const summary=$('queue-summary'),complete=filtered.filter(r=>r.labelled_count===D.annotators.length).length;summary.replaceChildren(el('strong','',filtered.length+($('scope').value==='first'?' conversations in this queue':' turns in this queue')),el('span','summary-separator'),el('span','',complete+' fully reviewed'),el('span','summary-separator'),el('span','',filtered.filter(r=>!r.labelled_count).length+' awaiting decisions'));
 }
 function move(delta){index=Math.max(0,Math.min(filtered.length-1,index+delta));render();}
 function annotator(name,a,r){const card=el('section','annotator');card.setAttribute('aria-label',name+' decision');const head=el('div','card-head');head.append(el('h3','avatar',name),el('span','muted',isLabelled(a)?'Labelled':'No label'));const edit=el('button','edit-decision','Edit');edit.type='button';edit.dataset.annotator=name;edit.disabled=!D.review_api;edit.title=D.review_api?'Edit '+name+' decision':'Open the server review page to edit';edit.onclick=()=>openEditor(r,name);head.append(edit);card.append(head);
@@ -296,7 +300,7 @@ function highlightedPassage(text,ranges){
  for(const range of ranges){prose.append(document.createTextNode(clean(text.slice(at,range.start))));const mark=el('mark','gold-text',text.slice(range.start,range.end));mark.title='Exact text from a gold document';prose.append(mark);at=range.end;}
  prose.append(document.createTextNode(clean(text.slice(at))));return prose;
 }
-function documentPanel(title,docs,message,goldDocs=[],highlightText=true){
+function documentPanel(title,docs,message,goldDocs=[],highlightText=true,emptyMessage='No passages recorded.'){
  const panel=el('section','panel'),head=el('div','section-title');
  head.append(el('h3','',title),el('span','muted',docs===null?'Unavailable':String(docs.length)));panel.append(head);
  if(message)panel.append(el('p','muted',message));
@@ -310,7 +314,7 @@ function documentPanel(title,docs,message,goldDocs=[],highlightText=true){
   if(doc.id||doc.document_id)passage.append(el('span','doc-id',doc.id||doc.document_id));
   passage.append(highlightedPassage(text||'No passage text recorded.',ranges));list.append(passage);
  }
- if(docs?.length===0)list.append(el('p','muted','No passages recorded.'));
+ if(docs?.length===0)list.append(el('p','muted',emptyMessage));
  if(highlightText&&goldDocs.length&&docs?.length)panel.append(el('p','gold-match-count',goldCount?goldCount+' gold '+(goldCount===1?'match':'matches'):'No gold match in these passages.'));
  panel.append(list);return panel;
 }
@@ -345,12 +349,13 @@ const reference=el('section','panel answer gold-answer');reference.append(el('h2
 const evidence=el('div','evidence evidence-grid');
 const goldDocs=r.gold_support?.status==='available'?r.gold_support.documents:[];
 const retrievalSource=r.retrieval_context?.source;
-const retrievalNote=!r.retrieval_context?'Original retrieval not recorded.':retrievalSource?.inference_stage==='new_retrieval_experiment'?'Retrieval experiment, separate from the saved answer.':'Recorded candidate pool.';
+const retrievalNote=!r.retrieval_context?'Retrieval candidates not recorded.':'Recorded retrieval candidates.';
 const retrievedPanel=documentPanel('Retrieved Passages',r.retrieval_context?.documents??null,retrievalNote,goldDocs);
 if(retrievalSource){const provenance=el('div','retrieval-source');provenance.append(el('p','muted','Source: '+retrievalSource.file));if(retrievalSource.rewritten_query)provenance.append(el('p','muted','Query: '+retrievalSource.rewritten_query));retrievedPanel.append(provenance);}
-evidence.append(documentPanel('Selected Context',r.contexts===null?null:r.selected_passages,r.contexts===null?'Selected context not recorded.':'',goldDocs));
+evidence.append(documentPanel('Selected Context',r.contexts===null?null:r.selected_passages,r.contexts===null?'Selected context not recorded.':r.selected_context_source?'Source: '+r.selected_context_source.file:'',goldDocs));
 evidence.append(retrievedPanel);
-const gold= documentPanel('Gold Documents',r.gold_support?.status==='available'?goldDocs:null,r.gold_support?.status==='mismatch'?'Reference does not match this turn.':r.gold_support?.status!=='available'?'Verified gold documents unavailable.':'',goldDocs,false);
+const goldEmpty=['UNANSWERABLE','CONVERSATIONAL'].includes(r.answerability)?'No gold passages are recorded for this '+r.answerability.toLowerCase()+' task. See the Gold Answer above.':'No reference passages are recorded for this task. See the Gold Answer above.';
+const gold= documentPanel('Gold Documents',r.gold_support?.status==='available'?goldDocs:null,r.gold_support?.status==='mismatch'?'Reference does not match this turn.':r.gold_support?.status!=='available'?'Verified gold documents unavailable.':'',goldDocs,false,goldEmpty);
 evidence.append(gold);reading.append(evidence);root.append(reading);
 }
 $('method').addEventListener('change',applyFilters);$('scope').addEventListener('change',applyFilters);$('coverage').addEventListener('change',applyFilters);$('search').addEventListener('input',applyFilters);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
@@ -358,8 +363,8 @@ $('dataset').onchange=()=>{
  if(dirty||saving||inlinePending()||editState){$('dataset').value=D.dataset;status('Finish saving the current decision before switching datasets.',true);return;}
  const url=new URL(location.href);url.searchParams.set('dataset',$('dataset').value);
  for(const id of ['method','search'])url.searchParams.set(id,$(id).value);
- url.searchParams.set('scope',$('dataset').value==='C_'?'everything':'annotated');
- url.searchParams.set('coverage',$('dataset').value==='C_'?'any':'all');
+ url.searchParams.set('scope','first');
+ url.searchParams.set('coverage','any');
  location.assign(url);
 };
 document.addEventListener('keydown',event=>{if($('decision-editor').open||event.defaultPrevented||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.target.closest('input,textarea,select,[contenteditable="true"]'))return;if(event.key==='ArrowLeft'||event.key==='ArrowRight'){event.preventDefault();move(event.key==='ArrowLeft'?-1:1);}});
@@ -367,7 +372,7 @@ function status(text,error=false){$('review-status').textContent=clean(text);$('
 function renderSources(){
  $('source-summary').textContent=D.warnings.length?'Source details ('+D.warnings.length+' warnings)':'Source details';$('sources').replaceChildren();
  $('sources').append(el('p','',D.review_api?'Review edits save directly to Annotate_result and update Exported results. Original annotation-run saves remain separate.':'Read-only snapshot from Annotate_result. Open the server review page to edit.'));
- $('sources').append(el('p','','All conversations and turns includes correct, incorrect, unlabelled and unjudged turns. Next incorrect per conversation follows each annotator to the earliest judge-incorrect turn not marked Not a failure or Excluded. These outcomes advance to the next incorrect turn in the same conversation. Other reviewers keep their own targets. All saved decisions remain available in All annotated turns. Incorrect means mtRAG score below 0.7.'));
+ $('sources').append(el('p','','The default queue shows one shared incorrect turn per conversation. It advances only after PS, KH and WN have all marked the current turn Not a failure or Excluded, in any combination. One or two such decisions do not advance the conversation. When no incorrect turns remain, the last one stays marked complete. All conversations and turns provides the full history. Incorrect means mtRAG score below 0.7.'));
  for(const source of D.sources)$('sources').append(el('p','',source.method+': '+(source.run?source.run+' / ':'')+source.judge));for(const warning of D.warnings)$('sources').append(el('p','warning',warning));
 }
 function fillEditor(record,version){
@@ -407,32 +412,34 @@ $('decision-form').onsubmit=async event=>{
 };
 window.addEventListener('beforeunload',event=>{if(dirty||saving||inlinePending()){event.preventDefault();event.returnValue='';}});
 async function refreshReview(){
- if(!D.review_api||polling||editState||saving||inlinePending()||(!pendingAdvance&&document.activeElement?.closest('.inline-editor')))return;polling=true;
+ if(!D.review_api||polling||editState||saving||inlinePending())return;polling=true;
  try{
   const response=await fetch(reviewURL('/annotations'),{cache:'no-store',signal:AbortSignal.timeout(15000)}),snapshot=await response.json();if(!response.ok)throw Error(snapshot.error||'Review update failed.');
-  if(pendingAdvance&&snapshot.rows.find(row=>row.key===pendingAdvance.key)?.annotation_versions[pendingAdvance.name]!==pendingAdvance.version)return;
   if(editState||saving||inlinePending()||(!pendingAdvance&&snapshot.version===reviewVersion))return;
   const byKey=new Map(D.rows.map(row=>[row.key,row]));
   const rows=await Promise.all(snapshot.rows.map(async meta=>{if(byKey.has(meta.key))return {...byKey.get(meta.key),...meta};const params=new URLSearchParams({method:meta.method,id:meta.id,turn:String(meta.turn)}),detail=await fetch(reviewURL('/turn?'+params),{cache:'no-store',signal:AbortSignal.timeout(15000)});if(!detail.ok)throw Error('New turn could not be loaded. Retrying...');return (await detail.json()).row;}));
-  if(editState||saving||inlinePending()||(!pendingAdvance&&document.activeElement?.closest('.inline-editor')))return;
-  const oldKey=filtered[index]?.key,scrolls=[...document.querySelectorAll('.document-list')].map(node=>node.scrollTop);
+  if(editState||saving||inlinePending())return;
+  const oldRow=filtered[index],oldKey=oldRow?.key,scrolls=[...document.querySelectorAll('.document-list')].map(node=>node.scrollTop);
+  const incomingTarget=oldRow&&snapshot.rows.find(row=>row.method===oldRow.method&&row.id===oldRow.id&&row.conversation_target);
+  const followTarget=$('scope').value==='first'&&incomingTarget&&incomingTarget.key!==oldKey?oldRow:null;
   D.rows=rows;D.warnings=snapshot.warnings;D.sources=snapshot.sources;D.overview=completeOverview(snapshot.overview,rows);reviewVersion=snapshot.version;renderOverview();renderSources();applyFilters();
   if(filtered[index]?.key===oldKey)document.querySelectorAll('.document-list').forEach((node,i)=>{node.scrollTop=scrolls[i]||0;});
-  if(pendingAdvance){
-   const advance=pendingAdvance;pendingAdvance=null;
-   const target=D.rows.find(row=>row.method===advance.method&&row.id===advance.id&&row.turn>advance.turn&&row.queue_annotators.includes(advance.name));
-   if(target){
+  if(pendingAdvance||followTarget){
+   const advance=pendingAdvance||followTarget;pendingAdvance=null;
+   const target=D.rows.find(row=>row.method===advance.method&&row.id===advance.id&&row.conversation_target);
+   if(target&&target.key!==advance.key){
     if(!filtered.some(row=>row.key===target.key)){$('scope').value='first';$('coverage').value='any';$('search').value='';applyFilters();}
     if(oldKey===advance.key){index=filtered.findIndex(row=>row.key===target.key);render();}
-    status('Saved. Next incorrect turn for '+advance.name+': '+target.conversation_number+' / Turn '+target.turn+'.');
-   }else status('Saved. No more incorrect turns in this conversation for '+advance.name+'.');
+    status(target.conversation_exhausted?'All 3 decisions saved. No more incorrect turns in this conversation.':'All 3 decisions saved. Current incorrect turn: '+target.conversation_number+' / Turn '+target.turn+'.');
+   }else if(target?.conversation_exhausted)status('All 3 decisions saved. No more incorrect turns in this conversation.');
+   else status('Saved. Waiting for all 3 annotators to mark Not a failure or Excluded before advancing.');
   }else status('Live review. Saves go directly to Annotate_result.');
  }catch(error){status('Refresh failed. Keeping the current review. '+error.message,true);}
  finally{polling=false;}
 }
 $('review-link').href=(D.review_api?'/results':'http://127.0.0.1:8766/review')+'?'+datasetQuery;$('review-link').textContent=D.review_api?'Live agreement results':'Open editable review';
 const filterParams=new URLSearchParams(location.search);
-for(const id of (D.dataset==='C_'?['method']:['method','scope','coverage']))if(filterParams.has(id)&&[...$(id).options].some(option=>option.value===filterParams.get(id)))$(id).value=filterParams.get(id);
+for(const id of ['method'])if(filterParams.has(id)&&[...$(id).options].some(option=>option.value===filterParams.get(id)))$(id).value=filterParams.get(id);
 if(filterParams.has('search'))$('search').value=filterParams.get('search');
 D.overview=completeOverview(D.overview,D.rows);
 status(D.review_api?'Live review. Saves go directly to Annotate_result.':'Offline snapshot. Open editable review to save changes.');renderOverview();renderSources();applyFilters();openRequestedTurn();if(D.review_api)setInterval(refreshReview,3000);

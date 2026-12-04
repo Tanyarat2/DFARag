@@ -2,21 +2,61 @@
 
 ## Annotator overview
 
-Both `/review` and `/results` have a **Dataset** selector for `C_ data` and
-`convos_ data`, defaulting to `C_`. The selection is kept in the page URL and in
+Both `/review` and `/results` have a **Dataset** selector for `C_ data`,
+`convos_ data` and `Conversation_ data`, defaulting to `C_`. The selection is kept in the page URL and in
 links between the two pages. For example, `/review?dataset=convos_` opens the
 historical dataset. Method and search filters survive switching datasets.
-The `C_` review opens with **All conversations and turns / Any coverage**, so
-every input turn is available, including correct and unjudged turns with no
-human decision. The backend supplies every turn for both datasets; the queue and
-decision filters control which ones are displayed. Shared annotator dashboard
+Review opens with **One incorrect turn per conversation / Any coverage**.
+PS, KH and WN share the earliest incorrect turn not unanimously dismissed.
+Only when all three mark that turn `not_a_failure` or `excluded` (in any
+combination) does the conversation advance automatically to its next incorrect
+turn. One or two dismissals do not advance it, and an E-label or another decision
+keeps the current turn. If no incorrect turns remain, one completed entry stays
+on the last dismissed turn. Previous labels and turns are preserved.
+Choose **All conversations and turns** to open the full history, including
+correct and unjudged turns. The backend still supplies every input turn; filters
+only control the displayed queue. Shared annotator dashboard
 counts still include only turns labelled by all three people. Existing imported
 convos labels remain attached only to their matched first turns; later turns
 start unlabelled. Finish pending saves before switching datasets.
 
+`Conversation_ data` currently contains **HippoRag and Raptor only**, using
+`judge_run/runs/Conversation_HippoRag` and `Conversation_Raptor` (no model suffix).
+Open `/review?dataset=Conversation_` or `/results?dataset=Conversation_`.
+Every input turn is retained, even without a judgment or human label. Review
+edits and both agreement sources use the selected run's own annotation files.
+The available Method choices follow the selected dataset.
+
+For Conversation inputs, **Retrieved Passages** reads the matching 20 candidates
+from `conversation/<backend>/<domain>/candidates.jsonl`. **Selected Context**
+keeps the five passages in `dataset/multi-turn2/<RAG>.jsonl`, including their IDs
+and order, after matching the question, answer and context exactly. Candidate
+matching also requires the backend, collection, task ID and question. These two
+evidence lists retain separate source provenance; selected context never fills
+in a missing candidate pool. Gold answers and verified reference passages remain
+separate from both lists.
+
+Preview or apply the additive import of original first-turn-incorrect `convos_`
+conversations and their matching first-turn decisions:
+
+```powershell
+python -B annotate_server/merge_conversation_data.py
+python -B annotate_server/merge_conversation_data.py --apply
+```
+
+This preserves existing inputs, judgments and decisions, reports same-ID content
+conflicts, and copies no labels to later turns. It checks first-turn question,
+answer, context, gold, answerability and history before importing human decisions.
+The full original conversation and evaluation are copied for each added ID;
+scores and historical thresholds are unchanged. No model calls are made.
+Replaced files are backed up under `judge_run/.conversation_import_backups/`.
+Each run has `imported_first_turn_failures.json`; the combined audit report is
+`Annotate_result/Conversation_first_turn_import.json`. Running the import again
+without new source data makes no changes.
+
 The **Conversation progress (PS, KH and WN)** section has one bar per RAG in the
 selected dataset. A conversation counts as complete only when all three people
-have saved a decision on its earliest judge-incorrect turn; their labels need not
+have saved a decision on its current shared judge-incorrect turn; their labels need not
 agree. One or two completed people do not complete the conversation. The
 denominator counts conversations with at least one incorrect turn; the total
 number of conversations, including all-correct ones, is shown separately.
@@ -84,8 +124,8 @@ annotated a turn, it is excluded from everyone's total. Labels need not agree.
 Labels, special outcomes and correctness decisions count; multiple labels still
 count once. Notes, flags and review marks alone do not count. The summary shows
 shared turns and their three individual decisions. Missing profiles make that
-method's shared count zero for everyone. The review queue defaults to all
-annotated turns with **All 3 annotators** coverage; other queues remain available
+method's shared count zero for everyone. The review queue defaults to **One
+incorrect turn per conversation / Any coverage**; other queues remain available
 for finishing incomplete work, without changing the shared overview totals.
 Live run autosaves remain a separate source. Regenerating `review.html` includes
 the same overview as an offline snapshot.

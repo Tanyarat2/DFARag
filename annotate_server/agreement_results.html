@@ -12,7 +12,7 @@
 <header><div><h1>Live annotation results</h1><p class="muted"><span id="dataset-name">C_</span> runs: agreement across PS, KH, and WN</p></div><a id="review-link" href="/review">Annotator overview</a><a href="/">Annotation runs</a></header>
 <main>
 <div class="controls">
-<label>Dataset <select id="dataset"><option value="C_">C_ data</option><option value="convos_">convos_ data</option></select></label>
+<label>Dataset <select id="dataset"><option value="C_">C_ data</option><option value="convos_">convos_ data</option><option value="Conversation_">Conversation_ data</option></select></label>
 <label>Method <select id="method"><option>HippoRag</option><option>Vector</option><option>Raptor</option><option>SelfRAG</option></select></label>
 <label>Source <select id="source"><option value="exports">Exported results</option><option value="live">Live server saves</option></select></label>
 <label>Sample <select id="cohort"><option value="union">All annotators' records</option><option value="wn">WN records</option></select></label>
@@ -34,7 +34,7 @@ const percent=n=>n===null?'N/A':(n*100).toFixed(2)+'%',kappa=n=>n===null?'N/A':n
 function table(headers){const t=el('table'),head=el('thead'),tr=el('tr');for(const title of headers)tr.append(el('th','',title));head.append(tr);const body=el('tbody');t.append(head,body);return {t,body};}
 function panel(title){const p=el('section','panel');p.append(el('h2','',title));return p;}
 function wrap(t){const d=el('div','table-scroll');d.append(t);return d;}
-function render(){if(!data)return;const d=data.methods[$('method').value],root=$('report');root.replaceChildren();root.setAttribute('aria-busy','false');$('profile-counts').textContent=(d.run?d.run+' | ':'')+Object.entries(d.profile_counts).map(([name,n])=>name+': '+(n===null?'unavailable':n+' records')).join(' | ');
+function render(){if(!data)return;const selected=$('method').value,methods=Object.keys(data.methods);if([...$('method').options].map(option=>option.value).join('|')!==methods.join('|')){$('method').replaceChildren(...methods.map(name=>{const option=el('option','',name);option.value=name;return option;}));$('method').value=methods.includes(selected)?selected:methods[0];}const d=data.methods[$('method').value],root=$('report');root.replaceChildren();root.setAttribute('aria-busy','false');$('profile-counts').textContent=(d.run?d.run+' | ':'')+Object.entries(d.profile_counts).map(([name,n])=>name+': '+(n===null?'unavailable':n+' records')).join(' | ');
 $('warnings').replaceChildren();for(const warning of data.warnings)$('warnings').append(el('p','warning',warning));
 if(d.available===false){root.append(el('p','notice',d.error));return;}
 const stats=el('div','stats');for(const [value,label] of [[String(d.total),'Turns in sample'],[String(d.counts.exact),'Identical label sets'],[percent(d.total?d.shared_e/d.total:null),'Shared E tag'],[percent(d.total?d.shared_label/d.total:null),'Shared E or unanimous NF']]){const c=el('div','stat');c.append(el('strong','',value),el('span','',label));stats.append(c);}root.append(stats);

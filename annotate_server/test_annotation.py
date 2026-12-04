@@ -637,6 +637,7 @@ class RetrievalContextTests(unittest.TestCase):
             records=annotation.retrieval_records(annotation.retrieval_snapshot(tmp))
             result=annotation.retrieval_evidence(records,'hipporag2','cloud','case<::>1','Q?')
             self.assertEqual(result['documents'][0]['id'],'doc')
+            self.assertEqual(annotation.retrieval_evidence(records,'HippoRag','cloud','case<::>1','Q?'),result)
             self.assertEqual(result['source']['inference_stage'],'new_retrieval_experiment')
             self.assertIsNone(annotation.retrieval_evidence(records,'vector','cloud','case<::>1','Q?'))
             self.assertIsNone(annotation.retrieval_evidence(records,'hipporag2','fiqa','case<::>1','Q?'))
@@ -645,9 +646,59 @@ class RetrievalContextTests(unittest.TestCase):
             refreshed=annotation.retrieval_records(annotation.retrieval_snapshot(tmp))
             self.assertEqual(annotation.retrieval_evidence(refreshed,'hipporag2','cloud','case<::>1','Q?')['documents'],[])
 
+    def test_multi_turn2_retrieval_requires_exact_generated_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'Raptor.jsonl'
+            record = {'method': 'Raptor', 'domain': 'fiqa', 'conversation_id': 'case',
+                      'turn': 1, 'task_id': 'case<::>1', 'question': 'Q?', 'answer': 'A.',
+                      'retrieved_passages': [{'id': 'source2', 'text': 'Context', 'score': .8}],
+                      'rewritten_query': 'Rewritten Q?'}
+            path.write_text(json.dumps(record) + '\n', encoding='utf-8')
+            records = annotation.multi_turn_records(annotation.multi_turn_snapshot(tmp))
+            args = [records, 'Raptor', 'fiqa', 'case', '1', 'case<::>1', 'Q?', 'A.', ['Context']]
+            result = annotation.multi_turn_evidence(*args)
+            self.assertEqual(result['selected_passages'][0]['id'], 'source2')
+            self.assertNotIn('retrieval_context', result)
+            provenance = result['selected_context_source']
+            self.assertEqual(provenance['file'], 'dataset/multi-turn2/Raptor.jsonl')
+            self.assertEqual(provenance['inference_stage'], 'recorded_selected_context')
+            self.assertEqual(len(provenance['sha256']), 64)
+            for position, changed in [(1, 'HippoRag'), (2, 'cloud'), (3, 'other'), (4, '2'),
+                                      (5, 'other<::>1'), (6, 'Changed Q?'), (7, 'Old A.'),
+                                      (8, ['Different context'])]:
+                mismatch = list(args)
+                mismatch[position] = changed
+                self.assertIsNone(annotation.multi_turn_evidence(*mismatch))
+            path.write_text((json.dumps(record) + '\n') * 2, encoding='utf-8')
+            args[0] = annotation.multi_turn_records(annotation.multi_turn_snapshot(tmp))
+            self.assertIsNone(annotation.multi_turn_evidence(*args))
+
     def test_ambiguous_pool_is_not_attached(self):
         records={('hipporag2','cloud','case<::>1'):[{'question':'Q?'},{'question':'Q?'}]}
         self.assertIsNone(annotation.retrieval_evidence(records,'hipporag2','cloud','case<::>1','Q?'))
+
+    def test_selected_context_does_not_replace_twenty_candidates(self):
+        for backend, display in [('hipporag2', 'HippoRag'), ('raptor', 'Raptor')]:
+            pool = {'question': 'Q?', 'documents': [{'id': str(i)} for i in range(20)]}
+            records = {(backend, 'cloud', 'case<::>1'): [pool]}
+            self.assertEqual(len(annotation.retrieval_evidence(records, display, 'cloud',
+                                                              'case<::>1', 'Q?')['documents']), 20)
+            self.assertIsNone(annotation.retrieval_evidence(records, 'Vector', 'cloud', 'case<::>1', 'Q?'))
+            self.assertIsNone(annotation.retrieval_evidence(records, display, 'fiqa', 'case<::>1', 'Q?'))
+            self.assertIsNone(annotation.retrieval_evidence(records, display, 'cloud', 'case<::>2', 'Q?'))
+            self.assertIsNone(annotation.retrieval_evidence(records, display, 'cloud', 'case<::>1', 'Other Q?'))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'Raptor.jsonl'
+            passages = [{'id': str(i), 'text': 'Context ' + str(i)} for i in range(5)]
+            row = {'method': 'Raptor', 'domain': 'cloud', 'conversation_id': 'case', 'turn': 1,
+                   'task_id': 'case<::>1', 'question': 'Q?', 'answer': 'A.', 'retrieved_passages': passages}
+            path.write_text(json.dumps(row), encoding='utf-8')
+            selected = annotation.multi_turn_evidence(
+                annotation.multi_turn_records(annotation.multi_turn_snapshot(tmp)), 'Raptor', 'cloud',
+                'case', 1, 'case<::>1', 'Q?', 'A.', [p['text'] for p in passages])
+            combined = {'retrieval_context': pool, **selected}
+            self.assertEqual(len(combined['retrieval_context']['documents']), 20)
+            self.assertEqual(len(combined['selected_passages']), 5)
 
 
 if __name__ == '__main__':

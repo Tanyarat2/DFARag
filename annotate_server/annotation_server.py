@@ -139,6 +139,8 @@ class RunPages:
                        in annotation.conversation_snapshot(root / "conversation"))
         sources.extend(pathlib.Path(filename) for filename, _mtime, _size
                        in annotation.retrieval_snapshot(root / "conversation"))
+        sources.extend(pathlib.Path(filename) for filename, _mtime, _size
+                       in annotation.multi_turn_snapshot(root / 'dataset' / 'multi-turn2'))
         sources.extend(sorted(CORPUS_DIR.glob('*.sqlite3')))
         with self.lock:
             snapshot = []
@@ -236,7 +238,7 @@ def make_handler(runs_dir, results_dir=None):
                 query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
                 source, cohort = query.get('source', ['exports'])[0], query.get('cohort', ['union'])[0]
                 dataset = query.get('dataset', ['C_'])[0]
-                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in ('C_', 'convos_'):
+                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in ('C_', 'convos_', 'Conversation_'):
                     self.respond_json(400, {'error': 'Choose a valid dataset, source and cohort.'})
                     return
                 try:

@@ -27,6 +27,7 @@
 .overview-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}.overview-toolbar label{display:flex;gap:8px;align-items:center;font-size:12px}.overview-toolbar select{padding:6px 10px}.overview-cards.is-focused{grid-template-columns:minmax(0,900px);justify-content:center}.overview-card{--person-accent:#60845b;padding:20px}.overview-card:nth-child(2){--person-accent:#8783a5}.overview-card:nth-child(3){--person-accent:#ad8b50}.overview-card[hidden]{display:none}.overview-person h3{font-size:19px}.overview-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0;margin:16px 0}.overview-metric strong{display:block;font-size:22px;font-variant-numeric:tabular-nums}.overview-metric span{font-size:11px;color:var(--muted)}.person-methods{display:grid;gap:6px;margin:10px 0 18px}.person-method{display:flex;justify-content:space-between;gap:12px;font-size:12px}.person-method span{color:var(--muted)}.person-method strong{font-variant-numeric:tabular-nums}.distribution-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}.distribution-heading h4{font-size:13px;margin:0}.distribution-heading span{font-size:10px;color:var(--muted)}.distribution-row{display:grid;grid-template-columns:25px minmax(0,1fr) auto;gap:3px 7px;margin:0 0 9px;align-items:baseline}.distribution-code{font-size:10px;color:var(--person-accent);font-weight:700}.distribution-name{font-size:11px;overflow-wrap:anywhere}.distribution-value{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}.distribution-track{grid-column:1/-1;height:4px;border-radius:4px;background:#edf1e9;overflow:hidden}.distribution-fill{height:100%;background:var(--person-accent);border-radius:4px}.person-outcomes{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:16px;border-top:1px solid var(--line);padding-top:12px}.person-outcome{font-size:10px;color:var(--muted);display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f8faf5;padding:6px 8px;border-radius:5px}.person-outcome strong{color:var(--ink);font-size:12px}@media(max-width:950px){.overview-card{padding:14px}.distribution-name{font-size:10px}.person-outcomes{grid-template-columns:1fr}}@media(max-width:650px){.overview-cards{grid-template-columns:1fr;gap:14px}.overview-card{padding:20px}.overview-person{display:flex}.distribution-name{font-size:12px}.distribution-code,.distribution-value{font-size:11px}.person-outcomes{grid-template-columns:1fr 1fr}.overview-toolbar{align-items:start}}
 .overview-export-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:6px 0 0}.overview-export-row .overview-label{margin:0}.download-dashboard{font-size:11px;padding:5px 9px;color:var(--green);white-space:nowrap}.download-dashboard:disabled{opacity:.6}.download-dashboard.export-error{color:#a13d35}
 .first-incorrect-progress{display:flex;align-items:center;gap:14px;width:fit-content;max-width:100%;margin:0 0 10px;padding:8px 10px;background:#fff;border:1px solid var(--line);border-radius:8px}.first-incorrect-heading{flex:none}.first-incorrect-heading h2{font-size:11px;font-weight:600;color:var(--muted)}.first-incorrect-cards{display:flex;flex-wrap:wrap;gap:8px 14px;min-width:0}.first-incorrect-method{width:140px;flex:0 0 140px;min-width:0}.first-incorrect-method-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;line-height:1.4;margin-bottom:4px}.first-incorrect-count{font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}.first-incorrect-track{height:3px;border-radius:3px;background:#e3ebe7;overflow:hidden}.first-incorrect-fill{height:100%;background:var(--green);border-radius:3px;transition:width .15s}@media(max-width:650px){.first-incorrect-progress{gap:10px}.first-incorrect-method{width:120px;flex-basis:120px}.first-incorrect-cards{gap:8px 10px}}
+.meta .turn-history-button{font-size:11px;padding:4px 8px}
 </style>
 </head>
 <body>
@@ -89,7 +90,7 @@ const names={not_a_failure:'Not a failure',outside_taxonomy:'Outside taxonomy',i
 let filtered=[],index=0;
 let pendingAdvance=null;
 function unanimouslyDismissed(row){return D.annotators.every(name=>{const a=row.annotations[name]||{},types=a.failure_types?.length?a.failure_types:[a.failure_type];return types.length===1&&['not_a_failure','excluded'].includes(types[0]);});}
-function requestAdvance(row,name,changes){if((Object.hasOwn(changes,'failure_types')||Object.hasOwn(changes,'failure_type'))&&filtered[index]?.key===row.key&&unanimouslyDismissed(row))pendingAdvance={key:row.key,method:row.method,id:row.id,name,turn:row.turn,version:row.annotation_versions[name]};}
+function requestAdvance(row,name,changes){if($('scope').value==='first'&&(Object.hasOwn(changes,'failure_types')||Object.hasOwn(changes,'failure_type'))&&filtered[index]?.key===row.key&&unanimouslyDismissed(row))pendingAdvance={key:row.key,method:row.method,id:row.id,name,turn:row.turn,version:row.annotation_versions[name]};}
 let editState=null,saving=false,dirty=false,polling=false,reviewVersion=D.review_version||'';
 function isLabelled(a){return !!(a.human_label||a.failure_type||a.failure_types?.length);}
 function adjustPersonLabels(person,record,delta){
@@ -203,6 +204,24 @@ function openRequestedTurn(params=new URLSearchParams(location.search)){
  const requested=Number.isInteger(turn)&&turn>0?filtered.findIndex(row=>row.turn===turn):0;
  if(requested<0||!filtered.length)return false;
  index=requested;render();document.querySelector('.workspace-grid').scrollIntoView({block:'start'});return true;
+}
+function reviewConversationTurn(row,current=false){
+ if(dirty||saving||inlinePending()||editState){status('Finish saving the current decision before switching turns.',true);return;}
+ if(!current){
+  openRequestedTurn(new URLSearchParams({method:row.method,conversation:row.conversation_number,turn:String(row.turn)}));
+  status('Viewing a previously dismissed turn. Saved decisions are preserved; edit a decision to reopen it.');return;
+ }
+ $('method').value=row.method;$('scope').value='first';$('coverage').value='any';$('search').value='';applyFilters();
+ index=filtered.findIndex(turn=>turn.key===row.key);if(index<0)index=0;render();
+ status(row.conversation_exhausted?'No more incorrect turns in this conversation. Earlier dismissed turns are still available.':'Returned to the current review turn.');
+}
+function dismissedTurnNavigation(row,root){
+ const turns=D.rows.filter(turn=>turn.method===row.method&&turn.id===row.id);
+ const previous=turns.filter(turn=>turn.turn<row.turn&&turn.judge_label==='incorrect'&&unanimouslyDismissed(turn)).sort((a,b)=>b.turn-a.turn)[0];
+ const current=turns.find(turn=>turn.conversation_target);
+ if(previous){const back=el('button','turn-history-button','Previous dismissed turn');back.type='button';back.id='previous-dismissed-turn';back.title='Review Turn '+previous.turn+', marked Not a failure or Excluded by all annotators';back.onclick=()=>reviewConversationTurn(previous);root.append(back);}
+ if(current&&current.key!==row.key){const resume=el('button','turn-history-button','Current review turn');resume.type='button';resume.id='current-review-turn';resume.title='Return to Turn '+current.turn;resume.onclick=()=>reviewConversationTurn(current,true);root.append(resume);}
+ if(current&&current.key!==row.key&&unanimouslyDismissed(row))root.append(el('span','muted','Previously dismissed by all 3 annotators'));
 }
 function renderQueue(){
  document.querySelector('.rail-hint').textContent=$('scope').value==='first'?'One shared incorrect turn per conversation':'Ordered by conversation, then turn';
@@ -340,6 +359,7 @@ if(!filtered.length){const empty=el('div','empty');empty.append(el('h2','','No m
 const r=filtered[index];const meta=el('div','meta');meta.append(el('span','pill',r.method),el('span','pill conversation-number',r.conversation_number),el('span','pill'+(r.judge_label==='incorrect'?' incorrect':''),'Judge: '+(r.judge_label||'unknown')),el('span','muted','Turn '+r.turn),el('span','muted',r.corpus_collection),el('span','id',r.id));
 if(r.first_incorrect)meta.append(el('span','pill','First incorrect turn'));
 if(r.queue_annotators?.length)meta.append(el('span','pill','Review target: '+r.queue_annotators.join(', ')));
+dismissedTurnNavigation(r,meta);
 root.append(meta);
 const question=el('section','question'),questionHead=el('div','question-heading'),copy=el('button','copy-turn','Copy all');copy.type='button';copy.id='copy-turn';copy.setAttribute('aria-label','Copy question, RAG answer, gold answer, and selected context');copy.onclick=()=>copyTurn(r,copy);questionHead.append(el('p','eyebrow','Question · Turn '+r.turn),copy);question.append(questionHead,el('h2','',r.question));root.append(el('p','eyebrow','Annotator decisions · changes save automatically'));
 const cards=el('div','annotators');for(const name of D.annotators)cards.append(annotator(name,r.annotations[name],r));root.append(cards);

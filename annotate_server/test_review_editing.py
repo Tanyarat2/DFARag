@@ -201,6 +201,17 @@ CHECKS = r"""<pre id="test-result"></pre><script>
   assert(filtered[index]?.turn===1,'Two reviewers cannot advance the conversation');
   setOutcome('KH','excluded');
   await waitFor(()=>filtered[index]?.id==='case'&&filtered[index]?.turn===2&&!polling,'All three dismissals advance to next incorrect');
+  const dismissedRow=D.rows.find(r=>r.method==='Vector'&&r.id==='case'&&r.turn===1),dismissedDecisions=JSON.stringify(dismissedRow.annotations);
+  document.getElementById('previous-dismissed-turn').click();
+  assert(filtered[index]?.turn===1&&$('scope').value==='everything','Previous dismissed turn opens its full conversation history');
+  assert(document.getElementById('current-review-turn')&&JSON.stringify(D.rows.find(r=>r.key===dismissedRow.key).annotations)===dismissedDecisions,'Revisiting preserves all three saved decisions');
+  reviewVersion='';await refreshReview();
+  assert(filtered[index]?.turn===1,'Live refresh does not pull the reviewer away from an earlier dismissed turn');
+  const earlierNotes=document.querySelector('.inline-editor[data-annotator="WN"] textarea');earlierNotes.value='Revisited dismissed turn';earlierNotes.dispatchEvent(new Event('input'));earlierNotes.dispatchEvent(new Event('blur'));
+  await waitFor(()=>!inlinePending()&&!polling,'save notes on earlier dismissed turn');
+  assert(filtered[index]?.turn===1&&D.rows.find(r=>r.key===dismissedRow.key).annotations.WN.notes==='Revisited dismissed turn','Earlier dismissed turns remain editable without auto-advancing');
+  document.getElementById('current-review-turn').click();
+  assert(filtered[index]?.turn===2&&$('scope').value==='first','Current review turn returns to the shared target');
   const beforeNewDecision=D.overview.annotators.WN.total;
   assert(filtered[index].queue_annotators.includes('WN'),'Next turn is the WN target');
   assert(!D.rows.find(r=>r.method==='Vector'&&r.id==='case'&&r.turn===1).queue_annotators.length&&filtered[index].queue_annotators.length===3,'All three reviewers move to the same target');

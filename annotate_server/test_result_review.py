@@ -230,6 +230,17 @@ class ResultReviewTests(unittest.TestCase):
             self.assertTrue(current[0]['conversation_exhausted'])
             self.assertEqual(current[0]['queue_annotators'], [])
             self.assertEqual(len(data['rows']), 4)  # History and old decisions stay available.
+            # Reopening an earlier dismissed turn restores it as the shared
+            # target and leaves all later decisions intact.
+            path = target / f'annotations_{run}_KH.json'
+            saved = json.loads(path.read_text())
+            next(record for record in saved if record['turn'] == 1)['failure_types'] = ['E12']
+            path.write_text(json.dumps(saved))
+            data = build()
+            self.assertEqual([r['turn'] for r in data['rows'] if r['conversation_target']], [1])
+            self.assertFalse(data['rows'][0]['conversation_exhausted'])
+            self.assertEqual(data['rows'][2]['annotations']['KH']['failure_types'], ['excluded'])
+            self.assertEqual(data['rows'][3]['annotations']['WN']['failure_types'], ['excluded'])
 
     def test_selfrag_keeps_all_saved_decisions_regardless_of_judge_status(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -292,6 +303,10 @@ class ResultReviewTests(unittest.TestCase):
             if p and Path(p).is_file()), None)
         if not browser:
             self.skipTest('No browser installed')
+        missing = [run for run in review.RUNS.values()
+                   if not (review.ROOT / 'judge_run' / 'runs' / run / 'input.json').is_file()]
+        if missing:
+            self.skipTest('Local dataset fixtures are absent: ' + ', '.join(missing))
         data = review.build_review(review.ROOT / 'Annotate_result', review.ROOT / 'judge_run' / 'runs')
         # Exercise the current renderer without dumping every full source document
         # in the growing dataset through the headless browser's stdout pipe.

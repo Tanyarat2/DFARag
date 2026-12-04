@@ -1,5 +1,12 @@
 # Annotation server
 
+RAG answers on `/run/<run>` render Markdown headings, emphasis, lists, tables,
+links and code blocks. Local bundled libraries keep exported pages usable
+offline. Rendered HTML is sanitized, while saved answer text and whole-answer
+citations retain the original Markdown. Sentence highlights and selected-text
+citations work across formatting; gold answers and evidence passages stay as
+recorded text.
+
 ## Annotator overview
 
 Both `/review` and `/results` have a **Dataset** selector for `C_ data`,
@@ -13,6 +20,12 @@ combination) does the conversation advance automatically to its next incorrect
 turn. One or two dismissals do not advance it, and an E-label or another decision
 keeps the current turn. If no incorrect turns remain, one completed entry stays
 on the last dismissed turn. Previous labels and turns are preserved.
+Use **Previous dismissed turn** beside the turn information to revisit an earlier
+incorrect turn marked Not a failure or Excluded by all three annotators. It opens
+the conversation history with saved decisions intact and remains on that turn
+during live refresh and edits. **Current review turn** returns to the shared
+queue. Changing an earlier dismissal to an error label makes that turn the
+shared target again; later decisions are retained.
 Choose **All conversations and turns** to open the full history, including
 correct and unjudged turns. The backend still supplies every input turn; filters
 only control the displayed queue. Shared annotator dashboard
@@ -35,6 +48,13 @@ matching also requires the backend, collection, task ID and question. These two
 evidence lists retain separate source provenance; selected context never fills
 in a missing candidate pool. Gold answers and verified reference passages remain
 separate from both lists.
+
+The generated turns in `C_` instead load selected passage IDs from
+`dataset/multi-turn/<RAG>.jsonl`, with the same exact content checks. Passage
+counts follow that source: Vector has five, HippoRag has five (one turn has no
+passages), and Raptor/SelfRAG have ten. Original conversations imported from
+`convos_` retain their own original selected context. The two generated dataset
+families never borrow selected passage metadata from one another.
 
 Preview or apply the additive import of original first-turn-incorrect `convos_`
 conversations and their matching first-turn decisions:

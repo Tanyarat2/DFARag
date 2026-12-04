@@ -9,6 +9,7 @@ judge's binary screening label and the paper's E1–E16 failure annotation.
 """
 
 import argparse
+import base64
 import functools
 import hashlib
 import html
@@ -330,8 +331,17 @@ def retrieval_snapshot(folder):
                  for p in sorted(pathlib.Path(folder).rglob("candidates.jsonl")))
 
 
+def selected_context_folder(work_dir):
+    """Keep the two generated dataset families separate, including passage IDs."""
+    name = pathlib.Path(work_dir).name
+    dataset = 'multi-turn' if name.startswith('C_') else 'multi-turn2' if name.startswith('Conversation_') else None
+    return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / dataset if dataset else None
+
+
 def multi_turn_snapshot(folder):
-    """Recorded selected context for the generated multi-turn2 datasets."""
+    """Recorded selected context for the selected generated dataset family."""
+    if folder is None:
+        return ()
     return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size)
                  for p in sorted(pathlib.Path(folder).glob('*.jsonl')))
 
@@ -347,10 +357,10 @@ def multi_turn_records(snapshot):
             if not line.strip():
                 continue
             record = json.loads(line)
-            key = (record.get('method'), record.get('domain'), record.get('conversation_id'),
+            key = (record.get('method') or path.stem, record.get('domain'), record.get('conversation_id'),
                    str(record.get('turn')), record.get('task_id'))
             records.setdefault(key, []).append((record, {
-                'file': 'dataset/multi-turn2/' + path.name, 'line': number, 'sha256': digest,
+                'file': 'dataset/' + path.parent.name + '/' + path.name, 'line': number, 'sha256': digest,
                 'inference_stage': 'recorded_selected_context',
                 'rewritten_query': record.get('rewritten_query')}))
     return records
@@ -430,7 +440,7 @@ def build_data(work_dir, live=False):
     trace_snapshot = conversation_snapshot(conversation_folder)
     traces = generation_traces(trace_snapshot)
     retrieved = retrieval_records(retrieval_snapshot(conversation_folder))
-    multi_turn = multi_turn_records(multi_turn_snapshot(conversation_folder.parent / 'dataset' / 'multi-turn2'))
+    multi_turn = multi_turn_records(multi_turn_snapshot(selected_context_folder(work_dir)))
     for cid in ids:
         source = inputs.get(cid)
         if source is None:
@@ -569,7 +579,12 @@ def criteria_html(thresholds):
     )
 
 
-PAGE = pathlib.Path(__file__).with_name("annotation_template.html").read_text(encoding="utf-8")
+VENDOR = pathlib.Path(__file__).with_name('vendor')
+MARKDOWN_LIBRARIES = '\n'.join('<script src="data:text/javascript;base64,' + base64.b64encode(
+    (VENDOR / filename).read_bytes()).decode('ascii') + '"></script>' for filename in (
+        'marked-18.4.0.umd.js', 'dompurify-3.5.1.min.js'))
+PAGE = pathlib.Path(__file__).with_name("annotation_template.html").read_text(
+    encoding="utf-8").replace('__MARKDOWN_LIBRARIES__', MARKDOWN_LIBRARIES)
 
 
 def render_page(data):

@@ -1,0 +1,34 @@
+Metadata-Version: 2.4
+Name: rag-question-generation
+Version: 0.1.0
+Summary: B2 adaptive follow-up question generation for RAG failure attribution
+Requires-Python: >=3.10
+Description-Content-Type: text/markdown
+Requires-Dist: openai
+
+# Question generation
+
+B2 is separated from failure classification in [`B2/`](B2/README.md).
+
+```text
+Question_generation/
+  B2/
+    dynamic_followup_q.py       Adaptive planning, question review, probe loop, CLI
+    diagnostic_verification.py Evidence checks for diagnostic answers
+    dragonball_rag_adapter.py  Optional default Dragonball backend
+    inputs.py                  Read project JSON/JSONL without labels or gold
+    preview.py                 Review first questions without a RAG backend
+    __main__.py                python -m Question_generation.B2
+```
+
+From the repository root, install this package independently:
+
+```powershell
+python -m pip install ./Question_generation
+python -m Question_generation.B2 --help
+```
+
+B1 and the separate six-category evaluator remain in
+`failure_classification/questiongeneration/`. The E1–E16 classifier remains in
+`failure_classification/errorclassification/`. B2 does not run either classifier
+automatically. Older B2 module paths forward to this package for compatibility.

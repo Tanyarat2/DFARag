@@ -98,14 +98,14 @@ def match_experiment(index, filename, rag, domain, task_id, question):
     return matches[0] if matches else None
 
 
-def build(root):
-    generations = generation_index(root / 'conversation')
-    experiments = experiment_index(root / 'conversation')
+def build(root, *, runs=None, generations=None, experiments=None):
+    generations = generation_index(root / 'conversation') if generations is None else generations
+    experiments = experiment_index(root / 'conversation') if experiments is None else experiments
     gold_path = root / 'judge_run/gold_support.json'
     gold_index = json.loads(gold_path.read_text(encoding='utf-8'))
     methods, summary = {}, {}
     sources = [file_info(gold_path, root)]
-    for method, run in RUNS.items():
+    for method, run in (RUNS if runs is None else runs).items():
         folder = root / 'judge_run/runs' / run
         profiles, warnings = read_annotations(root / 'Annotate_result' / method, run)
         if warnings:

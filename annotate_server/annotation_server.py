@@ -140,7 +140,7 @@ class RunPages:
         sources.extend(pathlib.Path(filename) for filename, _mtime, _size
                        in annotation.retrieval_snapshot(root / "conversation"))
         sources.extend(pathlib.Path(filename) for filename, _mtime, _size
-                       in annotation.multi_turn_snapshot(root / 'dataset' / 'multi-turn2'))
+                       in annotation.multi_turn_snapshot(annotation.selected_context_folder(work_dir)))
         sources.extend(sorted(CORPUS_DIR.glob('*.sqlite3')))
         with self.lock:
             snapshot = []

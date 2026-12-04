@@ -5,11 +5,13 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Callable, TypedDict
 import re
+import time
 
 from .diagnostic_verification import VERIFICATION_PROMPT, verification_input, validate_verification
 from .inputs import load_cases
 from .model_defaults import DEFAULT_MODEL, REASONING_EFFORTS, reasoning_effort_for
 from .api_client import client_options
+from .model_response import InvalidModelResponse, completion_text, field as response_field
 
 VERIFIED_PLANNING_RULES = """
 Previous diagnostic answers are unverified claims. Use their evidence_verification
@@ -828,26 +830,46 @@ class DiagnosticModelRunner:
                       for role in ("question_generation", "question_review", "answer_verification")}
 
     def _request(self, role, model, prompt, token_limit):
-        try:
-            request = dict(model=model, messages=[{"role": "user", "content": prompt}],
-                           response_format={"type": "json_object"}, max_completion_tokens=token_limit)
-            effort = reasoning_effort_for(model, self.reasoning_effort)
-            if effort is not None:
-                request['reasoning_effort'] = effort
-            response = self.client.chat.completions.create(**request)
-        except Exception:
-            self.usage[role]["api_errors"] += 1
-            raise
+        request = dict(model=model, messages=[{"role": "user", "content": prompt}],
+                       response_format={"type": "json_object"}, max_completion_tokens=token_limit)
+        effort = reasoning_effort_for(model, self.reasoning_effort)
+        if effort is not None:
+            request['reasoning_effort'] = effort
         usage = self.usage[role]
-        usage["api_calls"] += 1
-        for field in ("prompt_tokens", "completion_tokens", "total_tokens"):
-            usage[field] += int(getattr(response.usage, field, 0) or 0)
-        actual_model = getattr(response, "model", None)
-        if isinstance(actual_model, str) and actual_model not in usage["response_models"]:
-            usage["response_models"].append(actual_model)
-        if self.on_usage is not None:
-            self.on_usage(self.usage)
-        return response.choices[0].message.content or ""
+
+        def report_usage():
+            if self.on_usage is not None:
+                self.on_usage(self.usage)
+
+        # SDK retries cover HTTP/network errors. Only retry malformed successful
+        # envelopes here, at most twice; authentication/quota errors fail promptly.
+        for attempt in range(3):
+            try:
+                response = self.client.chat.completions.create(**request)
+            except Exception:
+                usage['api_errors'] += 1
+                report_usage()
+                raise
+            usage['api_calls'] += 1
+            tokens = response_field(response, 'usage')
+            for name in ('prompt_tokens', 'completion_tokens', 'total_tokens'):
+                count = response_field(tokens, name, 0)
+                if type(count) is int and count >= 0:
+                    usage[name] += count
+            actual_model = response_field(response, 'model')
+            if isinstance(actual_model, str) and actual_model not in usage['response_models']:
+                usage['response_models'].append(actual_model)
+            try:
+                text = completion_text(response, role=role, model=model)
+            except InvalidModelResponse as exc:
+                usage['api_errors'] += 1
+                report_usage()
+                if not exc.retryable or attempt == 2:
+                    raise
+                time.sleep(0.5 * (attempt + 1))
+                continue
+            report_usage()
+            return text
 
     def generate_text(self, prompt):
         return self._request("question_generation", self.question_model, prompt, QUESTION_MAX_COMPLETION_TOKENS)

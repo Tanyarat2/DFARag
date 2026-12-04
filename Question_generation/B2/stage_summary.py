@@ -94,6 +94,10 @@ def render_stage_summary(case, result_key):
             '<div class="stage-meta"><b>Run:</b> ' + h(case.get('status'))
             + ' · <b>Classifier:</b> ' + h(final.get('attribution_status', 'Not run').replace('_', ' '))
             + '<br><b>Primary failure:</b> ' + h(primary) + '</div>')
+    if case.get('access_policy') == 'observed_records_only_v1':
+        body = ('<section class="stage-summary"><h3>Independent E1-E16 field attribution</h3>'
+                + '<div class="stage-meta"><b>Run:</b> ' + h(case.get('status'))
+                + ' | <b>Evidence:</b> observed records only; no gold access.</div>')
     for row in stage_rows(case):
         status = ('<span class="stage-label" title="' + h(names.get(code, '')) + '">' + h(code)
                   + (' · ' + h(names[code]) if names.get(code) else '') + '</span>' for code in row['labels'])
@@ -116,6 +120,15 @@ def render_stage_summary(case, result_key):
             origin = 'Saved experiment (provisional)' if entry['execution'].startswith('saved-experiment:') else 'Original records'
             body += ('<p><b>' + h(code + ' · ' + entry['name']) + '</b> — ' + h(entry['result'].replace('_', ' '))
                      + link + '<br>' + h(origin) + ': ' + h(short(entry['reason'], 28)) + '</p>')
+            if case.get('access_policy') == 'observed_records_only_v1':
+                body += '<details><summary>' + h(code) + ' conditions, observations and evidence</summary><div class="detail-content">'
+                for check in entry.get('checks', []):
+                    body += '<p><b>' + h(check['condition'].replace('_', ' ') + ': ' + check['status']) + '</b><br>' + h(check['reason']) + '</p>'
+                for observation in entry.get('observations', []):
+                    body += '<p><b>' + h('Observed: ' + observation['relationship']) + '</b><br>' + h(observation['description']) + '</p>'
+                for quote in entry.get('evidence', []):
+                    body += '<small>' + h(quote['chunk_id']) + '</small><blockquote>' + h(quote['quote']) + '</blockquote>'
+                body += '</div></details>'
         body += '</div></details>'
     if case.get('stage_progress'):
         body += '<details><summary>Why did questioning stop in each stage?</summary><div class="detail-content">'

@@ -30,6 +30,7 @@ STYLE = '''
 '''
 
 STYLE += STAGE_STYLE
+STYLE += '.coverage-grid{border-collapse:collapse;width:100%;font-size:11px;white-space:normal}.coverage-grid th,.coverage-grid td{border:1px solid var(--line);padding:9px;vertical-align:top;min-width:130px;text-align:left}.coverage-grid blockquote{font-size:10px;margin:6px 0}'
 STYLE += '''
 .nav-attribution{display:block;margin-top:8px}.nav-attribution-title{display:block;font-size:9px;line-height:1.4;color:#b7d5ce;margin-bottom:4px}.nav-attribution-labels{display:flex;gap:4px;flex-wrap:wrap}.nav-attribution-code{font-size:10px;line-height:1.5;padding:1px 5px;background:#365f57;color:#e4fff3;border:1px solid #537d70;border-radius:4px}.nav-attribution-empty{font-size:10px;color:#c1d0d5;line-height:1.5}.nav-attribution-state{display:block;margin-top:4px;font-size:9px;line-height:1.4;color:#ddc99e}
 '''
@@ -71,6 +72,42 @@ def nav_attribution(cases):
         states.append('Some turns not assessed')
     return ('<span class="nav-attribution"><span class="nav-attribution-title">Final failure attribution</span>'
             + body + ('<span class="nav-attribution-state">' + h(' / '.join(states)) + '</span>' if states else '') + '</span>')
+
+def render_upstream_coverage(case):
+    """Show saved requirement evidence without turning coverage states into labels."""
+    matrices = case.get('upstream_matrices') or {}
+    if not matrices:
+        return ''
+    blocks = []
+    for execution, matrix in matrices.items():
+        body = '<p><b>' + h(execution) + '</b></p><p>Unverified coverage observations; final fields independently inspect original records.</p>'
+        if matrix['status'] != 'observed':
+            blocks.append(body + '<p>' + h(matrix.get('reason')) + '</p>')
+            continue
+        cells = {(c['requirement_id'], c['source']): c for c in matrix['cells']}
+        rows = []
+        for requirement in case.get('requirements', []):
+            columns = ['<th scope="row">' + h(requirement['id']) + '<br>' + h(requirement['information_need']) + '</th>']
+            for source in ('indexed_chunks', 'retrieved_candidates', 'selected_context'):
+                cell = cells.get((requirement['id'], source))
+                if cell is None:
+                    columns.append('<td>Not recorded for this execution</td>')
+                    continue
+                text = '<b>' + h(cell['status']) + '</b><br>' + h(cell['gap'])
+                for witness in cell['witnesses']:
+                    text += '<p><small>' + h(witness['record_id']) + '</small><br>' + h(witness['relationship']) + ': ' + h(witness['reason']) + '</p>'
+                    text += ''.join('<blockquote>' + h(q['quote']) + '</blockquote>' for q in witness.get('evidence', []))
+                columns.append('<td>' + text + '</td>')
+            rows.append('<tr>' + ''.join(columns) + '</tr>')
+        body += '<div style="overflow-x:auto"><table class="coverage-grid"><thead><tr><th>Requirement</th><th>Index</th><th>Candidates</th><th>Selected after rerank</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+        blocks.append(body)
+    pairs = case.get('upstream_pair_checks') or {}
+    if pairs:
+        blocks.append('<p><b>Blinded passage comparisons</b></p>' + ''.join(
+            '<p>' + h(p['execution']) + ' / ' + h(p['status']) + ': ' + h(', '.join(p.get('record_ids', []))) + '</p>'
+            for p in pairs.values() if p))
+    return details('Requirement coverage before and after reranking', ''.join(blocks))
+
 
 SCRIPT = '''
 const search=document.querySelector('#search'), category=document.querySelector('#category'), outcome=document.querySelector('#outcome'), resultSelect=document.querySelector('#result-select'), methodSelect=document.querySelector('#method-select'), queueSelect=document.querySelector('#queue-select');
@@ -319,6 +356,14 @@ def render_report(groups, metadata, source_name, notes=None):
         report_title = 'B2 Diagnostic Review / Gold-blind interview'
         mode_note += (' Questions, question review and diagnostic answers cannot access gold. '
                       'Only evaluation can use references; its verdicts are not fed back into questions.')
+    no_gold = bool(groups) and all(r.get('access_policy') == 'observed_records_only_v1'
+                                  for g in groups for r in g['failed_turns'])
+    if no_gold:
+        mode_label = 'Evidence-only E1-E16 attribution'
+        report_title = 'B2 Diagnostic Review / No gold access'
+        mode_note = ('No model role uses reference answers/documents, task answerability, reference-match metrics '
+                     'or human decisions. Each field independently checks observed records. '
+                     'Missing prerequisites remain unknown. No fresh retrieval is performed.')
     case_count = sum(len(g['failed_turns']) for g in groups)
     question_count = sum(len(r['turns']) for g in groups for r in g['failed_turns'])
     abstentions = sum(t.get('rag_trace', {}).get('abstained') is True
@@ -374,14 +419,27 @@ def render_report(groups, metadata, source_name, notes=None):
             source_details = details('Conversation history & saved selected passages',
                 '<div class="original-label">Prior conversation</div>' + (history_html or '<p>No previous messages.</p>')
                 + '<div class="original-label">Saved selected passages</div>' + (chunk_html or '<p>None recorded.</p>'))
+            if case.get('turn_intent'):
+                source_details += details('Current turn action and required response',
+                    h(json.dumps(case['turn_intent'], ensure_ascii=False, indent=2)))
+            if case.get('investigations'):
+                source_details += details('Adaptive investigation progress and stopping',
+                    h(json.dumps({'interview_stop_reason': case.get('interview_stop_reason'),
+                                  'stages': case['investigations']}, ensure_ascii=False, indent=2)))
+            source_details += render_upstream_coverage(case)
             attribution_html = ''
             evidence_case = case.get('evidence_case')
             gold_answer = evidence_case.get('reference_answer') if evidence_case else info.get('gold')
             gold_html = ('<div class="original-answer gold-answer"><div class="original-label">Gold answer</div><p>'
                          + h(gold_answer if gold_answer is not None else 'Not recorded.') + '</p></div>')
+            observed_only = case.get('access_policy') == 'observed_records_only_v1'
+            if observed_only:
+                gold_html = ''
             if evidence_case:
                 for field, title in [('original_retrieved_candidates', 'Original retrieved candidates'),
                                      ('reference_documents', 'Gold documents · evaluator only')]:
+                    if observed_only and field == 'reference_documents':
+                        continue
                     records = evidence_case.get(field)
                     body = ('<p>Not recorded for the original execution.</p>' if records is None
                             else ''.join(f'<div class="chunk"><small>{h(p.get("chunk_id"))}</small><p>{h(p.get("text"))}</p></div>' for p in records)
@@ -422,7 +480,7 @@ def render_report(groups, metadata, source_name, notes=None):
                                'experiment_selection': 'later experiment retrieval + selection + references',
                                'turn_alignment': 'current question + history + RAG answer'}.get(
                                    scope, (scope or 'saved selected passages').replace('_', ' '))
-                if case.get('access_policy') == 'gold_blind_interview_v1':
+                if case.get('access_policy') in {'gold_blind_interview_v1', 'observed_records_only_v1'}:
                     scope_label = scope_label.replace(' + gold docs', '').replace(' + gold answer', '').replace(' + references', '')
                 if str(scope).startswith('type_') and str(probe.get('execution')).startswith('saved-experiment:'):
                     scope_label += ' · later saved experiment'
@@ -447,6 +505,25 @@ def render_report(groups, metadata, source_name, notes=None):
                     + '<b class="audit-label">Quotes</b>' + evidence
                     + '<b class="audit-label">About the short summary</b><p>' + h(brief_source) + '</p>')
                 investigated = ', '.join(probe.get('check_codes') or ([probe['check_code']] if probe.get('check_code') else []))
+                if probe.get('probe_target'):
+                    full_details += ('<b class="audit-label">Diagnostic target</b><p>'
+                                     + h(probe['probe_target'].replace('_', ' ')) + '</p>')
+                investigation_review = probe.get('investigation_review')
+                if probe.get('upstream_selection'):
+                    full_details += ('<b class="audit-label">Why this upstream comparison was selected</b><pre>'
+                        + h(json.dumps(probe['upstream_selection'], ensure_ascii=False, indent=2)) + '</pre>')
+                if probe.get('upstream_pair_check'):
+                    full_details += ('<b class="audit-label">Passage comparison in both orders</b><pre>'
+                        + h(json.dumps(probe['upstream_pair_check'], ensure_ascii=False, indent=2)) + '</pre>')
+                if investigation_review:
+                    full_details += '<b class="audit-label">Blind investigation after this answer</b>'
+                    for hypothesis in investigation_review.get('hypotheses', []):
+                        full_details += ('<p><b>' + h(hypothesis['code'] + ': ' + hypothesis['state'])
+                                         + '</b><br>' + h(hypothesis['reason']) + '</p>')
+                    next_check = investigation_review.get('next_check')
+                    full_details += ('<p><b>Next comparison:</b> ' + h(next_check['goal'] if next_check else
+                        investigation_review.get('stop_reason', 'No further available comparison.')) + '</p>'
+                        + '<p>This blind review guides questioning; it is not a final failure label.</p>')
                 if investigated:
                     full_details = ('<b class="audit-label">Failure type investigated</b><p>'
                         + h(investigated) + ' — checks, not preassigned failures.</p>' + full_details)

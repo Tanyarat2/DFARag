@@ -19,6 +19,15 @@ def render_stages(case):
             + '<p class="effect-note">Missing original logs leave upstream causes unresolved. '
               'Later experiments are shown separately below.</p></div>')
     experiment = evidence.get('saved_experiment') or {}
+    if case.get('access_policy') == 'observed_records_only_v1':
+        if not experiment.get('available'):
+            return body
+        return (body + '<div class="probe-effect"><div class="effect-heading">Observed later experiment</div>'
+                + '<p>' + h(experiment.get('execution_id')) + '</p><p>'
+                + h(f'{len(experiment.get("retrieved", []))} retrieved passages; '
+                    f'{len(experiment.get("selected", []))} selected passages.')
+                + '</p><p>Recorded list sizes are not relevance scores. Findings apply only to this later execution; '
+                  'no original-answer cause is inferred.</p></div>')
     if not experiment.get('available'):
         return body + '<p class="subtle">Saved experiment unavailable: ' + h('; '.join(experiment.get('limitations', []))) + '</p>'
     findings = case.get('saved_experiment_findings') or experiment_findings(evidence, case.get('turns', []))

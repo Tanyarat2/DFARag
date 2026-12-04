@@ -11,6 +11,13 @@ backend and saved-context loops cap at three probes. The reference-assisted
 
 | File | Purpose |
 | --- | --- |
+| `evidence_only.py` | Default no-gold requirement extraction, adaptive probes, independent E1-E16 attribution and CLI workflow |
+| `observed_attribution.py` | Allowlisted observed inputs, stage scopes, per-field necessary conditions and citation contracts |
+| `dynamic_investigation.py` | Blind competing-hypothesis review after each answer, discriminating follow-ups, E6 counterchecks and no-progress stopping |
+| `upstream_evidence.py` | Requirement/source coverage, E4-E8 comparison routing, and passage checks with hidden stage membership in both orders |
+| `model_response.py` | Validate API completion envelopes and distinguish retryable malformed replies from explicit provider errors |
+| `resume_compatibility.py` | Audited compatibility for the V6 response-handling and unfinished-planning patch only |
+| `requirement_probes.py` | Public entry point for the no-gold v3 engine |
 | `dynamic_followup_q.py` | `PROMPT` for question generation, `REVIEWER_PROMPT` for acceptance/stopping, `MAX_QUESTIONS` for the budget, `run_dynamic_method()` for the loop, and `main()` for CLI settings |
 | `diagnostic_verification.py` | Verification prompt and exact evidence-quote validation |
 | `dragonball_rag_adapter.py` | Default backend implementation and model/runtime placement |
@@ -28,7 +35,181 @@ backend and saved-context loops cap at three probes. The reference-assisted
 | `type_coverage.py` | All-types dynamic/static interviews and independent type-specific evidence attribution |
 | `build_viewer.py` | Side-by-side original turn, generated questions, scope, verification, and classifier output |
 
-## Gold-blind B2 interview with reference-aware evaluation
+## Evidence-only attribution: no gold in any role (default)
+
+`evidence_guided` now defaults to `--coverage evidence-only`.
+`--coverage requirement-probes` is an alias for the same
+`requirement_probes_v6_upstream_matrix_no_gold` protocol. The earlier v1/v2 requirement pilots used
+gold-aware final judges. This protocol excludes reference answers/documents,
+benchmark answerability, reference-ID metrics, human decisions and previous judge
+labels before preparing model inputs. The final field judge is also reference-free.
+Changing excluded reference fields does not change observed inputs or model requests.
+
+Run from the repository root with the API environment already configured:
+
+```powershell
+python -B -m Question_generation.B2.evidence_guided `
+  --input Failure_data/Raptor.json `
+  --output-dir result/question_generation/raptor_b2_upstream_v6_3 `
+  --conversations 3 `
+  --coverage evidence-only `
+  --strategy dynamic `
+  --include-saved-experiment `
+  --max-questions 12 `
+  --model openai/gpt-6-luna `
+  --reasoning-effort low
+```
+
+Add `--dry-run` to validate preparation without API calls. Use a NEW output
+directory; historical paid results are never relabelled or rewritten as no-gold.
+To resume an interrupted run with unchanged settings, use the SAME output directory.
+The audited V6 transport patch accepts its exact previous implementation fingerprint
+only when inputs, prompts, models, scope and budget are unchanged. It saves the old
+and replacement manifests in `resume_transport_patch.json`; unrelated changes still
+require a new directory. Successful cached requests, completed probes and field
+judgments are reused. A legacy response-envelope crash before the first accepted
+question restores that unfinished stage/target, recording a checkpoint repair.
+Successful HTTP responses with missing/empty choices or message text retry at most
+twice (three attempts total). Provider authentication/quota/request errors and a
+token limit reached without final text fail explicitly. Invalid envelopes are not
+cached; usage/error counts include received malformed responses. This transport
+repair does not improve or alter the attribution criteria.
+`viewer.html` shows every field's conditions, observations and exact evidence.
+`qa_results.json` and `cases/*/attribution.json` contain the structured results.
+The default cap is nine questions; the example allows twelve (maximum sixteen).
+The cap counts diagnostic probes, not requirement extraction, question reviews,
+blind hypothesis reviews, upstream coverage/pair checks, per-field attribution
+calls or bounded repair calls.
+
+V6 adds a requirement-by-source matrix before question planning. Each upstream
+execution gets one coverage call, shared across its retrieval and reranking stages.
+Cells distinguish sufficient, partial, insufficient and unknown observed coverage;
+passage witnesses distinguish direct support, partial support, counterevidence,
+topic-only matches, intent mismatch and unrelated content. Full group inspection
+is recorded once in the model response; exact passage-local citations are checked
+before being expanded into the saved matrix. Missing groups remain unavailable.
+
+The matrix proposes concrete E4-E8 questions, not positive labels. Indexed support
+missing from candidates suggests a miss/equivalence comparison; useful candidates
+lost after reranking suggest a necessity/substitution comparison. A passage known
+to help any requirement does not trigger a drift/irrelevance question merely for
+failing another requirement. E8 questions inspect all requirements. Where a useful
+dropped passage and a selected passage can be compared, two independent passage
+checks hide source membership and ranks and reverse the presentation order. Both,
+neither and complementary support are allowed. Disagreement is explicitly saved
+as `order_sensitive`, not resolved by choosing the preferred answer.
+
+Task priority is a heuristic count of competing explanations, not calibrated
+expected information gain. Existing unresolved interview comparisons retain priority
+after base attempts; completed matrix tasks are not repeated. The independent final
+judge still checks original scoped records and its necessary conditions. Matrices
+and pairs are unverified leads, never new reference evidence, and cannot establish
+the original answer's cause from a later experiment. Generation field contracts,
+strict E10 and no-gold access remain unchanged. Static questions are all locked
+before probe answers or pair results; both strategies use the same initial matrix.
+
+Research adaptations: [Sufficient Context (ICLR 2025)](https://arxiv.org/abs/2411.06037)
+motivates query/context sufficiency without a gold answer;
+[Pairwise Ranking Prompting (NAACL Findings 2024)](https://aclanthology.org/2024.findings-naacl.97/)
+motivates passage comparisons. These papers do not validate this E4-E8 diagnostic
+implementation. Offline tests check routing, source isolation, equivalent support,
+failure handling and output integrity, not attribution accuracy.
+
+There is no new retriever call in V6: E4 requires recorded matching indexed evidence
+and a complete original candidate list. Search suggestions remain `not_run`; a
+missing index/log cannot be recovered by more questions. Coverage adds one model
+call per available execution, and each selected pair adds two calls outside the
+diagnostic question cap (plus bounded repair attempts). Inspect `usage_attempts.json`.
+The viewer shows **Requirement coverage before and after reranking**, exact witnesses,
+and both orders of each passage comparison. JSON exports preserve the same data.
+
+Requirements come only from the question/history. Questions inspect available
+observed records. V4 records the current conversational function and required
+response action with exact current/history anchors. The planner/reviewer receive
+named targets, code definitions and necessary conditions; a claim-grounding probe
+must map to E10, while abstention questions map to E9. A challenge/correction
+prioritizes turn alignment; other turns prioritize grounding. Both Generation
+comparisons are attempted before optional stopping when the cap permits. This
+does not preassign a positive failure label. Judges recheck inferred intent from
+the original records rather than treating it as an authority.
+
+Questions inspect available
+observed records, with Generation attempted first so an upstream drafting problem
+does not consume its entire interview. Static questions lock before any answers;
+dynamic wording may use prior unverified probe observations. All E1-E16 fields
+then receive independent record checks, even when no dedicated probe fit the
+budget or an earlier probe answer was mistaken. Probes are leads, not authorities.
+Missing-prerequisite fields receive explicit unknown conditions without an API call.
+
+V5 adds a blind `hypothesis_review` after every answer. The reviewer maintains
+competing explanations, tests the answer against original sources, and identifies
+a concrete next comparison on available records. Dynamic planning must address
+that comparison before optional stopping. Older unresolved stages get priority
+over newly opened gaps, so one stage cannot consume every remaining question.
+Static questions remain locked before answers; their later reviews never affect
+question wording or routing, and they preregister a meaning countercheck when
+the budget permits.
+
+Retrieval starts with whole-pool relevance rather than assuming semantic drift.
+Positive E6 now requires a separate answered `meaning_countercheck` and a validated
+same-execution contrast. That check asks whether the suspected passage instead
+answers another required aspect, supplies relevant counterevidence, gives partial
+support, or only seems mismatched because of an invented user-scope constraint.
+Keyword overlap plus a missing detail is insufficient. The final judge independently
+checks the original evidence and the three E6 necessary conditions; a budget cap,
+failed/stalled contrast or missing information cannot force a positive label.
+All four alternative explanations have separate supported/ruled-out/unknown states.
+A positive E6 requires all four ruled out for a named candidate, and its final
+condition citations must concern that same counterchecked candidate and execution.
+
+The loop stops when available comparisons are resolved, needed information cannot
+be recovered from these records, a comparison repeats without progress, or the
+question cap is reached. Unresolved uncertainty is preserved. Each probe saves its
+blind investigation review, and `investigation_history`, `investigations` and
+`interview_stop_reason` explain the sequence in JSON/HTML. Every answer adds a
+review API call outside the question cap. No paid accuracy claim is established by
+the offline loop/validation tests. Use a NEW v6 directory; older paid runs are unchanged.
+
+Each positive label requires all mechanism-specific conditions and source-role
+citations. Each negative requires complete scoped inspection and an established
+countercondition. Exact citation IDs expand into original substrings; source text
+is never rewritten to accept a judgment. Fields fail independently. Temporal or
+numerical non-applicability requires whole-answer inspection. A support gap is
+reported separately even when strict fabrication or parametric origin is unknown.
+V4 uses separate witness contracts for disproved conditions: showing that an answer
+contains a requested detail does not also require selected-input evidence for that
+detail. Exact question/history citations may be shared context across conditions;
+actual passage/answer witnesses remain condition-local. Positive source and
+mechanism requirements are unchanged. Strict E10 and E9 are not relaxed to fit
+development labels. Held-out evaluation is still needed; no semantic improvement
+is established by these execution/validation repairs alone.
+
+| Field | Required observed evidence |
+| --- | --- |
+| E1-E3 | Original indexed chunks, their matching source documents and validated boundary witnesses; not just chunk length |
+| E4 | Needed evidence in the matching original index, complete original retrieved candidates, and no equivalent retrieved support |
+| E5-E6 | Whole retrieved pool, exact requirements and history; relevance and meaning are separate checks |
+| E7-E8 | Validated same-execution candidate/selected lists and actual reranker order/cutoff; evidence loss and irrelevant retention are independent |
+| E9 | Observable material ambiguity or exhaustive matching-corpus absence, plus an unjustified answer; selected/top-k absence is insufficient |
+| E10 | Observable answerability and an established invented detail; lack of selected support alone stays a scoped observation |
+| E11 | Observable information-origin evidence; missing selected support does not establish model knowledge |
+| E12-E14 | Original answer, exact requested aspect/history and selected evidence; omission, misinterpretation and misalignment stay distinct |
+| E15-E16 | Material original temporal/numerical assertions and recorded source dates, values, units or calculations |
+
+Original selected-input identity is checked against generation traces for
+input-dependent E10-E13 findings. Missing boundary/index/origin records remain
+unknown. Later saved experiments have their own scope and cannot establish the
+original answer's cause. Search reformulations are suggestions with
+`search_execution=not_run`; this mode does not execute fresh retrieval. No single
+causal primary is forced from independent field findings. Structural checks and
+offline tests do not demonstrate semantic attribution accuracy.
+
+## Historical gold-blind interview with reference-aware evaluation
+
+The explicit `targeted`, `all-types` and `stage-adaptive` coverage modes below
+retain their earlier reference-aware evaluator protocols for reproducibility.
+Use `--coverage targeted` explicitly for earlier targeted commands that omit a
+coverage flag. They are not the no-gold protocol described above.
 
 ### Stage-adaptive E4-E16 interviews (recommended for the current pilot)
 

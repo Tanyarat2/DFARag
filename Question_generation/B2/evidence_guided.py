@@ -1,4 +1,4 @@
-"""Run reference-assisted diagnostic interviews and validated E1–E16 attribution."""
+"""Run evidence-only E1-E16 attribution by default; retain explicit historical modes."""
 import argparse
 from datetime import datetime, timezone
 import hashlib
@@ -773,7 +773,8 @@ def main():
     parser.add_argument('--conversations', type=int, default=3)
     parser.add_argument('--conversation-id', action='append')
     parser.add_argument('--strategy', choices=('dynamic', 'static', 'none'), default='dynamic')
-    parser.add_argument('--coverage', choices=('targeted', 'all-types', 'stage-adaptive'), default='targeted')
+    parser.add_argument('--coverage', choices=('targeted', 'all-types', 'stage-adaptive', 'requirement-probes', 'evidence-only'),
+                        default='evidence-only', help='Default: evidence-only (no role can use gold); other modes retain their historical protocols')
     parser.add_argument('--max-questions', type=int, choices=range(1, 17))
     parser.add_argument('--include-saved-experiment', action='store_true',
                         help='Add separate later-experiment retrieval/selection reviews; never original-answer causal evidence')
@@ -784,7 +785,14 @@ def main():
     parser.add_argument('--reasoning-effort', choices=REASONING_EFFORTS, default=os.environ.get('DYNAMIC_REASONING_EFFORT'))
     parser.add_argument('--dry-run', action='store_true')
     args = parser.parse_args()
-    args.max_questions = args.max_questions or {'all-types': 16, 'stage-adaptive': 6, 'targeted': 3}[args.coverage]
+    args.max_questions = args.max_questions or {
+        'all-types': 16, 'stage-adaptive': 6, 'targeted': 3, 'requirement-probes': 9, 'evidence-only': 9}[args.coverage]
+    if args.coverage in {'requirement-probes', 'evidence-only'}:
+        from .evidence_only import main_from_args
+        try:
+            return main_from_args(args)
+        except (ValueError, OSError) as exc:
+            parser.error(str(exc))
     if args.coverage in {'all-types', 'stage-adaptive'}:
         from .type_coverage import main_from_args
         try:

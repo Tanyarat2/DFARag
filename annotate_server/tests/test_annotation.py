@@ -784,7 +784,7 @@ class NativeMultiTurnEvidenceTests(unittest.TestCase):
         self.addCleanup(patch.stop)
 
     def native_run(self, name):
-        backend = annotation.MULTI_TURN3_RUNS[name]
+        backend = annotation.MULTI_TURN3_RUNS.get(name, name.casefold())
         rows, conversation, contexts = [], [], []
         for turn in (1, 2):
             candidates = [{'id': f'{backend}-{turn}-{i}', 'text': f'Passage {i}',
@@ -876,6 +876,15 @@ class NativeMultiTurnEvidenceTests(unittest.TestCase):
                 self.assertIsNot(before, after)
                 self.assertEqual(after['rows']['case#1']['retrieval_context']['documents'][0]['text'],
                                  'Updated recorded retrieval text')
+
+    def test_future_rag_loads_its_native_file_without_reusing_historical_families(self):
+        work, source, original = self.native_run('NextRAG')
+        rows = annotation.build_data(work, live=True)['rows']
+        self.assertEqual(rows[0]['retrieval_context']['documents'], original[0]['candidates'])
+        self.assertEqual(rows[0]['selected_passages'][0]['id'], original[0]['selected_passages'][0]['id'])
+        self.assertEqual(annotation.multi_turn3_candidate_file(work), source)
+        for name in ('C_NextRAG_q3_32b', 'convos_nextrag_q3_32b', 'Conversation_NextRAG'):
+            self.assertIsNone(annotation.multi_turn3_candidate_file(work.with_name(name)))
 
 
 if __name__ == '__main__':

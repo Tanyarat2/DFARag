@@ -330,11 +330,26 @@ def generation_evidence(traces, rag, cid, turn_id, question, answer, selected):
     return result
 
 
+def multi_turn3_candidate_file(work_dir):
+    """Find native candidates for this RAG without borrowing a historical family."""
+    if work_dir is None:
+        return None
+    name = pathlib.Path(work_dir).name
+    if name.casefold().startswith(('c_', 'convos_', 'conversation_')):
+        return None
+    method = MULTI_TURN3_RUNS.get(name, name.casefold())
+    if method in {'hippo', 'hipporag2'}:
+        method = 'hipporag'
+    path = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / (method + '.jsonl')
+    return path if path.is_file() else None
+
+
 def retrieval_snapshot(folder, work_dir=None):
-    backend = MULTI_TURN3_RUNS.get(pathlib.Path(work_dir).name) if work_dir is not None else None
-    if backend:
-        candidate_file = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / (backend + '.jsonl')
-        paths = [candidate_file] if candidate_file.is_file() else []
+    candidate_file = multi_turn3_candidate_file(work_dir)
+    if candidate_file is not None:
+        paths = [candidate_file]
+    elif work_dir is not None and pathlib.Path(work_dir).name in MULTI_TURN3_RUNS:
+        paths = []
     else:
         paths = sorted(pathlib.Path(folder).rglob("candidates.jsonl"))
     return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
@@ -345,7 +360,7 @@ def selected_context_folder(work_dir):
     name = pathlib.Path(work_dir).name
     dataset = ('multi-turn' if name.startswith('C_') else
                'multi-turn2' if name.startswith('Conversation_') else
-               'multi-turn3' if name in MULTI_TURN3_RUNS else None)
+               'multi-turn3' if name in MULTI_TURN3_RUNS or multi_turn3_candidate_file(work_dir) else None)
     return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / dataset if dataset else None
 
 

@@ -310,6 +310,29 @@ judge scores, original context order, or saved human labels.
 
 ## Per-turn score and provenance
 
+### Recalculate with reference answerability
+
+`runs/Raptor` contains all **27 conversations / 199 turns** from
+`dataset/multi-turn3/raptor.jsonl`, using the complete saved judgments originally
+in `out.mtrag.resume_20261206_152408.json`. Answerability was matched
+against IBM mtRAG's reference tasks using task ID and question, with reference
+answers also checked. The original source dataset is unchanged. The previous
+Raptor files, including unconditioned resume outputs, are preserved under
+`judge_run/.answerability_backups/`; their locations are recorded in the manifest.
+
+The recalculation uses the existing `idk_conditioned()` function and each
+record's saved threshold. RB_llm, RL_F, phi, IDK, prompts, contexts and recorded
+API usage are unchanged; no model requests are made. `source.answerability.jsonl`
+is the enriched dataset, and `answerability_rescore.json` records source hashes,
+the upstream reference revision and every turn's before/after values. Results:
+137 correct / 62 incorrect, with 19 numeric score changes and 11 label changes.
+
+`rescore_answerability.py` prepares recalculated files in an empty staging
+directory. It requires complete saved judgments and rejects mismatched questions,
+answers, selected contexts, reference answers and conflicting existing labels.
+The corrected files are installed in the existing Raptor run, which remains the
+canonical destination for review.
+
 | Value | Inputs and calculation | Source |
 | --- | --- | --- |
 | `RB_llm` | The LLM receives the prior conversation, current question, reference answer, RAG answer and selected passages. It rates faithfulness, appropriateness and completeness from 1 to 10. The parsed score is also divided by 10. | [mtRAG §6.3](https://arxiv.org/html/2501.03468#S6.SS3), [IBM prompt/parser](https://github.com/IBM/mt-rag-benchmark/blob/main/scripts/evaluation/judge_utils.py). |

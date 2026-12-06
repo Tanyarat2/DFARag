@@ -7,7 +7,8 @@ from pathlib import Path
 from annotation_store import AnnotationStore
 from conversation_numbers import numbers_for
 from failure_taxonomy import DEFINITIONS
-from make_result_review import ANNOTATORS, RUNS, read_annotations, runs_for_dataset
+from make_result_review import read_annotations
+from run_catalog import ANNOTATORS, DEFAULT_DATASET, RUNS, runs_for_dataset
 
 ERRORS = tuple(f'E{i}' for i in range(1, 17))
 PAIRS = (('PS', 'KH'), ('PS', 'WN'), ('KH', 'WN'))
@@ -133,5 +134,6 @@ def build_results(results_dir, runs_dir, source='exports', cohort='union', datas
     return data
 
 
-def results_page():
-    return Path(__file__).with_name('agreement_results.html').read_text(encoding='utf-8')
+def results_page(dataset=DEFAULT_DATASET):
+    return (Path(__file__).parent / 'templates' / 'agreement_results.html').read_text(
+        encoding='utf-8').replace('__DEFAULT_DATASET__', json.dumps(dataset))

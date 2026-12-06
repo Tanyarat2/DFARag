@@ -212,7 +212,7 @@ class ProgressiveTests(unittest.TestCase):
 
 
     def test_firefox_guided_desktop_and_mobile_layout(self):
-        from test_annotation import fixture
+        from tests.test_annotation import fixture
         binary = pathlib.Path('/snap/firefox/current/usr/lib/firefox/firefox')
         firefox = str(binary) if binary.is_file() else shutil.which('firefox')
         if not firefox:

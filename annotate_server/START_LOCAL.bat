@@ -10,9 +10,9 @@ python --version >nul 2>&1
 if errorlevel 1 goto missing
 set "LOCAL_RAG_PY=python"
 :run
-echo Open http://127.0.0.1:8765/ in your browser.
+echo Open http://127.0.0.1:8766/ in your browser.
 echo Keep this window open while annotating. Press Ctrl+C to stop.
-%LOCAL_RAG_PY% -B annotate_server\annotation_server.py --host 127.0.0.1 --port 8765
+%LOCAL_RAG_PY% -B annotation_server.py --host 127.0.0.1 --port 8766
 pause
 exit /b
 :missing

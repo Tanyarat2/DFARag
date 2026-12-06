@@ -8,54 +8,8 @@ from make_annotation import MARKDOWN_LIBRARIES, build_data
 from failure_taxonomy import DEFINITIONS, EXTRA_TYPES, LEGACY_TYPES
 from conversation_numbers import registry
 
-ROOT = Path(__file__).resolve().parents[1]
-LEGACY_RUNS = {"Vector": "convos_vector_q3_32b", "HippoRag": "convos_hipporag_q3_32b",
-               "Raptor": "convos_raptor_q3_32b", "SelfRAG": "convos_selfrag_q3_32b"}
-RUNS = {method: f"C_{method}_q3_32b" for method in LEGACY_RUNS}
-CONVERSATION_RUNS = {method: f"Conversation_{method}" for method in ('HippoRag', 'Raptor')}
-RAG_RUNS = {"Raptor": "Raptor"}
-ANNOTATORS = ("PS", "KH", "WN")
-
-
-def runs_for_dataset(dataset='C_', runs_dir=None):
-    if dataset == 'C_':
-        return RUNS
-    if dataset == 'convos_':
-        return LEGACY_RUNS
-    if dataset == 'Conversation_':
-        return CONVERSATION_RUNS
-    if dataset == 'RAG':
-        if runs_dir is None:
-            return RAG_RUNS
-        runs_dir = Path(runs_dir)
-        reserved = set(RUNS.values()) | set(LEGACY_RUNS.values()) | set(CONVERSATION_RUNS.values())
-        found = {}
-        if not runs_dir.is_dir():
-            return found
-        for folder in sorted(runs_dir.iterdir(), key=lambda path: path.name.casefold()):
-            family_name = folder.name.casefold()
-            if (not folder.is_dir() or folder.name in reserved or folder.name.startswith('_') or
-                    family_name.startswith(('c_', 'convos_', 'conversation_'))):
-                continue
-            if not ((folder / 'input.json').is_file() or any(folder.glob('out.mtrag*.json'))):
-                continue
-            rag_name = 'Raptor' if folder.name == 'Raptor' else None
-            input_path = folder / 'input.json'
-            if input_path.is_file():
-                try:
-                    sample = json.loads(input_path.read_text(encoding='utf-8-sig'))
-                    first = sample[0] if isinstance(sample, list) and sample else {}
-                    metadata = first.get('metadata', {}) if isinstance(first, dict) else {}
-                    rag_name = rag_name or metadata.get('rag')
-                except (OSError, ValueError, TypeError):
-                    pass
-            if not rag_name and 'rag' not in folder.name.casefold():
-                continue
-            # The run folder remains the stable key used by saved annotations;
-            # its folder name is also the method label shown in both pages.
-            found[folder.name] = folder.name
-        return found
-    raise ValueError('Choose dataset C_, convos_, Conversation_ or RAG.')
+from run_catalog import (ANNOTATORS, CONVERSATION_RUNS, DATASETS, DEFAULT_DATASET, LEGACY_RUNS,
+                         RAG_RUNS, ROOT, RUNS, runs_for_dataset)
 
 
 def labelled(record):
@@ -171,7 +125,7 @@ def build_review(results, runs, load_data=None, dataset='C_'):
             rows.append({**{k: row[k] for k in (
                 "id", "conversation_number", "turn", "question", "answer", "gold", "gold_support",
                 "retrieval_context", "selected_passages", "contexts", "corpus_collection")},
-                "key": method + ":" + row["key"], "method": method,
+                "key": method + ":" + row["key"], "method": method, "run": run,
                 "judge_label": row["judges"]["mtrag"]["label"],
                 "answerability": row.get('answerability'),
                 "selected_context_source": row.get('selected_context_source'),
@@ -203,7 +157,7 @@ def annotation_snapshot(data):
 def render(data):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace(
         "\u2028", "\\u2028").replace("\u2029", "\\u2029")
-    return Path(__file__).with_name("result_review_template.html").read_text(
+    return (Path(__file__).parent / "templates" / "result_review_template.html").read_text(
         encoding="utf-8").replace("__MARKDOWN_LIBRARIES__", MARKDOWN_LIBRARIES).replace(
         "__REVIEW_DATA__", payload)
 
@@ -213,7 +167,7 @@ def main():
     parser.add_argument("--results", type=Path, default=ROOT / "Annotate_result")
     parser.add_argument("--runs", type=Path, default=ROOT / "judge_run" / "runs")
     parser.add_argument("--output", type=Path, default=ROOT / "Annotate_result" / "review.html")
-    parser.add_argument("--dataset", choices=('C_', 'convos_', 'Conversation_', 'RAG'), default='C_')
+    parser.add_argument("--dataset", choices=DATASETS, default=DEFAULT_DATASET)
     args = parser.parse_args()
     data = build_review(args.results, args.runs, dataset=args.dataset)
     args.output.write_text(render(data), encoding="utf-8")

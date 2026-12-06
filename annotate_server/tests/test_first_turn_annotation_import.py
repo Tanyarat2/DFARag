@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from annotation_store import AnnotationStore
-import import_first_turn_annotations as migration
+from tools import import_first_turn_annotations as migration
 import make_result_review as review
 from agreement_results import build_results
 

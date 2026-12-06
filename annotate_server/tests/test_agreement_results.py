@@ -101,7 +101,7 @@ class AgreementTests(unittest.TestCase):
         self.assertEqual(union['counts']['incomplete'], 1)
 
     def test_supplied_seventy_turn_example(self):
-        rows = json.loads(Path(__file__).with_name('test_fixtures').joinpath('agreement_reference.json').read_text())
+        rows = json.loads(Path(__file__).with_name('fixtures').joinpath('agreement_reference.json').read_text())
         profiles = {name: {} for name in ANNOTATORS}
         aliases = {'NF': 'not_a_failure', 'EX': 'excluded', 'IE': 'insufficient_evidence', 'OT': 'outside_taxonomy'}
         for cid, turn, *labels in rows:
@@ -135,7 +135,9 @@ class AgreementTests(unittest.TestCase):
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
             base = f'http://127.0.0.1:{server.server_port}'
             def get(path):
-                with opener.open(base + path, timeout=5) as response:
+                # This fixture exercises the historical C_ export family.
+                url = base + path + ('&' if '?' in path else '?') + 'dataset=C_'
+                with opener.open(url, timeout=5) as response:
                     self.assertEqual(response.headers['Cache-Control'], 'no-store')
                     return response.read()
             try:

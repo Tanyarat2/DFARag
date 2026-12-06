@@ -21,8 +21,8 @@ Start human review:
 python3 -B annotate_server/annotation_server.py
 ```
 
-Open <http://127.0.0.1:8765/>. With VS Code Remote SSH, forward remote port **8765**
-to local port **8765**. Select a run and your PS, KH, or WN profile. Judge assessments
+Open <http://127.0.0.1:8766/>. With VS Code Remote SSH, forward remote port **8766**
+to local port **8766**. Select a run and your PS, KH, or WN profile. Judge assessments
 and gold evidence start collapsed for each turn and reviewer. Live annotations
 save separately under `judge_run/runs/<name>/annotations/`.
 The sidebar separates failure-label progress (only each conversation's first
@@ -39,12 +39,12 @@ Install Python 3.10 or newer and clone this branch in a local PowerShell window:
 ```powershell
 git clone --branch main https://github.com/Tanyarat2/DFARag.git
 cd DFARag
-.\START_LOCAL.bat
+.\annotate_server\START_LOCAL.bat
 ```
 
-You can also double-click `START_LOCAL.bat` after opening the local repository
-folder. Keep that window open and visit <http://127.0.0.1:8765/>. Stop any existing
-VS Code forwarding of local port 8765 before starting the local server. This
+You can also double-click `annotate_server/START_LOCAL.bat` after opening the local repository
+folder. Keep that window open and visit <http://127.0.0.1:8766/>. Stop any existing
+VS Code forwarding of local port 8766 before starting the local server. This
 launches the annotation server on your computer and does not require SSH or a
 judge API key.
 

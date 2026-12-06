@@ -9,7 +9,8 @@ import uuid
 
 from annotation_store import validate_changes
 from failure_taxonomy import TAXONOMY_VERSION
-from make_result_review import ANNOTATORS, annotation_version, runs_for_dataset
+from make_result_review import annotation_version
+from run_catalog import ANNOTATORS, runs_for_dataset
 
 
 class ReviewConflict(ValueError):

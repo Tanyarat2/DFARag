@@ -395,6 +395,7 @@ if(!filtered.length){const empty=el('div','empty');empty.append(el('h2','','No m
 const r=filtered[index];const meta=el('div','meta');meta.append(el('span','pill',r.method),el('span','pill conversation-number',r.conversation_number),el('span','pill'+(r.judge_label==='incorrect'?' incorrect':''),'Judge: '+(r.judge_label||'unknown')),el('span','muted','Turn '+r.turn),el('span','muted',r.corpus_collection),el('span','id',r.id));
 if(r.first_incorrect)meta.append(el('span','pill','First incorrect turn'));
 if(r.queue_annotators?.length)meta.append(el('span','pill','Review target: '+r.queue_annotators.join(', ')));
+if(D.review_api&&r.run){const link=el('a','pill','Open annotation');link.href='/run/'+encodeURIComponent(r.run);meta.append(link);}
 dismissedTurnNavigation(r,meta);
 root.append(meta);
 const question=el('section','question'),questionHead=el('div','question-heading'),copy=el('button','copy-turn','Copy all');copy.type='button';copy.id='copy-turn';copy.setAttribute('aria-label','Copy question, RAG answer, gold answer, and selected context');copy.onclick=()=>copyTurn(r,copy);questionHead.append(el('p','eyebrow','Question · Turn '+r.turn),copy);question.append(questionHead,el('h2','',r.question));root.append(el('p','eyebrow','Annotator decisions · changes save automatically'));

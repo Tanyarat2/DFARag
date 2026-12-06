@@ -424,7 +424,7 @@ LIVE_PROFILE_CHECKS = r"""
 
 class AnnotationTests(unittest.TestCase):
     def test_static_cli_from_another_directory_loads_shared_gold_and_preserves_files(self):
-        root = pathlib.Path(__file__).resolve().parent.parent
+        root = pathlib.Path(__file__).resolve().parents[2]
         index = json.loads((root / 'judge_run' / 'gold_support.json').read_text(encoding='utf-8'))
         task_id, task = next((key, value) for key, value in index['tasks'].items()
                              if value.get('gold_answers') and value.get('documents'))
@@ -651,6 +651,23 @@ class GenerationEvidenceTests(unittest.TestCase):
 
 
 class RetrievalContextTests(unittest.TestCase):
+    def test_jsonl_preserves_unicode_separators_inside_evidence(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'Vector.jsonl'
+            text = 'First\u0085second\u2028third\u2029last'
+            turns = [{'conversation_id': 'case', 'turn': turn,
+                      'task_id': f'case<::>{turn}', 'answer': text}
+                     for turn in (1, 2)]
+            path.write_text('\n'.join(json.dumps(t, ensure_ascii=False) for t in turns)
+                            + '\n', encoding='utf-8')
+            records = annotation.multi_turn_records(annotation.multi_turn_snapshot(tmp))
+            self.assertEqual(len(records), 2)
+            for turn in (1, 2):
+                record, source = records[('vector', None, 'case', str(turn),
+                                          f'case<::>{turn}')][0]
+                self.assertEqual(record['answer'], text)
+                self.assertEqual(source['line'], turn)
+
     def test_candidates_match_backend_collection_task_and_question(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=pathlib.Path(tmp)/'hippo'/'cloud'/'candidates.jsonl'
@@ -752,6 +769,113 @@ class RetrievalContextTests(unittest.TestCase):
             combined = {'retrieval_context': pool, **selected}
             self.assertEqual(len(combined['retrieval_context']['documents']), 20)
             self.assertEqual(len(combined['selected_passages']), 5)
+
+
+class NativeMultiTurnEvidenceTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = pathlib.Path(self.temp.name)
+        self.dataset = self.root / 'dataset' / 'multi-turn3'
+        self.dataset.mkdir(parents=True)
+        patch = mock.patch.object(annotation, '__file__',
+                                  str(self.root / 'annotate_server' / 'make_annotation.py'))
+        patch.start()
+        self.addCleanup(patch.stop)
+
+    def native_run(self, name):
+        backend = annotation.MULTI_TURN3_RUNS[name]
+        rows, conversation, contexts = [], [], []
+        for turn in (1, 2):
+            candidates = [{'id': f'{backend}-{turn}-{i}', 'text': f'Passage {i}',
+                           'retrieval_rank': i + 1, 'retrieval_score': 1 / (i + 1),
+                           'rerank_rank': 20 - i, 'rerank_score': i / 20}
+                          for i in range(20)]
+            # Selected order differs from retrieval order, as in the real exports.
+            selected = list(reversed(candidates[-5:]))
+            rows.append({'conversation_id': 'case', 'task_id': f'case<::>{turn}',
+                         'turn': turn, 'dataset_turn': turn, 'domain': 'cloud',
+                         'raw_user_query': 'Q?', 'answer': 'A.',
+                         'candidates': candidates, 'selected_passages': selected,
+                         'retrieval_query': 'Rewritten Q?', 'retriever': backend})
+            conversation.extend([{'role': 'user', 'content': 'Q?'},
+                                 {'role': 'assistant', 'content': 'A.'}])
+            contexts.append([p['text'] for p in selected])
+        source = self.dataset / (backend + '.jsonl')
+        self.write_rows(source, rows)
+        work = self.root / 'judge_run' / 'runs' / name
+        work.mkdir(parents=True)
+        record = {'id': 'case', 'conversation': conversation, 'contexts': contexts,
+                  'ground_truth_answers': ['Gold'] * 2, 'answerability': ['ANSWERABLE'] * 2,
+                  'metadata': {'rag': backend, 'dataset': 'cloud', 'turn_ids': ['1', '2']}}
+        (work / 'input.json').write_text(json.dumps([record]), encoding='utf-8')
+        return work, source, rows
+
+    @staticmethod
+    def write_rows(path, rows):
+        path.write_text(chr(10).join(json.dumps(r, ensure_ascii=False) for r in rows)
+                        + chr(10), encoding='utf-8')
+
+    def test_all_native_runs_attach_their_own_candidates_and_selected_context(self):
+        fixtures = [self.native_run(name) for name in annotation.MULTI_TURN3_RUNS]
+        # A legacy candidate pool with matching task and answer must stay separate.
+        legacy = self.root / 'conversation' / 'vector' / 'candidates.jsonl'
+        legacy.parent.mkdir(parents=True)
+        self.write_rows(legacy, [{'method': 'vector', 'domain': 'cloud',
+                                 'task_id': 'case<::>1', 'question': 'Q?', 'answer': 'A.',
+                                 'candidates': [{'id': 'stale', 'text': 'Old evidence'}]}])
+        for work, source, original in fixtures:
+            with self.subTest(run=work.name):
+                data = annotation.build_data(work, live=True)
+                for row, recorded in zip(data['rows'], original):
+                    pool = row['retrieval_context']
+                    self.assertEqual(pool['documents'], recorded['candidates'])
+                    self.assertEqual(len(pool['documents']), 20)
+                    self.assertEqual(pool['source']['file'],
+                                     f'dataset/multi-turn3/{source.name}')
+                    self.assertEqual(pool['source']['line'], row['turn'])
+                    self.assertEqual(len(pool['source']['sha256']), 64)
+                    self.assertEqual([p['id'] for p in row['selected_passages']],
+                                     [p['id'] for p in recorded['selected_passages']])
+                    self.assertEqual(len(row['selected_passages']), 5)
+                    self.assertEqual(row['contexts'], [p['text'] for p in recorded['selected_passages']])
+                    self.assertEqual(row['selected_context_source']['file'],
+                                     f'dataset/multi-turn3/{source.name}')
+
+    def test_native_pool_requires_matching_method_collection_task_question_answer_and_turn(self):
+        work, source, rows = self.native_run('HippoRag')
+        snapshot = annotation.retrieval_snapshot(self.root / 'conversation', work)
+        records = annotation.retrieval_records(snapshot)
+        args = [records, 'HippoRag', 'cloud', 'case<::>1', 'Q?', 'A.', 'case', 1]
+        self.assertEqual(annotation.retrieval_evidence(*args)['documents'], rows[0]['candidates'])
+        for position, mismatch in [(1, 'Vector'), (2, 'fiqa'), (3, 'other<::>1'),
+                                   (4, 'Changed?'), (5, 'Changed answer'),
+                                   (6, 'other'), (7, 2)]:
+            with self.subTest(position=position):
+                changed = list(args)
+                changed[position] = mismatch
+                self.assertIsNone(annotation.retrieval_evidence(*changed))
+        rows.append(dict(rows[0]))
+        self.write_rows(source, rows)
+        args[0] = annotation.retrieval_records(
+            annotation.retrieval_snapshot(self.root / 'conversation', work))
+        self.assertIsNone(annotation.retrieval_evidence(*args))
+
+    def test_live_cache_refreshes_native_candidates_when_source_changes(self):
+        from annotation_server import RunPages
+        for name in annotation.MULTI_TURN3_RUNS:
+            with self.subTest(run=name):
+                work, source, rows = self.native_run(name)
+                pages = RunPages()
+                before = pages.get(work)
+                self.assertEqual(before['rows']['case#1']['retrieval_context']['documents'],
+                                 rows[0]['candidates'])
+                rows[0]['candidates'][0]['text'] = 'Updated recorded retrieval text'
+                self.write_rows(source, rows)
+                after = pages.get(work)
+                self.assertIsNot(before, after)
+                self.assertEqual(after['rows']['case#1']['retrieval_context']['documents'][0]['text'],
+                                 'Updated recorded retrieval text')
 
 
 if __name__ == '__main__':

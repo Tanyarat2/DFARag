@@ -10,7 +10,7 @@ import threading
 
 from failure_taxonomy import EXTRA_TYPES, LEGACY_TYPES, TAXONOMY, TAXONOMY_VERSION
 
-ANNOTATORS = ("PS", "KH", "WN")
+from run_catalog import ANNOTATORS
 RUN_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 FIELDS = {"conversation_number", "human_label", "human_score_band", "failure_type", "failure_types", "legacy_failure_types", "failure_taxonomy", "notes", "review_complete", "flagged_for_review",
           "gold_assessment", "gold_notes", "evidence"}

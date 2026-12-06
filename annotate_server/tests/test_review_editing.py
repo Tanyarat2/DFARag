@@ -16,7 +16,7 @@ from unittest import mock
 from annotation_server import make_handler
 from make_result_review import RUNS, annotation_version
 from result_store import ResultStore, ReviewConflict
-from test_agreement_results import profiles_fixture, write_exports
+from tests.test_agreement_results import profiles_fixture, write_exports
 
 ROW = {'key': 'case#1', 'id': 'case', 'turn': 1, 'conversation_number': 'C01'}
 
@@ -268,7 +268,8 @@ class ReviewHttpTests(unittest.TestCase):
             def request(path, data=None, origin=None):
                 headers = {'Content-Type': 'application/json'}
                 if origin: headers['Origin'] = origin
-                req = urllib.request.Request(base + path, headers=headers,
+                url = base + path + ('&' if '?' in path else '?') + 'dataset=C_'
+                req = urllib.request.Request(url, headers=headers,
                     data=json.dumps(data).encode() if data is not None else None)
                 try: response = opener.open(req, timeout=10)
                 except urllib.error.HTTPError as error: response = error

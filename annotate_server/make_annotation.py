@@ -25,6 +25,7 @@ from conversation_numbers import numbers_for
 
 JUDGE_TITLES = {"mtrag": "mtRAG (RB_llm + RL_F + IDK)"}
 DEFAULT_THRESHOLDS = {"f": 1.0, "mtrag": 0.7, "rb_llm_min_rating": 6.0}
+MULTI_TURN3_RUNS = {"Vector": "vector", "HippoRag": "hipporag", "Raptor": "raptor"}
 
 
 def rb_band(score):
@@ -330,11 +331,12 @@ def generation_evidence(traces, rag, cid, turn_id, question, answer, selected):
 
 
 def retrieval_snapshot(folder, work_dir=None):
-    paths = sorted(pathlib.Path(folder).rglob("candidates.jsonl"))
-    if work_dir is not None and pathlib.Path(work_dir).name == 'Raptor':
-        candidate_file = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / 'raptor.jsonl'
-        if candidate_file.is_file():
-            paths.append(candidate_file)
+    backend = MULTI_TURN3_RUNS.get(pathlib.Path(work_dir).name) if work_dir is not None else None
+    if backend:
+        candidate_file = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / (backend + '.jsonl')
+        paths = [candidate_file] if candidate_file.is_file() else []
+    else:
+        paths = sorted(pathlib.Path(folder).rglob("candidates.jsonl"))
     return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
 
 
@@ -343,7 +345,7 @@ def selected_context_folder(work_dir):
     name = pathlib.Path(work_dir).name
     dataset = ('multi-turn' if name.startswith('C_') else
                'multi-turn2' if name.startswith('Conversation_') else
-               'multi-turn3' if name == 'Raptor' else None)
+               'multi-turn3' if name in MULTI_TURN3_RUNS else None)
     return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / dataset if dataset else None
 
 
@@ -362,11 +364,12 @@ def multi_turn_records(snapshot):
         path = pathlib.Path(filename)
         raw = path.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
-        for number, line in enumerate(raw.decode('utf-8-sig').splitlines(), 1):
+        # JSONL records end at LF; Unicode separators may occur inside strings.
+        for number, line in enumerate(raw.decode('utf-8-sig').split('\n'), 1):
             if not line.strip():
                 continue
             record = json.loads(line)
-            key = (record.get('method') or path.stem, record.get('domain'), record.get('conversation_id'),
+            key = (retrieval_backend(record.get('method') or path.stem), record.get('domain'), record.get('conversation_id'),
                    str(record.get('turn')), record.get('task_id'))
             records.setdefault(key, []).append((record, {
                 'file': 'dataset/' + path.parent.name + '/' + path.name, 'line': number, 'sha256': digest,
@@ -378,7 +381,7 @@ def multi_turn_records(snapshot):
 def multi_turn_evidence(records, rag, collection, cid, turn_id, task_id, question, answer, selected):
     """Never attach a regenerated turn's passages based on its ID alone."""
     matches = []
-    for record, provenance in records.get((rag, collection, cid, str(turn_id), task_id), []):
+    for record, provenance in records.get((retrieval_backend(rag), collection, cid, str(turn_id), task_id), []):
         passages = record.get('retrieved_passages')
         if passages is None:
             passages = record.get('selected_passages', [])
@@ -424,6 +427,8 @@ def retrieval_records(snapshot):
                 records.setdefault(key, []).append({
                     "question": record.get("raw_user_query") if is_multi_turn3 else record.get("question", ""),
                     "answer": record.get("answer"),
+                    **({"conversation_id": record.get("conversation_id"), "turn": str(record.get("turn"))}
+                       if is_multi_turn3 else {}),
                     "documents": record.get("candidates", []),
                     "source": {"file": source_file,
                                **({"line": line_number, "sha256": digest,
@@ -436,10 +441,12 @@ def retrieval_records(snapshot):
     return records
 
 
-def retrieval_evidence(records, rag, collection, task_id, question, answer=None):
+def retrieval_evidence(records, rag, collection, task_id, question, answer=None, cid=None, turn_id=None):
     matches = [record for record in records.get((retrieval_backend(rag), collection, task_id), [])
                if record["question"].strip() == question.strip() and
-               (record.get("answer") is None or record.get("answer") == answer)]
+               (record.get("answer") is None or record.get("answer") == answer) and
+               (cid is None or "conversation_id" not in record or record["conversation_id"] == cid) and
+               (turn_id is None or "turn" not in record or record["turn"] == str(turn_id))]
     return matches[0] if len(matches) == 1 else None
 
 
@@ -506,7 +513,8 @@ def build_data(work_dir, live=False):
                 "retrieval_context": retrieval_evidence(
                     retrieved, source.get("metadata", {}).get("rag"),
                     source.get("metadata", {}).get("collection") or source.get("metadata", {}).get("dataset"),
-                    task_id, question, answer),
+                    task_id, question, answer, cid,
+                    turn_ids[k - 1] if k - 1 < len(turn_ids) else k),
                 "answerability": (str(answerability[k - 1]).upper()
                                   if answerability and k - 1 < len(answerability) and answerability[k - 1]
                                   else "not recorded"),
@@ -611,7 +619,7 @@ VENDOR = pathlib.Path(__file__).with_name('vendor')
 MARKDOWN_LIBRARIES = '\n'.join('<script src="data:text/javascript;base64,' + base64.b64encode(
     (VENDOR / filename).read_bytes()).decode('ascii') + '"></script>' for filename in (
         'marked-18.4.0.umd.js', 'dompurify-3.5.1.min.js'))
-PAGE = pathlib.Path(__file__).with_name("annotation_template.html").read_text(
+PAGE = (pathlib.Path(__file__).parent / "templates" / "annotation_template.html").read_text(
     encoding="utf-8").replace('__MARKDOWN_LIBRARIES__', MARKDOWN_LIBRARIES)
 
 

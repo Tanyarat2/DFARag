@@ -19,12 +19,13 @@ class ReviewConflict(ValueError):
 
 
 class ResultStore:
-    def __init__(self, results_dir):
+    def __init__(self, results_dir, runs_dir=None):
         self.root = Path(results_dir).resolve()
+        self.runs_dir = Path(runs_dir).resolve() if runs_dir is not None else self.root.parent / 'judge_run' / 'runs'
         self.lock = threading.RLock()
 
     def path(self, method, annotator, dataset='C_'):
-        selected_runs = runs_for_dataset(dataset)
+        selected_runs = runs_for_dataset(dataset, self.runs_dir)
         if method not in selected_runs or annotator not in ANNOTATORS:
             raise ValueError('Choose a valid method and annotator.')
         target = (self.root / method / f'annotations_{selected_runs[method]}_{annotator}.json').resolve()

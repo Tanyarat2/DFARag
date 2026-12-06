@@ -7,12 +7,20 @@ citations retain the original Markdown. Sentence highlights and selected-text
 citations work across formatting; gold answers and evidence passages stay as
 recorded text.
 
+RAG answers in Annotator overview (`/review`) use the same bundled Markdown
+parser and sanitizer, including offline review snapshots. Copy all retains the
+original answer text; formatting does not change saved answers or decisions.
+
 ## Annotator overview
 
 Both `/review` and `/results` have a **Dataset** selector for `C_ data`,
-`convos_ data` and `Conversation_ data`, defaulting to `C_`. The selection is kept in the page URL and in
-links between the two pages. For example, `/review?dataset=convos_` opens the
-historical dataset. Method and search filters survive switching datasets.
+`convos_ data`, `Conversation_ data` and `RAG data`, defaulting to `C_`. The
+RAG group includes the `Raptor` run and discovers additional top-level runs
+with RAG metadata or `rag` in the run name, while leaving the three existing
+run families separate. Missing run folders are skipped with a warning. The
+selection is kept in the page URL and in links between the two pages. For
+example, `/review?dataset=RAG` opens the RAG runs. Method and search filters
+survive switching datasets.
 Review opens with **One incorrect turn per conversation / Any coverage**.
 PS, KH and WN share the earliest incorrect turn not unanimously dismissed.
 Only when all three mark that turn `not_a_failure` or `excluded` (in any
@@ -312,10 +320,11 @@ python3 -B annotation_server.py --runs-dir /path/to/runs
 ```
 
 The server reads the most complete valid output from each run's `out.mtrag.json`,
-`out.mtrag.recovery_*.json`, and `out.mtrag.resume_*.json`, preferring the published
-file when coverage is equal. Snapshots must match the run's input. Result files
-are read without rewriting them. The source filename and partial coverage stay recorded. Refresh
-the page to load new results. Human edits autosave under the selected run's `annotations/` directory.
+`out.mtrag.recovery_*.json` and `out.mtrag.resume_*.json`, preferring the
+published file when coverage is equal. Snapshots must match the run's input.
+Result files are read without rewriting them. The source filename and partial
+coverage stay recorded. Refresh the page to load new results. Human edits
+autosave under the selected run's `annotations/` directory.
 No judge API key is needed. Restart the server after changing the Python or HTML
 UI files, then refresh the browser.
 

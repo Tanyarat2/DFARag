@@ -39,16 +39,16 @@ def rb_band(score):
 
 
 def output_paths(work_dir, name):
-    """Canonical output first, followed by recovery and resume snapshots."""
+    """Return the published output and saved recovery/resume snapshots."""
     work_dir = pathlib.Path(work_dir)
     canonical = work_dir / ("out.%s.json" % name)
-    snapshots = [*work_dir.glob("out.%s.recovery_*.json" % name),
-                 *work_dir.glob("out.%s.resume_*.json" % name)]
-    return [canonical] + sorted(snapshots)
+    snapshots = sorted(work_dir.glob("out.%s.recovery_*.json" % name))
+    snapshots += sorted(work_dir.glob("out.%s.resume_*.json" % name))
+    return [canonical] + snapshots
 
 
 def load_output(work_dir, name):
-    """Use the most complete valid output; prefer canonical output on ties."""
+    """Prefer published output; otherwise use the most complete valid snapshot."""
     paths = output_paths(work_dir, name)
     inputs = load_input_records(pathlib.Path(work_dir))
     best = None
@@ -80,6 +80,9 @@ def load_output(work_dir, name):
                            for record in records
                            for turn in record.get("evaluation", {}).get("turn_evaluations", [])
                            if isinstance(turn, dict))
+        # Raptor and other judge runs keep completed resume snapshots beside the
+        # published file. Prefer the most complete matching snapshot so the UI
+        # can display every saved judge result; keep the canonical output on ties.
         rank = (judged_turns, len(indexed), path == paths[0], path.name)
         if best is None or rank > best[0]:
             best = (rank, indexed, path.name)
@@ -326,15 +329,21 @@ def generation_evidence(traces, rag, cid, turn_id, question, answer, selected):
     return result
 
 
-def retrieval_snapshot(folder):
-    return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size)
-                 for p in sorted(pathlib.Path(folder).rglob("candidates.jsonl")))
+def retrieval_snapshot(folder, work_dir=None):
+    paths = sorted(pathlib.Path(folder).rglob("candidates.jsonl"))
+    if work_dir is not None and pathlib.Path(work_dir).name == 'Raptor':
+        candidate_file = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / 'raptor.jsonl'
+        if candidate_file.is_file():
+            paths.append(candidate_file)
+    return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
 
 
 def selected_context_folder(work_dir):
     """Keep the two generated dataset families separate, including passage IDs."""
     name = pathlib.Path(work_dir).name
-    dataset = 'multi-turn' if name.startswith('C_') else 'multi-turn2' if name.startswith('Conversation_') else None
+    dataset = ('multi-turn' if name.startswith('C_') else
+               'multi-turn2' if name.startswith('Conversation_') else
+               'multi-turn3' if name == 'Raptor' else None)
     return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / dataset if dataset else None
 
 
@@ -368,14 +377,18 @@ def multi_turn_records(snapshot):
 
 def multi_turn_evidence(records, rag, collection, cid, turn_id, task_id, question, answer, selected):
     """Never attach a regenerated turn's passages based on its ID alone."""
-    matches = [(record, provenance) for record, provenance in
-               records.get((rag, collection, cid, str(turn_id), task_id), [])
-               if record.get('question') == question and record.get('answer') == answer
-               and [p.get('text') for p in record.get('retrieved_passages', [])] == selected]
+    matches = []
+    for record, provenance in records.get((rag, collection, cid, str(turn_id), task_id), []):
+        passages = record.get('retrieved_passages')
+        if passages is None:
+            passages = record.get('selected_passages', [])
+        if ((record.get('question') or record.get('raw_user_query')) == question and
+                record.get('answer') == answer and
+                [p.get('text') for p in passages] == selected):
+            matches.append((record, provenance, passages))
     if len(matches) != 1:
         return None
-    record, provenance = matches[0]
-    documents = record['retrieved_passages']
+    _record, provenance, documents = matches[0]
     return {'selected_context_source': provenance,
             'selected_passages': [{key: p.get(key, '') for key in ('id', 'title', 'text')}
                                   for p in documents],
@@ -394,24 +407,39 @@ def retrieval_records(snapshot):
     records = {}
     for filename, _mtime, _size in snapshot:
         path = pathlib.Path(filename)
+        is_multi_turn3 = path.parent.name == 'multi-turn3'
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        try:
+            source_file = path.relative_to(repo_root).as_posix()
+        except ValueError:
+            source_file = path.name
         with path.open(encoding="utf-8-sig") as stream:
-            for line in stream:
+            for line_number, line in enumerate(stream, 1):
                 if not line.strip():
                     continue
                 record = json.loads(line)
-                key = (retrieval_backend(record.get("method")), record.get("domain"), record.get("task_id"))
+                method = record.get("method") or (path.stem if is_multi_turn3 else None)
+                key = (retrieval_backend(method), record.get("domain"), record.get("task_id"))
                 records.setdefault(key, []).append({
-                    "question": record.get("question", ""),
+                    "question": record.get("raw_user_query") if is_multi_turn3 else record.get("question", ""),
+                    "answer": record.get("answer"),
                     "documents": record.get("candidates", []),
-                    "source": {"file": path.relative_to(path.parents[2]).as_posix(),
-                               **{k: record.get(k) for k in ("inference_stage", "original_answers_reused",
-                                                            "source_sha256", "rewritten_query")}}})
+                    "source": {"file": source_file,
+                               **({"line": line_number, "sha256": digest,
+                                   "retriever": record.get("retriever"),
+                                   "reranker": record.get("reranker"),
+                                   "retrieval_query": record.get("retrieval_query")}
+                                  if is_multi_turn3 else
+                                  {k: record.get(k) for k in ("inference_stage", "original_answers_reused",
+                                                             "source_sha256", "rewritten_query")})}})
     return records
 
 
-def retrieval_evidence(records, rag, collection, task_id, question):
+def retrieval_evidence(records, rag, collection, task_id, question, answer=None):
     matches = [record for record in records.get((retrieval_backend(rag), collection, task_id), [])
-               if record["question"].strip() == question.strip()]
+               if record["question"].strip() == question.strip() and
+               (record.get("answer") is None or record.get("answer") == answer)]
     return matches[0] if len(matches) == 1 else None
 
 
@@ -439,7 +467,7 @@ def build_data(work_dir, live=False):
     conversation_folder = pathlib.Path(__file__).resolve().parent.parent / "conversation"
     trace_snapshot = conversation_snapshot(conversation_folder)
     traces = generation_traces(trace_snapshot)
-    retrieved = retrieval_records(retrieval_snapshot(conversation_folder))
+    retrieved = retrieval_records(retrieval_snapshot(conversation_folder, work_dir))
     multi_turn = multi_turn_records(multi_turn_snapshot(selected_context_folder(work_dir)))
     for cid in ids:
         source = inputs.get(cid)
@@ -478,7 +506,7 @@ def build_data(work_dir, live=False):
                 "retrieval_context": retrieval_evidence(
                     retrieved, source.get("metadata", {}).get("rag"),
                     source.get("metadata", {}).get("collection") or source.get("metadata", {}).get("dataset"),
-                    task_id, question),
+                    task_id, question, answer),
                 "answerability": (str(answerability[k - 1]).upper()
                                   if answerability and k - 1 < len(answerability) and answerability[k - 1]
                                   else "not recorded"),

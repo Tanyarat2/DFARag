@@ -98,7 +98,7 @@ def compare(profiles, cohort='wn'):
 
 
 def build_results(results_dir, runs_dir, source='exports', cohort='union', dataset='C_'):
-    selected_runs = runs_for_dataset(dataset)
+    selected_runs = runs_for_dataset(dataset, runs_dir)
     if source not in ('exports', 'live') or cohort not in ('wn', 'union'):
         raise ValueError('Choose a valid source and cohort.')
     methods, warnings = {}, []

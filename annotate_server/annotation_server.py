@@ -138,7 +138,7 @@ class RunPages:
         sources.extend(pathlib.Path(filename) for filename, _mtime, _size
                        in annotation.conversation_snapshot(root / "conversation"))
         sources.extend(pathlib.Path(filename) for filename, _mtime, _size
-                       in annotation.retrieval_snapshot(root / "conversation"))
+                       in annotation.retrieval_snapshot(root / "conversation", work_dir))
         sources.extend(pathlib.Path(filename) for filename, _mtime, _size
                        in annotation.multi_turn_snapshot(annotation.selected_context_folder(work_dir)))
         sources.extend(sorted(CORPUS_DIR.glob('*.sqlite3')))
@@ -188,7 +188,7 @@ def make_handler(runs_dir, results_dir=None):
     runs_dir = pathlib.Path(runs_dir)
     results_dir = pathlib.Path(results_dir) if results_dir is not None else HERE.parent / 'Annotate_result'
     store = AnnotationStore(runs_dir)
-    result_store = ResultStore(results_dir)
+    result_store = ResultStore(results_dir, runs_dir)
     pages = RunPages()
 
     def review_data(dataset='C_'):
@@ -204,7 +204,7 @@ def make_handler(runs_dir, results_dir=None):
                 query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
                 dataset = query.get('dataset', ['C_'])[0]
                 try:
-                    runs_for_dataset(dataset)
+                    runs_for_dataset(dataset, runs_dir)
                 except ValueError as exc:
                     self.respond_json(400, {'error': str(exc)})
                     return
@@ -228,7 +228,7 @@ def make_handler(runs_dir, results_dir=None):
             if path == '/results':
                 dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', ['C_'])[0]
                 try:
-                    runs_for_dataset(dataset)
+                    runs_for_dataset(dataset, runs_dir)
                 except ValueError as exc:
                     self.respond_json(400, {'error': str(exc)})
                     return
@@ -238,7 +238,7 @@ def make_handler(runs_dir, results_dir=None):
                 query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
                 source, cohort = query.get('source', ['exports'])[0], query.get('cohort', ['union'])[0]
                 dataset = query.get('dataset', ['C_'])[0]
-                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in ('C_', 'convos_', 'Conversation_'):
+                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in ('C_', 'convos_', 'Conversation_', 'RAG'):
                     self.respond_json(400, {'error': 'Choose a valid dataset, source and cohort.'})
                     return
                 try:
@@ -350,7 +350,7 @@ def make_handler(runs_dir, results_dir=None):
                     method, annotator_name = review_match.groups()
                     dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', ['C_'])[0]
                     result_store.path(method, annotator_name, dataset)
-                    cached = pages.get(runs_dir / runs_for_dataset(dataset)[method])
+                    cached = pages.get(runs_dir / runs_for_dataset(dataset, runs_dir)[method])
                     row = cached['rows'].get(payload['id'] + '#' + str(payload['turn']))
                     if row is None:
                         raise FileNotFoundError('Turn not found.')

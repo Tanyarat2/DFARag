@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from make_annotation import build_data
+from make_annotation import MARKDOWN_LIBRARIES, build_data
 from failure_taxonomy import DEFINITIONS, EXTRA_TYPES, LEGACY_TYPES
 from conversation_numbers import registry
 
@@ -13,17 +13,49 @@ LEGACY_RUNS = {"Vector": "convos_vector_q3_32b", "HippoRag": "convos_hipporag_q3
                "Raptor": "convos_raptor_q3_32b", "SelfRAG": "convos_selfrag_q3_32b"}
 RUNS = {method: f"C_{method}_q3_32b" for method in LEGACY_RUNS}
 CONVERSATION_RUNS = {method: f"Conversation_{method}" for method in ('HippoRag', 'Raptor')}
+RAG_RUNS = {"Raptor": "Raptor"}
 ANNOTATORS = ("PS", "KH", "WN")
 
 
-def runs_for_dataset(dataset='C_'):
+def runs_for_dataset(dataset='C_', runs_dir=None):
     if dataset == 'C_':
         return RUNS
     if dataset == 'convos_':
         return LEGACY_RUNS
     if dataset == 'Conversation_':
         return CONVERSATION_RUNS
-    raise ValueError('Choose dataset C_, convos_ or Conversation_.')
+    if dataset == 'RAG':
+        if runs_dir is None:
+            return RAG_RUNS
+        runs_dir = Path(runs_dir)
+        reserved = set(RUNS.values()) | set(LEGACY_RUNS.values()) | set(CONVERSATION_RUNS.values())
+        found = {}
+        if not runs_dir.is_dir():
+            return found
+        for folder in sorted(runs_dir.iterdir(), key=lambda path: path.name.casefold()):
+            family_name = folder.name.casefold()
+            if (not folder.is_dir() or folder.name in reserved or folder.name.startswith('_') or
+                    family_name.startswith(('c_', 'convos_', 'conversation_'))):
+                continue
+            if not ((folder / 'input.json').is_file() or any(folder.glob('out.mtrag*.json'))):
+                continue
+            rag_name = 'Raptor' if folder.name == 'Raptor' else None
+            input_path = folder / 'input.json'
+            if input_path.is_file():
+                try:
+                    sample = json.loads(input_path.read_text(encoding='utf-8-sig'))
+                    first = sample[0] if isinstance(sample, list) and sample else {}
+                    metadata = first.get('metadata', {}) if isinstance(first, dict) else {}
+                    rag_name = rag_name or metadata.get('rag')
+                except (OSError, ValueError, TypeError):
+                    pass
+            if not rag_name and 'rag' not in folder.name.casefold():
+                continue
+            # The run folder remains the stable key used by saved annotations;
+            # its folder name is also the method label shown in both pages.
+            found[folder.name] = folder.name
+        return found
+    raise ValueError('Choose dataset C_, convos_, Conversation_ or RAG.')
 
 
 def labelled(record):
@@ -46,7 +78,7 @@ def read_annotations(folder, run):
     # Both datasets can keep exports in the same method folder. Never combine them.
     inactive = set()
     for method, legacy in LEGACY_RUNS.items():
-        family = (RUNS.get(method), legacy, CONVERSATION_RUNS.get(method))
+        family = (RUNS.get(method), legacy, CONVERSATION_RUNS.get(method), RAG_RUNS.get(method))
         if run in family:
             inactive.update(candidate for candidate in family if candidate and candidate != run)
     for path in sorted(folder.glob("*.json")):
@@ -70,7 +102,7 @@ def read_annotations(folder, run):
 
 
 def build_review(results, runs, load_data=None, dataset='C_'):
-    selected_runs = runs_for_dataset(dataset)
+    selected_runs = runs_for_dataset(dataset, runs)
     rows, warnings, sources = [], [], []
     overview = {"annotators": {name: {"total": 0, "by_method": {}, "error_turns": 0,
                 "label_counts": dict.fromkeys(DEFINITIONS, 0),
@@ -79,6 +111,13 @@ def build_review(results, runs, load_data=None, dataset='C_'):
                 "cohort": "all_annotators", "total_annotations": 0,
                 "annotated_turns": 0, "all_annotators": 0}
     for method, run in selected_runs.items():
+        run_dir = runs / run
+        if not run_dir.is_dir() or not ((run_dir / 'input.json').is_file() or
+                                       any(run_dir.glob('out.mtrag*.json'))):
+            warnings.append(f"{method} / {run}: no run input or judge output; skipped.")
+            for name in ANNOTATORS:
+                overview['annotators'][name]['by_method'][method] = 0
+            continue
         profiles, messages = read_annotations(results / method, run)
         warnings.extend(messages)
         decided = {name: {key for key, record in profiles[name].items() if labelled(record)}
@@ -105,7 +144,7 @@ def build_review(results, runs, load_data=None, dataset='C_'):
         overview['total_annotations'] += shared_count * len(ANNOTATORS)
         overview['annotated_turns'] += shared_count
         overview['all_annotators'] += shared_count
-        data = load_data(runs / run) if load_data else build_data(runs / run, live=True)
+        data = load_data(run_dir) if load_data else build_data(run_dir, live=True)
         sources.append({"method": method, "run": run, "judge": data["coverage"]["mtrag"]["source"]})
         first_incorrect = {}
         incorrect = {}
@@ -165,7 +204,8 @@ def render(data):
     payload = json.dumps(data, ensure_ascii=False).replace("<", "\\u003c").replace(
         "\u2028", "\\u2028").replace("\u2029", "\\u2029")
     return Path(__file__).with_name("result_review_template.html").read_text(
-        encoding="utf-8").replace("__REVIEW_DATA__", payload)
+        encoding="utf-8").replace("__MARKDOWN_LIBRARIES__", MARKDOWN_LIBRARIES).replace(
+        "__REVIEW_DATA__", payload)
 
 
 def main():
@@ -173,14 +213,14 @@ def main():
     parser.add_argument("--results", type=Path, default=ROOT / "Annotate_result")
     parser.add_argument("--runs", type=Path, default=ROOT / "judge_run" / "runs")
     parser.add_argument("--output", type=Path, default=ROOT / "Annotate_result" / "review.html")
-    parser.add_argument("--dataset", choices=('C_', 'convos_', 'Conversation_'), default='C_')
+    parser.add_argument("--dataset", choices=('C_', 'convos_', 'Conversation_', 'RAG'), default='C_')
     args = parser.parse_args()
     data = build_review(args.results, args.runs, dataset=args.dataset)
     args.output.write_text(render(data), encoding="utf-8")
     args.output.with_name('conversation_numbers.json').write_text(
         json.dumps(registry(), indent=2) + '\n', encoding='utf-8')
     print(f"Created {args.output}")
-    for method in runs_for_dataset(args.dataset):
+    for method in runs_for_dataset(args.dataset, args.runs):
         rows = [r for r in data["rows"] if r["method"] == method]
         print(f"{method}: {sum(r['first_incorrect'] for r in rows)} first incorrect, "
               f"{sum(r['labelled_count'] > 0 for r in rows)} annotated, {len(rows)} review turns")

@@ -1,15 +1,9 @@
-# Conversation Raptor failure data
+# Raptor failure data
 
-`Raptor.json` contains 20 turns from 20 conversations in `Conversation_Raptor`, using the same record schema as `Bin/Failure_data/Raptor.json`.
+`Raptor.json` contains 25 judge-incorrect turns from 25 conversations in `judge_run/runs/Raptor`. Turns must have saved decisions from PS, KH and WN in `Annotate_result/Raptor`; unanimous Not a failure / Excluded turns are omitted. Human annotation fields are not copied into records.
 
-Every exported turn has a saved incorrect judge result and E1–E16 labels from all three annotators (PS, KH and WN). Excluded, Not a failure and undecided turns are omitted. Annotation identities, labels, notes and flags are not included in the records.
+Answers, prior history, selected context, gold evidence and the original judge result are retained. Retrieved candidates, reranker scores and selected passages come from the exact matching native `dataset/multi-turn3/raptor.jsonl` record. No judge, retrieval or generation calls were made.
 
-Answers, history, selected context, gold evidence, saved judge results and matched retrieval/reranking records are preserved. Generated turns use `dataset/multi-turn2/Raptor.jsonl`; imported original turns use their exact archived generation context. Retrieve and selected context remain separate. History ends at the exported turn; no later messages are included.
+`manifest.json` records source hashes, selection counts, backup location and output hash.
 
-`manifest.json` records source/output hashes, counts and skipped annotated turns. No judge, retrieval or generation calls were made. `Bin` and all sources were read without modification.
-
-To make another snapshot, use a new output folder:
-
-```powershell
-python -B annotate_server/export_conversation_raptor_failures.py --output Failure_data_new
-```
+Regenerate this snapshot with `python -B annotate_server/export_raptor_failure_data.py`.

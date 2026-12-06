@@ -9,9 +9,10 @@
 </style>
 </head>
 <body>
-<header><div><h1>Live annotation results</h1><p class="muted">Agreement across PS, KH, and WN</p></div><a href="/">Annotation runs</a></header>
+<header><div><h1>Live annotation results</h1><p class="muted"><span id="dataset-name">RAG</span> runs: agreement across PS, KH, and WN</p></div><a id="review-link" href="/review?dataset=RAG">Annotator overview</a><a href="/">Annotation runs</a></header>
 <main>
 <div class="controls">
+<label>Dataset <select id="dataset"><option value="C_">C_ data</option><option value="convos_">convos_ data</option><option value="Conversation_">Conversation_ data</option><option value="RAG" selected>RAG data</option></select></label>
 <label>Method <select id="method"><option>HippoRag</option><option>Vector</option><option>Raptor</option><option>SelfRAG</option></select></label>
 <label>Source <select id="source"><option value="exports">Exported results</option><option value="live">Live server saves</option></select></label>
 <label>Sample <select id="cohort"><option value="union">All annotators' records</option><option value="wn">WN records</option></select></label>
@@ -24,12 +25,18 @@
 <script>
 'use strict';
 const $=id=>document.getElementById(id),pairs=['PS / KH','PS / WN','KH / WN'];let data=null,busy=false,requestAgain=false,rowQuery='',differencesOnly=false;
+const initialParams=new URLSearchParams(location.search);
+for(const id of ['dataset','source','cohort'])if(initialParams.has(id)&&[...$(id).options].some(option=>option.value===initialParams.get(id)))$(id).value=initialParams.get(id);
+function datasetLinks(){const dataset=$('dataset').value;$('dataset-name').textContent=dataset;$('review-link').href='/review?dataset='+encodeURIComponent(dataset);}
+datasetLinks();
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text).replace(/\u2014/g,', ').replace(/\u00b7/g,',');return n;};
 const percent=n=>n===null?'N/A':(n*100).toFixed(2)+'%',kappa=n=>n===null?'N/A':n.toFixed(3);
 function table(headers){const t=el('table'),head=el('thead'),tr=el('tr');for(const title of headers)tr.append(el('th','',title));head.append(tr);const body=el('tbody');t.append(head,body);return {t,body};}
 function panel(title){const p=el('section','panel');p.append(el('h2','',title));return p;}
 function wrap(t){const d=el('div','table-scroll');d.append(t);return d;}
-function render(){if(!data)return;const d=data.methods[$('method').value],root=$('report');root.replaceChildren();root.setAttribute('aria-busy','false');$('profile-counts').textContent=Object.entries(d.profile_counts).map(([name,n])=>name+': '+n+' records').join(' | ');
+function render(){if(!data)return;const selected=$('method').value,methods=Object.keys(data.methods);if([...$('method').options].map(option=>option.value).join('|')!==methods.join('|')){$('method').replaceChildren(...methods.map(name=>{const option=el('option','',name);option.value=name;return option;}));$('method').value=methods.includes(selected)?selected:methods[0];}const d=data.methods[$('method').value],root=$('report');root.replaceChildren();root.setAttribute('aria-busy','false');$('profile-counts').textContent=(d.run?d.run+' | ':'')+Object.entries(d.profile_counts).map(([name,n])=>name+': '+(n===null?'unavailable':n+' records')).join(' | ');
+$('warnings').replaceChildren();for(const warning of data.warnings)$('warnings').append(el('p','warning',warning));
+if(d.available===false){root.append(el('p','notice',d.error));return;}
 const stats=el('div','stats');for(const [value,label] of [[String(d.total),'Turns in sample'],[String(d.counts.exact),'Identical label sets'],[percent(d.total?d.shared_e/d.total:null),'Shared E tag'],[percent(d.total?d.shared_label/d.total:null),'Shared E or unanimous NF']]){const c=el('div','stat');c.append(el('strong','',value),el('span','',label));stats.append(c);}root.append(stats);
 if(!d.total)root.append(el('p','notice',"No records in this sample. Try All annotators' records or another source."));
 const scores=panel('Agreement / Cohen’s κ'),tbl=table(['E',...d.pairs.map((p,i)=>pairs[i]+'   n='+p.n)]);
@@ -42,8 +49,8 @@ function renderRows(){ct.body.replaceChildren();const q=search.value.trim().toLo
 search.value=rowQuery;check.checked=differencesOnly;search.oninput=()=>{rowQuery=search.value;renderRows();};check.onchange=()=>{differencesOnly=check.checked;renderRows();};renderRows();comparison.append(wrap(ct.t));root.append(comparison);
 $('warnings').replaceChildren();for(const warning of data.warnings)$('warnings').append(el('p','warning',warning));
 }
-async function refresh(){if(busy){requestAgain=true;return;}busy=true;const source=$('source').value,cohort=$('cohort').value;try{const response=await fetch('/api/results?source='+source+'&cohort='+cohort,{cache:'no-store',signal:AbortSignal.timeout(10000)});const incoming=await response.json();if(!response.ok)throw Error(incoming.error||'Results unavailable');if(source!==$('source').value||cohort!==$('cohort').value){requestAgain=true;return;}const changed=!data||data.version!==incoming.version;data=incoming;if(changed)render();$('status').className='status';$('status').textContent='Live, checked '+new Date().toLocaleTimeString()+' | every 3 seconds';}catch(error){$('status').className='status error';$('status').textContent=data?'Update failed. Showing last successful results. Retrying...':'Update failed. Retrying...';if(!data){$('report').textContent=error.message;$('report').setAttribute('aria-busy','false');}}finally{busy=false;if(requestAgain){requestAgain=false;refresh();}}}
-$('method').onchange=render;$('source').onchange=$('cohort').onchange=()=>{data=null;$('report').replaceChildren(el('p','notice','Loading selected source...'));$('report').setAttribute('aria-busy','true');refresh();};$('refresh').onclick=refresh;refresh();setInterval(refresh,3000);
+async function refresh(){if(busy){requestAgain=true;return;}busy=true;const source=$('source').value,cohort=$('cohort').value,dataset=$('dataset').value;try{const response=await fetch('/api/results?source='+source+'&cohort='+cohort+'&dataset='+encodeURIComponent(dataset),{cache:'no-store',signal:AbortSignal.timeout(10000)});const incoming=await response.json();if(!response.ok)throw Error(incoming.error||'Results unavailable');if(source!==$('source').value||cohort!==$('cohort').value||dataset!==$('dataset').value){requestAgain=true;return;}const changed=!data||data.version!==incoming.version;data=incoming;if(changed)render();$('status').className='status';$('status').textContent='Live, checked '+new Date().toLocaleTimeString()+' | every 3 seconds';}catch(error){$('status').className='status error';$('status').textContent=data?'Update failed. Showing last successful results. Retrying...':'Update failed. Retrying...';if(!data){$('report').textContent=error.message;$('report').setAttribute('aria-busy','false');}}finally{busy=false;if(requestAgain){requestAgain=false;refresh();}}}
+$('method').onchange=render;$('dataset').onchange=$('source').onchange=$('cohort').onchange=()=>{data=null;datasetLinks();const url=new URL(location.href);for(const id of ['dataset','source','cohort'])url.searchParams.set(id,$(id).value);history.replaceState(null,'',url);$('report').replaceChildren(el('p','notice','Loading selected dataset and source...'));$('report').setAttribute('aria-busy','true');refresh();};$('refresh').onclick=refresh;refresh();setInterval(refresh,3000);
 </script>
 </body>
 </html>

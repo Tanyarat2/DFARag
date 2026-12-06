@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from build_failure_data import history_for, retained_keys
-from make_result_review import ANNOTATORS, ROOT, RUNS, labelled, read_annotations
+from make_result_review import ANNOTATORS, ROOT, LEGACY_RUNS as RUNS, labelled, read_annotations
 
 
 FORBIDDEN = {'annotator', 'annotations', 'failure_type', 'failure_types',

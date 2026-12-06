@@ -34,8 +34,9 @@ try{
  for(const name of D.annotators)assert(Number(document.querySelector('[data-overview-annotator="'+name+'"]').textContent)===D.overview.annotators[name].total,'Overall total matches exported decisions');
  for(const name of D.annotators){const card=document.querySelector('.overview-card[data-person="'+name+'"]');assert(card.querySelectorAll('.distribution-row').length===16,'Every annotator has E1 to E16');for(const row of card.querySelectorAll('.distribution-row'))assert(Number(row.dataset.count)===D.overview.annotators[name].label_counts[row.dataset.code],'Chart counts belong to that annotator');}
  const overviewText=$('overview-cards').textContent;
- assert($('coverage').value==='all'&&$('scope').value==='annotated','Shared annotated turns visible by default');
- assert(filtered.every(row=>row.labelled_count===D.annotators.length),'Turns missing an annotator are hidden initially');
+ assert($('coverage').value==='any'&&$('scope').value==='first','Default queue shows one shared incorrect turn per conversation');
+ assert(filtered.every(row=>row.conversation_target),'Default queue contains shared conversation targets');
+ assert(new Set(filtered.map(row=>row.method+':'+row.id)).size===filtered.length,'Each conversation appears only once');
  const requestedRow=D.rows.find(row=>row.method==='HippoRag'&&row.conversation_number==='C58'&&row.turn===5);
  assert(requestedRow&&openRequestedTurn(new URLSearchParams({method:'HippoRag',conversation:'C58',turn:'5'})),'C58 HippoRAG is accessible through a direct link');
  assert(filtered[index].key===requestedRow.key&&$('coverage').value==='any'&&$('scope').value==='everything','Direct links reveal requested turns even with empty decisions');
@@ -75,7 +76,7 @@ try{
  assert(answerPanels[1].querySelector('.prose').textContent===clean(filtered[index].gold||'Gold answer not recorded.'),'Gold answer content');
  if(window.innerWidth>620){const rag=answerPanels[0].getBoundingClientRect(),gold=answerPanels[1].getBoundingClientRect();assert(Math.abs(rag.top-gold.top)<2 && rag.right<gold.left,'Answers side by side');}
  assert(!/[\u2014\u00b7]/.test(document.body.innerText),'Display punctuation');
- const first=filtered[index].key;
+ move(-99999);const first=filtered[index].key;
  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowRight',bubbles:true}));
  assert(index===1 && filtered[index].key!==first,'Right arrow');
  document.body.dispatchEvent(new KeyboardEvent('keydown',{key:'ArrowLeft',bubbles:true}));
@@ -172,7 +173,7 @@ class ResultReviewTests(unittest.TestCase):
             self.assertEqual(overview['annotators']['WN']['label_counts']['E12'], 3)
             self.assertEqual(review.annotation_snapshot(data)['overview'], overview)
 
-    def test_no_failure_and_excluded_advance_each_annotator_independently(self):
+    def test_shared_conversation_advances_only_after_all_three_dismiss_the_turn(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             target = root / 'SelfRAG'
@@ -195,9 +196,51 @@ class ResultReviewTests(unittest.TestCase):
                 data = review.build_review(root, root, lambda _: {
                     'rows': rows, 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
             self.assertEqual([(r['turn'], r['queue_annotators']) for r in data['rows']],
-                             [(1, ['KH']), (3, ['WN']), (4, ['PS'])])
+                             [(1, ['PS', 'KH', 'WN']), (2, []), (3, []), (4, [])])
+            self.assertEqual([r['turn'] for r in data['rows'] if r['conversation_target']], [1])
             self.assertEqual(data['rows'][0]['annotations']['PS']['failure_types'], ['not_a_failure'])
-            self.assertEqual(data['rows'][2]['labelled_count'], 0)
+            self.assertEqual(data['rows'][3]['labelled_count'], 0)
+            # PS and WN already dismissed turn 1. KH is the final required decision.
+            path = target / f'annotations_{run}_KH.json'
+            path.write_text(json.dumps([{'id': 'case', 'turn': 1, 'annotator': 'KH',
+                                         'failure_types': ['excluded']}]))
+            def build():
+                with mock.patch.dict(review.RUNS, {'SelfRAG': run}, clear=True):
+                    return review.build_review(root, root, lambda _: {
+                        'rows': rows, 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
+            data = build()
+            self.assertEqual([r['turn'] for r in data['rows'] if r['conversation_target']], [3])
+            self.assertEqual(data['rows'][2]['queue_annotators'], ['PS', 'KH', 'WN'])
+            # Turn 2 was correct and must be skipped. Turn 3 waits for KH and WN.
+            for name, code in [('KH', 'excluded'), ('WN', 'not_a_failure')]:
+                path = target / f'annotations_{run}_{name}.json'
+                saved = json.loads(path.read_text())
+                saved.append({'id': 'case', 'turn': 3, 'annotator': name, 'failure_types': [code]})
+                path.write_text(json.dumps(saved))
+            self.assertEqual([r['turn'] for r in build()['rows'] if r['conversation_target']], [4])
+            for name in review.ANNOTATORS:
+                path = target / f'annotations_{run}_{name}.json'
+                saved = json.loads(path.read_text())
+                saved.append({'id': 'case', 'turn': 4, 'annotator': name, 'failure_types': ['excluded']})
+                path.write_text(json.dumps(saved))
+            data = build()
+            current = [r for r in data['rows'] if r['conversation_target']]
+            self.assertEqual(len(current), 1)
+            self.assertEqual(current[0]['turn'], 4)
+            self.assertTrue(current[0]['conversation_exhausted'])
+            self.assertEqual(current[0]['queue_annotators'], [])
+            self.assertEqual(len(data['rows']), 4)  # History and old decisions stay available.
+            # Reopening an earlier dismissed turn restores it as the shared
+            # target and leaves all later decisions intact.
+            path = target / f'annotations_{run}_KH.json'
+            saved = json.loads(path.read_text())
+            next(record for record in saved if record['turn'] == 1)['failure_types'] = ['E12']
+            path.write_text(json.dumps(saved))
+            data = build()
+            self.assertEqual([r['turn'] for r in data['rows'] if r['conversation_target']], [1])
+            self.assertFalse(data['rows'][0]['conversation_exhausted'])
+            self.assertEqual(data['rows'][2]['annotations']['KH']['failure_types'], ['excluded'])
+            self.assertEqual(data['rows'][3]['annotations']['WN']['failure_types'], ['excluded'])
 
     def test_selfrag_keeps_all_saved_decisions_regardless_of_judge_status(self):
         with tempfile.TemporaryDirectory() as folder:
@@ -223,9 +266,11 @@ class ResultReviewTests(unittest.TestCase):
             with mock.patch.dict(review.RUNS, {'SelfRAG': run}, clear=True):
                 data = review.build_review(root, root, lambda _: {
                     'rows': list(reversed(rows)), 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
-            self.assertEqual([(r['conversation_number'],r['turn']) for r in data['rows']], [('C01',1),('C01',2),('C10',2)])
-            self.assertEqual([r['judge_label'] for r in data['rows']], ['incorrect', 'correct', 'incorrect'])
-            self.assertEqual([r['first_incorrect'] for r in data['rows']], [True, False, True])
+            self.assertEqual([(r['conversation_number'],r['turn']) for r in data['rows']],
+                             [('C01',1),('C01',2),('C01',3),('C10',1),('C10',2),('C10',3)])
+            self.assertEqual([r['judge_label'] for r in data['rows']],
+                             ['incorrect', 'correct', 'incorrect', 'correct', 'incorrect', 'incorrect'])
+            self.assertEqual([r['first_incorrect'] for r in data['rows']], [True, False, False, False, True, False])
             self.assertEqual(data['rows'][2]['labelled_count'], 0)
             self.assertEqual(data['rows'][1]['annotations']['WN'], {})
             self.assertEqual(review.annotation_snapshot(data)['rows'][1]['judge_label'], 'correct')
@@ -258,7 +303,23 @@ class ResultReviewTests(unittest.TestCase):
             if p and Path(p).is_file()), None)
         if not browser:
             self.skipTest('No browser installed')
-        page = (review.ROOT / 'Annotate_result' / 'review.html').read_text(encoding='utf-8')
+        missing = [run for run in review.RUNS.values()
+                   if not (review.ROOT / 'judge_run' / 'runs' / run / 'input.json').is_file()]
+        if missing:
+            self.skipTest('Local dataset fixtures are absent: ' + ', '.join(missing))
+        data = review.build_review(review.ROOT / 'Annotate_result', review.ROOT / 'judge_run' / 'runs')
+        # Exercise the current renderer without dumping every full source document
+        # in the growing dataset through the headless browser's stdout pipe.
+        sample = {}
+        for method in review.RUNS:
+            rows = [row for row in data['rows'] if row['method'] == method]
+            for row in rows[:8] + [row for row in rows if row['labelled_count'] == 3][:1]:
+                sample[row['key']] = row
+        for row in data['rows']:
+            if row['method'] == 'HippoRag' and row['conversation_number'] == 'C58':
+                sample[row['key']] = row
+        data['rows'] = list(sample.values())
+        page = review.render(data)
         with tempfile.TemporaryDirectory() as folder:
             base = Path(folder)
             for width in (1440, 600):

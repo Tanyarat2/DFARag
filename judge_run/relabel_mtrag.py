@@ -9,6 +9,7 @@ import json
 import math
 import pathlib
 import re
+from judge_mtrag import DEFAULT_MTRAG_THRESHOLD
 
 
 def relabel(path, threshold):
@@ -68,7 +69,7 @@ def relabel(path, threshold):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", required=True, type=pathlib.Path)
-    parser.add_argument("--threshold", type=float, default=0.7)
+    parser.add_argument("--threshold", type=float, default=DEFAULT_MTRAG_THRESHOLD)
     args = parser.parse_args()
     relabel(args.input, args.threshold)
 

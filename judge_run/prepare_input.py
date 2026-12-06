@@ -12,6 +12,8 @@ A RAG export (top-level "conversations" with per-turn question/answer/passages, 
 conversation_raptor.json) is also accepted; it has no gold answers, so they are read from
 the official MTRAG reference tasks (--reference) by task_id. When the original
 reference file is unavailable, the local gold_support.json index is used.
+Per-turn JSONL files from dataset/multi-turn are grouped into conversations;
+recorded answerability labels can also be read from matching local RAG exports.
 """
 
 import argparse
@@ -108,9 +110,10 @@ def load_reference(reference_path=None):
     return reference
 
 
-def records_from_rag_export(export, reference_path=None, limit=None):
+def records_from_rag_export(export, reference_path=None, limit=None, *, reference=None):
     """Judge input from a RAG export; gold answers come from MTRAG reference targets."""
-    reference = load_reference(reference_path)
+    if reference is None:
+        reference = load_reference(reference_path)
     records = []
     conversations = export["conversations"]
     for conv in conversations[:limit] if limit else conversations:
@@ -149,8 +152,77 @@ def records_from_rag_export(export, reference_path=None, limit=None):
     return records
 
 
+def records_from_turn_jsonl(source, reference_path=None, limit=None):
+    """Group recorded turns without substituting answers or passages from old runs."""
+    conversations = {}
+    with source.open(encoding="utf-8") as stream:
+        for line_number, line in enumerate(stream, 1):
+            if not line.strip():
+                continue
+            try:
+                row = json.loads(line)
+            except ValueError as exc:
+                raise ValueError("%s line %d: %s" % (source, line_number, exc)) from exc
+            if not isinstance(row, dict):
+                raise ValueError("%s line %d must be a turn object" % (source, line_number))
+            for field in ("conversation_id", "task_id", "question"):
+                if not isinstance(row.get(field), str) or not row[field].strip():
+                    raise ValueError("%s line %d needs a nonempty %s" % (source, line_number, field))
+            if not isinstance(row.get("answer"), str):
+                raise ValueError("%s line %d needs a string answer" % (source, line_number))
+            turn = row.get("turn")
+            if type(turn) is not int or turn < 1:
+                raise ValueError("%s line %d needs a positive integer turn" % (source, line_number))
+            passages = row.get("retrieved_passages")
+            if not isinstance(passages, list) or not all(
+                    isinstance(p, dict) and isinstance(p.get("text"), str) for p in passages):
+                raise ValueError("%s line %d needs retrieved_passages with text" % (source, line_number))
+            conversations.setdefault(row["conversation_id"], []).append(row)
+
+    reference = load_reference(reference_path)
+    # The compact gold index predates answerability. Reuse only recorded labels
+    # whose task ID and question both match; never infer a label from an answer.
+    needed = {row["task_id"] for rows in conversations.values() for row in rows
+              if row.get("answerability") is None and
+              not reference.get(row["task_id"], {}).get("Answerability")}
+    if needed:
+        for path in sorted((ROOT / "conversation").rglob("*.json")):
+            export = json.loads(path.read_text(encoding="utf-8"))
+            if not isinstance(export, dict):
+                continue
+            for conv in export.get("conversations", []):
+                for turn in conv["turns"]:
+                    task_id = turn["task_id"]
+                    task = reference.get(task_id)
+                    if (task_id in needed and task is not None and
+                            task.get("_question", "").strip() == turn["question"].strip() and
+                            turn.get("answerability") is not None):
+                        labels = turn["answerability"]
+                        if task.get("Answerability") not in (None, labels):
+                            raise ValueError("Conflicting recorded answerability for %s" % task_id)
+                        task["Answerability"] = labels
+
+    grouped = []
+    for conv_id, rows in conversations.items():
+        rows.sort(key=lambda row: row["turn"])
+        if [row["turn"] for row in rows] != list(range(1, len(rows) + 1)):
+            raise ValueError("conversation %s needs unique consecutive turns starting at 1" % conv_id)
+        if len({row["task_id"] for row in rows}) != len(rows):
+            raise ValueError("Duplicate task ID in conversation %s" % conv_id)
+        grouped.append({"id": conv_id, "domain": rows[0].get("domain"), "turns": [
+            {"task_id": row["task_id"], "dataset_turn": row["turn"],
+             "question": row["question"], "answer": row["answer"],
+             "answered": True, "retrieved": True, "passages": row["retrieved_passages"],
+             "answerability": row.get("answerability")} for row in rows]})
+    return records_from_rag_export({"rag_name": source.stem, "conversations": grouped},
+                                   limit=limit, reference=reference)
+
+
 def prepare_records(source, reference=None, limit=None):
-    src = json.loads(pathlib.Path(source).read_text(encoding="utf-8"))
+    source = pathlib.Path(source)
+    if source.suffix.lower() == ".jsonl":
+        return records_from_turn_jsonl(source, reference, limit)
+    src = json.loads(source.read_text(encoding="utf-8"))
     if isinstance(src, dict) and "conversations" in src:
         return records_from_rag_export(src, reference, limit)
     inp = []

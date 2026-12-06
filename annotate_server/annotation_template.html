@@ -66,6 +66,18 @@ a{color:var(--accent)}
 .answer-grid>section+section{border-left:1px solid var(--line);background:#fafcfb;border-radius:0 10px 10px 0}
 .answer-grid.panel{padding:0}
 .prose{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75}
+.prose.markdown-body{white-space:normal}
+.markdown-body>:first-child{margin-top:0}.markdown-body>:last-child{margin-bottom:0}
+.markdown-body p,.markdown-body ul,.markdown-body ol,.markdown-body blockquote,.markdown-body pre,.markdown-body table{margin:0 0 12px}
+.markdown-body h1,.markdown-body h2,.markdown-body h3,.markdown-body h4,.markdown-body h5,.markdown-body h6{line-height:1.4;margin:18px 0 8px;font-weight:650}
+.markdown-body h1{font-size:21px}.markdown-body h2{font-size:19px}.markdown-body h3{font-size:17px}.markdown-body h4,.markdown-body h5,.markdown-body h6{font-size:15px}
+.markdown-body ul,.markdown-body ol{padding-left:24px}.markdown-body li+li{margin-top:4px}.markdown-body li>p{margin-bottom:6px}
+.markdown-body blockquote{border-left:3px solid var(--line);padding-left:14px;color:var(--muted)}
+.markdown-body code{font-family:ui-monospace,monospace;font-size:.9em;background:#edf1ef;border-radius:4px;padding:2px 4px;white-space:pre-wrap}
+.markdown-body pre{background:#f2f5f3;border:1px solid var(--line);border-radius:7px;padding:12px;overflow:auto;white-space:pre;max-width:100%}
+.markdown-body pre code{padding:0;background:transparent;white-space:pre}
+.markdown-body table{display:block;width:100%;overflow:auto;border-collapse:collapse;font-size:13px}.markdown-body th,.markdown-body td{padding:7px 10px;border:1px solid var(--line);text-align:left;min-width:90px}.markdown-body th{background:#f2f5f3}
+.markdown-body a{color:var(--accent);text-decoration:underline}.markdown-body hr{border:0;border-top:1px solid var(--line);margin:16px 0}
 .answer-body{max-height:260px;overflow:auto;padding-right:8px}
 .section-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .text-button{padding:3px 7px;font-size:11px;background:transparent}
@@ -394,6 +406,7 @@ body.resizing-sidebar{cursor:col-resize;user-select:none;-webkit-user-select:non
   <div class="guide-body"><p>First establish an observable error in the RAG answer. Compare selected context, gold documents, conversation, and corpus evidence. Review the gold answer independently too.</p><p>The 16 error types follow <a href="https://aclanthology.org/2026.eacl-long.147/" target="_blank" rel="noopener">Leung et al., EACL 2026</a>. Choose the earliest stage where evidence shows an error. Then choose one or more failure types in that stage. Earlier labels from other stages stay saved until you review them.</p><p>Original pre-rerank candidates and indexed chunk boundaries are not supplied by these conversation exports. Fresh corpus search does not reconstruct the original trace. Use Exclude from annotation to skip a turn you cannot annotate.</p><div id="failureGuideContent"></div><p><b>Other outcomes:</b> use Not a failure for an acceptable answer, Outside taxonomy for an established error beyond the 16 error types, or Exclude from annotation to skip a turn. Earlier Insufficient evidence labels are preserved. Alternative outcomes are selected on their own.</p></div>
 </dialog>
 <div id="message" role="status" aria-live="polite"></div>
+__MARKDOWN_LIBRARIES__
 <script id="data" type="application/json">__DATA__</script>
 <script>
 'use strict';
@@ -596,7 +609,33 @@ function applyFilters(){const rows=filtered();if(!rows.some(r=>r.key===activeKey
 function next(unreviewedOnly=false){const rows=filtered(),i=rows.findIndex(r=>r.key===activeKey);const candidates=rows.slice(i+1).concat(rows.slice(0,Math.max(i,0)));const target=candidates.find(r=>!unreviewedOnly||!reviewed(r));if(target)openTurn(target.key);else notify(unreviewedOnly?'No other unreviewed turns in this queue.':'You reached the end of this queue.');}
 function heading(label,extra){const h=el('div','section-heading');h.append(el('div','eyebrow',label));if(extra)h.append(extra);return h;}
 function cite(r,source,locator,text,container){if(getProfile(currentAnnotator).loading){notify('Saved annotations are loading. You can read and browse; cite evidence once loading finishes.');return;}let quote=String(text||'');const selection=window.getSelection();if(selection&&!selection.isCollapsed&&container.contains(selection.anchorNode)&&container.contains(selection.focusNode))quote=selection.toString();if(!quote.trim()){notify('No text is available to cite.');return;}const a=entry(r);a.evidence=Array.isArray(a.evidence)?a.evidence:[];if(a.evidence.some(e=>e.source===source&&e.locator===locator&&e.quote===quote)){notify('This evidence is already attached.');return;}a.evidence.push({source,locator,quote});save();renderCitations(r);notify('Evidence attached to this review.');}
-function textPanel(r,label,text,source,reference=''){const s=el('section');s.id=source;const p=highlighted(text||'Not recorded.','',reference,source==='answer'?(r.contexts||[]):[]);p.classList.add('answer-body');s.append(heading(label,button('Cite selection',()=>cite(r,label,source,text,p),'text-button')),p);return s;}
+function textPanel(r,label,text,source,reference=''){const s=el('section');s.id=source;const p=source==='answer'?markdownAnswer(text||'Not recorded.',reference,r.contexts||[]):highlighted(text||'Not recorded.','',reference);p.classList.add('answer-body');s.append(heading(label,button('Cite selection',()=>cite(r,label,source,text,p),'text-button')),p);return s;}
+function markdownAnswer(text,reference='',chunks=[]){
+  const body=el('div','prose markdown-body');
+  body.append(DOMPurify.sanitize(marked.parse(String(text),{gfm:true,breaks:true}),{
+    RETURN_DOM_FRAGMENT:true,
+    ALLOWED_TAGS:['p','br','strong','em','b','i','del','s','h1','h2','h3','h4','h5','h6','ul','ol','li','blockquote','pre','code','hr','table','thead','tbody','tr','th','td','a'],
+    ALLOWED_ATTR:['href','title','start','align'],ALLOW_DATA_ATTR:false,ALLOW_ARIA_ATTR:false
+  }));
+  for(const link of body.querySelectorAll('a[href]')){
+    if(!/^(https?:|mailto:|#)/i.test(link.getAttribute('href')))link.removeAttribute('href');
+    else{link.target='_blank';link.rel='noopener noreferrer';}
+  }
+  // Compute highlights on all rendered text, then project them onto its text
+  // nodes so emphasis and links do not split sentence matching or citations.
+  const highlights=highlighted(body.textContent,'',reference,chunks),ranges=[];let offset=0;
+  for(const child of highlights.childNodes){const end=offset+child.textContent.length;if(child.nodeType===Node.ELEMENT_NODE)ranges.push({start:offset,end,className:child.className,title:child.title});offset=end;}
+  const walker=document.createTreeWalker(body,NodeFilter.SHOW_TEXT),nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  offset=0;
+  for(const node of nodes){
+    const start=offset;offset+=node.length;if(node.parentElement.closest('pre,code'))continue;
+    const matches=ranges.filter(range=>range.start<offset&&range.end>start);if(!matches.length)continue;
+    const fragment=document.createDocumentFragment();let at=0;
+    for(const range of matches){const left=Math.max(0,range.start-start),right=Math.min(node.length,range.end-start);if(left>at)fragment.append(document.createTextNode(node.data.slice(at,left)));const mark=el('mark',range.className,node.data.slice(left,right));mark.title=range.title;fragment.append(mark);at=right;}
+    if(at<node.length)fragment.append(document.createTextNode(node.data.slice(at)));node.replaceWith(fragment);
+  }
+  return body;
+}
 const conversationLoads=new Map();
 async function ensureConversation(id){
   if(!D.detail_api||!D.rows.some(row=>row.id===id&&row._summary))return;

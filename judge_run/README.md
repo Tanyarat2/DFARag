@@ -25,6 +25,65 @@ Choose a new name for each experiment. Existing inputs and results remain under
 `convos_selfrag_q3_32b`, and `convos_raptor_q3_32b`; the similarly named
 `conversation_vector_*` folders contain earlier pilot runs.
 
+### Judge dataset/multi-turn
+
+From `judge_run/`, select a backend JSONL file and name the new run:
+
+```bash
+python3 -B run.py judge \
+  --src ../dataset/multi-turn/Vector.jsonl \
+  --name C_Vector_q3_32b \
+  --base-url "https://openrouter.ai/api/v1" \
+  --model "qwen/qwen3-32b" \
+  --api-key-env "OPENROUTER_API_KEY"
+```
+
+Add `--dry-run` to validate without writing files or calling the API. Results go
+to `judge_run/runs/C_Vector_q3_32b/out.mtrag.json`. From the repository root,
+use `python3 -B judge_run/run.py` and `--src dataset/multi-turn/Vector.jsonl`.
+Other backend files are `SelfRAG.jsonl`, `Raptor.jsonl`, and `HippoRag.jsonl`;
+choose a corresponding new `--name` for each run.
+
+The existing `C_*_q3_32b` runs also include original conversations whose saved
+first-turn label in the corresponding `convos_*_q3_32b` run is `incorrect`.
+Their complete original inputs and saved evaluations are copied into `input.json`
+and `out.mtrag.json`, retaining the original IDs and shared `Cxx` display numbers.
+Existing generated conversations with the same ID are preserved. Each run's
+`imported_first_turn_failures.json` records the imported IDs, numbers, scores,
+original thresholds, source hashes, and any conversations still missing a judgment.
+No model calls were made for this import. Historical scores and thresholds are
+unchanged; the annotation page continues to screen at 0.7.
+
+These combined review inputs intentionally include records beyond
+`dataset/multi-turn/`. Use a new run name for fresh judging of that dataset.
+The existing `runs/C_remaining_queue.py` validates dataset-only inputs and must
+not be used to resume these combined review runs.
+
+### Combined Conversation review data
+
+`runs/Conversation_HippoRag` and `runs/Conversation_Raptor` contain the existing
+`dataset/multi-turn2/` inputs plus missing original conversations whose saved
+`convos_` first-turn judge label is `incorrect`. Their canonical `out.mtrag.json`
+combines the available matching recovery judgments with the imported original
+judgments, retaining each record's original model settings and threshold.
+Inputs with the same ID but different content are preserved and reported as
+conflicts. Conversations without a complete saved judgment remain in the input.
+
+These runs currently cover HippoRag and Raptor only. Replaced files are preserved
+under `judge_run/.conversation_import_backups/`; per-run import manifests record
+IDs, stable C-numbers, source hashes, conflicts and missing judgments. They are
+combined review datasets, not dataset-only inputs for resuming an old judge job.
+The repeatable offline merge command is documented in
+[the annotation guide](../annotate_server/README.md).
+
+Each JSONL line contains one turn. Preparation groups by `conversation_id`,
+sorts by `turn`, and requires unique consecutive turns starting at 1. All turns
+are judged, including those before `review_target_turn`; `--limit` counts whole
+conversations. Answers and passages come from the selected JSONL. Gold answers
+come from the reference or gold index. When the compact index lacks answerability,
+recorded labels are read from local `conversation/` exports only when both task
+ID and question match. Missing labels require a matching `--reference` JSONL.
+
 The corrected Vector source merged from upstream commit `df49376` identifies its
 backend as `vector`. The earlier Vector file was a duplicate SelfRAG export, and
 `runs/convos_vector_q3_32b/input.json` still records that earlier `selfrag` input.
@@ -49,7 +108,7 @@ Start the existing resumable judge queue for HippoRAG only, from the repository 
 python3 -B judge_run/queue_remaining_judges.py --complete-all --rags hipporag
 ```
 
-It uses `qwen/qwen3-32b`, threshold 0.7, per-turn checkpoints and the same adaptive
+It uses `qwen/qwen3-32b`, the saved run's threshold, per-turn checkpoints and the same adaptive
 4096/8192 baseline budgets as the other completed runs (retry ceiling 32768).
 If `OPENROUTER_API_KEY` is unset, enter it at the masked terminal prompt. Never
 paste the key into chat or source files. The launcher detaches and logs to
@@ -251,6 +310,29 @@ judge scores, original context order, or saved human labels.
 
 ## Per-turn score and provenance
 
+### Recalculate with reference answerability
+
+`runs/Raptor` contains all **27 conversations / 199 turns** from
+`dataset/multi-turn3/raptor.jsonl`, using the complete saved judgments originally
+in `out.mtrag.resume_20261206_152408.json`. Answerability was matched
+against IBM mtRAG's reference tasks using task ID and question, with reference
+answers also checked. The original source dataset is unchanged. The previous
+Raptor files, including unconditioned resume outputs, are preserved under
+`judge_run/.answerability_backups/`; their locations are recorded in the manifest.
+
+The recalculation uses the existing `idk_conditioned()` function and each
+record's saved threshold. RB_llm, RL_F, phi, IDK, prompts, contexts and recorded
+API usage are unchanged; no model requests are made. `source.answerability.jsonl`
+is the enriched dataset, and `answerability_rescore.json` records source hashes,
+the upstream reference revision and every turn's before/after values. Results:
+137 correct / 62 incorrect, with 19 numeric score changes and 11 label changes.
+
+`rescore_answerability.py` prepares recalculated files in an empty staging
+directory. It requires complete saved judgments and rejects mismatched questions,
+answers, selected contexts, reference answers and conflicting existing labels.
+The corrected files are installed in the existing Raptor run, which remains the
+canonical destination for review.
+
 | Value | Inputs and calculation | Source |
 | --- | --- | --- |
 | `RB_llm` | The LLM receives the prior conversation, current question, reference answer, RAG answer and selected passages. It rates faithfulness, appropriateness and completeness from 1 to 10. The parsed score is also divided by 10. | [mtRAG §6.3](https://arxiv.org/html/2501.03468#S6.SS3), [IBM prompt/parser](https://github.com/IBM/mt-rag-benchmark/blob/main/scripts/evaluation/judge_utils.py). |
@@ -263,7 +345,7 @@ The project's existing binary screening rule is `correct` iff
 `conditioned_score >= 0.7`; this cutoff is not claimed to be the paper's.
 Exactly 0.7 passes. To apply this cutoff to an existing all-turn run without
 calling the model again, run `python -B relabel_mtrag.py --input runs/<name>/out.mtrag.json`.
-This preserves the original bytes in `out.mtrag.before-threshold-0p8.json` and
+This preserves the original bytes in `out.mtrag.before-threshold-0p7.json` and
 updates screening labels, conversation labels, first failed turns and threshold
 metadata. Numeric scores, prompts and API usage are unchanged. Runs with skipped
 turns cannot be relabelled because their missing scores must first be judged.

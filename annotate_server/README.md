@@ -1,6 +1,124 @@
 # Annotation server
 
+RAG answers on `/run/<run>` render Markdown headings, emphasis, lists, tables,
+links and code blocks. Local bundled libraries keep exported pages usable
+offline. Rendered HTML is sanitized, while saved answer text and whole-answer
+citations retain the original Markdown. Sentence highlights and selected-text
+citations work across formatting; gold answers and evidence passages stay as
+recorded text.
+
+RAG answers in Annotator overview (`/review`) use the same bundled Markdown
+parser and sanitizer, including offline review snapshots. Copy all retains the
+original answer text; formatting does not change saved answers or decisions.
+
 ## Annotator overview
+
+Both `/review` and `/results` have a **Dataset** selector for `C_ data`,
+`convos_ data`, `Conversation_ data` and `RAG data`, defaulting to `C_`. The
+RAG group includes the `Raptor` run and discovers additional top-level runs
+with RAG metadata or `rag` in the run name, while leaving the three existing
+run families separate. Missing run folders are skipped with a warning. The
+selection is kept in the page URL and in links between the two pages. For
+example, `/review?dataset=RAG` opens the RAG runs. Method and search filters
+survive switching datasets.
+Review opens with **One incorrect turn per conversation / Any coverage**.
+PS, KH and WN share the earliest incorrect turn not unanimously dismissed.
+Only when all three mark that turn `not_a_failure` or `excluded` (in any
+combination) does the conversation advance automatically to its next incorrect
+turn. One or two dismissals do not advance it, and an E-label or another decision
+keeps the current turn. If no incorrect turns remain, one completed entry stays
+on the last dismissed turn. Previous labels and turns are preserved.
+Use **Previous dismissed turn** beside the turn information to revisit an earlier
+incorrect turn marked Not a failure or Excluded by all three annotators. It opens
+the conversation history with saved decisions intact and remains on that turn
+during live refresh and edits. **Current review turn** returns to the shared
+queue. Changing an earlier dismissal to an error label makes that turn the
+shared target again; later decisions are retained.
+Choose **All conversations and turns** to open the full history, including
+correct and unjudged turns. The backend still supplies every input turn; filters
+only control the displayed queue. Shared annotator dashboard
+counts still include only turns labelled by all three people. Existing imported
+convos labels remain attached only to their matched first turns; later turns
+start unlabelled. Finish pending saves before switching datasets.
+
+`Conversation_ data` currently contains **HippoRag and Raptor only**, using
+`judge_run/runs/Conversation_HippoRag` and `Conversation_Raptor` (no model suffix).
+Open `/review?dataset=Conversation_` or `/results?dataset=Conversation_`.
+Every input turn is retained, even without a judgment or human label. Review
+edits and both agreement sources use the selected run's own annotation files.
+The available Method choices follow the selected dataset.
+
+For Conversation inputs, **Retrieved Passages** reads the matching 20 candidates
+from `conversation/<backend>/<domain>/candidates.jsonl`. **Selected Context**
+keeps the five passages in `dataset/multi-turn2/<RAG>.jsonl`, including their IDs
+and order, after matching the question, answer and context exactly. Candidate
+matching also requires the backend, collection, task ID and question. These two
+evidence lists retain separate source provenance; selected context never fills
+in a missing candidate pool. Gold answers and verified reference passages remain
+separate from both lists.
+
+The generated turns in `C_` instead load selected passage IDs from
+`dataset/multi-turn/<RAG>.jsonl`, with the same exact content checks. Passage
+counts follow that source: Vector has five, HippoRag has five (one turn has no
+passages), and Raptor/SelfRAG have ten. Original conversations imported from
+`convos_` retain their own original selected context. The two generated dataset
+families never borrow selected passage metadata from one another.
+
+Preview or apply the additive import of original first-turn-incorrect `convos_`
+conversations and their matching first-turn decisions:
+
+```powershell
+python -B annotate_server/merge_conversation_data.py
+python -B annotate_server/merge_conversation_data.py --apply
+```
+
+This preserves existing inputs, judgments and decisions, reports same-ID content
+conflicts, and copies no labels to later turns. It checks first-turn question,
+answer, context, gold, answerability and history before importing human decisions.
+The full original conversation and evaluation are copied for each added ID;
+scores and historical thresholds are unchanged. No model calls are made.
+Replaced files are backed up under `judge_run/.conversation_import_backups/`.
+Each run has `imported_first_turn_failures.json`; the combined audit report is
+`Annotate_result/Conversation_first_turn_import.json`. Running the import again
+without new source data makes no changes.
+
+The **Conversation progress (PS, KH and WN)** section has one bar per RAG in the
+selected dataset. A conversation counts as complete only when all three people
+have saved a decision on its current shared judge-incorrect turn; their labels need not
+agree. One or two completed people do not complete the conversation. The
+denominator counts conversations with at least one incorrect turn; the total
+number of conversations, including all-correct ones, is shown separately.
+Each person's decision uses the same completion rule as the run annotation page
+(failure labels, alternative outcomes, a correct human decision, a gold-answer
+error, or an incorrect human decision with a legacy label). Method selects which
+RAG bars are shown. Queue, coverage and search filters do not change the totals.
+Autosaves and external review edits update the bars automatically.
+
+The `C_` selection uses `C_Vector_q3_32b`, `C_HippoRag_q3_32b`,
+`C_Raptor_q3_32b`, and `C_SelfRAG_q3_32b`; `convos_` uses their original
+`convos_<method>_q3_32b` runs. Review edits, live polling, and both agreement
+sources follow the selected dataset. Saves write only the corresponding
+`annotations_<run>_<annotator>.json` export. The two datasets remain separate,
+and `Failure_data` rebuilds continue using the historical `convos_` dataset.
+
+If a historical live-save JSON file cannot be read, agreement for that method is
+shown as unavailable, with the affected annotator named. Other methods and
+Exported results remain available; the unreadable file is left unchanged.
+
+Original saved decisions for turn 1 of first-turn-incorrect `convos_`
+conversations can be imported with:
+
+```powershell
+python -B annotate_server/import_first_turn_annotations.py --apply
+```
+
+The import checks the exact first-turn question, answer, context, gold and
+answerability before copying. It preserves existing C decisions and the original
+convos files, and seeds both C exports and C live-run annotation saves. Decisions
+for regenerated answers with different evidence are skipped and recorded in
+`Annotate_result/C_first_turn_annotation_import.json`. Without `--apply`, the
+command previews the changes. Later review edits and live-run saves remain
+separate sources.
 
 Open `/review` to see three English dashboard panels for PS, KH and WN.
 All three panels are visible immediately, side by side on desktop and stacked
@@ -34,8 +152,8 @@ annotated a turn, it is excluded from everyone's total. Labels need not agree.
 Labels, special outcomes and correctness decisions count; multiple labels still
 count once. Notes, flags and review marks alone do not count. The summary shows
 shared turns and their three individual decisions. Missing profiles make that
-method's shared count zero for everyone. The review queue defaults to all
-annotated turns with **All 3 annotators** coverage; other queues remain available
+method's shared count zero for everyone. The review queue defaults to **One
+incorrect turn per conversation / Any coverage**; other queues remain available
 for finishing incomplete work, without changing the shared overview totals.
 Live run autosaves remain a separate source. Regenerating `review.html` includes
 the same overview as an offline snapshot.
@@ -53,7 +171,13 @@ From the project folder:
 python -B annotate_server/annotation_server.py --port 8766
 ```
 
-Open <http://127.0.0.1:8766/review>. Choose a method and turn, click **Edit** on
+The live overview and results default to the **RAG** dataset group, which discovers
+run folders with RAG metadata or RAG names, including `judge_run/runs/Raptor` and
+future RAG runs. Open <http://127.0.0.1:8766/review?dataset=RAG> for the overview
+or <http://127.0.0.1:8766/results?dataset=RAG> for agreement results. The Dataset
+selector still opens the `C_`, `convos_`, and `Conversation_` groups.
+
+Choose a method and turn, click **Edit** on
 PS, KH, or WN, revise the labels or notes, then click **Save decision**. This
 writes directly to that person's matching JSON file in `Annotate_result`.
 Other turns, citations, historical labels, and unedited fields are preserved.
@@ -201,10 +325,12 @@ so it works from any working directory. To use another run directory:
 python3 -B annotation_server.py --runs-dir /path/to/runs
 ```
 
-The server prefers each run's published `out.mtrag.json`. If it is missing,
-it reads the most complete valid `out.mtrag.recovery_*.json` snapshot without
-rewriting it. The source filename and partial coverage stay recorded. Refresh
-the page to load new results. Human edits autosave under the selected run's `annotations/` directory.
+The server reads the most complete valid output from each run's `out.mtrag.json`,
+`out.mtrag.recovery_*.json` and `out.mtrag.resume_*.json`, preferring the
+published file when coverage is equal. Snapshots must match the run's input.
+Result files are read without rewriting them. The source filename and partial
+coverage stay recorded. Refresh the page to load new results. Human edits
+autosave under the selected run's `annotations/` directory.
 No judge API key is needed. Restart the server after changing the Python or HTML
 UI files, then refresh the browser.
 

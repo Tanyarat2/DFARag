@@ -14,6 +14,7 @@ import sys
 import tempfile
 import threading
 import unittest
+from unittest import mock
 from http.server import ThreadingHTTPServer
 
 import make_annotation as annotation
@@ -82,6 +83,30 @@ BROWSER_CHECKS = r"""
     $('fFlagged').checked=false;$('fFlagged').dispatchEvent(new Event('change'));
     click('#flagReview');assert(!A[flagKey].flagged_for_review&&!document.querySelector('.queue-item[data-key="'+flagKey+'"] .question-flag'),'Question-mark flag can be removed');
     A[flagKey]=beforeFlag;save();queue();renderReview();await Promise.resolve();
+
+    const markdownSource='## Summary\n\nVenus rotates **westward**.\n\n- *Evidence*\n- Second point\n\n1. First\n2. Second\n\n> A quote\n\n[Source](https://example.com)\n\n| Name | Value |\n| --- | --- |\n| Venus | West |\n\n```python\nprint("<safe>")\n```\n\n`inline()` and ~~old~~';
+    const markdownRow={...flagRow,answer:markdownSource},markdownBefore=JSON.parse(JSON.stringify(entry(flagRow)));
+    const markdownPanel=textPanel(markdownRow,'RAG answer',markdownSource,'answer','Venus rotates westward.');document.body.append(markdownPanel);
+    const markdown=markdownPanel.querySelector('.markdown-body');
+    assert(markdown.querySelector('h2').textContent==='Summary'&&markdown.querySelector('strong').textContent==='westward','RAG answer renders Markdown headings and bold');
+    assert(markdown.querySelectorAll('ul li').length===2&&markdown.querySelectorAll('ol li').length===2&&markdown.querySelector('em'),'Markdown lists and emphasis');
+    assert(markdown.querySelector('blockquote').textContent.trim()==='A quote'&&markdown.querySelector('del').textContent==='old','Markdown blockquotes and strikethrough');
+    assert(markdown.querySelectorAll('table tbody tr').length===1&&markdown.querySelector('pre code').textContent==='print("<safe>")\n','Markdown tables and literal fenced code');
+    assert(markdown.querySelector('a').href==='https://example.com/'&&markdown.querySelector('a').rel.includes('noopener'),'Markdown links open safely');
+    assert(markdown.querySelector('strong mark.answer-match')&&markdown.querySelector('mark.answer-match').title.includes('selected chunk(s) 1'),'Sentence highlights survive Markdown emphasis');
+    assert(!markdown.querySelector('pre mark'),'Code blocks remain literal');
+    const markdownSelection=document.createRange();markdownSelection.selectNodeContents(markdown.querySelector('p'));
+    window.getSelection().removeAllRanges();window.getSelection().addRange(markdownSelection);
+    markdownPanel.querySelector('button').click();window.getSelection().removeAllRanges();
+    assert(entry(flagRow).evidence.at(-1).quote==='Venus rotates westward.','Citations span formatted and highlighted text');
+    markdownPanel.querySelector('button').click();
+    assert(entry(flagRow).evidence.at(-1).quote===markdownSource&&markdownRow.answer===markdownSource,'Whole-answer citations retain the original Markdown');
+    markdownPanel.remove();A[flagKey]=markdownBefore;save();queue();renderReview();
+    const hostile=markdownAnswer('<img src=x onerror="window.markdownExecuted=true"><scr'+'ipt>window.markdownExecuted=true<'+ '/script><a href="javascript:window.markdownExecuted=true" onclick="window.markdownExecuted=true">unsafe</a>');
+    document.body.append(hostile);
+    assert(!hostile.querySelector('script,img,iframe,svg,[onclick],[onerror],a[href]')&&!window.markdownExecuted,'Markdown strips executable HTML, remote images and unsafe links');hostile.remove();
+    assert(!textPanel(flagRow,'Gold answer','**Raw reference**','reference').querySelector('strong'),'Gold reference stays as recorded text');
+    await Promise.resolve();
 
     const sidebarTurn=activeKey,sidebarReview=$('review').innerHTML;
     click('#sidebarToggle');
@@ -637,6 +662,7 @@ class RetrievalContextTests(unittest.TestCase):
             records=annotation.retrieval_records(annotation.retrieval_snapshot(tmp))
             result=annotation.retrieval_evidence(records,'hipporag2','cloud','case<::>1','Q?')
             self.assertEqual(result['documents'][0]['id'],'doc')
+            self.assertEqual(annotation.retrieval_evidence(records,'HippoRag','cloud','case<::>1','Q?'),result)
             self.assertEqual(result['source']['inference_stage'],'new_retrieval_experiment')
             self.assertIsNone(annotation.retrieval_evidence(records,'vector','cloud','case<::>1','Q?'))
             self.assertIsNone(annotation.retrieval_evidence(records,'hipporag2','fiqa','case<::>1','Q?'))
@@ -645,9 +671,87 @@ class RetrievalContextTests(unittest.TestCase):
             refreshed=annotation.retrieval_records(annotation.retrieval_snapshot(tmp))
             self.assertEqual(annotation.retrieval_evidence(refreshed,'hipporag2','cloud','case<::>1','Q?')['documents'],[])
 
+    def test_multi_turn2_retrieval_requires_exact_generated_content(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'multi-turn2' / 'Raptor.jsonl'
+            path.parent.mkdir()
+            record = {'method': 'Raptor', 'domain': 'fiqa', 'conversation_id': 'case',
+                      'turn': 1, 'task_id': 'case<::>1', 'question': 'Q?', 'answer': 'A.',
+                      'retrieved_passages': [{'id': 'source2', 'text': 'Context', 'score': .8}],
+                      'rewritten_query': 'Rewritten Q?'}
+            path.write_text(json.dumps(record) + '\n', encoding='utf-8')
+            records = annotation.multi_turn_records(annotation.multi_turn_snapshot(path.parent))
+            args = [records, 'Raptor', 'fiqa', 'case', '1', 'case<::>1', 'Q?', 'A.', ['Context']]
+            result = annotation.multi_turn_evidence(*args)
+            self.assertEqual(result['selected_passages'][0]['id'], 'source2')
+            self.assertNotIn('retrieval_context', result)
+            provenance = result['selected_context_source']
+            self.assertEqual(provenance['file'], 'dataset/multi-turn2/Raptor.jsonl')
+            self.assertEqual(provenance['inference_stage'], 'recorded_selected_context')
+            self.assertEqual(len(provenance['sha256']), 64)
+            for position, changed in [(1, 'HippoRag'), (2, 'cloud'), (3, 'other'), (4, '2'),
+                                      (5, 'other<::>1'), (6, 'Changed Q?'), (7, 'Old A.'),
+                                      (8, ['Different context'])]:
+                mismatch = list(args)
+                mismatch[position] = changed
+                self.assertIsNone(annotation.multi_turn_evidence(*mismatch))
+            path.write_text((json.dumps(record) + '\n') * 2, encoding='utf-8')
+            args[0] = annotation.multi_turn_records(annotation.multi_turn_snapshot(path.parent))
+            self.assertIsNone(annotation.multi_turn_evidence(*args))
+
     def test_ambiguous_pool_is_not_attached(self):
         records={('hipporag2','cloud','case<::>1'):[{'question':'Q?'},{'question':'Q?'}]}
         self.assertIsNone(annotation.retrieval_evidence(records,'hipporag2','cloud','case<::>1','Q?'))
+
+    def test_c_and_conversation_use_their_own_selected_context_sources(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = pathlib.Path(tmp)
+            for dataset in ('multi-turn', 'multi-turn2'):
+                folder = root / 'dataset' / dataset
+                folder.mkdir(parents=True)
+                # Both sources have identical task/question/answer/context, but
+                # distinct passage IDs. Choosing the wrong family must be caught.
+                turn = {'conversation_id': 'case', 'task_id': 'case<::>1', 'turn': 1,
+                        'domain': 'test', 'question': 'Q?', 'answer': 'A.',
+                        'retrieved_passages': [{'id': dataset, 'text': 'Context'}]}
+                (folder / 'Raptor.jsonl').write_text(json.dumps(turn), encoding='utf-8')
+            for run, dataset in [('C_Raptor_q3_32b', 'multi-turn'), ('Conversation_Raptor', 'multi-turn2')]:
+                work = root / 'judge_run' / 'runs' / run
+                work.mkdir(parents=True)
+                record = {'id': 'case', 'conversation': [{'role': 'user', 'content': 'Q?'},
+                          {'role': 'assistant', 'content': 'A.'}], 'contexts': [['Context']],
+                          'ground_truth_answers': ['Gold'], 'answerability': ['ANSWERABLE'],
+                          'metadata': {'rag': 'Raptor', 'dataset': 'test', 'turn_ids': ['1']}}
+                (work / 'input.json').write_text(json.dumps([record]), encoding='utf-8')
+                with mock.patch.object(annotation, '__file__', str(root / 'annotate_server' / 'make_annotation.py')):
+                    row = annotation.build_data(work)['rows'][0]
+                self.assertEqual(row['selected_passages'][0]['id'], dataset)
+                self.assertEqual(row['selected_context_source']['file'], f'dataset/{dataset}/Raptor.jsonl')
+                self.assertEqual(row['contexts'], ['Context'])
+                self.assertIsNone(row['retrieval_context'])
+
+    def test_selected_context_does_not_replace_twenty_candidates(self):
+        for backend, display in [('hipporag2', 'HippoRag'), ('raptor', 'Raptor')]:
+            pool = {'question': 'Q?', 'documents': [{'id': str(i)} for i in range(20)]}
+            records = {(backend, 'cloud', 'case<::>1'): [pool]}
+            self.assertEqual(len(annotation.retrieval_evidence(records, display, 'cloud',
+                                                              'case<::>1', 'Q?')['documents']), 20)
+            self.assertIsNone(annotation.retrieval_evidence(records, 'Vector', 'cloud', 'case<::>1', 'Q?'))
+            self.assertIsNone(annotation.retrieval_evidence(records, display, 'fiqa', 'case<::>1', 'Q?'))
+            self.assertIsNone(annotation.retrieval_evidence(records, display, 'cloud', 'case<::>2', 'Q?'))
+            self.assertIsNone(annotation.retrieval_evidence(records, display, 'cloud', 'case<::>1', 'Other Q?'))
+        with tempfile.TemporaryDirectory() as tmp:
+            path = pathlib.Path(tmp) / 'Raptor.jsonl'
+            passages = [{'id': str(i), 'text': 'Context ' + str(i)} for i in range(5)]
+            row = {'method': 'Raptor', 'domain': 'cloud', 'conversation_id': 'case', 'turn': 1,
+                   'task_id': 'case<::>1', 'question': 'Q?', 'answer': 'A.', 'retrieved_passages': passages}
+            path.write_text(json.dumps(row), encoding='utf-8')
+            selected = annotation.multi_turn_evidence(
+                annotation.multi_turn_records(annotation.multi_turn_snapshot(tmp)), 'Raptor', 'cloud',
+                'case', 1, 'case<::>1', 'Q?', 'A.', [p['text'] for p in passages])
+            combined = {'retrieval_context': pool, **selected}
+            self.assertEqual(len(combined['retrieval_context']['documents']), 20)
+            self.assertEqual(len(combined['selected_passages']), 5)
 
 
 if __name__ == '__main__':

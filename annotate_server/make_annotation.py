@@ -9,6 +9,7 @@ judge's binary screening label and the paper's E1–E16 failure annotation.
 """
 
 import argparse
+import base64
 import functools
 import hashlib
 import html
@@ -38,10 +39,12 @@ def rb_band(score):
 
 
 def output_paths(work_dir, name):
-    """Canonical output first, followed by recovery snapshots (read-only)."""
+    """Return the published output and saved recovery/resume snapshots."""
     work_dir = pathlib.Path(work_dir)
     canonical = work_dir / ("out.%s.json" % name)
-    return [canonical] + sorted(work_dir.glob("out.%s.recovery_*.json" % name))
+    snapshots = sorted(work_dir.glob("out.%s.recovery_*.json" % name))
+    snapshots += sorted(work_dir.glob("out.%s.resume_*.json" % name))
+    return [canonical] + snapshots
 
 
 def load_output(work_dir, name):
@@ -73,13 +76,14 @@ def load_output(work_dir, name):
                 raise
             warnings.warn("Skipping recovery output %s: %s" % (path.name, exc))
             continue
-        if path == paths[0]:
-            return indexed, path.name
         judged_turns = sum(turn.get("label") in ("correct", "incorrect")
                            for record in records
                            for turn in record.get("evaluation", {}).get("turn_evaluations", [])
                            if isinstance(turn, dict))
-        rank = (judged_turns, len(indexed), path.name)
+        # Raptor and other judge runs keep completed resume snapshots beside the
+        # published file. Prefer the most complete matching snapshot so the UI
+        # can display every saved judge result; keep the canonical output on ties.
+        rank = (judged_turns, len(indexed), path == paths[0], path.name)
         if best is None or rank > best[0]:
             best = (rank, indexed, path.name)
     return (best[1], best[2]) if best else (None, None)
@@ -325,9 +329,97 @@ def generation_evidence(traces, rag, cid, turn_id, question, answer, selected):
     return result
 
 
-def retrieval_snapshot(folder):
+def multi_turn3_candidate_file(work_dir):
+    """Find the multi-turn3 candidate pool matching a run's RAG method."""
+    if work_dir is None:
+        return None
+    name = pathlib.Path(work_dir).name
+    for prefix in ('Conversation_', 'convos_', 'C_'):
+        if name.casefold().startswith(prefix.casefold()):
+            name = name[len(prefix):]
+            break
+    suffix = '_q3_32b'
+    if name.casefold().endswith(suffix):
+        name = name[:-len(suffix)]
+    method = name.casefold()
+    if method in {'hippo', 'hipporag2'}:
+        method = 'hipporag'
+    candidate_file = (pathlib.Path(__file__).resolve().parent.parent / 'dataset' /
+                      'multi-turn3' / (method + '.jsonl'))
+    return candidate_file if candidate_file.is_file() else None
+
+
+def retrieval_snapshot(folder, work_dir=None):
+    paths = sorted(pathlib.Path(folder).rglob("candidates.jsonl"))
+    candidate_file = multi_turn3_candidate_file(work_dir)
+    if candidate_file is not None and candidate_file.resolve() not in {p.resolve() for p in paths}:
+        paths.append(candidate_file)
+    return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
+
+
+def selected_context_folder(work_dir):
+    """Keep the two generated dataset families separate, including passage IDs."""
+    name = pathlib.Path(work_dir).name
+    dataset = ('multi-turn' if name.startswith('C_') else
+               'multi-turn2' if name.startswith('Conversation_') else
+               'multi-turn3' if name == 'Raptor' else None)
+    return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / dataset if dataset else None
+
+
+def multi_turn_snapshot(folder):
+    """Recorded selected context for the selected generated dataset family."""
+    if folder is None:
+        return ()
     return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size)
-                 for p in sorted(pathlib.Path(folder).rglob("candidates.jsonl")))
+                 for p in sorted(pathlib.Path(folder).glob('*.jsonl')))
+
+
+@functools.lru_cache(maxsize=2)
+def multi_turn_records(snapshot):
+    records = {}
+    for filename, _mtime, _size in snapshot:
+        path = pathlib.Path(filename)
+        raw = path.read_bytes()
+        digest = hashlib.sha256(raw).hexdigest()
+        # Split JSONL only on physical newlines. str.splitlines() also splits on
+        # Unicode separators that may legally appear inside a JSON string.
+        for number, line in enumerate(raw.decode('utf-8-sig').split('\n'), 1):
+            if not line.strip():
+                continue
+            record = json.loads(line)
+            key = (record.get('method') or path.stem, record.get('domain'), record.get('conversation_id'),
+                   str(record.get('turn')), record.get('task_id'))
+            records.setdefault(key, []).append((record, {
+                'file': 'dataset/' + path.parent.name + '/' + path.name, 'line': number, 'sha256': digest,
+                'inference_stage': 'recorded_selected_context',
+                'rewritten_query': record.get('rewritten_query')}))
+    return records
+
+
+def multi_turn_evidence(records, rag, collection, cid, turn_id, task_id, question, answer, selected):
+    """Never attach a regenerated turn's passages based on its ID alone."""
+    matches = []
+    for record, provenance in records.get((rag, collection, cid, str(turn_id), task_id), []):
+        passages = record.get('retrieved_passages')
+        if passages is None:
+            passages = record.get('selected_passages', [])
+        if ((record.get('question') or record.get('raw_user_query')) == question and
+                record.get('answer') == answer and
+                [p.get('text') for p in passages] == selected):
+            matches.append((record, provenance, passages))
+    if len(matches) != 1:
+        return None
+    _record, provenance, documents = matches[0]
+    return {'selected_context_source': provenance,
+            'selected_passages': [{key: p.get(key, '') for key in ('id', 'title', 'text')}
+                                  for p in documents],
+            'retrieved_flag': None, 'retrieved_candidates': None, 'reranking_trace': None}
+
+
+def retrieval_backend(name):
+    """Resolve display names to candidate-file backends without mixing methods."""
+    normalized = name.casefold() if isinstance(name, str) else name
+    return 'hipporag2' if normalized == 'hipporag' else normalized
 
 
 @functools.lru_cache(maxsize=2)
@@ -336,24 +428,39 @@ def retrieval_records(snapshot):
     records = {}
     for filename, _mtime, _size in snapshot:
         path = pathlib.Path(filename)
+        is_multi_turn3 = path.parent.name == 'multi-turn3'
+        digest = hashlib.sha256(path.read_bytes()).hexdigest()
+        repo_root = pathlib.Path(__file__).resolve().parent.parent
+        try:
+            source_file = path.relative_to(repo_root).as_posix()
+        except ValueError:
+            source_file = path.name
         with path.open(encoding="utf-8-sig") as stream:
-            for line in stream:
+            for line_number, line in enumerate(stream, 1):
                 if not line.strip():
                     continue
                 record = json.loads(line)
-                key = (record.get("method"), record.get("domain"), record.get("task_id"))
+                method = record.get("method") or (path.stem if is_multi_turn3 else None)
+                key = (retrieval_backend(method), record.get("domain"), record.get("task_id"))
                 records.setdefault(key, []).append({
-                    "question": record.get("question", ""),
+                    "question": record.get("raw_user_query") if is_multi_turn3 else record.get("question", ""),
+                    "answer": record.get("answer"),
                     "documents": record.get("candidates", []),
-                    "source": {"file": path.relative_to(path.parents[2]).as_posix(),
-                               **{k: record.get(k) for k in ("inference_stage", "original_answers_reused",
-                                                            "source_sha256", "rewritten_query")}}})
+                    "source": {"file": source_file,
+                               **({"line": line_number, "sha256": digest,
+                                   "retriever": record.get("retriever"),
+                                   "reranker": record.get("reranker"),
+                                   "retrieval_query": record.get("retrieval_query")}
+                                  if is_multi_turn3 else
+                                  {k: record.get(k) for k in ("inference_stage", "original_answers_reused",
+                                                             "source_sha256", "rewritten_query")})}})
     return records
 
 
-def retrieval_evidence(records, rag, collection, task_id, question):
-    matches = [record for record in records.get((rag, collection, task_id), [])
-               if record["question"].strip() == question.strip()]
+def retrieval_evidence(records, rag, collection, task_id, question, answer=None):
+    matches = [record for record in records.get((retrieval_backend(rag), collection, task_id), [])
+               if record["question"].strip() == question.strip() and
+               (record.get("answer") is None or record.get("answer") == answer)]
     return matches[0] if len(matches) == 1 else None
 
 
@@ -381,7 +488,8 @@ def build_data(work_dir, live=False):
     conversation_folder = pathlib.Path(__file__).resolve().parent.parent / "conversation"
     trace_snapshot = conversation_snapshot(conversation_folder)
     traces = generation_traces(trace_snapshot)
-    retrieved = retrieval_records(retrieval_snapshot(conversation_folder))
+    retrieved = retrieval_records(retrieval_snapshot(conversation_folder, work_dir))
+    multi_turn = multi_turn_records(multi_turn_snapshot(selected_context_folder(work_dir)))
     for cid in ids:
         source = inputs.get(cid)
         if source is None:
@@ -403,6 +511,11 @@ def build_data(work_dir, live=False):
             gold = golds[k - 1] if k - 1 < len(golds) else ""
             turn_ids = source.get("metadata", {}).get("turn_ids") or []
             task_id = "%s<::>%s" % (cid, turn_ids[k - 1] if k - 1 < len(turn_ids) else k)
+            recorded = multi_turn_evidence(
+                multi_turn, source.get('metadata', {}).get('rag'),
+                source.get('metadata', {}).get('collection') or source.get('metadata', {}).get('dataset'),
+                cid, turn_ids[k - 1] if k - 1 < len(turn_ids) else k, task_id,
+                question, answer, selected)
             rows.append({
                 "key": "%s#%d" % (cid, k), "id": cid,
                 "conversation_number": conversation_numbers[cid], "turn": k, "n_turns": len(texts),
@@ -414,7 +527,7 @@ def build_data(work_dir, live=False):
                 "retrieval_context": retrieval_evidence(
                     retrieved, source.get("metadata", {}).get("rag"),
                     source.get("metadata", {}).get("collection") or source.get("metadata", {}).get("dataset"),
-                    task_id, question),
+                    task_id, question, answer),
                 "answerability": (str(answerability[k - 1]).upper()
                                   if answerability and k - 1 < len(answerability) and answerability[k - 1]
                                   else "not recorded"),
@@ -422,6 +535,7 @@ def build_data(work_dir, live=False):
                 **generation_evidence(traces, source.get("metadata", {}).get("rag"), cid,
                                       turn_ids[k - 1] if k - 1 < len(turn_ids) else k,
                                       question, answer, selected),
+                **(recorded or {}),
                 "judges": {"mtrag": view},
             })
     coverage = {"mtrag": {
@@ -514,7 +628,12 @@ def criteria_html(thresholds):
     )
 
 
-PAGE = pathlib.Path(__file__).with_name("annotation_template.html").read_text(encoding="utf-8")
+VENDOR = pathlib.Path(__file__).with_name('vendor')
+MARKDOWN_LIBRARIES = '\n'.join('<script src="data:text/javascript;base64,' + base64.b64encode(
+    (VENDOR / filename).read_bytes()).decode('ascii') + '"></script>' for filename in (
+        'marked-18.4.0.umd.js', 'dompurify-3.5.1.min.js'))
+PAGE = pathlib.Path(__file__).with_name("annotation_template.html").read_text(
+    encoding="utf-8").replace('__MARKDOWN_LIBRARIES__', MARKDOWN_LIBRARIES)
 
 
 def render_page(data):

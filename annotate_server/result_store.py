@@ -9,7 +9,7 @@ import uuid
 
 from annotation_store import validate_changes
 from failure_taxonomy import TAXONOMY_VERSION
-from make_result_review import ANNOTATORS, RUNS, annotation_version
+from make_result_review import ANNOTATORS, annotation_version, runs_for_dataset
 
 
 class ReviewConflict(ValueError):
@@ -19,14 +19,16 @@ class ReviewConflict(ValueError):
 
 
 class ResultStore:
-    def __init__(self, results_dir):
+    def __init__(self, results_dir, runs_dir=None):
         self.root = Path(results_dir).resolve()
+        self.runs_dir = Path(runs_dir).resolve() if runs_dir is not None else self.root.parent / 'judge_run' / 'runs'
         self.lock = threading.RLock()
 
-    def path(self, method, annotator):
-        if method not in RUNS or annotator not in ANNOTATORS:
+    def path(self, method, annotator, dataset='C_'):
+        selected_runs = runs_for_dataset(dataset, self.runs_dir)
+        if method not in selected_runs or annotator not in ANNOTATORS:
             raise ValueError('Choose a valid method and annotator.')
-        target = (self.root / method / f'annotations_{RUNS[method]}_{annotator}.json').resolve()
+        target = (self.root / method / f'annotations_{selected_runs[method]}_{annotator}.json').resolve()
         if not target.is_relative_to(self.root):
             raise ValueError('Result files must stay inside Annotate_result.')
         return target
@@ -63,8 +65,8 @@ class ResultStore:
             if temporary is not None and temporary.exists():
                 temporary.unlink()
 
-    def save(self, method, annotator, row, changes, expected_version):
-        path = self.path(method, annotator)
+    def save(self, method, annotator, row, changes, expected_version, dataset='C_'):
+        path = self.path(method, annotator, dataset)
         key = row['key']
         validate_changes({key: changes}, {key})
         if not isinstance(expected_version, str):

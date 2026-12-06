@@ -88,7 +88,7 @@ __MARKDOWN_LIBRARIES__
 'use strict';
 const D=JSON.parse(document.getElementById('review-data').textContent);
 const $=id=>document.getElementById(id);
-D.dataset=D.dataset||'C_';
+D.dataset=D.dataset||'RAG';
 const datasetQuery='dataset='+encodeURIComponent(D.dataset);
 const reviewURL=path=>D.review_api+path+(path.includes('?')?'&':'?')+datasetQuery;
 $('dataset').value=D.dataset;$('dataset-name').textContent=D.dataset;
@@ -406,8 +406,8 @@ const evidence=el('div','evidence evidence-grid');
 const goldDocs=r.gold_support?.status==='available'?r.gold_support.documents:[];
 const retrievalSource=r.retrieval_context?.source;
 const retrievalNote=!r.retrieval_context?'Retrieval candidates not recorded.':'Recorded retrieval candidates.';
-const isRaptorCandidatePool=retrievalSource?.file==='dataset/multi-turn3/raptor.jsonl';
-const retrievedPanel=documentPanel(isRaptorCandidatePool?'Retrieved Candidates':'Retrieved Passages',r.retrieval_context?.documents??null,retrievalNote,goldDocs);
+const isMultiTurn3CandidatePool=retrievalSource?.file?.startsWith('dataset/multi-turn3/');
+const retrievedPanel=documentPanel(isMultiTurn3CandidatePool?'Retrieved Candidates':'Retrieved Passages',r.retrieval_context?.documents??null,retrievalNote,goldDocs);
 if(retrievalSource){const provenance=el('div','retrieval-source');provenance.append(el('p','muted','Source: '+retrievalSource.file));if(retrievalSource.retriever)provenance.append(el('p','muted','Retriever: '+retrievalSource.retriever));if(retrievalSource.reranker?.model)provenance.append(el('p','muted','Reranker: '+retrievalSource.reranker.model));if(retrievalSource.retrieval_query)provenance.append(el('p','muted','Retrieval query: '+retrievalSource.retrieval_query));if(retrievalSource.rewritten_query)provenance.append(el('p','muted','Query: '+retrievalSource.rewritten_query));retrievedPanel.append(provenance);}
 evidence.append(documentPanel('Selected Context',r.contexts===null?null:r.selected_passages,r.contexts===null?'Selected context not recorded.':r.selected_context_source?'Source: '+r.selected_context_source.file:'',goldDocs));
 evidence.append(retrievedPanel);

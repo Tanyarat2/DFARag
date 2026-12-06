@@ -329,12 +329,31 @@ def generation_evidence(traces, rag, cid, turn_id, question, answer, selected):
     return result
 
 
+def multi_turn3_candidate_file(work_dir):
+    """Find the multi-turn3 candidate pool matching a run's RAG method."""
+    if work_dir is None:
+        return None
+    name = pathlib.Path(work_dir).name
+    for prefix in ('Conversation_', 'convos_', 'C_'):
+        if name.casefold().startswith(prefix.casefold()):
+            name = name[len(prefix):]
+            break
+    suffix = '_q3_32b'
+    if name.casefold().endswith(suffix):
+        name = name[:-len(suffix)]
+    method = name.casefold()
+    if method in {'hippo', 'hipporag2'}:
+        method = 'hipporag'
+    candidate_file = (pathlib.Path(__file__).resolve().parent.parent / 'dataset' /
+                      'multi-turn3' / (method + '.jsonl'))
+    return candidate_file if candidate_file.is_file() else None
+
+
 def retrieval_snapshot(folder, work_dir=None):
     paths = sorted(pathlib.Path(folder).rglob("candidates.jsonl"))
-    if work_dir is not None and pathlib.Path(work_dir).name == 'Raptor':
-        candidate_file = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / 'raptor.jsonl'
-        if candidate_file.is_file():
-            paths.append(candidate_file)
+    candidate_file = multi_turn3_candidate_file(work_dir)
+    if candidate_file is not None and candidate_file.resolve() not in {p.resolve() for p in paths}:
+        paths.append(candidate_file)
     return tuple((str(p.resolve()), p.stat().st_mtime_ns, p.stat().st_size) for p in paths)
 
 
@@ -362,7 +381,9 @@ def multi_turn_records(snapshot):
         path = pathlib.Path(filename)
         raw = path.read_bytes()
         digest = hashlib.sha256(raw).hexdigest()
-        for number, line in enumerate(raw.decode('utf-8-sig').splitlines(), 1):
+        # Split JSONL only on physical newlines. str.splitlines() also splits on
+        # Unicode separators that may legally appear inside a JSON string.
+        for number, line in enumerate(raw.decode('utf-8-sig').split('\n'), 1):
             if not line.strip():
                 continue
             record = json.loads(line)

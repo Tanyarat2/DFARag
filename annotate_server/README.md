@@ -171,7 +171,13 @@ From the project folder:
 python -B annotate_server/annotation_server.py --port 8766
 ```
 
-Open <http://127.0.0.1:8766/review>. Choose a method and turn, click **Edit** on
+The live overview and results default to the **RAG** dataset group, which discovers
+run folders with RAG metadata or RAG names, including `judge_run/runs/Raptor` and
+future RAG runs. Open <http://127.0.0.1:8766/review?dataset=RAG> for the overview
+or <http://127.0.0.1:8766/results?dataset=RAG> for agreement results. The Dataset
+selector still opens the `C_`, `convos_`, and `Conversation_` groups.
+
+Choose a method and turn, click **Edit** on
 PS, KH, or WN, revise the labels or notes, then click **Save decision**. This
 writes directly to that person's matching JSON file in `Annotate_result`.
 Other turns, citations, historical labels, and unedited fields are preserved.

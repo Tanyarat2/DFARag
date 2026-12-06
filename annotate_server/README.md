@@ -311,9 +311,10 @@ so it works from any working directory. To use another run directory:
 python3 -B annotation_server.py --runs-dir /path/to/runs
 ```
 
-The server prefers each run's published `out.mtrag.json`. If it is missing,
-it reads the most complete valid `out.mtrag.recovery_*.json` snapshot without
-rewriting it. The source filename and partial coverage stay recorded. Refresh
+The server reads the most complete valid output from each run's `out.mtrag.json`,
+`out.mtrag.recovery_*.json`, and `out.mtrag.resume_*.json`, preferring the published
+file when coverage is equal. Snapshots must match the run's input. Result files
+are read without rewriting them. The source filename and partial coverage stay recorded. Refresh
 the page to load new results. Human edits autosave under the selected run's `annotations/` directory.
 No judge API key is needed. Restart the server after changing the Python or HTML
 UI files, then refresh the browser.

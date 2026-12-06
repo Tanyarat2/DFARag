@@ -636,6 +636,44 @@ class RecoveryOutputTests(unittest.TestCase):
         self.assertEqual(source, 'out.mtrag.json')
         self.assertEqual(len(loaded), 2)
 
+    def test_resume_restores_scores_hidden_by_partial_canonical_output(self):
+        self.canonical.write_text(json.dumps(self.records[:1]), encoding='utf-8')
+        original = self.canonical.read_bytes()
+        snapshot = self.work / 'out.mtrag.resume_later.json'
+        snapshot.write_text(json.dumps(self.records), encoding='utf-8')
+        with mock.patch.object(annotation, 'load_passage_archive', return_value=self.archive):
+            data = annotation.build_data(self.work, live=True)
+        self.assertEqual(data['coverage']['mtrag']['source'], snapshot.name)
+        self.assertEqual(data['coverage']['mtrag']['records'], 2)
+        self.assertTrue(all(row['judges']['mtrag']['status'] == 'judged' for row in data['rows']))
+        self.assertEqual(self.canonical.read_bytes(), original)
+
+    def test_equal_coverage_keeps_canonical_and_wrong_input_resume_is_skipped(self):
+        snapshot = self.work / 'out.mtrag.resume_later.json'
+        snapshot.write_text(json.dumps(self.records), encoding='utf-8')
+        _, source = annotation.load_output(self.work, 'mtrag')
+        self.assertEqual(source, self.canonical.name)
+        self.canonical.write_text(json.dumps(self.records[:1]), encoding='utf-8')
+        wrong = copy.deepcopy(self.records)
+        wrong[0]['input'] = {'conversation': []}
+        snapshot.write_text(json.dumps(wrong), encoding='utf-8')
+        with self.assertWarns(UserWarning):
+            loaded, source = annotation.load_output(self.work, 'mtrag')
+        self.assertEqual(source, self.canonical.name)
+        self.assertEqual(len(loaded), 1)
+
+    def test_cache_refreshes_when_resume_arrives_with_partial_canonical(self):
+        self.canonical.write_text(json.dumps(self.records[:1]), encoding='utf-8')
+        pages = RunPages()
+        with mock.patch.object(annotation, 'load_passage_archive', return_value=self.archive):
+            first = pages.get(self.work)
+            self.assertEqual(first['rows']['other#1']['judges']['mtrag']['status'], 'record_missing')
+            snapshot = self.work / 'out.mtrag.resume_later.json'
+            snapshot.write_text(json.dumps(self.records), encoding='utf-8')
+            second = pages.get(self.work)
+        self.assertIsNot(first, second)
+        self.assertEqual(second['rows']['other#1']['judges']['mtrag']['status'], 'judged')
+
     def test_saved_input_may_omit_the_outer_conversation_id(self):
         self.canonical.unlink()
         inputs = annotation.load_input_records(self.work)

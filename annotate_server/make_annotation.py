@@ -39,14 +39,16 @@ def rb_band(score):
 
 
 def output_paths(work_dir, name):
-    """Canonical output first, followed by recovery snapshots (read-only)."""
+    """Canonical output first, followed by recovery and resume snapshots."""
     work_dir = pathlib.Path(work_dir)
     canonical = work_dir / ("out.%s.json" % name)
-    return [canonical] + sorted(work_dir.glob("out.%s.recovery_*.json" % name))
+    snapshots = [*work_dir.glob("out.%s.recovery_*.json" % name),
+                 *work_dir.glob("out.%s.resume_*.json" % name)]
+    return [canonical] + sorted(snapshots)
 
 
 def load_output(work_dir, name):
-    """Prefer published output; otherwise use the most complete valid snapshot."""
+    """Use the most complete valid output; prefer canonical output on ties."""
     paths = output_paths(work_dir, name)
     inputs = load_input_records(pathlib.Path(work_dir))
     best = None
@@ -74,13 +76,11 @@ def load_output(work_dir, name):
                 raise
             warnings.warn("Skipping recovery output %s: %s" % (path.name, exc))
             continue
-        if path == paths[0]:
-            return indexed, path.name
         judged_turns = sum(turn.get("label") in ("correct", "incorrect")
                            for record in records
                            for turn in record.get("evaluation", {}).get("turn_evaluations", [])
                            if isinstance(turn, dict))
-        rank = (judged_turns, len(indexed), path.name)
+        rank = (judged_turns, len(indexed), path == paths[0], path.name)
         if best is None or rank > best[0]:
             best = (rank, indexed, path.name)
     return (best[1], best[2]) if best else (None, None)

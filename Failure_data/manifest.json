@@ -3,78 +3,71 @@
   "dataset": "RAG",
   "annotation_source": "Annotate_result",
   "selected_methods": [
-    "HippoRag",
-    "Raptor",
-    "Vector"
+    "Raptor"
   ],
   "human_annotations_in_records": false,
-  "cohort": "Every turn requires E1-E16 decisions from PS, KH and WN and a saved incorrect RAG judge result.",
-  "filter": "Omit missing/undecided reviews, any excluded/not_a_failure/correct decision, and all non-E special outcomes.",
+  "cohort": "Saved incorrect RAG judge turn with saved decisions from PS, KH and WN; retain when at least one reviewer assigns an E1-E16 failure label. Omit when all three reviewers dismiss as not_a_failure/excluded/correct.",
+  "filter": "Only unanimous not_a_failure/excluded/correct outcomes are dismissed. Mixed outcomes are retained when at least one reviewer assigns E1-E16. Turns without saved decisions from all three reviewers are omitted.",
   "history_policy": "history contains prior input messages only; conversation ends at the exported answer. Exact recorded generator history is also retained.",
   "retrieval_policy": "Candidates, selected passages, ranks/scores, reranker configuration and the entire generation record come only from the matching dataset/multi-turn3 RAG and turn. No later experiment or historical run is substituted.",
   "gold_document_policy": "Original reference passages are preserved without truncation. full_document is null when no local document-level index resolves the source.",
   "methods": {
-    "HippoRag": {
-      "run": "HippoRag",
-      "annotated_turns": 0,
-      "omitted_annotation_turns": 0,
-      "omitted_judge_turns": 0,
-      "retained_turns": 0
-    },
     "Raptor": {
       "run": "Raptor",
       "annotated_turns": 30,
-      "omitted_annotation_turns": 7,
+      "omitted_annotation_turns": 5,
       "omitted_judge_turns": 0,
-      "retained_turns": 23,
-      "retained_conversations": 23,
-      "gold_document_count": 46,
+      "retained_turns": 25,
+      "retained_conversations": 25,
+      "gold_document_count": 51,
       "full_gold_document_count": 0,
+      "unanimous_dismissals": 1,
+      "incomplete_review_turns": 4,
       "output": {
         "file": "Raptor.json",
-        "sha256": "f556dec6e5ae0c566ae877ea42cc4f08401c1772aef8559af66e003ba34efec5"
+        "sha256": "f92f953f2a44b598b90cc045982b47c4e349b0757afff4c46668ba0e4cca9b10"
       }
-    },
-    "Vector": {
-      "run": "Vector",
-      "annotated_turns": 0,
-      "omitted_annotation_turns": 0,
-      "omitted_judge_turns": 0,
-      "retained_turns": 0
     }
   },
   "sources": [
     {
       "file": "judge_run/gold_support.json",
-      "sha256": "43c19c4354ccc5ad61a70cd3c39fb961cda4f4c1c0245ead70a9e9ee193a14d0"
+      "sha256": "c853ae0fd949921ca589b5b58a5545407bfec2d9b5b4bed9cb79a04c1b0fcdb1"
     },
     {
       "file": "annotate_server/conversation_numbers.json",
-      "sha256": "52d051f76034968cb11ea7506531d77baecada8d2cb7d0597d256d89989da37c"
+      "sha256": "9ee4ab8439eb556fc221cae45f5e4ffdc8b3e59f0113633e785f2bd35c397dcb"
     },
     {
       "file": "Annotate_result/Raptor/annotations_Raptor_PS.json",
-      "sha256": "4822137132670dc1629083bab21472a288405d0438710e6da5b890397153512f"
+      "sha256": "b7ec7a90837b3e2ae3728bfb9094f2242a89eee4cbced27921d32a4008405952"
     },
     {
       "file": "Annotate_result/Raptor/annotations_Raptor_KH.json",
-      "sha256": "6e4fd266cc3b430e987c9428e6f45bce4b67a50e78ca46d8ad7215826ca66053"
+      "sha256": "be25c862328d5109838bf06ec761f885be18460f87de132224a9e7d55fd04553"
     },
     {
       "file": "Annotate_result/Raptor/annotations_Raptor_WN.json",
-      "sha256": "cf3251c9eb08c85cad5264c68709c0e56e6bb83c4f2c4fbc89f61a911ae4a0eb"
+      "sha256": "29935dc9b96ada9b47e89dd2ea3834611bdcd1f97aa4f2e04ff9b3e9232bf474"
     },
     {
       "file": "judge_run/runs/Raptor/input.json",
-      "sha256": "1db65f60d5d4680602244ed6de2e9c36c34e0bfe3544c80b8f0cd33307e8ca30"
+      "sha256": "1f39559cf2d9f41a77a2fcea49c3a26db3aeeb90af02c01747e4c776e91a75dd"
     },
     {
       "file": "judge_run/runs/Raptor/out.mtrag.json",
-      "sha256": "a3be1d95e920979378f026be2608a9a1f6fa1ba3d50619caa6f12db512f9514f"
+      "sha256": "9e7a8234319f38d6b7a7cb3b7d41f44a22aaf9fad262bed22acd5dab363f1776"
     },
     {
       "file": "dataset/multi-turn3/raptor.jsonl",
-      "sha256": "1eb96dafdba609a8b92d34a8793b455bb807b19833186dcee2c1a04af850dc27"
+      "sha256": "5bebaf098cdb73ae2f15cad3e9280a64ff2e87700dcb5db6705611311f8bcca6"
     }
-  ]
+  ],
+  "selection_counts": {
+    "annotated_turns": 30,
+    "complete_three_reviewer_turns": 26,
+    "retained_turns": 25,
+    "unanimous_dismissals": 1,
+    "incomplete_review_turns": 4
+  }
 }

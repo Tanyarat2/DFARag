@@ -1,15 +1,27 @@
-# Conversation Raptor failure data
+# Reviewed RAG failure data
 
-`Raptor.json` contains 20 turns from 20 conversations in `Conversation_Raptor`, using the same record schema as `Bin/Failure_data/Raptor.json`.
+Each JSONL line is one reviewed, judge-incorrect RAG turn with its original evidence.
 
-Every exported turn has a saved incorrect judge result and E1–E16 labels from all three annotators (PS, KH and WN). Excluded, Not a failure and undecided turns are omitted. Annotation identities, labels, notes and flags are not included in the records.
+| Method | Turns | Conversations | Selection |
+| --- | ---: | ---: | --- |
+| Raptor | 25 | 25 | Existing snapshot |
+| HippoRag | 80 | 80 | At least two failure-labelled annotators; earliest qualifying turn per conversation |
+| Vector | 96 | 96 | At least two failure-labelled annotators; earliest qualifying turn per conversation |
 
-Answers, history, selected context, gold evidence, saved judge results and matched retrieval/reranking records are preserved. Generated turns use `dataset/multi-turn2/Raptor.jsonl`; imported original turns use their exact archived generation context. Retrieve and selected context remain separate. History ends at the exported turn; no later messages are included.
+For HippoRag and Vector, at least two distinct annotators must assign E1-E16
+failure labels. They need not choose the same E-code. The third may mark
+Not a failure / Exclude or have no saved decision. Select the earliest qualifying
+judge-incorrect turn per conversation. All omitted turns and missing third
+decisions are listed in each method's export report, referenced by manifest.json.
 
-`manifest.json` records source/output hashes, counts and skipped annotated turns. No judge, retrieval or generation calls were made. `Bin` and all sources were read without modification.
+Records preserve history questions/answers, original question and answer, IDs and
+C numbers, gold answers/reference passages, saved judge scores, 20 native retrieval
+candidates, 5 selected contexts, and recorded retrieval/reranking/generation traces.
+`rewritten_query` is copied exactly from the matching `retrieval_query` in
+`dataset/multi-turn3/<backend>.jsonl`; the original `question` is preserved.
+Gold passages may be empty where the reference provides none; full_document may
+be null. Human annotation labels, identities, notes and evidence quotes are not
+included in the data records. No answers, queries or judge results are regenerated.
 
-To make another snapshot, use a new output folder:
-
-```powershell
-python -B annotate_server/export_conversation_raptor_failures.py --output Failure_data_new
-```
+Per-method source snapshots, hashes, selection policies and output hashes are in
+manifest.json. Earlier files are backed up under outputs/failure_data_backups/.

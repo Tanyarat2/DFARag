@@ -26,7 +26,9 @@
 'use strict';
 const $=id=>document.getElementById(id),pairs=['PS / KH','PS / WN','KH / WN'];let data=null,busy=false,requestAgain=false,rowQuery='',differencesOnly=false;
 const initialParams=new URLSearchParams(location.search);
+$('dataset').value=__DEFAULT_DATASET__;
 for(const id of ['dataset','source','cohort'])if(initialParams.has(id)&&[...$(id).options].some(option=>option.value===initialParams.get(id)))$(id).value=initialParams.get(id);
+if(initialParams.has('method')){const option=document.createElement('option');option.value=initialParams.get('method');option.textContent=option.value;$('method').replaceChildren(option);}
 function datasetLinks(){const dataset=$('dataset').value;$('dataset-name').textContent=dataset;$('review-link').href='/review?dataset='+encodeURIComponent(dataset);}
 datasetLinks();
 const el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text).replace(/\u2014/g,', ').replace(/\u00b7/g,',');return n;};

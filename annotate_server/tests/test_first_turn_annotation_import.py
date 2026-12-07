@@ -7,7 +7,7 @@ import unittest
 from unittest import mock
 
 from annotation_store import AnnotationStore
-import import_first_turn_annotations as migration
+from tools import import_first_turn_annotations as migration
 import make_result_review as review
 from agreement_results import build_results
 
@@ -78,7 +78,7 @@ class FirstTurnImportTests(unittest.TestCase):
                 self.assertEqual(exported['KH'][cid + '#1']['notes'], 'Original evidence note')
                 self.assertEqual(exported['PS'][cid + '#1']['failure_types'], ['E12'])
                 for source_name in ('exports', 'live'):
-                    data = build_results(results, runs, source_name)
+                    data = build_results(results, runs, source_name, dataset='C_')
                     self.assertEqual(data['methods'][method]['total'], 1)
                     self.assertEqual(data['methods'][method]['run'], current)
                     self.assertEqual(data['methods'][method]['rows'][0]['conversation_number'], 'C14')

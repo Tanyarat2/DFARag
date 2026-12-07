@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from annotation_store import AnnotationStore
-from merge_conversation_data import prepare
+from tools.merge_conversation_data import prepare
 
 
 IMPORTED = '251e29286cef45d899d7889e94ae25d5'

@@ -12,7 +12,7 @@ from annotation_server import initial_data
 
 class ConversationNumberTests(unittest.TestCase):
     def test_benchmark_numbers_follow_vector_order_and_are_shared_by_subsets(self):
-        root = Path(__file__).resolve().parents[1]
+        root = Path(__file__).resolve().parents[2]
         mapping = registry()
         vector = json.loads((root / 'judge_run/runs/convos_vector_q3_32b/input.json').read_text(encoding='utf-8'))
         self.assertEqual(mapping, {row['id']: f'C{i:02d}' for i, row in enumerate(vector, 1)})
@@ -48,7 +48,7 @@ class ConversationNumberTests(unittest.TestCase):
             self.assertEqual(entry['notes'], 'Preserved')
 
     def test_existing_exports_match_registered_numbers_when_present(self):
-        root = Path(__file__).resolve().parents[1] / 'Annotate_result'
+        root = Path(__file__).resolve().parents[2] / 'Annotate_result'
         mapping = registry()
         for path in root.glob('*/*.json'):
             for record in json.loads(path.read_text(encoding='utf-8')):

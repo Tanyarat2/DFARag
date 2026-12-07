@@ -10,7 +10,7 @@ import threading
 
 from failure_taxonomy import EXTRA_TYPES, LEGACY_TYPES, TAXONOMY, TAXONOMY_VERSION
 
-ANNOTATORS = ("PS", "KH", "WN")
+from run_catalog import ANNOTATORS
 RUN_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
 FIELDS = {"conversation_number", "human_label", "human_score_band", "failure_type", "failure_types", "legacy_failure_types", "failure_taxonomy", "notes", "review_complete", "flagged_for_review",
           "gold_assessment", "gold_notes", "evidence"}
@@ -60,6 +60,36 @@ def validate_changes(changes, valid_keys):
                     raise ValueError("Evidence needs source, locator, and quote strings.")
             elif not isinstance(value, str) or field in CHOICES and value not in CHOICES[field]:
                 raise ValueError("Invalid annotation value for " + field + ".")
+
+
+def annotation_records(payload, run, annotator):
+    """Read exported arrays and schema-1 live saves without changing their files."""
+    if isinstance(payload, list):
+        records = payload
+    elif (isinstance(payload, dict) and payload.get('schema') == 1
+          and isinstance(payload.get('annotations'), dict)):
+        if payload.get('run') != run or payload.get('annotator') != annotator:
+            raise ValueError('Annotation snapshot run or annotator does not match its destination.')
+        records = []
+        for key, value in payload['annotations'].items():
+            if not isinstance(key, str) or '#' not in key or not isinstance(value, dict):
+                raise ValueError('Annotation snapshot entries need a conversation ID, turn and record.')
+            cid, turn_text = key.rsplit('#', 1)
+            if not cid or not turn_text.isdecimal() or int(turn_text) < 1:
+                raise ValueError('Invalid annotation snapshot conversation ID or turn.')
+            turn = int(turn_text)
+            if value.get('id', cid) != cid or value.get('turn', turn) != turn:
+                raise ValueError('Annotation snapshot identity differs from its key.')
+            records.append(dict(value, id=cid, turn=turn, annotator=value.get('annotator', annotator)))
+    else:
+        raise ValueError('Expected an annotation JSON array or a schema-1 live-save object.')
+    for record in records:
+        if (not isinstance(record, dict) or not isinstance(record.get('id'), str)
+                or not record['id'] or type(record.get('turn')) is not int or record['turn'] < 1):
+            raise ValueError('Annotation records need a conversation ID and positive integer turn.')
+        if record.get('annotator', annotator) != annotator:
+            raise ValueError('Annotation record belongs to another annotator.')
+    return records
 
 
 class AnnotationStore:

@@ -63,7 +63,7 @@
 <section class="first-incorrect-progress" aria-labelledby="first-incorrect-title" title="Conversations whose first incorrect turn is annotated by PS, KH and WN">
 <div class="first-incorrect-heading"><h2 id="first-incorrect-title">All 3 annotated</h2><p id="first-incorrect-summary" class="sr"></p></div>
 <div id="first-incorrect-cards" class="first-incorrect-cards"></div>
-<p class="sr">A conversation is complete when PS, KH and WN have all saved a decision on its current incorrect turn. It advances only when all three select Not a failure or Excluded. Queue, decision and search filters do not change these totals.</p>
+<p class="sr">A conversation is complete when PS, KH and WN have all saved a decision on its current incorrect turn. It advances when any annotator selects Not a failure or Excluded. Queue, decision and search filters do not change these totals.</p>
 </section>
 <div class="progress" aria-hidden="true"><div id="progress"></div></div>
 <div class="workspace-grid"><aside class="conversation-rail" aria-label="Conversation queue"><div class="rail-heading"><span class="eyebrow">Conversations</span><span id="queue-count"></span></div><p class="rail-hint">Ordered by conversation, then turn</p><div id="conversation-queue"></div></aside><div class="review-workspace"><div id="queue-summary" class="queue-summary"></div><div id="content"></div></div></div>
@@ -118,9 +118,28 @@ function markdownAnswer(text){
 }
 const names={not_a_failure:'Not a failure',outside_taxonomy:'Outside taxonomy',insufficient_evidence:'Insufficient evidence',excluded:'Excluded'};
 let filtered=[],index=0;
+let historyTurnKey=null;
 let pendingAdvance=null;
-function unanimouslyDismissed(row){return D.annotators.every(name=>{const a=row.annotations[name]||{},types=a.failure_types?.length?a.failure_types:[a.failure_type];return types.length===1&&['not_a_failure','excluded'].includes(types[0]);});}
-function requestAdvance(row,name,changes){if($('scope').value==='first'&&(Object.hasOwn(changes,'failure_types')||Object.hasOwn(changes,'failure_type'))&&filtered[index]?.key===row.key&&unanimouslyDismissed(row))pendingAdvance={key:row.key,method:row.method,id:row.id,name,turn:row.turn,version:row.annotation_versions[name]};}
+function dismissedByAny(row){return D.annotators.some(name=>{const a=row.annotations[name]||{},types=a.failure_types?.length?a.failure_types:[a.failure_type];return types.length===1&&['not_a_failure','excluded'].includes(types[0]);});}
+function requestAdvance(row,name,changes){if((Object.hasOwn(changes,'failure_types')||Object.hasOwn(changes,'failure_type'))&&filtered[index]?.key===row.key&&dismissedByAny(row))pendingAdvance={key:row.key,method:row.method,id:row.id,name,turn:row.turn,version:row.annotation_versions[name]};}
+function advanceSavedReview(){
+ if(!pendingAdvance||editState||saving||inlinePending())return false;
+ const advance=pendingAdvance,oldKey=filtered[index]?.key;
+ const turns=D.rows.filter(row=>row.method===advance.method&&row.id===advance.id);
+ const incorrect=turns.filter(row=>row.judge_label==='incorrect').sort((a,b)=>a.turn-b.turn);
+ const remaining=incorrect.find(row=>!dismissedByAny(row)),target=remaining||incorrect.at(-1);
+ if(!target)return false;
+ for(const row of turns){row.conversation_target=row===target;row.conversation_exhausted=row===target&&!remaining;row.queue_annotators=row===target&&remaining?[...D.annotators]:[];}
+ pendingAdvance=null;
+ if(oldKey===advance.key){
+  historyTurnKey=null;
+  applyFilters();
+  if(!filtered.some(row=>row.key===target.key)){$('scope').value='first';$('coverage').value='any';$('search').value='';applyFilters();}
+  index=filtered.findIndex(row=>row.key===target.key);render();
+  status(target.conversation_exhausted?'Decision saved. No more incorrect turns in this conversation.':'Decision saved. Current incorrect turn: '+target.conversation_number+' / Turn '+target.turn+'.');
+ }
+ return true;
+}
 let editState=null,saving=false,dirty=false,polling=false,reviewVersion=D.review_version||'';
 function isLabelled(a){return !!(a.human_label||a.failure_type||a.failure_types?.length);}
 function adjustPersonLabels(person,record,delta){
@@ -223,11 +242,20 @@ function acceptDecision(row,name,result){
 function applyFilters(){
  renderFirstIncorrectProgress();
  const key=filtered[index]?.key,q=$('search').value.toLowerCase().trim(),numberQuery=/^c\d+$/.test(q)?'C'+String(Number(q.slice(1))).padStart(2,'0'):null,coverage=$('coverage').value,scope=$('scope').value;
- filtered=D.rows.filter(r=>(!$('method').value||r.method===$('method').value)&&(scope==='everything'||(scope==='first'?(r.conversation_target??!!r.queue_annotators?.length):r.labelled_count>0))&&(coverage==='any'||(coverage==='none'?r.labelled_count===0:coverage==='partial'?r.labelled_count<D.annotators.length:r.labelled_count===D.annotators.length))&&(!q||(numberQuery?r.conversation_number===numberQuery:[r.question,r.id,r.conversation_number,r.corpus_collection].join(' ').toLowerCase().includes(q))));
+ const historyRow=historyTurnKey&&D.rows.find(row=>row.key===historyTurnKey);
+ filtered=D.rows.filter(r=>{
+  if(r.key===historyTurnKey)return true;
+  const sameConversation=historyRow&&r.method===historyRow.method&&r.id===historyRow.id;
+  const inQueue=scope==='everything'||(scope==='first'?!sameConversation&&(r.conversation_target??!!r.queue_annotators?.length):r.labelled_count>0);
+  const matchesCoverage=coverage==='any'||(coverage==='none'?r.labelled_count===0:coverage==='partial'?r.labelled_count<D.annotators.length:r.labelled_count===D.annotators.length);
+  const matchesSearch=!q||(numberQuery?r.conversation_number===numberQuery:[r.question,r.id,r.conversation_number,r.corpus_collection].join(' ').toLowerCase().includes(q));
+  return (!$('method').value||r.method===$('method').value)&&inQueue&&matchesCoverage&&matchesSearch;
+ });
  index=Math.max(0,filtered.findIndex(r=>r.key===key));render();
 }
 function openRequestedTurn(params=new URLSearchParams(location.search)){
  const conversation=params.get('conversation');if(!conversation)return false;
+ historyTurnKey=null;
  const method=params.get('method'),turn=Number(params.get('turn'));
  if(method&&[...$('method').options].some(option=>option.value===method))$('method').value=method;
  $('scope').value='everything';$('coverage').value='any';$('search').value=conversation;applyFilters();
@@ -237,21 +265,18 @@ function openRequestedTurn(params=new URLSearchParams(location.search)){
 }
 function reviewConversationTurn(row,current=false){
  if(dirty||saving||inlinePending()||editState){status('Finish saving the current decision before switching turns.',true);return;}
- if(!current){
-  openRequestedTurn(new URLSearchParams({method:row.method,conversation:row.conversation_number,turn:String(row.turn)}));
-  status('Viewing a previously dismissed turn. Saved decisions are preserved; edit a decision to reopen it.');return;
- }
- $('method').value=row.method;$('scope').value='first';$('coverage').value='any';$('search').value='';applyFilters();
+ historyTurnKey=current?null:row.key;applyFilters();
  index=filtered.findIndex(turn=>turn.key===row.key);if(index<0)index=0;render();
+ if(!current){status('Viewing a previously dismissed turn. Your conversation list and filters are preserved.');return;}
  status(row.conversation_exhausted?'No more incorrect turns in this conversation. Earlier dismissed turns are still available.':'Returned to the current review turn.');
 }
 function dismissedTurnNavigation(row,root){
  const turns=D.rows.filter(turn=>turn.method===row.method&&turn.id===row.id);
- const previous=turns.filter(turn=>turn.turn<row.turn&&turn.judge_label==='incorrect'&&unanimouslyDismissed(turn)).sort((a,b)=>b.turn-a.turn)[0];
+ const previous=turns.filter(turn=>turn.turn<row.turn&&turn.judge_label==='incorrect'&&dismissedByAny(turn)).sort((a,b)=>b.turn-a.turn)[0];
  const current=turns.find(turn=>turn.conversation_target);
- if(previous){const back=el('button','turn-history-button','Previous dismissed turn');back.type='button';back.id='previous-dismissed-turn';back.title='Review Turn '+previous.turn+', marked Not a failure or Excluded by all annotators';back.onclick=()=>reviewConversationTurn(previous);root.append(back);}
+ if(previous){const back=el('button','turn-history-button','Previous dismissed turn');back.type='button';back.id='previous-dismissed-turn';back.title='Review Turn '+previous.turn+', marked Not a failure or Excluded by an annotator';back.onclick=()=>reviewConversationTurn(previous);root.append(back);}
  if(current&&current.key!==row.key){const resume=el('button','turn-history-button','Current review turn');resume.type='button';resume.id='current-review-turn';resume.title='Return to Turn '+current.turn;resume.onclick=()=>reviewConversationTurn(current,true);root.append(resume);}
- if(current&&current.key!==row.key&&unanimouslyDismissed(row))root.append(el('span','muted','Previously dismissed by all 3 annotators'));
+ if(current&&current.key!==row.key&&dismissedByAny(row))root.append(el('span','muted','Previously dismissed by an annotator'));
 }
 function renderQueue(){
  document.querySelector('.rail-hint').textContent=$('scope').value==='first'?'One shared incorrect turn per conversation':'Ordered by conversation, then turn';
@@ -284,7 +309,7 @@ function inlineEditor(row,name){
  const outcome=el('select');outcome.setAttribute('aria-label',name+' outcome');
  for(const [value,title] of [['errors','Error labels'],...Object.entries(names),['clear','No failure labels']]){const option=el('option','',title);option.value=value;outcome.append(option);}
  const selected=a.failure_types?.length?a.failure_types:a.failure_type?[a.failure_type]:[];
- outcome.value=selected.find(code=>Object.hasOwn(names,code))||(selected.length?'errors':'clear');
+ outcome.value=selected.find(code=>Object.hasOwn(names,code))||'errors';
  const errors=el('div','inline-labels');errors.hidden=outcome.value!=='errors';
  const updateTypes=()=>{const types=outcome.value==='errors'?[...errors.querySelectorAll('input:checked')].map(i=>i.value):outcome.value==='clear'?[]:[outcome.value];queueInline(state,{failure_types:types,failure_type:types.length===1?types[0]:''});};
  for(const [code,title] of Object.entries(D.labels)){const label=el('label'),input=el('input');input.type='checkbox';input.value=code;input.checked=selected.includes(code);input.setAttribute('aria-label',name+' '+code+' '+title);label.title=code+' '+title;input.onchange=updateTypes;label.append(input,document.createTextNode(code));errors.append(label);}
@@ -315,7 +340,7 @@ async function saveInline(state){
   acceptDecision(state.row,state.name,result);state.version=result.version;
   state.row.labelled_count=D.annotators.filter(name=>isLabelled(state.row.annotations[name])).length;state.saved=true;state.error=null;requestAdvance(state.row,state.name,changes);renderQueue();
  }catch(error){state.changes={...changes,...state.changes};state.error=error.message;status('Unsaved changes for '+state.row.method+' / '+state.name+'. Return to this turn to retry.',true);}
- finally{state.busy=false;state.inflight=null;paintInline(state);if(!state.error&&Object.keys(state.changes).length)saveInline(state);else if(pendingAdvance)refreshReview();}
+ finally{state.busy=false;state.inflight=null;paintInline(state);if(!state.error&&Object.keys(state.changes).length)saveInline(state);else if(pendingAdvance){advanceSavedReview();refreshReview();}}
 }
 const passageText=doc=>String(doc.text||doc.content||doc.passage||'');
 const normalizedText=text=>String(text??'').replace(/\s+/g,' ').trim();
@@ -393,10 +418,15 @@ async function copyTurn(row,button){
 function render(){renderQueue();const root=$('content');root.replaceChildren();$('position').textContent=filtered.length?(index+1)+' / '+filtered.length:'0 / 0';$('prev').disabled=!filtered.length||index===0;$('next').disabled=!filtered.length||index===filtered.length-1;$('progress').style.width=filtered.length?((index+1)/filtered.length*100)+'%':'0%';
 if(!filtered.length){const empty=el('div','empty');empty.append(el('h2','','No matching turns'),el('p','muted','Try Any annotator, another method, or clear your search.'));root.append(empty);return;}
 const r=filtered[index];const meta=el('div','meta');meta.append(el('span','pill',r.method),el('span','pill conversation-number',r.conversation_number),el('span','pill'+(r.judge_label==='incorrect'?' incorrect':''),'Judge: '+(r.judge_label||'unknown')),el('span','muted','Turn '+r.turn),el('span','muted',r.corpus_collection),el('span','id',r.id));
+const answerabilityLabels={ANSWERABLE:'Answerable',PARTIAL:'Partial',UNANSWERABLE:'Unanswerable',CONVERSATIONAL:'Conversational'};
+const answerability=String(r.answerability||'').trim().toUpperCase(),answerabilityBadge=el('span','pill','Answerability: '+(answerabilityLabels[answerability]||'Not recorded'));
+answerabilityBadge.id='question-answerability';answerabilityBadge.title='Recorded answerability for this question and turn';meta.append(answerabilityBadge);
 if(r.first_incorrect)meta.append(el('span','pill','First incorrect turn'));
 if(r.queue_annotators?.length)meta.append(el('span','pill','Review target: '+r.queue_annotators.join(', ')));
+if(D.review_api&&r.run){const link=el('a','pill','Open annotation');link.href='/run/'+encodeURIComponent(r.run);meta.append(link);}
 dismissedTurnNavigation(r,meta);
 root.append(meta);
+if(r.conversation_exhausted){const notice=el('p','muted','No more incorrect turns in this conversation. Choose All conversations and turns to review correct turns or revisit saved decisions.');notice.id='conversation-exhausted-notice';notice.setAttribute('role','status');root.append(notice);}
 const question=el('section','question'),questionHead=el('div','question-heading'),copy=el('button','copy-turn','Copy all');copy.type='button';copy.id='copy-turn';copy.setAttribute('aria-label','Copy question, RAG answer, gold answer, and selected context');copy.onclick=()=>copyTurn(r,copy);questionHead.append(el('p','eyebrow','Question · Turn '+r.turn),copy);question.append(questionHead,el('h2','',r.question));root.append(el('p','eyebrow','Annotator decisions · changes save automatically'));
 const cards=el('div','annotators');for(const name of D.annotators)cards.append(annotator(name,r.annotations[name],r));root.append(cards);
 root.append(question);
@@ -415,7 +445,8 @@ const goldEmpty=['UNANSWERABLE','CONVERSATIONAL'].includes(r.answerability)?'No 
 const gold= documentPanel('Gold Documents',r.gold_support?.status==='available'?goldDocs:null,r.gold_support?.status==='mismatch'?'Reference does not match this turn.':r.gold_support?.status!=='available'?'Verified gold documents unavailable.':'',goldDocs,false,goldEmpty);
 evidence.append(gold);reading.append(evidence);root.append(reading);
 }
-$('method').addEventListener('change',applyFilters);$('scope').addEventListener('change',applyFilters);$('coverage').addEventListener('change',applyFilters);$('search').addEventListener('input',applyFilters);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
+function changeFilters(){historyTurnKey=null;applyFilters();}
+$('method').addEventListener('change',changeFilters);$('scope').addEventListener('change',changeFilters);$('coverage').addEventListener('change',changeFilters);$('search').addEventListener('input',changeFilters);$('prev').onclick=()=>move(-1);$('next').onclick=()=>move(1);
 $('dataset').onchange=()=>{
  if(dirty||saving||inlinePending()||editState){$('dataset').value=D.dataset;status('Finish saving the current decision before switching datasets.',true);return;}
  const url=new URL(location.href);url.searchParams.set('dataset',$('dataset').value);
@@ -429,7 +460,7 @@ function status(text,error=false){$('review-status').textContent=clean(text);$('
 function renderSources(){
  $('source-summary').textContent=D.warnings.length?'Source details ('+D.warnings.length+' warnings)':'Source details';$('sources').replaceChildren();
  $('sources').append(el('p','',D.review_api?'Review edits save directly to Annotate_result and update Exported results. Original annotation-run saves remain separate.':'Read-only snapshot from Annotate_result. Open the server review page to edit.'));
- $('sources').append(el('p','','The default queue shows one shared incorrect turn per conversation. It advances only after PS, KH and WN have all marked the current turn Not a failure or Excluded, in any combination. One or two such decisions do not advance the conversation. When no incorrect turns remain, the last one stays marked complete. All conversations and turns provides the full history. Incorrect means mtRAG score below 0.7.'));
+ $('sources').append(el('p','','The default queue shows one shared incorrect turn per conversation. When any annotator marks the current turn Not a failure or Excluded, the shared queue advances to the next incorrect turn for everyone. When no incorrect turns remain, the last one stays marked complete. Earlier turns and saved decisions remain available in All conversations and turns. Incorrect means mtRAG score below 0.7.'));
  for(const source of D.sources)$('sources').append(el('p','',source.method+': '+(source.run?source.run+' / ':'')+source.judge));for(const warning of D.warnings)$('sources').append(el('p','warning',warning));
 }
 function fillEditor(record,version){
@@ -451,7 +482,7 @@ $('edit-outcome').onchange=()=>{$('edit-errors').hidden=$('edit-outcome').value!
 $('decision-form').addEventListener('input',()=>{dirty=true;});$('decision-form').addEventListener('change',()=>{dirty=true;});
 $('edit-cancel').onclick=()=>{if(!saving)$('decision-editor').close();};
 $('decision-editor').addEventListener('cancel',event=>{if(saving)event.preventDefault();});
-$('decision-editor').addEventListener('close',()=>{if($('decision-editor').open)return;editState=null;dirty=false;refreshReview();});
+$('decision-editor').addEventListener('close',()=>{if($('decision-editor').open)return;editState=null;dirty=false;advanceSavedReview();refreshReview();});
 $('edit-reload').onclick=()=>{if(editState?.conflict)fillEditor(editState.conflict.record,editState.conflict.version);};
 $('decision-form').onsubmit=async event=>{
  event.preventDefault();if(!editState||saving||editState.conflict)return;
@@ -465,7 +496,7 @@ $('decision-form').onsubmit=async event=>{
   requestAdvance(state.row,state.annotator,changes);
   dirty=false;$('decision-editor').close();applyFilters();status('Saved '+state.row.method+' / '+state.annotator+'.'+(result.backup?' Previous file backed up.':''));
  }catch(error){$('edit-feedback').textContent=error.message;$('edit-feedback').className='edit-feedback edit-error';}
- finally{saving=false;for(const input of $('decision-form').elements)input.disabled=false;if(state.conflict)$('edit-save').disabled=true;refreshReview();}
+ finally{saving=false;for(const input of $('decision-form').elements)input.disabled=false;if(state.conflict)$('edit-save').disabled=true;advanceSavedReview();refreshReview();}
 };
 window.addEventListener('beforeunload',event=>{if(dirty||saving||inlinePending()){event.preventDefault();event.returnValue='';}});
 async function refreshReview(){
@@ -478,7 +509,7 @@ async function refreshReview(){
   if(editState||saving||inlinePending())return;
   const oldRow=filtered[index],oldKey=oldRow?.key,scrolls=[...document.querySelectorAll('.document-list')].map(node=>node.scrollTop);
   const incomingTarget=oldRow&&snapshot.rows.find(row=>row.method===oldRow.method&&row.id===oldRow.id&&row.conversation_target);
-  const followTarget=$('scope').value==='first'&&incomingTarget&&incomingTarget.key!==oldKey?oldRow:null;
+  const followTarget=oldKey!==historyTurnKey&&$('scope').value==='first'&&incomingTarget&&incomingTarget.key!==oldKey?oldRow:null;
   D.rows=rows;D.warnings=snapshot.warnings;D.sources=snapshot.sources;D.overview=completeOverview(snapshot.overview,rows);reviewVersion=snapshot.version;renderOverview();renderSources();applyFilters();
   if(filtered[index]?.key===oldKey)document.querySelectorAll('.document-list').forEach((node,i)=>{node.scrollTop=scrolls[i]||0;});
   if(pendingAdvance||followTarget){
@@ -487,10 +518,10 @@ async function refreshReview(){
    if(target&&target.key!==advance.key){
     if(!filtered.some(row=>row.key===target.key)){$('scope').value='first';$('coverage').value='any';$('search').value='';applyFilters();}
     if(oldKey===advance.key){index=filtered.findIndex(row=>row.key===target.key);render();}
-    status(target.conversation_exhausted?'All 3 decisions saved. No more incorrect turns in this conversation.':'All 3 decisions saved. Current incorrect turn: '+target.conversation_number+' / Turn '+target.turn+'.');
-   }else if(target?.conversation_exhausted)status('All 3 decisions saved. No more incorrect turns in this conversation.');
-   else status('Saved. Waiting for all 3 annotators to mark Not a failure or Excluded before advancing.');
-  }else status('Live review. Saves go directly to Annotate_result.');
+    status(target.conversation_exhausted?'Decision saved. No more incorrect turns in this conversation.':'Shared queue updated. Current incorrect turn: '+target.conversation_number+' / Turn '+target.turn+'.');
+   }else if(target?.conversation_exhausted)status('Decision saved. No more incorrect turns in this conversation.');
+   else status('Decision saved. The shared queue advances when any annotator marks Not a failure or Excluded.');
+  }else status(filtered[index]?.conversation_exhausted?'No more incorrect turns in this conversation. Earlier decisions remain available.':'Live review. Saves go directly to Annotate_result.');
  }catch(error){status('Refresh failed. Keeping the current review. '+error.message,true);}
  finally{polling=false;}
 }

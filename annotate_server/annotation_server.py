@@ -27,7 +27,8 @@ from annotation_store import AnnotationStore  # noqa: E402
 from corpus_store import CORPUS_DIR, CorpusIndex, CorpusSearch  # noqa: E402
 from conversation_numbers import REGISTRY_PATH  # noqa: E402
 from agreement_results import build_results, results_page  # noqa: E402
-from make_result_review import annotation_snapshot, annotation_version, build_review, render as render_review, runs_for_dataset  # noqa: E402
+from make_result_review import annotation_snapshot, annotation_version, build_review, render as render_review
+from run_catalog import DATASETS, DEFAULT_DATASET, archived_run, dataset_for_run, runs_for_dataset  # noqa: E402
 from result_store import ResultStore, ReviewConflict  # noqa: E402
 
 NAME_PATTERN = re.compile(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}\Z")
@@ -66,12 +67,13 @@ def available_runs(runs_dir):
         return []
     rows = []
     for folder in sorted(runs_dir.iterdir(), key=lambda p: p.name.lower()):
-        if not folder.is_dir() or not NAME_PATTERN.fullmatch(folder.name):
+        if not folder.is_dir() or not NAME_PATTERN.fullmatch(folder.name) or archived_run(folder.name):
             continue
         input_exists = (folder / "input.json").is_file()
         found = [name for name in JUDGES if any(path.is_file() for path in annotation.output_paths(folder, name))]
         if input_exists or found:
-            rows.append({"name": folder.name, "has_input": input_exists, "judges": found})
+            rows.append({"name": folder.name, "has_input": input_exists, "judges": found,
+                         "dataset": dataset_for_run(folder.name)})
     return rows
 
 
@@ -84,8 +86,11 @@ def picker_page(runs_dir):
             statuses = " ".join("<span class='tag'>%s</span>" % html.escape(n) for n in row["judges"])
             if not statuses:
                 statuses = "<span class='muted'>no judge output yet</span>"
-            content.append("<a class='run' href='/run/%s'><strong>%s</strong>"
-                           "<span>%s</span></a>" % (name, name, statuses))
+            dataset = row['dataset']
+            content.append("<div class='run'><a href='/run/%s'><strong>%s</strong></a>"
+                           "<span>%s</span><span><a href='/review?dataset=%s&amp;method=%s'>Overview</a>"
+                           " &middot; <a href='/results?dataset=%s&amp;method=%s'>Results</a></span></div>" %
+                           (name, name, statuses, dataset, name, dataset, name))
         listing = "".join(content)
     else:
         listing = "<p class='muted'>No runs found yet. Create one with <code>python3 ../judge_run/run.py prepare --src conversation_vector --name pilot7_clapnq</code>.</p>"
@@ -95,14 +100,14 @@ def picker_page(runs_dir):
 *{box-sizing:border-box}body{margin:0;background:#f4f5f7;color:#1b1f23;font:15px system-ui,sans-serif}
 main{max-width:900px;margin:36px auto;padding:0 18px}h1{font-size:25px;margin:0 0 8px}
 p{line-height:1.55}.muted{color:#68717d}.runs{display:grid;gap:9px;margin-top:24px}
-a.run{display:grid;gap:8px;padding:14px;background:white;border:1px solid #d5d8de;border-radius:6px;color:inherit;text-decoration:none}
-a.run:hover{border-color:#27827c;box-shadow:0 3px 12px #1b1f2314}.run strong{font-size:16px}
+.run{display:grid;gap:8px;padding:14px;background:white;border:1px solid #d5d8de;border-radius:6px;color:inherit}
+.run a{color:inherit;text-decoration:none}.run:hover{border-color:#27827c;box-shadow:0 3px 12px #1b1f2314}.run strong{font-size:16px}
 .tag{display:inline-block;margin:0 5px 0 0;padding:3px 7px;border-radius:4px;background:#d9eee3;color:#205b38;font:12px ui-monospace,monospace}
 code{background:#e9ebee;padding:2px 4px}
 .actions{display:flex;gap:12px;align-items:center;margin-top:20px}button{padding:8px 12px;border:1px solid #b9c0c8;border-radius:4px;background:white;cursor:pointer}
 </style></head><body><main><h1>RAG judge runs</h1>
 <p class='muted'>Local run folders; no database or browser API key. The list refreshes automatically while this page is open. Select a run to annotate the judge outputs currently available.</p>
-<div class='actions'><a href='/review'>Annotator overview and review</a><a href='/results'>Live agreement results</a><button onclick='location.reload()'>Refresh list</button><span class='muted'>This page checks for new runs every 10 seconds.</span></div>
+<div class='actions'><a href='/review?dataset=RAG'>Annotator overview and review</a><a href='/results?dataset=RAG'>Live agreement results</a><button onclick='location.reload()'>Refresh list</button><span class='muted'>This page checks for new runs every 10 seconds.</span></div>
 <section class='runs'>%s</section>
 </main><script>setTimeout(()=>location.reload(),10000)</script></body></html>""" % listing
 
@@ -160,12 +165,14 @@ class RunPages:
             live = initial_data(data)
             live["detail_api"] = "/api/conversation/" + work_dir.name
             live["corpus_api"] = "/api/corpus/" + work_dir.name
+            dataset = dataset_for_run(work_dir.name)
             page = annotation.render_page(live)
             nav = ("<nav aria-label='Run navigation' style='padding:8px 24px;"
                    "background:#fff;border-bottom:1px solid #dce3e1;font:12px system-ui'>"
-                   "<a href='/'>All runs</a> &nbsp; / &nbsp; <a href='/review'>Annotator overview</a> &nbsp; / &nbsp; <a href='/results'>Live agreement results</a> &nbsp; / &nbsp; "
+                   "<a href='/'>All runs</a> &nbsp; / &nbsp; <a href='/review?dataset=%s&amp;method=%s'>Annotator overview</a> &nbsp; / &nbsp; <a href='/results?dataset=%s&amp;method=%s'>Live agreement results</a> &nbsp; / &nbsp; "
                    "<a href='/run/%s'>Refresh latest judge outputs</a></nav>" %
-                   html.escape(work_dir.name, quote=True))
+                   (dataset, html.escape(work_dir.name, quote=True), dataset,
+                    html.escape(work_dir.name, quote=True), html.escape(work_dir.name, quote=True)))
             payload = page.replace("<body>", "<body>" + nav, 1).encode("utf-8")
             conversations = {}
             for row in data["rows"]:
@@ -191,7 +198,7 @@ def make_handler(runs_dir, results_dir=None):
     result_store = ResultStore(results_dir, runs_dir)
     pages = RunPages()
 
-    def review_data(dataset='RAG'):
+    def review_data(dataset=DEFAULT_DATASET):
         def load_data(work_dir):
             cached = pages.get(work_dir)
             return {'rows': list(cached['rows'].values()), 'coverage': cached['coverage']}
@@ -202,7 +209,7 @@ def make_handler(runs_dir, results_dir=None):
             path = unquote(urlparse(self.path).path)
             if path in ('/review', '/api/review/annotations', '/api/review/turn'):
                 query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
-                dataset = query.get('dataset', ['RAG'])[0]
+                dataset = query.get('dataset', [DEFAULT_DATASET])[0]
                 try:
                     runs_for_dataset(dataset, runs_dir)
                 except ValueError as exc:
@@ -226,19 +233,19 @@ def make_handler(runs_dir, results_dir=None):
                     self.respond_json(500, {'error': 'Could not load annotation review: ' + str(exc)})
                 return
             if path == '/results':
-                dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', ['RAG'])[0]
+                dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', [DEFAULT_DATASET])[0]
                 try:
                     runs_for_dataset(dataset, runs_dir)
                 except ValueError as exc:
                     self.respond_json(400, {'error': str(exc)})
                     return
-                self.respond(200, results_page())
+                self.respond(200, results_page(dataset))
                 return
             if path == '/api/results':
                 query = parse_qs(urlparse(self.path).query, keep_blank_values=True)
                 source, cohort = query.get('source', ['exports'])[0], query.get('cohort', ['union'])[0]
-                dataset = query.get('dataset', ['RAG'])[0]
-                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in ('C_', 'convos_', 'Conversation_', 'RAG'):
+                dataset = query.get('dataset', [DEFAULT_DATASET])[0]
+                if source not in ('exports', 'live') or cohort not in ('wn', 'union') or dataset not in DATASETS:
                     self.respond_json(400, {'error': 'Choose a valid dataset, source and cohort.'})
                     return
                 try:
@@ -348,7 +355,7 @@ def make_handler(runs_dir, results_dir=None):
                     if not isinstance(payload['id'], str) or type(payload['turn']) is not int or payload['turn'] < 1:
                         raise ValueError('Choose a valid conversation ID and turn.')
                     method, annotator_name = review_match.groups()
-                    dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', ['C_'])[0]
+                    dataset = parse_qs(urlparse(self.path).query, keep_blank_values=True).get('dataset', [DEFAULT_DATASET])[0]
                     result_store.path(method, annotator_name, dataset)
                     cached = pages.get(runs_dir / runs_for_dataset(dataset, runs_dir)[method])
                     row = cached['rows'].get(payload['id'] + '#' + str(payload['turn']))

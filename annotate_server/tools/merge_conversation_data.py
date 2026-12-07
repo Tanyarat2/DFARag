@@ -1,7 +1,7 @@
 """Merge saved first-turn failures into Conversation runs, without model calls.
 
-Preview: python -B annotate_server/merge_conversation_data.py
-Apply:   python -B annotate_server/merge_conversation_data.py --apply
+Preview: python -B annotate_server/manage.py merge-conversations
+Apply:   python -B annotate_server/manage.py merge-conversations --apply
 """
 import argparse
 from copy import deepcopy
@@ -12,7 +12,7 @@ from pathlib import Path
 import re
 
 from annotation_store import ANNOTATORS, FIELDS, validate_changes
-from import_first_turn_annotations import first_turn_matches
+from tools.import_first_turn_annotations import first_turn_matches
 from make_annotation import output_paths, turn_texts
 from make_result_review import CONVERSATION_RUNS, LEGACY_RUNS, ROOT, labelled, read_annotations
 from result_store import ResultStore

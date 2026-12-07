@@ -35,7 +35,7 @@ def payload(value):
 def plan_import(results, runs):
     results, runs = Path(results), Path(runs)
     store = AnnotationStore(runs)
-    numbers = read_json(Path(__file__).with_name('conversation_numbers.json'))
+    numbers = read_json(ROOT / 'annotate_server' / 'conversation_numbers.json')
     writes, sources, summary, skipped, conflicts = [], {}, {}, [], []
     for method, target_run in RUNS.items():
         source_run = LEGACY_RUNS[method]

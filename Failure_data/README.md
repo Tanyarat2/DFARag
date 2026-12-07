@@ -1,8 +1,7 @@
 # Reviewed RAG failure data
 
-This snapshot uses only RAG data and Annotate_result/<RAG>/annotations_<RAG>_<profile>.json. Every turn has an incorrect saved judge result and E1-E16 decisions from all three reviewers. Any excluded/no-failure/correct, missing, undecided or non-E outcome omits the turn. Human annotation identities, labels, notes, flags and evidence quotes are not included in records.
+This Raptor snapshot contains 25 judge-incorrect turns from the latest RAG run and its saved annotator results. Each retained turn has saved decisions from PS, KH and WN, and at least one reviewer assigned an E1-E16 failure label. A turn is omitted as not a failure only when all three reviewers dismiss it; incomplete three-reviewer turns are omitted. Human annotation labels, identities, notes and evidence are not included in the records.
 
-Records preserve conversation/task IDs, prior history, current question/answer, original generation history, selected context, native candidates and reranking metadata, gold answers/documents, and saved judge scores. The full matching dataset/multi-turn3 record is retained without truncation. No Conversation_, convos_ or C_ run or later retrieval experiment supplies these records. Unreviewed RAGs have counts in manifest.json but no empty dataset file.
+Records retain conversation IDs and C numbers, full prior history, question and answer, gold answers and documents, judge scores, and the matching native multi-turn3 RAG generation and retrieval data. Each record includes 20 retrieved candidates and 5 selected/reranked passages. No answers or judge results are regenerated. Source file hashes and per-record provenance are in manifest.json.
 
 Rebuild: `python3 -B annotate_server/manage.py build-failures --replace`
-Validate: `python3 -B annotate_server/manage.py validate-failures`

@@ -14,7 +14,7 @@ from http.server import ThreadingHTTPServer
 from unittest import mock
 
 from annotation_server import make_handler
-from make_result_review import RUNS, annotation_version
+from make_result_review import RUNS, annotation_version, read_annotations
 from result_store import ResultStore, ReviewConflict
 from tests.test_agreement_results import profiles_fixture, write_exports
 
@@ -124,6 +124,44 @@ class ResultStoreTests(unittest.TestCase):
         self.assertEqual(self.path.read_bytes(), before)
         self.assertEqual(len(list((self.store.root / '.review_backups').rglob('*.json'))), 1)
 
+    def test_live_snapshot_can_be_reviewed_and_edited_without_losing_fields(self):
+        snapshot = {'schema': 1, 'run': RUNS['Vector'], 'annotator': 'WN',
+                    'annotations': {'case#1': record(),
+                                    self.other['id'] + '#' + str(self.other['turn']): self.other}}
+        self.path.write_text(json.dumps(snapshot), encoding='utf-8')
+        before = self.path.read_bytes()
+        profiles, warnings = read_annotations(self.path.parent, RUNS['Vector'])
+        self.assertFalse(warnings)
+        self.assertEqual(profiles['WN']['case#1'], record())
+        self.assertEqual(self.path.read_bytes(), before)
+        saved = self.store.save('Vector', 'WN', ROW, {'notes': 'Edited snapshot'},
+                                annotation_version(record()))
+        updated = json.loads(self.path.read_text(encoding='utf-8'))
+        self.assertIsInstance(updated, list)
+        self.assertEqual(updated[1], self.other)
+        self.assertEqual(updated[0]['notes'], 'Edited snapshot')
+        self.assertEqual(updated[0]['evidence'], record()['evidence'])
+        self.assertEqual(updated[0]['custom_field'], record()['custom_field'])
+        self.assertEqual((self.store.root / saved['backup']).read_bytes(), before)
+
+    def test_invalid_snapshot_ownership_and_shapes_are_rejected_without_changes(self):
+        snapshots = [
+            {'schema': 1, 'run': 'wrong', 'annotator': 'WN', 'annotations': {}},
+            {'schema': 1, 'run': RUNS['Vector'], 'annotator': 'KH', 'annotations': {}},
+            {'schema': 1, 'run': RUNS['Vector'], 'annotator': 'WN', 'annotations': {'case#1': 'bad'}},
+            {'schema': 1, 'run': RUNS['Vector'], 'annotator': 'WN', 'annotations': {'case#1': {'id': 'wrong'}}},
+            ['not an annotation'],
+        ]
+        for snapshot in snapshots:
+            with self.subTest(snapshot=snapshot):
+                self.path.write_text(json.dumps(snapshot), encoding='utf-8')
+                before = self.path.read_bytes()
+                with self.assertRaises(ValueError):
+                    read_annotations(self.path.parent, RUNS['Vector'])
+                with self.assertRaises(ValueError):
+                    self.store.save('Vector', 'WN', ROW, {'notes': 'Unsafe'}, annotation_version(record()))
+                self.assertEqual(self.path.read_bytes(), before)
+
 
 CHECKS = r"""<pre id="test-result"></pre><script>
 (async()=>{
@@ -142,6 +180,12 @@ CHECKS = r"""<pre id="test-result"></pre><script>
   $('scope').value='first';$('coverage').value='any';applyFilters();
   let copied='';Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async text=>{copied=text;}}});
   const copyRow=filtered[index],originalContexts=copyRow.contexts,originalAnswer=copyRow.answer,originalGold=copyRow.gold;
+  const originalAnswerability=copyRow.answerability;
+  for(const [value,label] of [['ANSWERABLE','Answerable'],['PARTIAL','Partial'],['UNANSWERABLE','Unanswerable'],['CONVERSATIONAL','Conversational'],[null,'Not recorded']]){
+   copyRow.answerability=value;render();
+   assert(document.getElementById('question-answerability').textContent==='Answerability: '+label,'Question metadata displays recorded answerability and handles missing values');
+  }
+  copyRow.answerability=originalAnswerability;render();
   const markdownSource=['## Formatted answer','','**Bold** and *emphasis*.','','- First item','- Second item','','| Name | Value |','| --- | --- |','| Example | 7 |','','```python','value = 7','```','','[Source](https://example.com/reference)','[Unsafe](javascript:alert(1))','<img src="missing" onerror="window.markdownExecuted=true">','<script>window.markdownExecuted=true;<'+ '/script>'].join('\n');
   copyRow.answer=markdownSource;copyRow.gold='**Gold stays as recorded**';render();
   const ragBody=document.querySelector('.reading>.answer .markdown-body'),goldBody=document.querySelector('.gold-answer .prose');
@@ -168,7 +212,7 @@ CHECKS = r"""<pre id="test-result"></pre><script>
   assert(D.overview.annotators.WN.label_counts.E6===previousE6+1,'Saved label updates the annotator chart immediately');
   assert(Number(document.querySelector('.overview-card[data-person="WN"] .distribution-row[data-code="E6"]').dataset.count)===previousE6+1,'Saved label updates the visible WN dashboard immediately');
   assert(row.annotations.WN.evidence[0].quote==='Evidence quote' && row.annotations.WN.custom_field.keep===7,'Hidden fields preserved');
-  const metrics=await (await fetch('/api/results')).json();
+  const metrics=await (await fetch('/api/results?dataset=C_')).json();
   assert(metrics.methods.Vector.rows[0].decisions.WN.labels[0]==='E6','Agreement reads saved export');
   document.querySelector('.edit-decision[data-annotator="WN"]').click();
   await fetch('/test-replace',{method:'POST'});assert(editState,'Editor stays active after reopening');choose('E7');await save();
@@ -204,17 +248,22 @@ CHECKS = r"""<pre id="test-result"></pre><script>
   inline.querySelectorAll('.inline-actions button')[1].click();
   inline=document.querySelector('.inline-editor[data-annotator="WN"]');
   assert(inline.querySelector('input[value="E5"]').checked&&!inlinePending(),'Inline conflict loads latest decision');
+  $('scope').value='everything';applyFilters();
+  assert(filtered[index]?.turn===1,'History view retains the active turn before dismissal');
+  $('search').value=filtered[index].question;applyFilters();
+  const beforeAdvanceFetch=window.fetch;
+  window.fetch=(url,options)=>String(url).includes('/api/review/annotations')?Promise.reject(Error('Test refresh unavailable')):beforeAdvanceFetch(url,options);
+  inline=document.querySelector('.inline-editor[data-annotator="WN"]');
   let outcome=inline.querySelector('select');outcome.value='not_a_failure';outcome.dispatchEvent(new Event('change'));
-  await waitFor(()=>!inlinePending()&&!polling,'first dismissal saved');
-  assert(filtered[index]?.turn===1,'One reviewer cannot advance the conversation');
-  const setOutcome=(name,value)=>{const select=document.querySelector('.inline-editor[data-annotator="'+name+'"] select');select.value=value;select.dispatchEvent(new Event('change'));};
-  setOutcome('PS','not_a_failure');await waitFor(()=>!inlinePending()&&!polling,'second dismissal saved');
-  assert(filtered[index]?.turn===1,'Two reviewers cannot advance the conversation');
-  setOutcome('KH','excluded');
-  await waitFor(()=>filtered[index]?.id==='case'&&filtered[index]?.turn===2&&!polling,'All three dismissals advance to next incorrect');
+  await waitFor(()=>filtered[index]?.id==='case'&&filtered[index]?.turn===2&&!inlinePending()&&!polling,'One Not a failure decision advances the shared queue');
+  assert($('search').value===''&&filtered[index].conversation_target,'A confirmed save advances even when refresh fails and the old search hides the next turn');
+  window.fetch=beforeAdvanceFetch;await refreshReview();
   const dismissedRow=D.rows.find(r=>r.method==='Vector'&&r.id==='case'&&r.turn===1),dismissedDecisions=JSON.stringify(dismissedRow.annotations);
+  const historyQueue=filtered.map(r=>r.method+':'+r.id).sort(),historyFilters=['method','scope','coverage','search'].map(id=>$(id).value);
   document.getElementById('previous-dismissed-turn').click();
-  assert(filtered[index]?.turn===1&&$('scope').value==='everything','Previous dismissed turn opens its full conversation history');
+  assert(filtered[index]?.turn===1&&$('scope').value==='first','Previous dismissed turn opens without expanding the queue to every turn');
+  assert(JSON.stringify(filtered.map(r=>r.method+':'+r.id).sort())===JSON.stringify(historyQueue),'Previous dismissed turn preserves the other conversations and one entry per conversation');
+  assert(JSON.stringify(['method','scope','coverage','search'].map(id=>$(id).value))===JSON.stringify(historyFilters),'Previous dismissed turn does not change the method, queue, decisions or search filters');
   assert(document.getElementById('current-review-turn')&&JSON.stringify(D.rows.find(r=>r.key===dismissedRow.key).annotations)===dismissedDecisions,'Revisiting preserves all three saved decisions');
   reviewVersion='';await refreshReview();
   assert(filtered[index]?.turn===1,'Live refresh does not pull the reviewer away from an earlier dismissed turn');
@@ -227,24 +276,24 @@ CHECKS = r"""<pre id="test-result"></pre><script>
   assert(filtered[index].queue_annotators.includes('WN'),'Next turn is the WN target');
   assert(!D.rows.find(r=>r.method==='Vector'&&r.id==='case'&&r.turn===1).queue_annotators.length&&filtered[index].queue_annotators.length===3,'All three reviewers move to the same target');
   inline=document.querySelector('.inline-editor[data-annotator="WN"]');outcome=inline.querySelector('select');outcome.value='excluded';outcome.dispatchEvent(new Event('change'));
-  await waitFor(()=>!inlinePending()&&!polling,'turn two first dismissal');
-  assert(filtered[index]?.turn===2,'An individual exclusion does not advance');
-  setOutcome('PS','not_a_failure');await waitFor(()=>!inlinePending()&&!polling,'turn two second dismissal');
-  setOutcome('KH','excluded');
-  await waitFor(()=>filtered[index]?.id==='case'&&filtered[index]?.turn===3&&!polling,'Unanimous dismissal advances again to unannotated incorrect turn');
+  await waitFor(()=>filtered[index]?.id==='case'&&filtered[index]?.turn===3&&!inlinePending()&&!polling,'One exclusion advances everyone to the next incorrect turn');
   assert(D.overview.annotators.WN.total===beforeNewDecision,'Changing existing labels does not count another annotation');
   assert(Number(document.querySelector('[data-overview-annotator="WN"]').textContent)===D.overview.annotators.WN.total,'Saved overall count is visible');
   inline=document.querySelector('.inline-editor[data-annotator="WN"]');outcome=inline.querySelector('select');outcome.value='not_a_failure';outcome.dispatchEvent(new Event('change'));
-  await waitFor(()=>!inlinePending()&&!polling,'third annotator completes final turn');
-  assert(filtered[index]?.turn===3,'A completed E-label decision keeps the current shared turn');
-  setOutcome('PS','not_a_failure');await waitFor(()=>!inlinePending()&&!polling,'final turn second dismissal');
-  setOutcome('KH','excluded');
-  await waitFor(()=>$('review-status').textContent.includes('No more incorrect turns')&&!polling,'End of conversation does not wrap');
+  await waitFor(()=>$('review-status').textContent.includes('No more incorrect turns')&&!inlinePending()&&!polling,'One dismissal on the final turn exhausts the shared queue');
+  assert(filtered[index]?.turn===3&&filtered[index].conversation_exhausted,'Final dismissed turn remains available without wrapping');
+  assert(document.getElementById('conversation-exhausted-notice')?.textContent.includes('No more incorrect turns'),'The exhausted conversation visibly explains why no next incorrect turn is available');
+  assert(filtered[index].annotations.PS.failure_types.includes('E12')&&filtered[index].annotations.KH.failure_types.includes('E12'),'Other reviewers failure labels are preserved when one person dismisses');
   assert(D.annotators.every(name=>D.overview.annotators[name].total===beforeNewDecision+1),'Third annotator completes the shared turn for everyone');
   inline=document.querySelector('.inline-editor[data-annotator="WN"]');outcome=inline.querySelector('select');outcome.value='clear';outcome.dispatchEvent(new Event('change'));
   await waitFor(()=>!inlinePending(),'clear saved decision');
   assert(D.annotators.every(name=>D.overview.annotators[name].total===beforeNewDecision),'Clearing one decision excludes the turn for everyone');
-  const overviewSnapshot=await (await fetch('/api/review/annotations')).json();
+  render();
+  const emptyEditor=document.querySelector('.inline-editor[data-annotator="WN"]');
+  assert(emptyEditor.querySelector('select').value==='errors'&&!emptyEditor.querySelector('.inline-labels').hidden,'Unlabelled decisions open with Error labels and visible choices');
+  assert(emptyEditor.querySelectorAll('.inline-labels input').length===16&&!emptyEditor.querySelector('.inline-labels input:checked'),'The default exposes E1-E16 without selecting a label');
+  assert(!isLabelled(filtered[index].annotations.WN)&&!inlinePending(),'Showing Error labels does not create or save a decision');
+  const overviewSnapshot=await (await fetch('/api/review/annotations?dataset=C_')).json();
   const savedOverview=completeOverview(overviewSnapshot.overview,overviewSnapshot.rows);
   assert(D.overview.annotators.WN.total===savedOverview.annotators.WN.total,'Overview matches saved export after edits');
   assert(JSON.stringify(D.overview.annotators)===JSON.stringify(savedOverview.annotators),'All personal distributions match the saved exports after edits and conflict reloads');
@@ -259,6 +308,11 @@ class ReviewHttpTests(unittest.TestCase):
     def test_http_page_save_conflict_and_results_refresh(self):
         with tempfile.TemporaryDirectory() as folder:
             results, runs, _ = prepare(Path(folder))
+            snapshot_path = results / 'Vector' / f'annotations_{RUNS["Vector"]}_WN.json'
+            original = json.loads(snapshot_path.read_text(encoding='utf-8'))
+            snapshot_path.write_text(json.dumps({'schema': 1, 'run': RUNS['Vector'],
+                'annotator': 'WN', 'annotations': {r['id'] + '#' + str(r['turn']): r
+                                                 for r in original}}), encoding='utf-8')
             handler = make_handler(runs, results)
             handler.log_message = lambda *args: None
             server = ThreadingHTTPServer(('127.0.0.1', 0), handler)
@@ -331,13 +385,13 @@ class ReviewHttpTests(unittest.TestCase):
                 return data
             class Harness(parent):
                 def respond(self, status, body, content_type='text/html; charset=utf-8', compressed=None):
-                    if self.path == '/review' and status == 200:
+                    if self.path.split('?', 1)[0] == '/review' and status == 200:
                         body = body.decode('utf-8') if isinstance(body, bytes) else body
                         if dashboard_schema != 'current':
                             body = re.sub(r'(<script id="review-data" type="application/json">)(.*?)(</script>)',
                                 lambda match: match[1] + json.dumps(older_payload(json.loads(match[2]))).replace('<', r'\u003c') + match[3], body, flags=re.S)
                         body = body.replace('</body>', CHECKS + '</body>');compressed = None
-                    elif self.path == '/api/review/annotations' and status == 200 and dashboard_schema != 'current':
+                    elif self.path.split('?', 1)[0] == '/api/review/annotations' and status == 200 and dashboard_schema != 'current':
                         body = json.dumps(older_payload(json.loads(body)))
                         compressed = None
                     super().respond(status, body, content_type, compressed)
@@ -360,7 +414,7 @@ class ReviewHttpTests(unittest.TestCase):
                         '--no-default-browser-check', '--disable-background-networking', '--disable-extensions',
                         '--disable-sync', '--user-data-dir=' + str(root / f'profile-{width}-{dashboard_schema}'),
                         f'--window-size={width},1100', '--timeout=25000', '--virtual-time-budget=16000',
-                        '--dump-dom', f'http://127.0.0.1:{server.server_port}/review'],
+                        '--dump-dom', f'http://127.0.0.1:{server.server_port}/review?dataset=C_'],
                         capture_output=True, encoding='utf-8', errors='replace', timeout=40)
                     report = result.stdout.split('<pre id="test-result"', 1)[-1].split('</pre>', 1)[0]
                     self.assertTrue('data-status="pass"' in report,

@@ -7,7 +7,7 @@ import tempfile
 import threading
 import uuid
 
-from annotation_store import validate_changes
+from annotation_store import annotation_records, validate_changes
 from failure_taxonomy import TAXONOMY_VERSION
 from make_result_review import annotation_version
 from run_catalog import ANNOTATORS, runs_for_dataset
@@ -36,9 +36,9 @@ class ResultStore:
 
     def _read(self, path, annotator):
         raw = path.read_bytes() if path.exists() else None
-        records = json.loads(raw.decode('utf-8-sig')) if raw is not None else []
-        if not isinstance(records, list):
-            raise ValueError('An exported result must be a JSON array. The file was left unchanged.')
+        payload = json.loads(raw.decode('utf-8-sig')) if raw is not None else []
+        run = path.stem[len('annotations_'):-(len(annotator) + 1)]
+        records = annotation_records(payload, run, annotator)
         indexed = {}
         for i, record in enumerate(records):
             if (not isinstance(record, dict) or not isinstance(record.get('id'), str) or

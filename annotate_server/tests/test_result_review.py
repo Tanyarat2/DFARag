@@ -173,14 +173,16 @@ class ResultReviewTests(unittest.TestCase):
             self.assertEqual(overview['annotators']['WN']['label_counts']['E12'], 3)
             self.assertEqual(review.annotation_snapshot(data)['overview'], overview)
 
-    def test_shared_conversation_advances_only_after_all_three_dismiss_the_turn(self):
+    def test_shared_conversation_advances_when_any_annotator_dismisses_the_turn(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)
             target = root / 'SelfRAG'
             target.mkdir()
             run = review.RUNS['SelfRAG']
-            profiles = {'PS': [(1, 'not_a_failure'), (3, 'excluded')],
-                        'KH': [(1, 'E12')], 'WN': [(1, 'not_a_failure')]}
+            (root / run).mkdir()
+            (root / run / 'input.json').write_text('[]')
+            profiles = {'PS': [(1, 'E12')],
+                        'KH': [(1, 'E12')], 'WN': [(1, 'E12')]}
             for name, decisions in profiles.items():
                 (target / f'annotations_{run}_{name}.json').write_text(json.dumps([
                     {'id': 'case', 'turn': turn, 'annotator': name, 'failure_types': [code]}
@@ -198,9 +200,9 @@ class ResultReviewTests(unittest.TestCase):
             self.assertEqual([(r['turn'], r['queue_annotators']) for r in data['rows']],
                              [(1, ['PS', 'KH', 'WN']), (2, []), (3, []), (4, [])])
             self.assertEqual([r['turn'] for r in data['rows'] if r['conversation_target']], [1])
-            self.assertEqual(data['rows'][0]['annotations']['PS']['failure_types'], ['not_a_failure'])
+            self.assertEqual(data['rows'][0]['annotations']['PS']['failure_types'], ['E12'])
             self.assertEqual(data['rows'][3]['labelled_count'], 0)
-            # PS and WN already dismissed turn 1. KH is the final required decision.
+            # KH alone dismisses turn 1, even though PS and WN have E-labels.
             path = target / f'annotations_{run}_KH.json'
             path.write_text(json.dumps([{'id': 'case', 'turn': 1, 'annotator': 'KH',
                                          'failure_types': ['excluded']}]))
@@ -211,14 +213,15 @@ class ResultReviewTests(unittest.TestCase):
             data = build()
             self.assertEqual([r['turn'] for r in data['rows'] if r['conversation_target']], [3])
             self.assertEqual(data['rows'][2]['queue_annotators'], ['PS', 'KH', 'WN'])
-            # Turn 2 was correct and must be skipped. Turn 3 waits for KH and WN.
+            # Turn 2 was correct and must be skipped. Either reviewer can dismiss turn 3.
             for name, code in [('KH', 'excluded'), ('WN', 'not_a_failure')]:
                 path = target / f'annotations_{run}_{name}.json'
                 saved = json.loads(path.read_text())
                 saved.append({'id': 'case', 'turn': 3, 'annotator': name, 'failure_types': [code]})
                 path.write_text(json.dumps(saved))
             self.assertEqual([r['turn'] for r in build()['rows'] if r['conversation_target']], [4])
-            for name in review.ANNOTATORS:
+            # One reviewer alone can also exhaust the remaining incorrect turns.
+            for name in ('WN',):
                 path = target / f'annotations_{run}_{name}.json'
                 saved = json.loads(path.read_text())
                 saved.append({'id': 'case', 'turn': 4, 'annotator': name, 'failure_types': ['excluded']})

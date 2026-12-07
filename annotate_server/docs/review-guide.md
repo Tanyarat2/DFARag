@@ -22,18 +22,24 @@ selection is kept in the page URL and in links between the two pages. For
 example, `/review?dataset=RAG` opens the RAG runs. Method and search filters
 survive switching datasets.
 Review opens with **One incorrect turn per conversation / Any coverage**.
-PS, KH and WN share the earliest incorrect turn not unanimously dismissed.
-Only when all three mark that turn `not_a_failure` or `excluded` (in any
-combination) does the conversation advance automatically to its next incorrect
-turn. One or two dismissals do not advance it, and an E-label or another decision
-keeps the current turn. If no incorrect turns remain, one completed entry stays
-on the last dismissed turn. Previous labels and turns are preserved.
+PS, KH and WN share the earliest incorrect turn that no annotator has dismissed.
+When any one annotator marks that turn `not_a_failure` or `excluded`, the shared
+queue advances automatically to the next incorrect turn for everyone, even if
+another annotator has assigned an E-label. If no incorrect turns remain, one
+completed entry stays on the last dismissed turn. Previous labels and turns are preserved.
 Use **Previous dismissed turn** beside the turn information to revisit an earlier
-incorrect turn marked Not a failure or Excluded by all three annotators. It opens
-the conversation history with saved decisions intact and remains on that turn
+incorrect turn marked Not a failure or Excluded by any annotator. It opens
+that turn with saved decisions intact, preserving the conversation list and all
+filters. In the one-turn queue it temporarily replaces only that conversation's
+displayed entry. It remains on that turn
 during live refresh and edits. **Current review turn** returns to the shared
-queue. Changing an earlier dismissal to an error label makes that turn the
-shared target again; later decisions are retained.
+queue. Removing every dismissal on an earlier turn makes that turn the shared
+target again; later decisions are retained.
+Saving a new Not a failure or Excluded selection advances to the shared target
+from any queue view immediately after the save succeeds, even if the subsequent
+refresh is unavailable. Browsing a dismissed turn or editing its notes alone does
+not move the page. An exhausted conversation displays a notice that no incorrect
+turns remain; correct turns stay accessible in the full history.
 Choose **All conversations and turns** to open the full history, including
 correct and unjudged turns. The backend still supplies every input turn; filters
 only control the displayed queue. Shared annotator dashboard

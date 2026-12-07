@@ -7,6 +7,7 @@ from pathlib import Path
 from make_annotation import MARKDOWN_LIBRARIES, build_data
 from failure_taxonomy import DEFINITIONS, EXTRA_TYPES, LEGACY_TYPES
 from conversation_numbers import registry
+from annotation_store import annotation_records
 
 from run_catalog import (ANNOTATORS, CONVERSATION_RUNS, DATASETS, DEFAULT_DATASET, LEGACY_RUNS,
                          RAG_RUNS, ROOT, RUNS, runs_for_dataset)
@@ -45,7 +46,12 @@ def read_annotations(folder, run):
         if name not in profiles:
             warnings.append(f"Skipped {path.name}: unknown annotator.")
             continue
-        for record in json.loads(path.read_text(encoding="utf-8-sig")):
+        payload = json.loads(path.read_text(encoding="utf-8-sig"))
+        try:
+            records = annotation_records(payload, run, name)
+        except ValueError as exc:
+            raise ValueError(f'{path.name}: {exc}') from exc
+        for record in records:
             if record.get("annotator", name) != name:
                 raise ValueError(f"Annotator mismatch in {path}")
             key = f'{record["id"]}#{int(record["turn"])}'
@@ -108,7 +114,7 @@ def build_review(results, runs, load_data=None, dataset='C_'):
                 incorrect.setdefault(row['id'], []).append(row)
         targets, exhausted = {}, set()
         for cid, candidates in incorrect.items():
-            target = next((row for row in candidates if not all(
+            target = next((row for row in candidates if not any(
                 skip_incorrect(profiles[name].get(row['key'], {})) for name in ANNOTATORS)), None)
             if target is None:
                 # Keep one completed entry when every incorrect turn was dismissed.

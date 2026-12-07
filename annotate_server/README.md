@@ -28,6 +28,10 @@ Exports use `Annotate_result/<RAG-name>/annotations_<RAG-name>_<PS|KH|WN>.json`.
 Live annotation saves remain under the run's `annotations/` folder. In results,
 choose the corresponding exported or live source.
 
+Overview and exported results accept both JSON record arrays and schema-1 live
+save objects with matching run/annotator ownership. Editing a live save object
+backs up the original file and writes the normal exported record array.
+
 For the current native Vector, HippoRAG, and Raptor runs, candidates come from
 their own `dataset/multi-turn3/<backend>.jsonl`: 20 recorded retrieval chunks and
 five selected generator chunks per turn. Evidence must match the RAG, domain,

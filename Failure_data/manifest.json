@@ -3,11 +3,13 @@
   "dataset": "RAG",
   "annotation_source": "Annotate_result",
   "selected_methods": [
-    "Raptor"
+    "Raptor",
+    "HippoRag",
+    "Vector"
   ],
   "human_annotations_in_records": false,
-  "cohort": "Saved incorrect RAG judge turn with saved decisions from PS, KH and WN; retain when at least one reviewer assigns an E1-E16 failure label. Omit when all three reviewers dismiss as not_a_failure/excluded/correct.",
-  "filter": "Only unanimous not_a_failure/excluded/correct outcomes are dismissed. Mixed outcomes are retained when at least one reviewer assigns E1-E16. Turns without saved decisions from all three reviewers are omitted.",
+  "cohort": "Reviewed judge-incorrect RAG turns; each method records its selection policy.",
+  "filter": "HippoRag and Vector require at least two failure-labelled annotators and one selected turn per conversation. Raptor retains its existing snapshot policy.",
   "history_policy": "history contains prior input messages only; conversation ends at the exported answer. Exact recorded generator history is also retained.",
   "retrieval_policy": "Candidates, selected passages, ranks/scores, reranker configuration and the entire generation record come only from the matching dataset/multi-turn3 RAG and turn. No later experiment or historical run is substituted.",
   "gold_document_policy": "Original reference passages are preserved without truncation. full_document is null when no local document-level index resolves the source.",
@@ -24,50 +26,338 @@
       "unanimous_dismissals": 1,
       "incomplete_review_turns": 4,
       "output": {
-        "file": "Raptor.json",
-        "sha256": "f92f953f2a44b598b90cc045982b47c4e349b0757afff4c46668ba0e4cca9b10"
-      }
+        "file": "Raptor.jsonl",
+        "format": "jsonl",
+        "sha256": "cdaa45e531494cc269e8aeb5c619662338e5ae244713db485880633e2d256046"
+      },
+      "sources": [
+        {
+          "file": "judge_run/gold_support.json",
+          "sha256": "c853ae0fd949921ca589b5b58a5545407bfec2d9b5b4bed9cb79a04c1b0fcdb1"
+        },
+        {
+          "file": "annotate_server/conversation_numbers.json",
+          "sha256": "9ee4ab8439eb556fc221cae45f5e4ffdc8b3e59f0113633e785f2bd35c397dcb"
+        },
+        {
+          "file": "Annotate_result/Raptor/annotations_Raptor_PS.json",
+          "sha256": "b7ec7a90837b3e2ae3728bfb9094f2242a89eee4cbced27921d32a4008405952"
+        },
+        {
+          "file": "Annotate_result/Raptor/annotations_Raptor_KH.json",
+          "sha256": "be25c862328d5109838bf06ec761f885be18460f87de132224a9e7d55fd04553"
+        },
+        {
+          "file": "Annotate_result/Raptor/annotations_Raptor_WN.json",
+          "sha256": "29935dc9b96ada9b47e89dd2ea3834611bdcd1f97aa4f2e04ff9b3e9232bf474"
+        },
+        {
+          "file": "judge_run/runs/Raptor/input.json",
+          "sha256": "1f39559cf2d9f41a77a2fcea49c3a26db3aeeb90af02c01747e4c776e91a75dd"
+        },
+        {
+          "file": "judge_run/runs/Raptor/out.mtrag.json",
+          "sha256": "9e7a8234319f38d6b7a7cb3b7d41f44a22aaf9fad262bed22acd5dab363f1776"
+        },
+        {
+          "file": "dataset/multi-turn3/raptor.jsonl",
+          "sha256": "5bebaf098cdb73ae2f15cad3e9280a64ff2e87700dcb5db6705611311f8bcca6"
+        }
+      ],
+      "selection_counts": {
+        "annotated_turns": 30,
+        "complete_three_reviewer_turns": 26,
+        "retained_turns": 25,
+        "unanimous_dismissals": 1,
+        "incomplete_review_turns": 4
+      },
+      "selection_policy": "Saved incorrect RAG judge turn with saved decisions from PS, KH and WN; retain when at least one reviewer assigns an E1-E16 failure label. Omit when all three reviewers dismiss as not_a_failure/excluded/correct."
+    },
+    "HippoRag": {
+      "run": "HippoRag",
+      "annotated_turns": 100,
+      "omitted_annotation_turns": 20,
+      "omitted_judge_turns": 0,
+      "retained_turns": 80,
+      "retained_conversations": 80,
+      "gold_document_count": 191,
+      "full_gold_document_count": 0,
+      "complete_three_reviewer_turns": 90,
+      "majority_failure_turns": 80,
+      "later_qualifying_turns_omitted": 0,
+      "selected_with_missing_third_decision": 0,
+      "selection_policy": "One turn per method/conversation: choose the earliest judge-incorrect turn with E1-E16 failure decisions from at least two distinct annotators. The third annotator may choose not_a_failure/excluded or have no saved decision. Matching E-codes between the two annotators is not required.",
+      "selection_counts": {
+        "annotated_turns": 100,
+        "complete_three_reviewer_turns": 90,
+        "majority_failure_turns": 80,
+        "retained_turns": 80,
+        "retained_conversations": 80,
+        "omitted_annotation_turns": 20,
+        "omitted_judge_turns": 0,
+        "later_qualifying_turns_omitted": 0,
+        "selected_with_missing_third_decision": 0
+      },
+      "sources": [
+        {
+          "file": "judge_run/gold_support.json",
+          "sha256": "c853ae0fd949921ca589b5b58a5545407bfec2d9b5b4bed9cb79a04c1b0fcdb1"
+        },
+        {
+          "file": "annotate_server/conversation_numbers.json",
+          "sha256": "9ee4ab8439eb556fc221cae45f5e4ffdc8b3e59f0113633e785f2bd35c397dcb"
+        },
+        {
+          "file": "Annotate_result/HippoRag/annotations_HippoRag_PS.json",
+          "sha256": "1080811180b2ec78d1f44abb95f52be8f98309de9910ddd4c73e9066199ce081"
+        },
+        {
+          "file": "Annotate_result/HippoRag/annotations_HippoRag_KH.json",
+          "sha256": "7075bb45458e74520ed8c21194b6aaae90cbf5b4ddf89f01fc3c93c23f6bc0a5"
+        },
+        {
+          "file": "Annotate_result/HippoRag/annotations_HippoRag_WN.json",
+          "sha256": "3c7f4a30f2bdc824d579cbeca0ff4868ac2eb7a22cd56cf6ce06b49144b08b0e"
+        },
+        {
+          "file": "judge_run/runs/HippoRag/input.json",
+          "sha256": "c182ce116eac62aab528824fea7546841fb68c0b77073dbf48f7071b9dfcfb29"
+        },
+        {
+          "file": "judge_run/runs/HippoRag/out.mtrag.json",
+          "sha256": "ca11fd8434364bb781842246a2f0f3443e23ea04da366a731435fdc90fbccbea"
+        },
+        {
+          "file": "dataset/multi-turn3/hipporag.jsonl",
+          "sha256": "0341cc893020b3de20d33b86a86eeded59223443b9a838ddf4b8a311ce1e483b"
+        }
+      ],
+      "output": {
+        "file": "HippoRag.jsonl",
+        "format": "jsonl",
+        "sha256": "891a7c6d397d717299c7def84386b044340c65271aeed274ff9a760a45a18c09"
+      },
+      "rewritten_query_source": "Exact retrieval_query from matching dataset/multi-turn3/hipporag.jsonl record.",
+      "export_report": "outputs/failure_data_backups/majority_export_20261207T214912021578Z/HippoRag_export_report.json"
+    },
+    "Vector": {
+      "run": "Vector",
+      "annotated_turns": 115,
+      "omitted_annotation_turns": 19,
+      "omitted_judge_turns": 0,
+      "retained_turns": 96,
+      "retained_conversations": 96,
+      "gold_document_count": 215,
+      "full_gold_document_count": 0,
+      "complete_three_reviewer_turns": 111,
+      "majority_failure_turns": 96,
+      "later_qualifying_turns_omitted": 0,
+      "selected_with_missing_third_decision": 1,
+      "selection_policy": "One turn per method/conversation: choose the earliest judge-incorrect turn with E1-E16 failure decisions from at least two distinct annotators. The third annotator may choose not_a_failure/excluded or have no saved decision. Matching E-codes between the two annotators is not required.",
+      "selection_counts": {
+        "annotated_turns": 115,
+        "complete_three_reviewer_turns": 111,
+        "majority_failure_turns": 96,
+        "retained_turns": 96,
+        "retained_conversations": 96,
+        "omitted_annotation_turns": 19,
+        "omitted_judge_turns": 0,
+        "later_qualifying_turns_omitted": 0,
+        "selected_with_missing_third_decision": 1
+      },
+      "sources": [
+        {
+          "file": "judge_run/gold_support.json",
+          "sha256": "c853ae0fd949921ca589b5b58a5545407bfec2d9b5b4bed9cb79a04c1b0fcdb1"
+        },
+        {
+          "file": "annotate_server/conversation_numbers.json",
+          "sha256": "9ee4ab8439eb556fc221cae45f5e4ffdc8b3e59f0113633e785f2bd35c397dcb"
+        },
+        {
+          "file": "Annotate_result/Vector/annotations_Vector_PS.json",
+          "sha256": "cce7807376750f5d3713d2830470db560572b35c3fb5fd2cab569bcb4800f204"
+        },
+        {
+          "file": "Annotate_result/Vector/annotations_Vector_KH.json",
+          "sha256": "9fa66a470c1dea7128eae0ae802a2e25fc3922e3bc583724a858818bdade3682"
+        },
+        {
+          "file": "Annotate_result/Vector/annotations_Vector_WN.json",
+          "sha256": "62a4883ca4c3b81690720baa92f46b7d11481c965e2297b50dc49ef98f9d5065"
+        },
+        {
+          "file": "judge_run/runs/Vector/input.json",
+          "sha256": "c3367d235b71682d228c03320e816cdeb57e8b3425939b7a50540682c0af1eb5"
+        },
+        {
+          "file": "judge_run/runs/Vector/out.mtrag.json",
+          "sha256": "1c9d2128a1e836e41debdfa7ee4c27b3f337d406b8dd97ffc9123db75f0e59bc"
+        },
+        {
+          "file": "dataset/multi-turn3/vector.jsonl",
+          "sha256": "8efecd471584f4c0a07f0d6fb7216f23630f99855a5f451e9a901d20dd68c496"
+        }
+      ],
+      "output": {
+        "file": "Vector.jsonl",
+        "format": "jsonl",
+        "sha256": "70e82278f0a0f8bfe66799ff3b7c9d69d21125bbf83c6199e554b072df70b0f4"
+      },
+      "rewritten_query_source": "Exact retrieval_query from matching dataset/multi-turn3/vector.jsonl record.",
+      "export_report": "outputs/failure_data_backups/majority_export_20261207T214912021578Z/Vector_export_report.json"
     }
   },
   "sources": [
     {
       "file": "judge_run/gold_support.json",
-      "sha256": "c853ae0fd949921ca589b5b58a5545407bfec2d9b5b4bed9cb79a04c1b0fcdb1"
+      "sha256": "c853ae0fd949921ca589b5b58a5545407bfec2d9b5b4bed9cb79a04c1b0fcdb1",
+      "methods": [
+        "Raptor",
+        "HippoRag",
+        "Vector"
+      ]
     },
     {
       "file": "annotate_server/conversation_numbers.json",
-      "sha256": "9ee4ab8439eb556fc221cae45f5e4ffdc8b3e59f0113633e785f2bd35c397dcb"
+      "sha256": "9ee4ab8439eb556fc221cae45f5e4ffdc8b3e59f0113633e785f2bd35c397dcb",
+      "methods": [
+        "Raptor",
+        "HippoRag",
+        "Vector"
+      ]
     },
     {
       "file": "Annotate_result/Raptor/annotations_Raptor_PS.json",
-      "sha256": "b7ec7a90837b3e2ae3728bfb9094f2242a89eee4cbced27921d32a4008405952"
+      "sha256": "b7ec7a90837b3e2ae3728bfb9094f2242a89eee4cbced27921d32a4008405952",
+      "methods": [
+        "Raptor"
+      ]
     },
     {
       "file": "Annotate_result/Raptor/annotations_Raptor_KH.json",
-      "sha256": "be25c862328d5109838bf06ec761f885be18460f87de132224a9e7d55fd04553"
+      "sha256": "be25c862328d5109838bf06ec761f885be18460f87de132224a9e7d55fd04553",
+      "methods": [
+        "Raptor"
+      ]
     },
     {
       "file": "Annotate_result/Raptor/annotations_Raptor_WN.json",
-      "sha256": "29935dc9b96ada9b47e89dd2ea3834611bdcd1f97aa4f2e04ff9b3e9232bf474"
+      "sha256": "29935dc9b96ada9b47e89dd2ea3834611bdcd1f97aa4f2e04ff9b3e9232bf474",
+      "methods": [
+        "Raptor"
+      ]
     },
     {
       "file": "judge_run/runs/Raptor/input.json",
-      "sha256": "1f39559cf2d9f41a77a2fcea49c3a26db3aeeb90af02c01747e4c776e91a75dd"
+      "sha256": "1f39559cf2d9f41a77a2fcea49c3a26db3aeeb90af02c01747e4c776e91a75dd",
+      "methods": [
+        "Raptor"
+      ]
     },
     {
       "file": "judge_run/runs/Raptor/out.mtrag.json",
-      "sha256": "9e7a8234319f38d6b7a7cb3b7d41f44a22aaf9fad262bed22acd5dab363f1776"
+      "sha256": "9e7a8234319f38d6b7a7cb3b7d41f44a22aaf9fad262bed22acd5dab363f1776",
+      "methods": [
+        "Raptor"
+      ]
     },
     {
       "file": "dataset/multi-turn3/raptor.jsonl",
-      "sha256": "5bebaf098cdb73ae2f15cad3e9280a64ff2e87700dcb5db6705611311f8bcca6"
+      "sha256": "5bebaf098cdb73ae2f15cad3e9280a64ff2e87700dcb5db6705611311f8bcca6",
+      "methods": [
+        "Raptor"
+      ]
+    },
+    {
+      "file": "Annotate_result/HippoRag/annotations_HippoRag_PS.json",
+      "sha256": "1080811180b2ec78d1f44abb95f52be8f98309de9910ddd4c73e9066199ce081",
+      "methods": [
+        "HippoRag"
+      ]
+    },
+    {
+      "file": "Annotate_result/HippoRag/annotations_HippoRag_KH.json",
+      "sha256": "7075bb45458e74520ed8c21194b6aaae90cbf5b4ddf89f01fc3c93c23f6bc0a5",
+      "methods": [
+        "HippoRag"
+      ]
+    },
+    {
+      "file": "Annotate_result/HippoRag/annotations_HippoRag_WN.json",
+      "sha256": "3c7f4a30f2bdc824d579cbeca0ff4868ac2eb7a22cd56cf6ce06b49144b08b0e",
+      "methods": [
+        "HippoRag"
+      ]
+    },
+    {
+      "file": "judge_run/runs/HippoRag/input.json",
+      "sha256": "c182ce116eac62aab528824fea7546841fb68c0b77073dbf48f7071b9dfcfb29",
+      "methods": [
+        "HippoRag"
+      ]
+    },
+    {
+      "file": "judge_run/runs/HippoRag/out.mtrag.json",
+      "sha256": "ca11fd8434364bb781842246a2f0f3443e23ea04da366a731435fdc90fbccbea",
+      "methods": [
+        "HippoRag"
+      ]
+    },
+    {
+      "file": "dataset/multi-turn3/hipporag.jsonl",
+      "sha256": "0341cc893020b3de20d33b86a86eeded59223443b9a838ddf4b8a311ce1e483b",
+      "methods": [
+        "HippoRag"
+      ]
+    },
+    {
+      "file": "Annotate_result/Vector/annotations_Vector_PS.json",
+      "sha256": "cce7807376750f5d3713d2830470db560572b35c3fb5fd2cab569bcb4800f204",
+      "methods": [
+        "Vector"
+      ]
+    },
+    {
+      "file": "Annotate_result/Vector/annotations_Vector_KH.json",
+      "sha256": "9fa66a470c1dea7128eae0ae802a2e25fc3922e3bc583724a858818bdade3682",
+      "methods": [
+        "Vector"
+      ]
+    },
+    {
+      "file": "Annotate_result/Vector/annotations_Vector_WN.json",
+      "sha256": "62a4883ca4c3b81690720baa92f46b7d11481c965e2297b50dc49ef98f9d5065",
+      "methods": [
+        "Vector"
+      ]
+    },
+    {
+      "file": "judge_run/runs/Vector/input.json",
+      "sha256": "c3367d235b71682d228c03320e816cdeb57e8b3425939b7a50540682c0af1eb5",
+      "methods": [
+        "Vector"
+      ]
+    },
+    {
+      "file": "judge_run/runs/Vector/out.mtrag.json",
+      "sha256": "1c9d2128a1e836e41debdfa7ee4c27b3f337d406b8dd97ffc9123db75f0e59bc",
+      "methods": [
+        "Vector"
+      ]
+    },
+    {
+      "file": "dataset/multi-turn3/vector.jsonl",
+      "sha256": "8efecd471584f4c0a07f0d6fb7216f23630f99855a5f451e9a901d20dd68c496",
+      "methods": [
+        "Vector"
+      ]
     }
   ],
   "selection_counts": {
-    "annotated_turns": 30,
-    "complete_three_reviewer_turns": 26,
-    "retained_turns": 25,
-    "unanimous_dismissals": 1,
-    "incomplete_review_turns": 4
-  }
+    "retained_turns": 201,
+    "retained_method_conversations": 201
+  },
+  "rewritten_query_policy": "rewritten_query is the exact recorded native retrieval_query; question remains the original user question. No rewrite model is called.",
+  "source_policy": "Per-method source snapshots and hashes are preserved under methods.<method>.sources."
 }

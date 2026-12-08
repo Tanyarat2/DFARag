@@ -1,0 +1,26 @@
+error_classification:
+  engine: "staged"       # Independent stage prompts + claim/source checks; legacy = previous engine.
+  # Our method's options. ours_v2 = all five on (frozen in conf/runs/ours_singleturn_frozen_versions.json;
+  # a run with --frozen ours_v2 refuses to start if these differ). Also used by run_comparison.py.
+  unanswerable_shortcut: true       # Verified-unanswerable + answered: E9 main by rule; skips chunking and E5/E6 checks.
+  compact_primary_prompt: true      # Main-failure prompt without repeated chunk text; citations still fully checked.
+  compact_generation_prompt: true   # Generation prompt sends each top-5 chunk once (single-turn path).
+  chunking_anchor_rule: true        # E1 by deterministic anchor rule instead of the chunking AI check; E1 main by rule.
+  e7_document_rule: true            # E7 main by rule whenever the E7 document count holds (single-turn).
+  model_name: "gpt-4o-mini"
+  max_failures: 16       # 1 = primary only; 2–16 = up to this many supported labels.
+  max_passes: 2          # staged: one assessment + at most one correction per phase.
+                        # legacy: attribution passes; evidence requests run separately.
+  method: "b0"          # b1/b2 require engine: legacy and prepared diagnostic evidence.
+
+  # Evaluation excludes the four Dragonball-flagged ambiguous questions; original dataset is preserved.
+  input_file: "../../dataset/singleturn/annotations_with_passages_final_answer_nonambiguous.jsonl"
+  output_dir: "../../result/error_classification/answerability_first_run"
+  limit: 10             # null = all cases.
+  case_ids: null        # Example: ["2160", "2182", "2207"].
+  workers: 4
+  reuse_cache_from: null  # Optional previous run directory; exact-hash matches only.
+
+  api_base_url: null    # null uses OPENAI_BASE_URL, or the client's default.
+  api_key_env: "OPENAI_API_KEY"  # Environment variable name; never put a key here.
+  token_limit_parameter: "max_completion_tokens"

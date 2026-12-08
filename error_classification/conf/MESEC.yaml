@@ -1,0 +1,23 @@
+# MESEC (multi-turn ESEC, mtRAG). Read by error_classification/ESEC/multi_turn/run.py.
+# Only run settings here. The method itself is fixed in code, all always on:
+#   resolver.py    core need of the current turn (earlier topics = background)
+#   retrieval.py   multi-turn E5/E6 definitions; E4 = fewer than 50% of gold docs retrieved (annotation rule)
+#   reranking.py   professor's E8 (>50% of retrieved gold docs in top 3), no E8 when E7 explains it
+#   generation.py  extended E12 (unnecessary abstention) + unverifiable claim subjects set to null
+#   run.py         query rewrite hidden from every stage; engine options (CLASSIFIER_OPTIONS)
+#   prompts.py     all prompt/definition texts
+# FINAL (user, 2026-12-08): no more method changes. E10 / E13 tightening dropped.
+version: MESEC
+run:
+  # A flag typed in the terminal wins over these. Paid calls need --execute in the terminal.
+  input: Failure_data/Raptor.jsonl     # 25 turns, 2026-12-08 export (old 20-turn Raptor.json is in the trash)
+  history_evidence: error_classification/ESEC/multi_turn/raptor/history_evidence_raptor25.json
+  answerability_tasks: dataset/mtrag_reference/generation_tasks/reference.jsonl
+  all_cases: true
+  output: result/error_classification/ESEC_mtrag_raptor25   # must be a new folder each run (ESEC_mtrag_raptor = old 20-turn r3)
+  model: openai/gpt-5.6-luna
+  api_base_url: https://openrouter.ai/api/v1
+  api_key_env: JEV_API_KEY
+  key_file: .envrc
+  temperature_policy: send
+  spend_budget_usd: 1.2

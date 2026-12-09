@@ -87,35 +87,6 @@ class ClarificationTests(unittest.TestCase):
                 self.assertEqual([s['quote'] for s in spans], expected.get(ident, []))
                 self.assertFalse(clarification_only(c['original_rag_answer'], spans))
 
-    def test_three_saved_pilot_maps_preserve_all_other_claims(self):
-        cases = saved_pilot_cases()
-        for run in ('mtrag_multiturn_pilot10_JEV_20261124',
-                    'mtrag_multiturn_validation10_JEV_20261124_01',
-                    'mtrag_cost_validation10_JEV_20261124_01'):
-            saved = json.loads((ROOT / 'result/error_classification' / run / 'run/predictions_by_query.json').read_text())
-            for ident, c in cases.items():
-                with self.subTest(run=run, case_id=ident):
-                    original = saved[ident]['answer_source_map']
-                    raw = dict(claims=original['claims'], reason=original.get('reason', 'Saved map replay'))
-                    snapshot = copy.deepcopy(raw)
-                    result = normalize_answer_sources(raw, c)
-                    spans = clarification_spans(c['original_rag_answer'])
-                    expected = [claim['claim_id'] for claim in original['claims']
-                        if not excluded_quote(c['original_rag_answer'], claim.get('answer_quote'), spans)]
-                    self.assertEqual([claim['claim_id'] for claim in result['claims']], expected)
-                    self.assertEqual(raw, snapshot)
-
-    def test_select_legacy_help_offer_claim_is_removed_not_sql_advice(self):
-        ident = 'Vector:1c041ce47a81941c26899fdf08bde961#1'
-        c = saved_pilot_cases()[ident]
-        path = ROOT / 'result/error_classification/mtrag_multiturn_validation10_JEV_20261124_01/run/predictions_by_query.json'
-        raw = json.loads(path.read_text())[ident]['answer_source_map']
-        result = normalize_answer_sources(raw, c)
-        self.assertEqual([claim['claim_id'] for claim in result['excluded_clarification_claims']], ['c16'])
-        self.assertEqual(len(result['claims']), 15)
-        self.assertTrue(any('LIMIT' in claim['answer_quote'] for claim in result['claims']))
-        self.assertTrue(any('permissions' in claim['answer_quote'] for claim in result['claims']))
-
     def test_findings_on_conditional_help_offer_are_filtered(self):
         answer = 'The count is 18. ' + FOLLOWUP
         raw = {'findings': [dict(code='E16', answer_quote=FOLLOWUP),

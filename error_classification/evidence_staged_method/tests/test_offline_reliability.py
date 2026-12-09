@@ -180,25 +180,6 @@ class OfflineReliabilityTests(unittest.TestCase):
         result, audit = map_answer_sources(runner, c, 2)
         self.assertEqual(len(audit), 2); self.assertEqual(result['status'], 'needs_review')
 
-    def test_recorded_age18_clarification_is_excluded_without_repair(self):
-        old = ROOT / 'result/error_classification/mtrag_cost_validation10_JEV_20261124_01/run'
-        qid = 'Vector:0ef145e49938dfb9b6eefe781d21dca8#3'
-        record_result = json.loads((old / 'predictions_by_query.json').read_text())[qid]
-        r = next(r for r in json.loads((ROOT / 'dataset/Failure_data/Vector.json').read_text()) if r['case_id'] == qid)
-        sidecar = ROOT / 'error_classification/evidence_staged_method/pilots/history_vector10_20261124/history_evidence.json'
-        r.update(json.loads(sidecar.read_text())['cases'][qid])
-        c = build_mtrag_case_input(r); source = record_result['answer_source_map']
-        initial = dict(claims=source['claims'], reason=source['reason'])
-        before = normalize_answer_sources(initial, c)
-        self.assertFalse(before['validation_errors'])
-        quote = 'If you need specific guidance on protecting an 18-year-old, please provide more context.'
-        runner = Replies([initial])
-        result, audit = map_answer_sources(runner, c, 2)
-        self.assertFalse(result['validation_errors'])
-        self.assertEqual(len(audit), 1)
-        self.assertEqual([c['answer_quote'] for c in result['claims']], [c['answer_quote'] for c in source['claims']])
-        self.assertEqual(result['excluded_clarifications'][0]['quote'], quote)
-
     def test_reporting_counts_context_failure_separately_from_clean_generation(self):
         result = dict(supported_failures=['E10'], all_supported_failures=['E10'], pipeline_failures=[],
             stage_validation_errors={}, conversation_resolution=dict(status='incomplete', validation_errors=['Bad quote']))

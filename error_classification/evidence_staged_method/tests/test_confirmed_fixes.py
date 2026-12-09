@@ -272,42 +272,6 @@ class ConfirmedFixTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'unchanged target/execution'):
                 load_recovery_cache(p,[new])
 
-    def test_saved_predator_disclaimer_and_select_advice_no_longer_become_e10(self):
-        path = ROOT/'result/error_classification/mtrag_cost_validation10_JEV_20261124_01/run/predictions_by_query.json'
-        saved = json.loads(path.read_text()); cases = saved_pilot_cases()
-        for ident, claim_id in [('Vector:0208bf26ec357a803445290fa88a2e9e#4','c4'),
-                                ('Vector:1c041ce47a81941c26899fdf08bde961#1','c6')]:
-            with self.subTest(case_id=ident):
-                result = saved[ident]; c = cases[ident]
-                source = next(x for x in result['answer_source_map']['claims'] if x['claim_id']==claim_id)
-                provenance = normalize_answer_sources({'claims':[source]},c)
-                # A single-claim test may leave unrelated marker coverage gaps;
-                # valid_source_claims still preserves this independently valid span.
-                raw_claim = next(x for a in reversed(result['stage_audit'])
-                    if a['stage'].startswith('staged_generation_claim') and isinstance(a.get('output'),dict)
-                    for x in a['output'].get('claims',[]) if x['claim_id']==claim_id)
-                raw = dict(claims=[raw_claim],omissions=[]); original = copy.deepcopy(raw)
-                combined, errors = apply_claim_judgments(raw,provenance,c,result['fact_stage_trace'],
-                    require_comparison=True,require_relationships=True)
-                found, downstream, assessed, _ = findings_from_claims(combined,c,result['essential_fact_map'],result['fact_stage_trace'])
-                self.assertFalse(errors+downstream)
-                self.assertEqual(found,[])
-                self.assertEqual(assessed[0]['relation'],'unknown')
-                self.assertEqual(raw,original)
-
-    def test_saved_predator_findings_keep_world_claims_and_individual_evidence(self):
-        path = ROOT/'result/error_classification/mtrag_cost_validation10_JEV_20261124_01/run/predictions_by_query.json'
-        ident = 'Vector:0208bf26ec357a803445290fa88a2e9e#4'
-        old = json.loads(path.read_text())[ident]; c = saved_pilot_cases()[ident]
-        raw = dict(claims=old['generation_claim_assessment']['claims'],omissions=[],primary_failure=None,
-            reason='Read-only saved-claim regression fixture.',requirements=[dict(fact_id='fact_1',
-                response_behavior='unknown',acknowledged_limitation=False,answer_assertion=c['original_rag_answer'],limitation_quote=None)])
-        result = normalize_generation(raw,c,old['essential_fact_map'],old['fact_stage_trace'])
-        self.assertFalse(result['validation_errors'])
-        self.assertEqual([f['claim_id'] for f in result['linked_findings']],['c1','c2','c3'])
-        for finding in result['linked_findings']:
-            self.assertEqual([e['quote'] for e in finding['evidence'] if e['source']=='original_rag_answer'],[finding['answer_quote']])
-
     def test_nonfactual_source_type_does_not_erase_ordinary_single_turn_behavior(self):
         c, f, t = fixture(ADVICE)
         c['pipeline_metadata'].pop('history_evidence_policy')

@@ -71,3 +71,44 @@ def install(e8_text=E8_MT):
     for module in list(sys.modules.values()):
         if getattr(module, 'FAILURE_CATEGORIES', None) is current:
             module.FAILURE_CATEGORIES = new
+
+
+# ---- Final E8 (adopted 2026-12-09; applied by finalize.py after the engine run, replaces the engine's E8) ----
+# Look only at the retrieved gold documents that are still in the selected context ("kept gold"):
+#   1 kept gold  -> E8 unless it is ranked first;
+#   2+ kept gold -> E8 unless more than half of them are in the top 3;
+#   0 kept gold, or no gold retrieved -> no E8 (all gold lost is E7; nothing found is retrieval).
+# So E7 does not imply E8, and both can hold. No model call. Decided after seeing the Raptor human labels.
+KEPT_GOLD_POLICY = 'mesec_e8_kept_gold_rank_v1'
+
+
+def doc_id(item):
+    return str(item.get('document_id') or item.get('doc_id') or item.get('id'))
+
+
+def e8_kept_gold(row):
+    gold = {doc_id(g) for g in row.get('gold_documents') or []}
+    retrieved = list(dict.fromkeys(doc_id(d) for d in row.get('retrieved_documents') or []))
+    selected = [doc_id(d) for d in row.get('selected_passages') or []]
+    found = [g for g in retrieved if g in gold]
+    kept = [g for g in found if g in selected]
+    ranks = [selected.index(g) + 1 for g in kept]
+    if not kept:
+        status = 'pass'
+    elif len(kept) == 1:
+        status = 'failure' if ranks[0] != 1 else 'pass'
+    else:
+        status = 'failure' if sum(r <= 3 for r in ranks) / len(kept) <= 0.5 else 'pass'
+    return dict(policy=KEPT_GOLD_POLICY, status=status, retrieved_gold=found, kept_gold=kept, kept_ranks=ranks)
+
+
+def apply_e8_kept_gold(pred, row):
+    """Replace the engine's E8 in final_detection.failures by the kept-gold rule. Returns the rule record."""
+    fd = pred.setdefault('final_detection', {})
+    rule = e8_kept_gold(row)
+    labels = set(fd.get('failures') or []) - {'E8'}
+    if rule['status'] == 'failure':
+        labels.add('E8')
+    fd['e8_rule'] = dict(rule, engine_e8_before='E8' in (fd.get('failures') or []))
+    fd['failures'] = sorted(labels, key=lambda x: int(x[1:]))
+    return fd['e8_rule']

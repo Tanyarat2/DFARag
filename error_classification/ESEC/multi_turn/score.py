@@ -27,11 +27,13 @@ def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--run', type=Path, required=True)
     ap.add_argument('--labels', type=Path, required=True)
+    ap.add_argument('--predictions', default='predictions_by_query.json', help='file name inside --run')
+    ap.add_argument('--tag', default='', help='suffix for output names, e.g. _final')
     a = ap.parse_args(argv)
-    outs = [a.run / 'score.json', a.run / 'comparison.json']
+    outs = [a.run / f'score{a.tag}.json', a.run / f'comparison{a.tag}.json']
     if any(p.exists() for p in outs):
         ap.error('refusing to overwrite score.json / comparison.json')
-    preds = json.loads((a.run / 'predictions_by_query.json').read_text())
+    preds = json.loads((a.run / a.predictions).read_text())
     human = {f"{c['id']}#{c['turn']}": c for c in json.loads(a.labels.read_text())['cases']}
 
     rows, missing = [], []
@@ -75,7 +77,7 @@ def main(argv=None):
     seen = [l for l in SCORED if counts[l]['human'] or counts[l]['predicted']]
     n = len(rows)
     score = dict(
-        run=str(a.run), labels=str(a.labels), turns_scored=n, turns_skipped=missing,
+        run=str(a.run), predictions=a.predictions, labels=str(a.labels), turns_scored=n, turns_skipped=missing,
         scored_labels=SCORED,
         micro=dict(precision=round(mp, 3), recall=round(mr, 3), f1=round(mf, 3), tp=tp, fp=fp, fn=fn),
         macro_f1_13=round(sum(per_label[l]['f1'] for l in SCORED) / len(SCORED), 3),

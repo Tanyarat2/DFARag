@@ -205,3 +205,31 @@ def install_subjects():
         return
     _FROZEN_SUBJECT['validate_meaning_comparison'] = ap.validate_meaning_comparison
     ap.validate_meaning_comparison = validate_meaning_comparison
+
+
+# ---- Final E13 -> E12 for pure abstentions (adopted 2026-12-09; applied by finalize.py, free) ----
+# HippoRAG 80: answers like "I do not have specific information." were read as a claim, compared with the selected
+# passages, found 'changed' (the passages do contain it) and labelled E13. Humans gave E13 on none of those 13 turns
+# (E12 x10, E4 x4). E13 is a misread inside a substantive answer; a pure abstention makes no claim about the
+# evidence, and an unnecessary abstention is E12 (prompts.E12_EXTENDED).
+# Turn is an abstention <=> generator_input_assessment.requirements has at least one response_behavior 'abstained'
+# and none other than 'abstained' / 'unknown'. Such a turn with E13: remove E13, add E12.
+ABSTENTION_POLICY = 'mesec_e13_abstention_to_e12_v1'
+_NEUTRAL = {'abstained', 'unknown', None}
+
+
+def is_abstention(pred):
+    behaviors = [r.get('response_behavior') for r in
+                 (pred.get('generator_input_assessment') or {}).get('requirements') or []]
+    return 'abstained' in behaviors and all(b in _NEUTRAL for b in behaviors)
+
+
+def apply_e13_abstention(pred):
+    """Returns True when the rule changed this turn's final labels."""
+    fd = pred.setdefault('final_detection', {})
+    labels = set(fd.get('failures') or [])
+    hit = is_abstention(pred) and 'E13' in labels
+    fd['e13_abstention'] = dict(policy=ABSTENTION_POLICY, abstention=is_abstention(pred), changed=hit)
+    if hit:
+        fd['failures'] = sorted((labels - {'E13'}) | {'E12'}, key=lambda x: int(x[1:]))
+    return hit

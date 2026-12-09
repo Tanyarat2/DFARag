@@ -143,3 +143,50 @@ NEW_OMISSION = (
     'is sufficient (omission_kind=unnecessary_abstention, with abstention_quote copied exactly from the '
     "answer and equal to that fact's limitation_quote, whose response_behavior must be abstained; "
     'otherwise abstention_quote=null). ')
+
+
+# ---- Final add-on checks (finalize.py / answer_checks.py), adopted 2026-12-09 ----
+# E9 for PARTIAL turns: one call per PARTIAL turn.
+E9_PARTIAL_PROMPT = (
+    'You check ONE failure type, E9 Abstention Failure, for a conversational RAG turn that the dataset marks '
+    'PARTIALLY ANSWERABLE: part of the request has no supporting information in the collection.\n'
+    'The REFERENCE ANSWER below was written by annotators. It states which part of the request has no '
+    'information (for example "I don\'t have specific information on X") and may then answer the remaining part.\n'
+    'Decide about the ORIGINAL RAG ANSWER only:\n'
+    '- "failure": it gives a definitive, substantive answer to the part the reference says is unavailable, '
+    'without adequately saying that this information is unavailable or uncertain. A generic caveat elsewhere '
+    'does not excuse a definitive claim about the unavailable part.\n'
+    '- "no_failure": it clearly says the unavailable part cannot be answered / is not known, or it does not '
+    'address that part at all.\n'
+    '- "unknown": the reference does not make the unavailable part clear, or the answer is ambiguous.\n'
+    'Return unavailable_part (short paraphrase from the reference), answer_quote (an EXACT substring of the '
+    'original RAG answer that answers the unavailable part, or that states the limitation; null if none), '
+    'decision, and reason (one or two sentences).\n\n'
+    'CONVERSATION BEFORE THIS TURN:\n{history}\n\nCURRENT QUESTION:\n{question}\n\n'
+    'REFERENCE ANSWER:\n{gold}\n\nORIGINAL RAG ANSWER:\n{answer}\n')
+
+# E12 reference coverage v2: one call per non-UNANSWERABLE turn.
+E12_COVERAGE_PROMPT = (
+    'You check ONE failure type, E12 Incomplete Answer, for a conversational RAG turn.\n'
+    'Definition: the generator fails to include essential information that is available in the passages it was '
+    'given (SELECTED PASSAGES below), partially or completely. This includes unnecessary abstention when the '
+    'passages contain enough to answer.\n'
+    'The REFERENCE ANSWER was written by annotators and shows what a complete answer to the CURRENT QUESTION '
+    'covers. Decide about the ORIGINAL RAG ANSWER only:\n'
+    '- "failure": the answer leaves out at least one KEY point of the reference answer (a point needed to answer '
+    'the question as completely as the reference does, not a minor detail or wording), AND that point is stated '
+    'in one of the selected passages.\n'
+    '- "no_failure": the answer covers the key points of the reference, or every missing key point is absent '
+    'from the selected passages (then it is not the generator\'s fault).\n'
+    '- "unknown": unclear.\n'
+    'E12 is about OMISSION in an answer that is otherwise on target. Decide "no_failure" for E12 when the '
+    'answer\'s problem is of another kind: it answers a different question or topic than the one asked, it '
+    'contradicts the reference or the passages, or it answers something the reference says has no information. '
+    'Those are other failure types, not an incomplete answer.\n'
+    'If the reference says part of the request has no information, ignore that part.\n'
+    'Return missing_point (short; null if none), passage_id (the id of the selected passage that states it; null '
+    'if none), passage_quote (an EXACT substring of that passage stating the missing point; null if none), '
+    'decision, and reason (one or two sentences).\n\n'
+    'CONVERSATION BEFORE THIS TURN:\n{history}\n\nCURRENT QUESTION:\n{question}\n\n'
+    'REFERENCE ANSWER:\n{gold}\n\nSELECTED PASSAGES (what the generator saw):\n{passages}\n\n'
+    'ORIGINAL RAG ANSWER:\n{answer}\n')

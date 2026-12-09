@@ -1,4 +1,4 @@
-"""Offline: history-exposure sidecar for Failure_data/Raptor.json(l). No model calls.
+"""Offline: history-exposure sidecar for a Failure_data file (Raptor, HippoRag, Vector). No model calls.
 
 2026-12-08 export (Raptor.jsonl): each row records `generation_history`, the messages the
 generator actually got. When present (and equal to `history`), the proof says so (RECORDED).

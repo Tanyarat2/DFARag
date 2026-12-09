@@ -105,8 +105,8 @@ class MtV1Tests(unittest.TestCase):
 
     def test_frozen_ours_v2_files_unchanged(self):
         # MESEC must not edit the shared engine (it swaps changes in at runtime)
-        from error_classification.ESEC.single_turn import frozen
-        self.assertEqual(frozen.changed_files('ours_v2'), [])
+        from error_classification.ESEC import engine_lock
+        self.assertEqual(engine_lock.files_changed_since_lock('esec_engine_v2'), [])
 
 
 if __name__ == '__main__':

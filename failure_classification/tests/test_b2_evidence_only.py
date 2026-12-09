@@ -138,6 +138,34 @@ class Runner:
 
 
 class EvidenceOnlyTests(unittest.TestCase):
+    def test_native_jsonl_turn_links_query_reranking_and_actual_generation_input(self):
+        value = row()
+        selected = value['selected_passages']
+        ranked = [dict(selected[0], rerank_rank=1), {'id': 'dropped', 'text': 'Another fact.', 'rerank_rank': 2}]
+        value['original_retrieved_candidates'] = ranked
+        value['original_reranking_trace'] = {'documents': ranked, 'selected_passages': selected}
+        turn = {'conversation_id': value['id'], 'turn': value['turn'], 'raw_user_query': value['question'],
+                'answer': value['answer'], 'retrieval_query': 'Prior topic?', 'answer_history': [],
+                'generation_passages': copy.deepcopy(selected)}
+        value['generation_trace'] = {'status': 'exact_match', 'turn': turn}
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / 'turns.jsonl'
+            path.write_text(json.dumps(dict(value, id='other')) + '\n\n' + json.dumps(value), encoding='utf-8-sig')
+            prepared, = load_observed_cases(path, requested_ids=[value['id']])
+        self.assertFalse(field_pack(prepared, 'E7')['missing_evidence'])
+        records = field_pack(prepared, 'E6')['scoped_records']
+        self.assertEqual([r['text'] for r in records if r['source'] == 'retrieval_query'], ['Prior topic?'])
+        self.assertNotIn('SECRET', json.dumps(prepared))
+        del turn['retrieval_query']
+        turn['generation_passages'][0]['text'] = 'Actual prompt excerpt.'
+        prepared = prepare_observed(value)
+        self.assertEqual(prepared['generation_context'][0]['text'], 'Actual prompt excerpt.')
+        self.assertTrue(field_pack(prepared, 'E7')['missing_evidence'])
+        turn.update(conversation_id='wrong', retrieval_query='Foreign query')
+        prepared = prepare_observed(value)
+        self.assertFalse(prepared['evidence_policy']['selected_context_exact_trace_match'])
+        self.assertNotIn('Foreign query', json.dumps(prepared))
+
     def test_gold_and_labels_are_removed_before_any_input_preparation(self):
         original = row()
         changed = copy.deepcopy(original)

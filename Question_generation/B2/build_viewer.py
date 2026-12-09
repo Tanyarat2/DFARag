@@ -436,6 +436,8 @@ def render_report(groups, metadata, source_name, notes=None):
             if observed_only:
                 gold_html = ''
             if evidence_case:
+                if evidence_case.get('recorded_retrieval_query'):
+                    source_details += details('Original retrieval query', h(evidence_case['recorded_retrieval_query']))
                 for field, title in [('original_retrieved_candidates', 'Original retrieved candidates'),
                                      ('reference_documents', 'Gold documents · evaluator only')]:
                     if observed_only and field == 'reference_documents':

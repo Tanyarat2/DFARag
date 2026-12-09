@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 
 from . import evidence_guided as b2, type_coverage as typed
-from .dynamic_followup_q import _write_json
+from .json_io import write_json as _write_json
 from .observed_evidence import ACCESS_POLICY, blind_observations
 from .saved_context import validate_answer
 from .type_checks import RUBRIC, evidence_pack, initial_coverage

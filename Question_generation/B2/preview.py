@@ -9,7 +9,8 @@ from urllib.parse import urlsplit
 
 from .dynamic_followup_q import (CATEGORIES, DiagnosticDraftExhausted,
                                  DiagnosticModelRunner, PROMPT_TEMPLATE,
-                                 REVIEWER_PROMPT, _archive_results, _write_json, generate_next_question)
+                                 REVIEWER_PROMPT, _archive_results, generate_next_question)
+from .json_io import write_json as _write_json
 from .api_client import client_options
 from .inputs import load_cases
 from .model_defaults import DEFAULT_MODEL, REASONING_EFFORTS

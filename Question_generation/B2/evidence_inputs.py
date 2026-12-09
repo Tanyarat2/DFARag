@@ -33,7 +33,9 @@ def prepare_case(row, base, include_saved_experiment=False):
     raw_selected = row.get('selected_passages')
     if selected is not None and isinstance(raw_selected, list) and len(raw_selected) == len(selected):
         selected = [dict(p, **({'doc_id': raw['doc_id']} if isinstance(raw, dict)
-                              and isinstance(raw.get('doc_id'), str) else {}))
+                              and isinstance(raw.get('doc_id'), str)
+                              and raw.get('chunk_id', raw.get('id')) == p['chunk_id']
+                              and raw.get('text') == p['text'] else {}))
                     for p, raw in zip(selected, raw_selected)]
     trace = row.get('generation_trace') or {}
     turn = trace.get('turn') or {}

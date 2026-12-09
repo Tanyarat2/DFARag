@@ -76,6 +76,33 @@ class RetryTests(unittest.TestCase):
         with self.assertRaises(ConnectionError):
             self.run_cases(generate, lambda p: None, lambda q: 'Unused')
 
+    def test_resume_partial_checkpoint_preserves_answers_and_clears_stale_error(self):
+        rows = [{'query_id': '2159', 'question': 'Which reporting year?',
+                 'original_rag_answer': 'No year is specified.'}]
+        outputs = iter([draft('Which reporting year?'), draft('Which event?'),
+                        draft('Which month?'), draft('Which date?')])
+        def review(payload):
+            first = not payload['previous_diagnostic_turns']
+            return {'accepted': first, 'stop': False, 'reason': 'First' if first else 'Wrong target',
+                    'factual_target': 'Reporting year'}
+        with tempfile.TemporaryDirectory() as directory:
+            first = run_dynamic_method(rows, lambda prompt: next(outputs),
+                                       lambda question: '2018', directory, review_question=review)
+            self.assertTrue(first[0]['diagnostics_partial'])
+            prompts = []
+            def resume(prompt):
+                prompts.append(prompt)
+                return json.dumps({'claim_verification_questions': [],
+                                   'missing_information_questions': []})
+            def no_new_answer(question):
+                self.fail('A saved answer should not be asked again')
+            second = run_dynamic_method(rows, resume, no_new_answer, directory, review_question=review)
+            self.assertEqual(second[0]['status'], 'complete')
+            self.assertNotIn('diagnostics_partial', second[0])
+            self.assertEqual(second[0]['turns'], first[0]['turns'])
+            self.assertEqual(len(second[0]['partial_attempts']), 1)
+            self.assertIn('Wrong target', prompts[0])
+
 
 if __name__ == '__main__':
     unittest.main()

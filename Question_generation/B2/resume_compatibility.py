@@ -1,7 +1,7 @@
 """Allow only the audited V6 response-handling/scheduling patch to resume."""
 import json
 
-from .evidence_guided import _write_json
+from .json_io import write_json as _write_json
 
 LEGACY_V6_HASH = '2cfc5412d627c6056134b402da226bef52a3d811627e24b94c9f6c630fc00075'
 PATCHED_V6_HASH = 'fce897492610723343e778819fba920ef32ce12950dcca9e1a65aae223244642'

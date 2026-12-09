@@ -8,7 +8,7 @@ import shutil
 
 from . import evidence_guided as b2
 from .evidence_inputs import load_evidence_cases
-from .dynamic_followup_q import _write_json
+from .json_io import write_json as _write_json
 
 
 class CacheOnlyRunner(b2.EvidenceGuidedRunner):

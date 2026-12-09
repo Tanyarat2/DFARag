@@ -1,5 +1,136 @@
 # B2 adaptive follow-up questions
 
+See [ARCHITECTURE.md](ARCHITECTURE.md) for the current V3 pipeline, question rules,
+research provenance, run command and complete file map.
+
+## Version 3 pilot (4-step pipeline + 3-stage trace evidence ledger)
+
+V3 implements the domain-agnostic 4-step diagnostic pipeline:
+1. Identify the user's request and track one concrete problem facet at a time (`issue_type` + exact original quote).
+2. Ask a discriminative, open-ended first follow-up that splits `competing_hypotheses` without leaking expected answers or failure codes.
+3. Verify each follow-up reply against supplied passages and separate follow-up-only behavior from the original answer.
+4. Branch the next question dynamically from what remains unseparated, or stop early for original-log inspection when only retrieval/reranking trace checks remain.
+
+After each case's interview, `trace_ledger.py` builds a gold-blind **3-stage trace evidence ledger** (`diagnostic_ledger.json`, also embedded in `classification_input.json` as `diagnostic_evidence_ledger`) linking every probe to the original answer and checking `Retrieval`, `Reranking`, and `Generation` (`supported`, `ruled_out`, or `unresolved`) while keeping any fresh follow-up retrieval strictly separate from original round-1 traces.
+
+```powershell
+$run = 'outputs/question_generation/b2_followup_pilot_v3_refined'
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --interview-version v3 --max-questions 4 --output-dir $run --dry-run
+
+$env:OPENROUTER_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenRouter API key' -AsSecureString)).Password
+$env:OPENAI_BASE_URL = 'https://openrouter.ai/api/v1'
+$model = 'openai/gpt-6-luna'
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --interview-version v3 --max-questions 4 --output-dir $run --model $model --review-model $model --answer-model $model --reasoning-effort low
+
+# Matched MESEC evaluation (uses friend's hash-locked MESEC engine via runtime wrapper):
+python -B -m Question_generation.B2.classify_saved_context --output-dir $run --engine mesec --condition b0 --model $model
+python -B -m Question_generation.B2.classify_saved_context --output-dir $run --engine mesec --condition b2 --model $model
+python -B -m Question_generation.B2.evaluate_saved_context --output-dir $run
+python -B -m Question_generation.B2.interview_server --output-dir $run --port 8773
+```
+
+## Version 2 pilot
+
+V2 requires a diagnostic plan with an exact original target, the uncertainty left
+by the latest reply, the new evidence sought, and the factual distinction the
+answer could resolve. The reviewer checks that plan against previous replies.
+Repeated requests for unavailable studies or extra precision should be rejected.
+
+V2 writes a classifier input and deterministic E4/E7/E8 checks for every selected
+case before interviewing and refreshes them after each case, including partial
+runs. Reference passages go only to classifier exports. The interview receives
+original query, answer, history and native traces.
+
+```powershell
+$run = 'outputs/question_generation/b2_followup_pilot_v2'
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --interview-version v2 --output-dir $run --dry-run
+
+$env:OPENROUTER_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenRouter API key' -AsSecureString)).Password
+$env:OPENAI_BASE_URL = 'https://openrouter.ai/api/v1'
+$model = 'openai/gpt-6-luna'
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --interview-version v2 --output-dir $run --model $model --review-model $model --answer-model $model --reasoning-effort low
+python -B -m Question_generation.B2.classify_saved_context --output-dir $run --model $model
+python -B -m Question_generation.B2.interview_server --output-dir $run --port 8773
+```
+
+The shared classifier reviews all exported cases with method B2, up to two
+passes, independently of interview stopping and answer correctness. Results and
+audits are saved as each case's classification_result.json. Its request cache
+and matching completed results are reused on reruns.
+
+E4/E7/E8 use the shared classifier's document rules. Current pilot exports have
+reference passage IDs without verified parent document IDs. Their document
+threshold results remain unknown until that mapping is available. Reference
+passages and full original reranking records are retained for review.
+
+## Eight-turn development pilot on Failure_data
+
+Run from the repository root in PowerShell. The first command group validates
+all eight exact turn IDs and their native candidate, reranking and generator
+records offline. The second runs up to three adaptive questions per turn.
+
+```powershell
+python -m pip install -r Question_generation/requirements.txt
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --output-dir outputs/question_generation/b2_followup_pilot_v1 --dry-run
+
+$env:OPENROUTER_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenRouter API key' -AsSecureString)).Password
+$env:OPENAI_BASE_URL = 'https://openrouter.ai/api/v1'
+$model = 'openai/gpt-6-luna'
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --output-dir outputs/question_generation/b2_followup_pilot_v1 --model $model --review-model $model --answer-model $model
+```
+
+The selection in `pilot_turns.py` covers the eleven E-codes with at least
+two annotator votes in the current failure exports, plus a disputed screening
+case. Annotation counts guided development selection only. The CLI reads the
+selected records from Failure_data and excludes annotations, gold and earlier
+judge results from model calls. Reserve separate conversations for held-out scoring.
+
+| Method | Conversation / turn | Majority codes used for selection |
+| --- | --- | --- |
+| Vector | C20 / 2 | E12 |
+| HippoRag | C12 / 2 | E4, E7, E8 |
+| Vector | C39 / 4 | E7, E8 |
+| Raptor | C11 / 1 | E4, E6, E10, E14 |
+| Raptor | C31 / 5 | E4, E5, E10, E14 |
+| Raptor | C21 / 4 | E9, E13, E14 |
+| Vector | C60 / 8 | E4, E13, E14, E15 |
+| Vector | C56 / 2 | not_a_failure |
+
+The OpenRouter answer model receives the original generator passages and
+conversation. The planner can inspect original retrieval and reranking after
+an abstention, unsupported claim or unresolved issue. The answer model keeps
+the same passages on every probe. This tests conversation over frozen context.
+Original-backend retrieval on a new query would be a separate experiment.
+`qa_results.json` contains the interviews. Each completed case also has
+`classification_input.json` with the original trace and verified probe observations
+for the shared classifier. Repeating the command resumes compatible checkpoints.
+
+### Read the pilot interviews in a browser
+
+From the repository root, start the local viewer and open
+[the Europa interview](http://127.0.0.1:8772/?case=1). The case list covers
+all eight selected turns. Reload a case to read its latest checkpoint.
+
+```powershell
+python -B -m Question_generation.B2.interview_server
+```
+
+Each follow-up shows its answer, the reviewer's factual target, the verifier's
+claim-level findings and outstanding questions. Older runs show the previous
+answer in full beside the reviewer's rationale. To capture the planner's own
+reason and an exact excerpt from a specific earlier answer, use a separate run.
+When a gap comes from the user request or passage, the planner records the
+reason and leaves the excerpt empty.
+
+```powershell
+$env:OPENROUTER_API_KEY = [System.Net.NetworkCredential]::new('', (Read-Host 'OpenRouter API key' -AsSecureString)).Password
+$env:OPENAI_BASE_URL = 'https://openrouter.ai/api/v1'
+$model = 'openai/gpt-6-luna'
+$run = 'outputs/question_generation/b2_followup_linked'
+python -B -m Question_generation.B2.saved_context --pilot Failure_data --record-question-source --output-dir $run --model $model --review-model $model --answer-model $model
+python -B -m Question_generation.B2.interview_server --output-dir $run --port 8773
+```
+
 This folder owns the B2 implementation. It generates one factual diagnostic
 question, reviews it, asks the RAG backend, records the answer and available
 traces, and uses those observations to choose another question. The older live
@@ -49,13 +180,12 @@ Run from the repository root with the API environment already configured:
 
 ```powershell
 python -B -m Question_generation.B2.evidence_guided `
-  --input Failure_data/Raptor.json `
-  --output-dir result/question_generation/raptor_b2_upstream_v6_3 `
-  --conversations 3 `
+  --input Failure_data/Vector.jsonl `
+  --output-dir result/question_generation/vector_c20_b2 `
+  --conversation-id 2f484ad8f3baf91136f040855892c82e `
   --coverage evidence-only `
   --strategy dynamic `
-  --include-saved-experiment `
-  --max-questions 12 `
+  --max-questions 4 `
   --model openai/gpt-6-luna `
   --reasoning-effort low
 ```
@@ -63,7 +193,9 @@ python -B -m Question_generation.B2.evidence_guided `
 Add `--dry-run` to validate preparation without API calls. Use a NEW output
 directory; historical paid results are never relabelled or rewritten as no-gold.
 To resume an interrupted run with unchanged settings, use the SAME output directory.
-The audited V6 transport patch accepts its exact previous implementation fingerprint
+Native JSONL trace handling changes the evidence available to the interview. Start
+a new run directory when moving from historical V6 results to this reader.
+The historical V6 transport patch accepted its exact previous implementation fingerprint
 only when inputs, prompts, models, scope and budget are unchanged. It saves the old
 and replacement manifests in `resume_transport_patch.json`; unrelated changes still
 require a new directory. Successful cached requests, completed probes and field
@@ -76,7 +208,7 @@ cached; usage/error counts include received malformed responses. This transport
 repair does not improve or alter the attribution criteria.
 `viewer.html` shows every field's conditions, observations and exact evidence.
 `qa_results.json` and `cases/*/attribution.json` contain the structured results.
-The default cap is nine questions; the example allows twelve (maximum sixteen).
+The default cap is nine questions. This example allows four (maximum sixteen).
 The cap counts diagnostic probes, not requirement extraction, question reviews,
 blind hypothesis reviews, upstream coverage/pair checks, per-field attribution
 calls or bounded repair calls.

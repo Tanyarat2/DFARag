@@ -4,7 +4,7 @@ import json
 
 from . import evidence_guided as b2
 from .evidence_inputs import prepare_case, passages
-from .inputs import context_fields
+from .inputs import context_fields, iter_case_rows
 from .observed_evidence import observed_case
 from .stage_evidence import attach_stages
 from .type_checks import CODES, RUBRIC
@@ -156,15 +156,29 @@ def clean_row(row, include_saved_experiment=False):
                               if k in {'retrieved_candidates', 'indexed_chunks'}}
     trace = row.get('generation_trace') or {}
     turn = trace.get('turn') or {}
-    result['generation_trace'] = {'status': trace.get('status'), 'turn': {
-        'question': turn.get('question'), 'answer': turn.get('answer'),
-        'passages': clean_passages(turn.get('passages')), 'history': [
+    # Current exports store the literal prompt inputs alongside the native turn.
+    # Bind these to the original turn before using them as historical evidence.
+    native = 'raw_user_query' in turn
+    matched_native = (native and trace.get('status') == 'exact_match' and row.get('id') and 'turn' in row
+                      and turn.get('conversation_id') == row.get('id')
+                      and str(turn.get('turn')) == str(row.get('turn'))
+                      and turn.get('raw_user_query') == row.get('question')
+                      and turn.get('answer') == row.get('answer'))
+    if matched_native:
+        result['matched_native_generation'] = True
+        if isinstance(turn.get('retrieval_query'), str) and turn['retrieval_query'].strip():
+            result['recorded_retrieval_query'] = turn['retrieval_query']
+    history = turn.get('answer_history' if native else 'history')
+    result['generation_trace'] = {'status': ('unmatched' if native and not matched_native else trace.get('status')), 'turn': {
+        'question': turn.get('raw_user_query' if native else 'question'), 'answer': turn.get('answer'),
+        'passages': clean_passages(turn.get('generation_passages' if native else 'passages')), 'history': [
             {k: m[k] for k in ('role', 'content') if k in m} if isinstance(m, dict) else m
-            for m in (turn.get('history') or [])]}}
+            for m in history] if isinstance(history, list) else None}}
     original = row.get('original_reranking_trace')
     if isinstance(original, dict):
-        result['original_reranking_trace'] = {k: clean_passages(original.get(k))
-            for k in ('selected_passages', 'reranked_candidates')}
+        result['original_reranking_trace'] = {
+            'selected_passages': clean_passages(original.get('selected_passages')),
+            'reranked_candidates': clean_passages(original.get('reranked_candidates', original.get('documents')))}
     if include_saved_experiment:
         for key in ('retrieval_experiment', 'reranking_experiment'):
             experiment = row.get(key)
@@ -214,8 +228,14 @@ def prepare_observed(row, include_saved_experiment=False):
     base = {'query_id': str(row.get('case_id') or f'{row["method"]}:{row["id"]}#{row["turn"]}'),
             'question': question, 'original_rag_answer': answer,
             'conversation_history': row['conversation_history'], **context_fields(row)}
+    prompt_passages = row['generation_trace']['turn']['passages']
+    if row.get('matched_native_generation') and prompt_passages is not None:
+        # A reranked passage can differ from the text actually sent to generation.
+        base['generation_context'] = passages(prompt_passages, 'generation_passages')
     prepared = attach_stages(prepare_case(row, base), row)
     case = observed_case(prepared)
+    if 'recorded_retrieval_query' in row:
+        case['recorded_retrieval_query'] = row['recorded_retrieval_query']
     # Restore explicit metadata needed to demonstrate original boundaries/ranks.
     for target, field in [('indexed_chunks', 'original_indexed_chunks'),
                           ('original_source_documents', 'original_source_documents'),
@@ -236,7 +256,7 @@ def prepare_observed(row, include_saved_experiment=False):
 
 
 def load_observed_cases(path, count=3, requested_ids=None, include_saved_experiment=False):
-    rows = json.loads(path.read_text(encoding='utf-8-sig'))
+    rows = list(iter_case_rows(path))
     if not isinstance(rows, list) or not rows or count < 1:
         raise ValueError('Expected a nonempty Failure_data array and a positive conversation count')
     available = list(dict.fromkeys(str(r['id']) for r in rows))
@@ -284,6 +304,8 @@ def field_pack(case, code):
             if not case.get(key):
                 missing.append('Original ' + source.replace('_', ' ') + ' are unavailable.')
     elif stage in {'Retrieval', 'Reranking'}:
+        if stage == 'Retrieval' and execution == 'original_saved_records' and case.get('recorded_retrieval_query'):
+            records += tagged('retrieval_query', [{'chunk_id': 'executed_query', 'text': case['recorded_retrieval_query']}])
         records += tagged('retrieved_candidates', candidates)
         records += inventory('retrieved_candidates', candidates, complete=complete)
         if candidates is None:

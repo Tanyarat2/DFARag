@@ -131,14 +131,16 @@ def attach_stages(case, row):
             selected = _records(original_trace.get('selected_passages'), 'original selected')
             ranked = sorted(original_trace['reranked_candidates'], key=lambda p: p['rerank_rank'])
             ids = [str(p.get('chunk_id') or p.get('id')) for p in ranked]
+            candidate_text = {p['chunk_id']: p['text'] for p in candidates}
             original_reranking = (
                 len(ids) == len(candidates) and len(set(ids)) == len(ids)
-                and set(ids) == {p['chunk_id'] for p in candidates}
+                and set(ids) == set(candidate_text)
+                and all('text' not in p or p['text'] == candidate_text[cid] for cid, p in zip(ids, ranked))
                 and [p['rerank_rank'] for p in ranked] == list(range(1, len(ids) + 1))
                 and ids[:len(selected)] == [p['chunk_id'] for p in selected]
                 and [(p['chunk_id'], p['text']) for p in selected]
                 == [(p['chunk_id'], p['text']) for p in case['generation_context']]
-                and all(p['text'] == next(c['text'] for c in candidates if c['chunk_id'] == p['chunk_id']) for p in selected))
+                and all(p['text'] == candidate_text[p['chunk_id']] for p in selected))
         except (KeyError, ValueError, TypeError, StopIteration):
             original_reranking = False
     case['stage_audit'] = {

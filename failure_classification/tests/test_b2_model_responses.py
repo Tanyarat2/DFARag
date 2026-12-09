@@ -155,19 +155,24 @@ class ResumeResponseFailureTests(unittest.TestCase):
                 engine.main_from_args(args)
             path = output / 'manifest.json'
             current = json.loads(path.read_text(encoding='utf-8'))
-            self.assertEqual(current['implementation_sha256'], compat.PATCHED_V6_HASH)
             legacy = {**current, 'implementation_sha256': compat.LEGACY_V6_HASH}
+            transport_only = {**current, 'implementation_sha256': compat.PATCHED_V6_HASH}
             path.write_text(json.dumps(legacy), encoding='utf-8')
-            with patch('builtins.print'):
+            # The native trace reader changes inference inputs. It cannot use
+            # the historical exception for the transport-only implementation.
+            with self.assertRaisesRegex(ValueError, 'NEW output directory'):
                 engine.main_from_args(args)
-            self.assertEqual(json.loads(path.read_text(encoding='utf-8')), current)
+            self.assertEqual(json.loads(path.read_text(encoding='utf-8')), legacy)
+            self.assertFalse((output / 'resume_transport_patch.json').exists())
+            compat.upgrade_transport_manifest(path, legacy, transport_only)
+            self.assertEqual(json.loads(path.read_text(encoding='utf-8')), transport_only)
             audit = json.loads((output / 'resume_transport_patch.json').read_text(encoding='utf-8'))
             self.assertEqual(audit['previous_manifest'], legacy)
             self.assertFalse(audit['prompts_or_model_settings_changed'])
             for changed in ({**legacy, 'max_questions': 2}, {**legacy, 'implementation_sha256': 'unrecognized'}):
                 with self.assertRaisesRegex(ValueError, 'NEW output directory'):
-                    compat.upgrade_transport_manifest(path, changed, current)
-                self.assertEqual(json.loads(path.read_text(encoding='utf-8')), current)
+                    compat.upgrade_transport_manifest(path, changed, transport_only)
+                self.assertEqual(json.loads(path.read_text(encoding='utf-8')), transport_only)
 
 
 if __name__ == '__main__':

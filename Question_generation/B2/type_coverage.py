@@ -5,7 +5,7 @@ from pathlib import Path
 
 from . import evidence_guided as b2
 from .api_client import client_options
-from .dynamic_followup_q import _write_json
+from .json_io import write_json as _write_json
 from .model_defaults import reasoning_effort_for
 from .evidence_inputs import load_evidence_cases
 from .saved_context import validate_answer

@@ -1,5 +1,6 @@
 """Project original turn evidence into B2 without gold or human failure labels."""
 import json
+from itertools import islice
 from pathlib import Path
 
 
@@ -41,25 +42,26 @@ def context_fields(row):
                 'note': 'Not an original retrieval candidate pool or proof of corpus-wide absence.'}}
 
 
-def load_cases(path, limit=1):
+def iter_case_rows(path):
     path = Path(path)
-    if limit < 1:
-        raise ValueError('limit must be positive')
     if path.suffix.lower() == '.jsonl':
-        rows = []
         with path.open(encoding='utf-8-sig') as stream:
             for line in stream:
                 if line.strip():
-                    rows.append(json.loads(line))
-                    if len(rows) == limit:
-                        break
+                    yield json.loads(line)
     elif path.suffix.lower() == '.json':
         rows = json.loads(path.read_text(encoding='utf-8-sig'))
         if not isinstance(rows, list):
             raise ValueError('Input JSON must contain an array of cases')
-        rows = rows[:limit]
+        yield from rows
     else:
         raise ValueError('B2 input must be a .json array or .jsonl file')
+
+
+def load_cases(path, limit=1):
+    if limit < 1:
+        raise ValueError('limit must be positive')
+    rows = list(islice(iter_case_rows(path), limit))
     if not rows:
         raise ValueError(f'No cases found in {path}')
     cases = []

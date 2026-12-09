@@ -4,7 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 
-from .dynamic_followup_q import _write_json
+from .json_io import write_json as _write_json
 
 ANNOTATORS = ('KH', 'PS', 'WN')
 STAGES = {'Retrieval': tuple(f'E{i}' for i in range(4, 7)),

@@ -8,7 +8,8 @@ from pathlib import Path
 
 from . import evidence_prompts as prompts
 from .api_client import client_options
-from .dynamic_followup_q import DiagnosticModelRunner, _write_json
+from .dynamic_followup_q import DiagnosticModelRunner
+from .json_io import write_json as _write_json
 from .evidence_inputs import classifier_input, evidence_scopes, load_evidence_cases
 from .observed_evidence import ACCESS_POLICY, observed_case
 from .model_defaults import DEFAULT_MODEL, REASONING_EFFORTS, reasoning_effort_for

@@ -340,8 +340,12 @@ def multi_turn3_candidate_file(work_dir):
     method = MULTI_TURN3_RUNS.get(name, name.casefold())
     if method in {'hippo', 'hipporag2'}:
         method = 'hipporag'
-    path = pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3' / (method + '.jsonl')
-    return path if path.is_file() else None
+    dataset_root = pathlib.Path(__file__).resolve().parent.parent / 'dataset'
+    for folder in ('multi-turn-n', 'multi-turn3'):
+        path = dataset_root / folder / (method + '.jsonl')
+        if path.is_file():
+            return path
+    return None
 
 
 def retrieval_snapshot(folder, work_dir=None):
@@ -356,12 +360,18 @@ def retrieval_snapshot(folder, work_dir=None):
 
 
 def selected_context_folder(work_dir):
-    """Keep the two generated dataset families separate, including passage IDs."""
+    """Keep the generated dataset families separate, including passage IDs."""
     name = pathlib.Path(work_dir).name
-    dataset = ('multi-turn' if name.startswith('C_') else
-               'multi-turn2' if name.startswith('Conversation_') else
-               'multi-turn3' if name in MULTI_TURN3_RUNS or multi_turn3_candidate_file(work_dir) else None)
-    return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / dataset if dataset else None
+    if name.startswith('C_'):
+        return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn'
+    if name.startswith('Conversation_'):
+        return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn2'
+    candidate = multi_turn3_candidate_file(work_dir)
+    if candidate is not None:
+        return candidate.parent
+    if name in MULTI_TURN3_RUNS:
+        return pathlib.Path(__file__).resolve().parent.parent / 'dataset' / 'multi-turn3'
+    return None
 
 
 def multi_turn_snapshot(folder):
@@ -425,7 +435,7 @@ def retrieval_records(snapshot):
     records = {}
     for filename, _mtime, _size in snapshot:
         path = pathlib.Path(filename)
-        is_multi_turn3 = path.parent.name == 'multi-turn3'
+        is_multi_turn3 = path.parent.name in ('multi-turn3', 'multi-turn-n')
         digest = hashlib.sha256(path.read_bytes()).hexdigest()
         repo_root = pathlib.Path(__file__).resolve().parent.parent
         try:

@@ -25,7 +25,7 @@ from pathlib import Path
 from error_classification.evidence_staged_method import run_multiturn
 from error_classification.evidence_staged_method.pipeline import staged
 from error_classification.evidence_staged_method.evidence import conversation_scope
-from error_classification.ESEC.multi_turn import resolver, retrieval, reranking, generation
+from error_classification.ESEC.multi_turn import resolver, retrieval, reranking, generation, conditions
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = ROOT / 'error_classification/conf/MESEC.yaml'
@@ -97,6 +97,8 @@ def install(config=None):
         def classify(self, case):
             if hide_rewrite and isinstance(case, dict):
                 case = strip_rewrite(case)
+            if isinstance(case, dict):     # B1/B2: advisory block for this turn; B0 / no packet: runner unchanged
+                self.runner = conditions.wrap_for_case(self.runner, case.get('case_id'))
             return super().classify(case)
     hide_rewrite = True
     staged.StagedFailureClassifier = MesecClassifier
@@ -143,8 +145,18 @@ def load_key(run):
             os.environ[env] = value
 
 
+def pop_flag(argv, flag):
+    if flag not in argv:
+        return argv, None
+    i = argv.index(flag)
+    return argv[:i] + argv[i + 2:], argv[i + 1]
+
+
 def main(argv=None):
     argv = list(sys.argv[1:] if argv is None else argv)
+    argv, condition = pop_flag(argv, '--condition')
+    argv, evidence = pop_flag(argv, '--condition-evidence')
+    conditions.configure(condition or 'B0', evidence)
     config = load_config()
     run = config.get('run', {})
     argv = with_config_defaults(argv, run)
@@ -165,7 +177,7 @@ def main(argv=None):
                 'retrieval_query_fields': list(RETRIEVAL_QUERY_FIELDS), 'e4_policy': retrieval.E4_POLICY, 'e8_policy': reranking.POLICY,
                 'rewrite_policy': REWRITE_POLICY,
                 'config_path': str(CONFIG.relative_to(ROOT)), 'config_sha256': hashlib.sha256(CONFIG.read_bytes()).hexdigest(),
-                'argv': argv}, indent=2))
+                'condition': conditions.manifest(), 'argv': argv}, indent=2))
 
 
 if __name__ == '__main__':

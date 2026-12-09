@@ -15,6 +15,7 @@ plus the multi-turn changes below, swapped in at runtime. No frozen file is edit
 | `reranking.py` | Reranking E7/E8 | During the run: professor E8 rule (no E8 when E7 explains it). Final: kept-gold E8 rule (`apply_e8_kept_gold`), replaces the run's E8 |
 | `generation.py` | Generation | E12 extended (unnecessary abstention counts); unverifiable claim subjects set to null. Final: pure abstention E13 -> E12 (`apply_e13_abstention`) |
 | `finalize.py` | after the run | The 4 adopted add-ons in order: E9 for PARTIAL (LLM) -> E8 kept-gold -> E13 abstention -> E12 coverage v2 (LLM). Writes `final_checks.json` + `predictions_final.json` |
+| `conditions.py` | B0 / B0+B1 / B0+B2 | `run.py --condition B1|B2 --condition-evidence <packets>`: same advisory block as the single-turn condition classifier, on fact-trace / retrieval / generation prompts only. B0 (default) = unchanged MESEC |
 | `score.py` | scoring | vs 2-of-3 human labels, E4-E16 |
 | `history_sidecar.py` | input prep | Builds the history-exposure sidecar from a Failure_data file |
 | `raptor/`, `hipporag/`, `vector/` | inputs | History sidecar + paid-run approval for each RAG |

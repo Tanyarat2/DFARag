@@ -39,6 +39,22 @@ class FailureDataTests(unittest.TestCase):
         self.assertEqual(current, messages[2:4])
         self.assertEqual(history_for(messages, 1)[0], [])
 
+    def test_exhausted_conversation_is_omitted_even_with_two_failure_votes(self):
+        path = self.root / 'Annotate_result/Raptor/annotations_Raptor_KH.json'
+        records = json.loads(path.read_text(encoding='utf-8'))
+        records[1]['failure_types'] = ['excluded']
+        records[2]['failure_types'] = ['E9']
+        write(path, records)
+        path = self.root / 'Annotate_result/Raptor/annotations_Raptor_PS.json'
+        records = json.loads(path.read_text(encoding='utf-8'))
+        records[2]['failure_types'] = ['not_a_failure']
+        write(path, records)
+        outputs, _ = build(self.root, minimum_failure_reviewers=2)
+        self.assertEqual([row['turn'] for row in outputs['Raptor']], [2, 3])
+        outputs, manifest = build(self.root, minimum_failure_reviewers=2, omit_exhausted_conversations=True)
+        self.assertEqual(outputs, {})
+        self.assertEqual(manifest['methods']['Raptor']['exhausted_conversations'], 1)
+
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)

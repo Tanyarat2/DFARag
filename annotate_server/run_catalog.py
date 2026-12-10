@@ -8,9 +8,10 @@ LEGACY_RUNS = {"Vector": "convos_vector_q3_32b", "HippoRag": "convos_hipporag_q3
 RUNS = {method: f"C_{method}_q3_32b" for method in LEGACY_RUNS}
 CONVERSATION_RUNS = {method: f"Conversation_{method}" for method in ('HippoRag', 'Raptor')}
 RAG_RUNS = {name: name for name in ('Vector', 'HippoRag', 'Raptor')}
+RAG_N_RUNS = {name: name for name in ('Vector_N', 'HippoRag_N', 'Raptor_N', 'SelfRAG_N')}
 ANNOTATORS = ("PS", "KH", "WN")
 DEFAULT_DATASET = 'RAG'
-DATASETS = ('RAG', 'C_', 'convos_', 'Conversation_')
+DATASETS = ('RAG', 'RAG_N', 'C_', 'convos_', 'Conversation_')
 
 
 def archived_run(name):
@@ -26,6 +27,8 @@ def dataset_for_run(name):
         return 'convos_'
     if name.startswith('Conversation_'):
         return 'Conversation_'
+    if name.endswith('_N'):
+        return 'RAG_N'
     return DEFAULT_DATASET
 
 
@@ -36,9 +39,9 @@ def runs_for_dataset(dataset='C_', runs_dir=None):
         return LEGACY_RUNS
     if dataset == 'Conversation_':
         return CONVERSATION_RUNS
-    if dataset == 'RAG':
+    if dataset in ('RAG', 'RAG_N'):
         if runs_dir is None:
-            return RAG_RUNS
+            return RAG_N_RUNS if dataset == 'RAG_N' else RAG_RUNS
         runs_dir = Path(runs_dir)
         reserved = set(RUNS.values()) | set(LEGACY_RUNS.values()) | set(CONVERSATION_RUNS.values())
         found = {}
@@ -49,9 +52,11 @@ def runs_for_dataset(dataset='C_', runs_dir=None):
             if (not folder.is_dir() or folder.name in reserved or archived_run(folder.name) or
                     family_name.startswith(('c_', 'convos_', 'conversation_'))):
                 continue
+            if folder.name.endswith('_N') != (dataset == 'RAG_N'):
+                continue
             if not ((folder / 'input.json').is_file() or any(folder.glob('out.mtrag*.json'))):
                 continue
-            rag_name = 'Raptor' if folder.name == 'Raptor' else None
+            rag_name = folder.name if folder.name in RAG_N_RUNS or folder.name == 'Raptor' else None
             input_path = folder / 'input.json'
             if input_path.is_file():
                 try:
@@ -67,4 +72,4 @@ def runs_for_dataset(dataset='C_', runs_dir=None):
             # its folder name is also the method label shown in both pages.
             found[folder.name] = folder.name
         return found
-    raise ValueError('Choose dataset C_, convos_, Conversation_ or RAG.')
+    raise ValueError('Choose dataset C_, convos_, Conversation_, RAG or RAG_N.')

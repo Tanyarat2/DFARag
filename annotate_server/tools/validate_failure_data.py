@@ -1,10 +1,12 @@
-"""Validate the RAG-only failure snapshot, selection, evidence and source hashes."""
+"""Validate reviewed failure snapshots, their selection, evidence and source hashes."""
 import argparse
+from collections import Counter
 import hashlib
 import json
 from pathlib import Path
 
-from tools.build_failure_data import build, file_info, history_for
+from make_result_review import read_annotations
+from tools.build_failure_data import build, file_info, history_for, is_failure_decision
 from run_catalog import ROOT, dataset_for_run
 
 FORBIDDEN = {'annotator', 'annotations', 'failure_type', 'failure_types',
@@ -24,13 +26,77 @@ def check_keys(value):
             check_keys(child)
 
 
+def validate_rag_n(root, output, manifest):
+    if (manifest.get('minimum_failure_reviewers') != 2
+            or manifest.get('one_turn_per_method_conversation') is not True
+            or manifest.get('omit_exhausted_conversations') is not True):
+        raise ValueError('RAG_N requires two failure reviewers, one turn per conversation and exclusion of exhausted conversations.')
+    methods = manifest['methods']
+    if set(manifest['selected_methods']) != set(methods):
+        raise ValueError('Selected methods do not match the manifest.')
+    if {p.name for p in output.glob('*.jsonl')} != {name + '.jsonl' for name in methods}:
+        raise ValueError('Output contains missing or unexpected RAG_N method files.')
+    source_methods = {}
+    total = 0
+    for method, info in methods.items():
+        run = info['run']
+        if run != method + '_N':
+            raise ValueError('Unexpected annotation run for ' + method)
+        expected, built = build(root, methods=(run,), dataset='RAG_N', minimum_failure_reviewers=2,
+                                omit_exhausted_conversations=True)
+        if built['sources'] != info['sources']:
+            raise ValueError('Source inventory or checksum differs for ' + method)
+        for source in info['sources']:
+            source_methods.setdefault(source['file'], {**source, 'methods': []})['methods'].append(method)
+        earliest = {}
+        for row in sorted(expected.get(run, []), key=lambda item: item['turn']):
+            earliest.setdefault(row['id'], row)
+        profiles, warnings = read_annotations(root / 'Annotate_result' / run, run)
+        if warnings:
+            raise ValueError(', '.join(warnings))
+        path = output / (method + '.jsonl')
+        raw = path.read_bytes()
+        if info['output'] != {'file': path.name, 'format': 'jsonl', 'sha256': hashlib.sha256(raw).hexdigest()}:
+            raise ValueError('Output checksum or format differs for ' + method)
+        seen, votes = set(), Counter()
+        for line in raw.split(b'\n'):
+            if not line:
+                continue
+            row = json.loads(line)
+            check_keys(row)
+            cid = row['id']
+            key = f"{cid}#{row['turn']}"
+            count = sum(is_failure_decision(profile.get(key, {})) for profile in profiles.values())
+            if cid in seen or count < 2 or cid not in earliest:
+                raise ValueError('Duplicate or ineligible turn: ' + method + ':' + key)
+            source = earliest[cid]
+            if row != dict(source, method=method, case_id=f'{method}:{key}',
+                           rewritten_query=source['retrieval_query']):
+                raise ValueError('Turn differs from the earliest qualifying RAG_N record: ' + method + ':' + key)
+            seen.add(cid)
+            votes[str(count)] += 1
+        if (seen != set(earliest) or len(seen) != info['retained_turns']
+                or len(seen) != info['retained_conversations'] or votes != info['retained_failure_votes']
+                or info['selection_counts']['exhausted_conversations'] != built['methods'][run]['exhausted_conversations']):
+            raise ValueError('Coverage or reviewer counts differ for ' + method)
+        print(f'{method}: verified {len(seen)} turns ({votes["2"]} with two failure votes, {votes["3"]} with three)')
+        total += len(seen)
+    if (list(source_methods.values()) != manifest['sources']
+            or manifest['selection_counts'] != {'retained_turns': total, 'retained_method_conversations': total}):
+        raise ValueError('Combined source inventory or selection counts differ.')
+    print(f'PASS: {total} RAG_N turns have at least two failure-labelled reviewers and exact source evidence')
+    return total
+
+
 def validate(root, output):
     root, output = Path(root).resolve(), Path(output).resolve()
     manifest = json.loads((output / 'manifest.json').read_text(encoding='utf-8'))
-    if manifest.get('dataset') != 'RAG' or manifest.get('schema_version') != 3:
-        raise ValueError('Failure_data must use the RAG-only schema version 3')
+    if manifest.get('dataset') not in ('RAG', 'RAG_N') or manifest.get('schema_version') != 3:
+        raise ValueError('Failure_data must use the RAG or RAG_N schema version 3')
     if manifest.get('human_annotations_in_records') is not False:
         raise ValueError('Export must exclude human annotation content')
+    if manifest['dataset'] == 'RAG_N':
+        return validate_rag_n(root, output, manifest)
     for source in manifest['sources']:
         if file_info(root / source['file'], root) != source:
             raise ValueError('Source changed since export: ' + source['file'])

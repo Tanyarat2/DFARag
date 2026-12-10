@@ -13,7 +13,7 @@ from conversation_numbers import numbers_for
 from failure_taxonomy import DEFINITIONS
 from make_annotation import (MULTI_TURN3_RUNS, find_turn, gold_evidence, load_output,
                              retrieval_backend, turn_texts)
-from make_result_review import read_annotations
+from make_result_review import read_annotations, skip_incorrect
 from run_catalog import ANNOTATORS, ROOT, runs_for_dataset
 
 
@@ -27,11 +27,12 @@ def is_failure_decision(record):
     return bool(codes) and codes <= set(DEFINITIONS) and record.get('human_label') in (None, '', 'incorrect')
 
 
-def retained_keys(profiles):
-    """Require explicit E-label decisions from every reviewer; no special outcomes."""
+def retained_keys(profiles, minimum_failure_reviewers=len(ANNOTATORS)):
+    """Count distinct reviewers with explicit E-label decisions."""
     candidates = set.union(*(set(profiles[name]) for name in ANNOTATORS))
     kept = {key for key in candidates
-            if all(is_failure_decision(profiles[name].get(key, {})) for name in ANNOTATORS)}
+            if sum(is_failure_decision(profiles[name].get(key, {})) for name in ANNOTATORS)
+            >= minimum_failure_reviewers}
     return kept, candidates - kept
 
 
@@ -82,9 +83,15 @@ def match_native(index, cid, turn, task_id, question, answer, contexts, rag, dom
     return matches[0]
 
 
-def build(root, *, methods=None):
+def build(root, *, methods=None, dataset='RAG', minimum_failure_reviewers=len(ANNOTATORS),
+          omit_exhausted_conversations=False):
     root = Path(root).resolve()
-    discovered = runs_for_dataset('RAG', root / 'judge_run/runs')
+    if dataset not in ('RAG', 'RAG_N'):
+        raise ValueError('Select the RAG or RAG_N dataset.')
+    if not 1 <= minimum_failure_reviewers <= len(ANNOTATORS):
+        raise ValueError('Minimum failure reviewers must be from 1 to ' + str(len(ANNOTATORS)))
+    native_dir = 'multi-turn-n' if dataset == 'RAG_N' else 'multi-turn3'
+    discovered = runs_for_dataset(dataset, root / 'judge_run/runs')
     selected = discovered if methods is None else {n: discovered[n] for n in methods if n in discovered}
     if methods is not None and set(methods) != set(selected):
         raise ValueError('Select only existing RAG runs: ' + ', '.join(discovered))
@@ -103,11 +110,11 @@ def build(root, *, methods=None):
             path = root / 'Annotate_result' / method / f'annotations_{run}_{name}.json'
             if path.exists():
                 sources[path.relative_to(root).as_posix()] = file_info(path, root)
-        keys, omitted = retained_keys(profiles)
+        keys, omitted = retained_keys(profiles, minimum_failure_reviewers)
         summaries[method] = {'run': run, 'annotated_turns': len(keys | omitted),
                             'omitted_annotation_turns': len(omitted),
                             'omitted_judge_turns': 0, 'retained_turns': 0}
-        if not keys:
+        if not keys and not omit_exhausted_conversations:
             continue
         work = root / 'judge_run/runs' / run
         input_path = work / 'input.json'
@@ -116,11 +123,21 @@ def build(root, *, methods=None):
         if not judged or not judge_file:
             raise ValueError('No saved judge output for reviewed RAG run ' + run)
         judge_path = work / judge_file
+        exhausted = set()
+        if omit_exhausted_conversations:
+            for cid, review in judged.items():
+                turns = review.get('evaluation', {}).get('turn_evaluations', [])
+                incorrect = [f"{cid}#{turn['turn']}" for turn in turns
+                             if isinstance(turn, dict) and turn.get('label') == 'incorrect']
+                if incorrect and all(any(skip_incorrect(profile.get(key, {})) for profile in profiles.values())
+                                     for key in incorrect):
+                    exhausted.add(cid)
+            summaries[method]['exhausted_conversations'] = len(exhausted)
         backend = MULTI_TURN3_RUNS.get(method, method.casefold())
-        paths = [p for p in (root / 'dataset/multi-turn3').glob('*.jsonl')
+        paths = [p for p in (root / 'dataset' / native_dir).glob('*.jsonl')
                  if p.stem.casefold() == backend.casefold()]
         if len(paths) != 1:
-            raise ValueError('Expected one dataset/multi-turn3 source for ' + method)
+            raise ValueError(f'Expected one dataset/{native_dir} source for {method}')
         native, native_source = native_records(paths[0], root)
         for path in (input_path, judge_path):
             sources[path.relative_to(root).as_posix()] = file_info(path, root)
@@ -129,6 +146,8 @@ def build(root, *, methods=None):
         rows = []
         for key in sorted(keys, key=lambda k: (int(numbers[k.rsplit('#', 1)[0]][1:]), int(k.rsplit('#', 1)[1]))):
             cid, ordinal = key.rsplit('#', 1)
+            if cid in exhausted:
+                continue
             turn = int(ordinal)
             source = inputs[cid]
             record = judged.get(cid)
@@ -136,7 +155,10 @@ def build(root, *, methods=None):
             if evaluation is None or evaluation.get('label') != 'incorrect':
                 summaries[method]['omitted_judge_turns'] += 1
                 continue
-            if {k: v for k, v in source.items() if k != 'id'} != record.get('input'):
+            judge_input = record.get('input')
+            if (not isinstance(judge_input, dict) or judge_input.get('id', cid) != cid or
+                    {k: v for k, v in source.items() if k != 'id'} !=
+                    {k: v for k, v in judge_input.items() if k != 'id'}):
                 raise ValueError('Saved judge input differs from current RAG input: ' + key)
             question, answer = turn_texts(source['conversation'])[turn - 1]
             metadata = source.get('metadata', {})
@@ -159,7 +181,7 @@ def build(root, *, methods=None):
                       if all(isinstance(d.get('rerank_rank'), int) for d in candidates) else None)
             selected_passages = deepcopy(raw['selected_passages'])
             rows.append({
-                'case_id': f'{method}:{key}', 'dataset': 'RAG', 'method': method, 'run': run,
+                'case_id': f'{method}:{key}', 'dataset': dataset, 'method': method, 'run': run,
                 'id': cid, 'conversation_id': cid, 'conversation_number': numbers[cid],
                 'turn': turn, 'dataset_turn': dataset_turn, 'task_id': task_id, 'domain': domain,
                 'question': question, 'answer': answer, 'history': history,
@@ -188,12 +210,17 @@ def build(root, *, methods=None):
             full_gold_document_count=sum(bool(d.get('full_document')) for r in rows for d in r['gold_documents']))
         if rows:
             outputs[method] = rows
-    manifest = {'schema_version': 3, 'dataset': 'RAG', 'annotation_source': 'Annotate_result',
+    cohort = 'Every turn requires E1-E16 decisions from PS, KH and WN and a saved incorrect RAG judge result.'
+    annotation_filter = 'Omit missing/undecided reviews, any excluded/not_a_failure/correct decision, and all non-E special outcomes.'
+    if minimum_failure_reviewers < len(ANNOTATORS):
+        cohort = f'Every turn requires E1-E16 decisions from at least {minimum_failure_reviewers} distinct reviewers and a saved incorrect RAG judge result.'
+        annotation_filter = 'Omit turns below the failure reviewer minimum and turns without a saved incorrect judge result.'
+    manifest = {'schema_version': 3, 'dataset': dataset, 'annotation_source': 'Annotate_result',
         'selected_methods': list(selected), 'human_annotations_in_records': False,
-        'cohort': 'Every turn requires E1-E16 decisions from PS, KH and WN and a saved incorrect RAG judge result.',
-        'filter': 'Omit missing/undecided reviews, any excluded/not_a_failure/correct decision, and all non-E special outcomes.',
+        'cohort': cohort,
+        'filter': annotation_filter,
         'history_policy': 'history contains prior input messages only; conversation ends at the exported answer. Exact recorded generator history is also retained.',
-        'retrieval_policy': 'Candidates, selected passages, ranks/scores, reranker configuration and the entire generation record come only from the matching dataset/multi-turn3 RAG and turn. No later experiment or historical run is substituted.',
+        'retrieval_policy': f'Candidates, selected passages, ranks/scores, reranker configuration and the entire generation record come only from the matching dataset/{native_dir} RAG and turn. No other run is substituted.',
         'gold_document_policy': 'Original reference passages are preserved without truncation. full_document is null when no local document-level index resolves the source.',
         'methods': summaries, 'sources': list(sources.values())}
     return outputs, manifest

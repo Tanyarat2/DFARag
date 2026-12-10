@@ -42,7 +42,7 @@ def pipeline_explanations(diagnostics):
     reasons = {
         'E4': diagnostics.get('retrieval_answer_evidence', {}).get('reason', 'Essential answer-evidence coverage is unresolved; document membership is informational only.'),
         'E7': f"At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: {reranking['retrieved_gold_document_ids']}; lost IDs: {reranking['lost_gold_document_ids']}; loss fraction: {reranking['lost_fraction']}.",
-        'E8': f"The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: {reranking['top_k_gold_document_ids']}; required count: {reranking['required_top_k_gold_documents']}. Duplicate chunks count once."
+        'E8': f"Rule: {reranking.get('rule', 'frozen_top_k_count')}. Observed gold IDs in top three: {reranking['top_k_gold_document_ids']}; required count: {reranking['required_top_k_gold_documents']}. Suppressed by E7: {reranking.get('e8_suppressed_by_e7', False)}. Duplicate chunks count once."
     }
     return {code: {'status': finding['status'], 'reason': reasons[code],
         'origin': finding.get('origin'), 'causal_attribution': False}

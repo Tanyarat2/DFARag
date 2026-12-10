@@ -349,7 +349,7 @@ def generate_next_question(
                     "No first follow-up question was proposed. Before stopping with zero probes "
                     "on a failed turn, check for any abstention, omission, unsupported claim, "
                     "misinterpretation, or multi-turn drift and propose one discriminative open Q1; "
-                    "return empty lists again only if the original answer is already fully supported."
+                    "return empty lists if only original trace inspection can resolve the issue or no material factual probe remains."
                 )
 
             if version == 'v3' and previous_follow_ups and not any(result.values()) and review_question is not None:

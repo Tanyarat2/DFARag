@@ -47,12 +47,17 @@ def main():
     parser.add_argument('--dry-run', action='store_true')
     parser.add_argument('--refresh-inputs', action='store_true',
                         help='Re-export original evidence with saved interviews; no question generation.')
-    parser.add_argument('--pilot', type=Path, default=Path('Failure_data'))
+    parser.add_argument('--pilot', type=Path)
     args = parser.parse_args()
     if args.engine == 'legacy' and args.condition == 'b0':
         parser.error('--condition b0 is supported with --engine mesec')
 
-    selection = json.loads((args.output_dir / 'selection.json').read_text(encoding='utf-8'))['selection']
+    manifest = json.loads((args.output_dir / 'selection.json').read_text(encoding='utf-8'))
+    selection = manifest['selection']
+    if args.pilot is None:
+        args.pilot = Path(manifest['source']) if any(s.get('source_run') for s in selection) else Path('Failure_data')
+    if any(s.get('source_run') for s in selection) and args.pilot.name != 'RAG_N':
+        parser.error('RAG_N selection requires the matching RAG_N classifier input')
     if args.refresh_inputs:
         from .pilot_turns import classifier_references, export_classifier_case
         references = classifier_references(args.pilot)
@@ -152,6 +157,14 @@ def main():
                 'engine': 'mesec',
                 'condition': args.condition,
                 'model': args.model,
+                'case_id': mesec_case['case_id'],
+                'base_input_sha256': hashlib.sha256(json.dumps(mesec_case, sort_keys=True).encode()).hexdigest(),
+                'classification_input_sha256': hashlib.sha256(json.dumps(saved_input, sort_keys=True).encode()).hexdigest(),
+                'experiment_settings': {
+                    'adapter_policy': ADAPTER_POLICY, 'model': args.model,
+                    'max_passes': args.max_passes, 'claim_batch_size': args.claim_batch_size,
+                    'temperature_policy': args.temperature_policy,
+                    'generation_reasoning_effort': args.generation_reasoning_effort},
                 'prediction': prediction,
                 'audit': audit,
             })

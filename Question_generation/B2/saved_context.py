@@ -77,6 +77,12 @@ class SavedContextModelRunner(DiagnosticModelRunner):
                              + json.dumps(payload, ensure_ascii=False) + feedback,
                              ANSWER_TOKEN_LIMIT)
 
+    def decide_retrieval(self, payload):
+        from .source_rag import RETRIEVAL_GATE_PROMPT
+        return json.loads(self._request(
+            'retrieval_gate', self.reviewer_model,
+            RETRIEVAL_GATE_PROMPT + '\n' + json.dumps(payload, ensure_ascii=False), 1500))
+
     def build_trace_ledger_raw(self, payload, feedback=''):
         if 'trace_ledger' not in self.usage:
             self.usage['trace_ledger'] = {
@@ -190,24 +196,26 @@ def select_conversations(path, count=3, requested_ids=None):
 
 
 def collect_results(output, selection):
+    mode = selection[0].get('answer_mode', 'saved_context') if selection else 'saved_context'
     records = []
     for index, item in enumerate(selection, 1):
         checkpoint = output / 'cases' / f'case_{index:03d}' / 'diagnostic_results.json'
         if checkpoint.exists():
             saved = json.loads(checkpoint.read_text(encoding='utf-8'))
-            records.extend({**record, **item, 'answer_mode': 'saved_context', 'fresh_retrieval': False}
+            records.extend({**record, **item, 'answer_mode': mode,
+                            'fresh_retrieval': any(t.get('rag_trace', {}).get('fresh_retrieval') for t in record['turns'])}
                            for record in saved)
     _write_json(output / 'diagnostic_results.json', records)
     grouped = []
     for cid in dict.fromkeys(item['conversation_id'] for item in selection):
-        grouped.append({'conversation_id': cid, 'answer_mode': 'saved_context',
-                        'fresh_retrieval': False,
+        grouped.append({'conversation_id': cid, 'answer_mode': mode,
+                        'fresh_retrieval': any(r.get('fresh_retrieval') for r in records if r['conversation_id'] == cid),
                         'failed_turns': [r for r in records if r['conversation_id'] == cid]})
     _write_json(output / 'conversations.json', grouped)
     compact = []
     for group in grouped:
-        compact.append({'conversation_id': group['conversation_id'], 'answer_mode': 'saved_context',
-            'fresh_retrieval': False, 'failed_turns': [{
+        compact.append({'conversation_id': group['conversation_id'], 'answer_mode': mode,
+            'fresh_retrieval': group['fresh_retrieval'], 'failed_turns': [{
                 'original_turn': r['original_turn'], 'original_question': r['question'],
                 'original_rag_answer': r['rag_answer'], 'status': r['status'],
                 'partial': bool(r.get('diagnostics_partial')),
@@ -241,6 +249,7 @@ def main():
     parser.add_argument('--interview-version', choices=('v1', 'v2', 'v3'), default='v1')
     parser.add_argument('--max-questions', type=int, default=None,
                         help='Maximum follow-up probes per failed turn (defaults to 4 for v3, 6 otherwise).')
+    parser.add_argument('--rag-adapters', type=Path, help='JSON mapping source run names to module:function')
     args = parser.parse_args()
     if args.record_question_source and not args.pilot:
         parser.error('--record-question-source requires --pilot')
@@ -258,6 +267,17 @@ def main():
                 case['pilot_trace']['record_question_source'] = True
     else:
         cases, selection = select_conversations(args.input, args.conversations, args.conversation_id)
+    live = args.rag_adapters is not None
+    if not live and not args.dry_run and any(item.get('source_run') for item in selection):
+        parser.error('RAG_N interviews require --rag-adapters to call each source backend')
+    if live:
+        if not all(item.get('source_run') for item in selection):
+            parser.error('--rag-adapters requires a RAG_N pilot')
+        from .source_rag import load_adapters, source_answerer
+        specs = json.loads(args.rag_adapters.read_text(encoding='utf-8-sig'))
+        adapters = load_adapters(specs, selection)
+        for item in selection:
+            item['answer_mode'] = 'source_rag'
     from .dynamic_followup_q import MAX_QUESTIONS
     budget = args.max_questions if args.max_questions is not None else (4 if args.interview_version == 'v3' else MAX_QUESTIONS)
     output = args.output_dir
@@ -267,6 +287,9 @@ def main():
                     json.dumps(cases, sort_keys=True).encode() if args.pilot else args.input.read_bytes()).hexdigest(),
                 'selection_policy': 'All retained failed turns belonging to the selected distinct conversation IDs.',
                 'selection': selection, 'max_probes_per_failed_turn': budget}
+    if live:
+        manifest.update(mode='source_rag', fresh_retrieval=False, fresh_retrieval_policy='frozen_then_gated_fresh_v1',
+                        source_backend_execution=True, rag_adapters=specs)
     if args.interview_version == 'v3':
         manifest['interview_version'] = 'v3'
     if args.pilot:
@@ -303,6 +326,17 @@ def main():
         runner = SavedContextModelRunner(client, args.model, args.review_model or args.model,
                                          args.answer_model or args.model, reasoning_effort=args.reasoning_effort,
                                          include_trace_ledger=args.interview_version == 'v3')
+        if live:
+            from .source_rag import RETRIEVAL_GATE_PROMPT
+            runner.model_settings.pop('saved_context_answer')
+            runner.usage.pop('saved_context_answer')
+            runner.model_settings['source_rag'] = specs
+            runner.model_settings['retrieval_gate'] = {
+                'policy': 'frozen_then_gated_fresh_v1',
+                'prompt_sha256': hashlib.sha256(RETRIEVAL_GATE_PROMPT.encode()).hexdigest()}
+            runner.usage['retrieval_gate'] = {
+                'api_calls': 0, 'api_errors': 0, 'prompt_tokens': 0,
+                'completion_tokens': 0, 'total_tokens': 0, 'response_models': []}
         settings_path = output / 'model_settings.json'
         if settings_path.exists() and json.loads(settings_path.read_text(encoding='utf-8')) != runner.model_settings:
             parser.error('Saved model settings differ; use a new --output-dir')
@@ -315,6 +349,11 @@ def main():
             for index, (case, source) in enumerate(zip(cases, selection), 1):
                 case_dir = output / 'cases' / f'case_{index:03d}'
                 answerer = SavedContextAnswerer(case, runner, case_dir / 'diagnostic_results.json', source['source_method'])
+                if live:
+                    answerer = source_answerer(
+                        adapters[source['source_run']], source, case, answerer.checkpoint,
+                        verify_answer=runner.verify_answer, decide_retrieval=runner.decide_retrieval,
+                        execution_settings=runner.model_settings)
                 ledger = None
                 try:
                     records = run_dynamic_method([case], runner.generate_text, answerer, case_dir,
@@ -353,7 +392,7 @@ def main():
             _write_json(usage_path, usage_attempts)
             records = collect_results(output, selection)
             _write_json(output / 'summary.json', {
-                'mode': 'adaptive_saved_context_pilot', 'fresh_retrieval': False,
+                'mode': manifest['mode'], 'fresh_retrieval': any(r.get('fresh_retrieval') for r in records),
                 'gold_access': 'none', 'selected_conversations': len(set(s['conversation_id'] for s in selection)),
                 'selected_failed_turns': len(cases), 'recorded_cases': len(records),
                 'completed_cases': sum(r['status'] == 'complete' for r in records),
@@ -361,7 +400,7 @@ def main():
                 'completed_probes': sum(len(r['turns']) for r in records),
                 'model_settings': runner.model_settings,
                 'usage_file': usage_path.name,
-                'limitation': 'Answers use frozen saved passages. This tests adaptive Q&A, not live source-backend retrieval or failure-attribution accuracy.'})
+                'limitation': 'Fresh probe retrieval is separate from the original trace.' if live else 'Answers use frozen saved passages. This tests adaptive Q&A, not live source-backend retrieval or failure-attribution accuracy.'})
     print(f'Open {output / "qa_results.json"} for questions and answers; conversations.json contains full traces.')
 
 

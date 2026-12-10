@@ -1,17 +1,29 @@
 # B2 question generation and code guide
 
-This guide describes the current saved-context V3 pilot. `README.md` also records
-earlier experiments whose evidence access and stopping rules differ.
+The pilot script runs V3 on the RAG_N development sample. The saved-context
+CLI remains available to reproduce earlier experiments.
 
 ## Run and data flow
 
 ```powershell
-& .\Question_generation\B2\run_pilot.ps1
+& .\Question_generation\B2\run_pilot.ps1 -RagAdapters path/to/adapters.json
 ```
 
 The script selects a new output folder, runs V3 with a six-question ceiling,
-checks that each selected case completed with an answered probe, and invokes
-MESEC B2. The Python V3 CLI defaults to four questions unless `--max-questions`
+checks that each selected interview completed, and invokes matched MESEC B2 and B0.
+The adapter JSON maps Vector_N, Raptor_N, HippoRag_N and SelfRAG_N to importable
+Python functions in module:function format. Each function receives source_run,
+case_id, domain, question, original_question, original_answer, history and
+previous_turns as keyword arguments. It also receives mode and generation_context.
+In mode=frozen, invoke the original generator with exactly the supplied passages
+and return fresh_retrieval=false. A Luna reviewer checks the answer and decides
+stop, inspect_original_trace, or fresh_retrieval. The last action invokes mode=fresh
+against the source domain index with the same question and pre-probe history.
+Return pipeline_metadata containing generator_model, generator_revision,
+generation_config and index_revision. These settings must agree across both modes.
+Return source_run, fresh_retrieval, answer, abstained, and
+the retrieved_candidates and generation_context lists with chunk_id and text.
+The Python V3 CLI defaults to four questions unless `--max-questions`
 is supplied. A ceiling permits early stopping.
 
 ```mermaid

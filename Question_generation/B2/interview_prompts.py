@@ -169,6 +169,15 @@ reply or an early stop. Continue only for a distinct material factual distinctio
 """
 
 PILOT_V3_RULES = """
+When a probe includes frozen_result and retrieval_decision, compare its frozen
+and fresh evidence separately. A stop decision closes that factual target.
+An inspect_original_trace decision requires original-stage evidence review,
+not another paraphrase. Fresh results establish later recoverability only.
+Before asking, identify which verified answers could change the assessment of
+the original turn. If only the original retrieval or ranking trace can settle
+the issue, inspect that trace and stop that line of questioning. Ask about one
+relationship at a time. Freshly retrieved evidence shows later recoverability;
+check the original selected context before attributing an omission.
 Follow this domain-agnostic 4-step diagnostic interview procedure:
 1. Identify the user's actual request and scan ALL distinct defect facets first:
    Read the original question, conversation history, original answer, and selected

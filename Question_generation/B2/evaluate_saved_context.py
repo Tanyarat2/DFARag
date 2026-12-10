@@ -16,14 +16,19 @@ def read(path):
 
 def _gold_for_entry(annotations, entry):
     votes, reviewers = Counter(), set()
-    method = entry['source_method']
+    method = entry.get('source_run') or entry['source_method']
     for path in (annotations / method).glob(f'annotations_{method}_*.json'):
-        for record in read(path):
+        records = read(path)
+        if isinstance(records, dict):
+            if records.get('run') != method:
+                raise ValueError(f'Annotation run mismatch in {path}')
+            records = records['annotations'].values()
+        for record in records:
             if record.get('id') == entry['conversation_id'] and str(record.get('turn')) == str(entry['original_turn']):
-                reviewer = record.get('annotator') or path.stem
+                reviewer = record.get('annotator') or path.stem.rsplit('_', 1)[-1]
                 if reviewer not in reviewers:
                     reviewers.add(reviewer)
-                    votes.update(set(record.get('failure_types') or []))
+                    votes.update(set(record.get('failure_types') or ([record['failure_type']] if record.get('failure_type') else [])))
     return {code for code, count in votes.items() if count >= 2 and count > len(reviewers) / 2}
 
 
@@ -61,6 +66,8 @@ def _evaluate_result_file(folder, annotations, filename):
             continue
         case = read(case_dir / 'classification_input.json')
         saved = read(result_path)
+        if case['case_id'] != entry['query_id'] or saved.get('case_id', case['case_id']) != entry['query_id']:
+            raise ValueError(f'Case identity mismatch: {result_path}')
         prediction = saved['prediction']
         gold = _gold_for_entry(annotations, entry)
         gold_e = {code for code in gold if code.startswith('E')}
@@ -70,6 +77,9 @@ def _evaluate_result_file(folder, annotations, filename):
             diag = (prediction.get('pipeline_diagnostics') or {}).get('findings') or {}
             unknown = [code for code, finding in diag.items() if isinstance(finding, dict) and finding.get('status') == 'unknown']
             stale = False
+            if saved.get('classification_input_sha256') and saved.get('condition') == 'b2':
+                stale = saved['classification_input_sha256'] != hashlib.sha256(
+                    json.dumps(case, sort_keys=True).encode()).hexdigest()
         else:
             unknown = [code for code, finding in pipeline_diagnostics(case)['findings'].items() if finding['status'] == 'unknown']
             valid_hashes = {hashlib.sha256(json.dumps([case, saved['model'], passes], sort_keys=True).encode()).hexdigest() for passes in (1, 2)}
@@ -82,6 +92,10 @@ def _evaluate_result_file(folder, annotations, filename):
         rows.append({
             'case_id': case['case_id'],
             'engine': engine,
+            'model': saved.get('model'),
+            'base_input_sha256': saved.get('base_input_sha256'),
+            'experiment_settings': saved.get('experiment_settings'),
+            'provenance_status': 'recorded' if saved.get('base_input_sha256') else 'legacy_unverified',
             'condition': saved.get('condition') or prediction.get('b2_condition'),
             'gold': sorted(gold),
             'predicted': sorted(predicted),
@@ -93,7 +107,22 @@ def _evaluate_result_file(folder, annotations, filename):
     scored_rows = [r for r in rows if r['exact_match'] is not None]
     exact_rate = round(sum(r['exact_match'] for r in scored_rows) / len(scored_rows), 4) if scored_rows else None
     summary = dict(_score_counts(totals), scored_cases=len(scored_rows), exact_match_rate=exact_rate)
-    return {'summary': summary, 'cases': rows, 'per_label': {k: dict(v) for k, v in totals.items()}}
+    return {'summary': summary, 'cases': rows, 'per_label': {k: dict(v) for k, v in totals.items()},
+            'coverage': {'selected': index if 'index' in locals() else 0,
+                         'available': len(rows), 'scored': len(scored_rows),
+                         'without_consensus': sum(not r['gold'] for r in rows),
+                         'stale': sum(r['stale_prediction'] for r in rows)}}
+
+
+def paired_summary(rows):
+    counts = {f'E{i}': Counter() for i in range(1, 17)}
+    for row in rows:
+        gold, predicted = set(row['gold']), set(row['predicted'])
+        for code, totals in counts.items():
+            totals['tp' if code in gold and code in predicted else
+                   'fn' if code in gold else 'fp' if code in predicted else 'tn'] += 1
+    return dict(_score_counts(counts), scored_cases=len(rows),
+                exact_match_rate=round(sum(r['exact_match'] for r in rows) / len(rows), 4) if rows else None)
 
 
 def evaluate(folder, annotations, *, b0_folder=None):
@@ -102,6 +131,7 @@ def evaluate(folder, annotations, *, b0_folder=None):
         'summary': primary['summary'],
         'cases': primary['cases'],
         'per_label': primary['per_label'],
+        'coverage': primary['coverage'],
         'metric_policy': 'Full-label counts include unknowns as missing predictions; insufficient-evidence counts are reported separately. Stale legacy results excluded from accuracy.',
         'causal_probe_contribution': 'Compare matched b0 (classification_result_b0.json) vs b2 (classification_result.json) on the same engine and model.',
     }
@@ -110,10 +140,18 @@ def evaluate(folder, annotations, *, b0_folder=None):
         b2_by_id = {r['case_id']: r for r in primary['cases']}
         b0_by_id = {r['case_id']: r for r in b0['cases']}
         diffs = []
+        paired0, paired2 = [], []
         for cid, r2 in b2_by_id.items():
             r0 = b0_by_id.get(cid)
             if not r0:
                 continue
+            if r0['exact_match'] is None or r2['exact_match'] is None:
+                continue
+            for field in ('engine', 'model', 'gold', 'base_input_sha256', 'experiment_settings'):
+                if r0.get(field) != r2.get(field):
+                    raise ValueError(f'Unmatched B0/B2 {field}: {cid}')
+            paired0.append(r0)
+            paired2.append(r2)
             g = {c for c in r2['gold'] if c.startswith('E')}
             p0, p2 = set(r0['predicted']), set(r2['predicted'])
             diffs.append({
@@ -126,11 +164,15 @@ def evaluate(folder, annotations, *, b0_folder=None):
                 'b2_added_fp': sorted((p2 - p0) - g),
                 'b2_removed_fp': sorted((p0 - p2) - g),
             })
+        s0, s2 = paired_summary(paired0), paired_summary(paired2)
         report['b0_comparison'] = {
-            'b0_summary': b0['summary'],
-            'b2_summary': primary['summary'],
-            'delta_micro_f1': round(primary['summary']['micro_f1'] - b0['summary']['micro_f1'], 4),
-            'delta_macro_f1': round(primary['summary']['macro_f1_present_labels'] - b0['summary']['macro_f1_present_labels'], 4),
+            'paired_cases': len(paired0),
+            'legacy_unverified_pairs': sum(r['provenance_status'] == 'legacy_unverified' for r in paired0),
+            'b0_coverage': b0['coverage'],
+            'b0_summary': s0,
+            'b2_summary': s2,
+            'delta_micro_f1': round(s2['micro_f1'] - s0['micro_f1'], 4) if paired0 else None,
+            'delta_macro_f1': round(s2['macro_f1_present_labels'] - s0['macro_f1_present_labels'], 4) if paired0 else None,
             'per_case_diff': diffs,
         }
     return report

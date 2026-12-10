@@ -184,6 +184,9 @@ def build_ledger_input(case: dict[str, Any], record: dict[str, Any]) -> dict[str
             'answer_evidence': rag_trace.get('answer_evidence', []),
             'fresh_retrieval': fresh,
             'answer_mode': rag_trace.get('answer_mode'),
+            'frozen_result': rag_trace.get('frozen_result'),
+            'frozen_verification': rag_trace.get('frozen_verification'),
+            'retrieval_decision': rag_trace.get('retrieval_decision'),
         }
         if 'question_source' in turn:
             entry['question_source'] = turn['question_source']

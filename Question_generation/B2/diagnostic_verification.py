@@ -58,7 +58,7 @@ def verification_input(original_question, turn):
     trace=turn.get('rag_trace') or {}
     return {'original_question':original_question,'diagnostic_question':turn['question'],
             'diagnostic_answer':turn['response'],
-            'retrieved_candidates':trace.get('retrieved_candidates',[]),
+            'retrieved_candidates':[],
             'generation_context':trace.get('generation_context',[])}
 
 

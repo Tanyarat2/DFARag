@@ -81,6 +81,9 @@ def _compact_b2_packet(prompt: str, case: dict[str, Any]) -> dict[str, Any] | No
             'answer': probe.get('answer'),
             'abstained': probe.get('abstained'),
             'fresh_retrieval': bool(probe.get('fresh_retrieval')),
+            'frozen_result': probe.get('frozen_result'),
+            'frozen_verification': probe.get('frozen_verification'),
+            'retrieval_decision': probe.get('retrieval_decision'),
         }
         if probe.get('diagnostic_plan'):
             plan = probe['diagnostic_plan']

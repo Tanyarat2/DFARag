@@ -17,15 +17,36 @@ PILOT_IDS = (
 )
 
 
+RAG_N_IDS = (
+    'HippoRag:1065ea5ad1ae2b90e6fce67d851a7a66#1',
+    'HippoRag:1c041ce47a81941c26899fdf08bde961#8',
+    'Raptor:1c74814752c3f9d4ed0b99c16e1ed192#1',
+    'Raptor:258193fc88e0e73322e288aa03719260#5',
+    'SelfRAG:1c041ce47a81941c26899fdf08bde961#1',
+    'SelfRAG:f0d30863222ebd30fc68c43ac3ae94bb#8',
+    'Vector:1065ea5ad1ae2b90e6fce67d851a7a66#1',
+    'Vector:d5b1e735a040853ed361a3dfde1b8ef0#9',
+    'HippoRag:0ef145e49938dfb9b6eefe781d21dca8#3',
+    'SelfRAG:1c0e5e78f1a16ea2eb2165b6aa31dc61#1',
+)
+
+
+def pilot_ids(folder):
+    return RAG_N_IDS if Path(folder).name == 'RAG_N' else PILOT_IDS
+
+
 def load_pilot(folder, *, version='v1'):
     found = {}
-    for method in dict.fromkeys(key.split(':')[0] for key in PILOT_IDS):
+    ids = pilot_ids(folder)
+    for method in dict.fromkeys(key.split(':')[0] for key in ids):
         for row in iter_case_rows(Path(folder) / (method + '.jsonl')):
             key = row['case_id']
-            if key not in PILOT_IDS:
+            if key not in ids:
                 continue
             if key in found or row['method'] != method or key != f"{method}:{row['id']}#{row['turn']}":
                 raise ValueError('Ambiguous pilot turn: ' + key)
+            if ids == RAG_N_IDS and row.get('run') != method + '_N':
+                raise ValueError('Incorrect source run for ' + key)
             case = prepare_observed(row)
             if case['stage_audit']['original']['selection'] != 'available':
                 raise ValueError('Pilot needs a matched native ranking and generator input: ' + key)
@@ -45,10 +66,13 @@ def load_pilot(folder, *, version='v1'):
                             'conversation_history', 'generation_context', 'pilot_trace')},
                           {k: case[k] for k in ('query_id', 'conversation_id', 'original_turn',
                                                 'source_method', 'conversation_number')})
-    missing = set(PILOT_IDS) - found.keys()
+            if ids == RAG_N_IDS:
+                found[key][1]['source_run'] = row['run']
+                found[key][1]['domain'] = row['domain']
+    missing = set(ids) - found.keys()
     if missing:
         raise ValueError(f'Missing pilot cases: {sorted(missing)}')
-    cases, selection = zip(*(found[key] for key in PILOT_IDS))
+    cases, selection = zip(*(found[key] for key in ids))
     return list(cases), list(selection)
 
 
@@ -65,6 +89,9 @@ def classifier_evidence(case, source, record, *, ledger=None):
             'evidence': t['rag_trace']['answer_evidence'], 'abstained': t['rag_trace']['abstained'],
             'verification': t['evidence_verification'],
             'fresh_retrieval': bool((t.get('rag_trace') or {}).get('fresh_retrieval')),
+            'frozen_result': t['rag_trace'].get('frozen_result'),
+            'frozen_verification': t['rag_trace'].get('frozen_verification'),
+            'retrieval_decision': t['rag_trace'].get('retrieval_decision'),
         }
         plan = (t.get('question_source') or {}).get('diagnostic_plan')
         if plan is not None:
@@ -81,7 +108,7 @@ def classifier_evidence(case, source, record, *, ledger=None):
                               'original_retrieval_query': trace['executed_query'],
                               'original_reranked_ids': trace['reranked_ids'],
                               'original_selected_ids': trace['selected_ids'],
-                              'probe_mode': 'frozen original generator context'},
+                              'probe_mode': source.get('answer_mode', 'frozen original generator context')},
         'subquestions': [t['question'] for t in turns],
         'probe_observations': probe_observations,
     }
@@ -94,9 +121,10 @@ def classifier_references(folder):
     """Load evaluator document identities separately from the interview inputs."""
     from .evidence_inputs import passages
     references = {}
-    for method in dict.fromkeys(key.split(':')[0] for key in PILOT_IDS):
+    ids = pilot_ids(folder)
+    for method in dict.fromkeys(key.split(':')[0] for key in ids):
         for row in iter_case_rows(Path(folder) / (method + '.jsonl')):
-            if row['case_id'] in PILOT_IDS:
+            if row['case_id'] in ids:
                 docs = (passages(row.get('gold_documents'), 'gold_documents')
                         if (row.get('gold_support') or {}).get('status') in (None, 'available') else None)
                 references[row['case_id']] = {

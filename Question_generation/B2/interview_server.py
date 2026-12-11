@@ -344,6 +344,24 @@ def run_metrics(folder):
               'Unresolved Gold-positive labels count as missed labels.</p></section>')
 
 
+def run_progress(folder):
+    path = folder / 'experiment_progress.json'
+    if not path.is_file():
+        return ''
+    progress = read_json(path)
+    completion_path = folder / 'completion.json'
+    completion = read_json(completion_path) if completion_path.is_file() else {}
+    status = completion.get('status', 'running')
+    completed = progress.get('completed_turns', 0)
+    total = progress.get('total_turns', 16)
+    running = progress.get('running_turns', 0)
+    errors = progress.get('error_turns', 0)
+    return ('<section class="run-progress"><h2>Run status · ' + h(status) + '</h2>'
+            + f'<p>{h(completed)}/{h(total)} turns classified · {h(running)} running · '
+            + f'{h(errors)} errors · {h(progress.get("workers", 4))} workers</p>'
+            + '<p class="note">Reload results to see saved progress. Scores cover completed pairs only until the run finishes.</p></section>')
+
+
 def case_page(folder, number, runs=None, run_key=None):
     manifest = read_json(folder / 'selection.json')
     selection = manifest['selection']
@@ -400,6 +418,8 @@ def case_page(folder, number, runs=None, run_key=None):
     reason = record.get('stop_reason') or record.get('termination_reason')
     if record.get('diagnostics_partial'):
         state = 'Partial interview'
+    if record.get('status') == 'generation_failed':
+        state = 'Question generation failed'
     if reason == 'draft_retries_exhausted':
         reason = 'The planner reached its retry limit for the next question.'
     budget = record.get('max_questions') or manifest.get('max_probes_per_failed_turn', 3)
@@ -429,7 +449,7 @@ def case_page(folder, number, runs=None, run_key=None):
             f'<title>{title} | B2 interviews</title><link rel="stylesheet" href="/style.css">'
             f'<aside><strong>B2 interviews</strong>{run_select}<nav aria-label="Choose an interview">{"".join(nav)}</nav></aside>'
             f'<main><header><h1>{title}</h1><a href="/?run={h(run_key or "default")}&case={number}">Reload results</a></header>'
-            f'<p class="note">{h(scope_note)}</p>' + run_metrics(folder)
+            f'<p class="note">{h(scope_note)}</p>' + run_progress(folder) + run_metrics(folder)
             + f'<div class="jump">{links}</div>{"".join(blocks)}{end}</main></html>')
 
 

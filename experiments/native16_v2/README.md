@@ -7,8 +7,35 @@ interviews, V1 classifier results, historical B0 predictions and human Gold are
 preserved. This directory includes the frozen runtime so an older checkout or
 unrelated working-tree changes cannot silently alter the new experiment.
 
-Status: implemented and validated offline. No V2 model requests or native GPU
-inference have been started. V2 has no new predictions or F1 yet.
+Status: offline validation passed (22 tests and real-artifact preservation checks).
+Live execution has been started in screen `b2_native16_v2_run` with four workers.
+See the published result snapshot for the latest saved status; metrics remain
+partial until all 16 paired classifications complete.
+
+## Live execution and local results
+
+The experiment runs at
+`/home/sp2026rageval2/DFARag/outputs/question_generation/b2_native16_v2_min1_20261212`.
+The local viewer runs in screen `native16_v2_local` at http://127.0.0.1:8773/ and
+reads live checkpoints. Attach to the runner with `screen -r b2_native16_v2_run`.
+
+`run_screen.sh` starts the single driver, retains its exit code, then exports,
+commits and pushes the result to `experiment/native16-v2-min-one`. Incomplete
+outcomes are published with their actual status. `publish_results.py` exports
+only named result files; caches, credentials, model assets and logs stay private.
+The final publication exit code is saved as `publish_exit_code.txt`.
+
+After fetching this branch on another computer, run `START_NATIVE16_V2.bat` on
+Windows, or:
+
+```bash
+python3 -B -m Question_generation.B2.interview_server \
+  --output-dir result/question_generation/native16_v2_min1_20261212 \
+  --runs-dir result/question_generation --port 8773
+```
+
+Reload the page to see newly saved checkpoints. Fetch and fast-forward this
+branch again after completion to get the final published snapshot.
 
 ## Changes
 
@@ -126,7 +153,8 @@ B0 and Gold. Incompatible policies/checkpoints require a new directory.
 The prepared `RUN_COMMAND.txt` contains the explicit future execution command.
 `run_experiment.py` defaults to dry-run; `--dry-run` verifies the hashes without
 model calls. Only `--run` starts paid requests and native GPU stages, requiring
-`OPENROUTER_API_KEY` already inherited from the user's environment. V2 does not
-retrieve credentials from other processes. Its four workers are built into one
+`OPENROUTER_API_KEY` already inherited from the launch environment. For this
+continuation, the existing V1 screen's OpenRouter credential was passed in
+memory to the new screen without printing or saving it. Its four workers are built into one
 driver: do not launch four driver copies or start another resident GPU model.
-No execution or push is performed as part of these offline checks.
+The offline validation commands themselves perform no execution or push.

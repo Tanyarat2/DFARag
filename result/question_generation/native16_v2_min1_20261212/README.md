@@ -1,6 +1,6 @@
 # Native16 V2 results
 
-Status: **incomplete**. See `experiment_progress.json` and `gold_metrics.json` for coverage.
+Status: **complete**. See `experiment_progress.json` and `gold_metrics.json` for coverage.
 
 Minimum one reviewed, answered probe; maximum six. Four workers share an exclusive GPU queue. B0 and human Gold are frozen from V1. Partial scores cover completed pairs only; the main comparison excludes the existing case 15 answer-variant mismatch.
 

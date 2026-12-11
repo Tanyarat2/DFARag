@@ -15,6 +15,20 @@ spec.loader.exec_module(publisher)
 
 
 class ResultExportTests(unittest.TestCase):
+    def test_failed_driver_cannot_publish_running_as_final_status(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            experiment = root / 'experiment'
+            (experiment / 'run').mkdir(parents=True)
+            (experiment / 'completion.json').write_text('{"status":"running"}')
+            (experiment / 'screen_exit_code.txt').write_text('1\n')
+            with patch.object(publisher, 'REPOSITORY', root), contextlib.redirect_stdout(io.StringIO()):
+                destination = publisher.publish(experiment)
+            status = json.loads((destination / 'completion.json').read_text())
+            self.assertEqual(status['status'], 'incomplete')
+            self.assertFalse(status['complete'])
+            self.assertEqual(status['runner_exit_code'], 1)
+
     def test_running_snapshot_uses_saved_probes_and_excludes_cache(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)

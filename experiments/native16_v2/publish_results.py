@@ -58,6 +58,15 @@ def publish(experiment, push=False):
         temporary.replace(target)
         hashes[str(relative)] = hashlib.sha256(data).hexdigest()
     status = json.loads((destination / 'completion.json').read_text())
+    exit_path = experiment / 'screen_exit_code.txt'
+    if exit_path.is_file():
+        runner_exit = int(exit_path.read_text().strip())
+        status['runner_exit_code'] = runner_exit
+        if runner_exit and status['status'] in ('running', 'prepared_not_run'):
+            status.update(status='incomplete', complete=False)
+        data = (json.dumps(status, indent=2) + '\n').encode()
+        (destination / 'completion.json').write_bytes(data)
+        hashes['completion.json'] = hashlib.sha256(data).hexdigest()
     # The runner refreshes aggregates when a whole turn finishes. Rebuild the
     # exported summary from the copied checkpoints so early probes are visible.
     records = []

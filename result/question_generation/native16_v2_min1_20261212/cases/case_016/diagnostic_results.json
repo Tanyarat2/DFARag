@@ -1,0 +1,1160 @@
+[
+  {
+    "query_id": "SelfRAG_N:1be66272113492407e814eaf21a761d4#3",
+    "question": "weak understanding metrics",
+    "rag_answer": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure. Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters. Metrics are represented as time series, which consist of a metric name and label key-value pairs. Labels help in identifying and differentiating characteristics of a metric, enabling grouping, filtering, and segmentation of data. Additionally, metrics can be collected from various platforms and applications, and custom metrics can be added through integrations. The passage also mentions that metrics can be filtered or excluded based on specific requirements, such as removing certain collector metrics or specific metrics that are not desired.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "How can I compare the metrics for different periods?"
+      },
+      {
+        "role": "assistant",
+        "content": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods."
+      },
+      {
+        "role": "user",
+        "content": "some example of alerts"
+      },
+      {
+        "role": "assistant",
+        "content": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels."
+      }
+    ],
+    "generation_context": [
+      {
+        "chunk_id": "context_1",
+        "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster."
+      },
+      {
+        "chunk_id": "context_2",
+        "text": "--------------------\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics and labels \n\nA metric is a quantitative measure that has one or more labels to define its characteristics.\n\nUse metrics to analyze statistically data that has numerical values.\n\nA metric is represented by time series. A time-series is a unique combination of a metric name and label key-value pairs. For example: website_failedRequest |region='Asia', customer_ID='abc'. A data-point is the value generated for a time-series at a given point in time.\n\nLabels are classified as infrastructure labels and metric descriptor labels. Each metric has a set of pre-defined labels. For custom metrics, you can configure more labels.\n\nYou can use labels to identify and differentiate characteristics of a metric, for example,\n\n\n\n* You can group infrastructure objects into logical hierarchies.\n* You can filter out data.\n* You can split aggregated data into segments.\n\n\n\n\n\n\n\n Collecting default metrics by using the Monitoring agent \n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor."
+      },
+      {
+        "chunk_id": "context_3",
+        "text": "url: \"http://10.245.0.5:9182/metrics\"\ntags:\nregion: us-east\ninstance: my-windows-hostname\njob: my-job-name\n3. Configure the monitoring agent to reduce the number of metrics that are collected by the Windows windows_exporter.\n\nYou can configure the metrics_filter section to remove metrics. For example, you can remove collector metrics. You can also remove specific metrics that you do not wish to collect.\n\nFor example, to remove go metrics and the logical disk request metrics, you can set the section in the following way:\n\nmetrics_filter:\n- exclude: go_\n- exclude: windows_logical_disk_requests_queued\n\nThe go_* metrics are metrics generated by the Go programming language, and are collected by default. The windows_logical_disk_requests_queued is the number of requests outstanding on the disk at the time the performance data is collected.\n4. Restart the monitoring agent. Run the following command:\n\nservice dragent restart\n\n\n\n\n\n\n\n Option 2. Collect metrics by running Prometheus as a client collector on Windows \n\nUse the Prometheus remote-write capabilities to push the metrics from the Windows system by running Prometheus as a client collector on Windows.\n\nComplete the following steps:\n\n\n\n1. Download the Prometheus monitoring system and time series database. [Download prometheus-2.27.1.windows-amd64.tar.gz](https://prometheus.io/download/)\n2. Unzip the file prometheus-2.27.1.windows-amd64.tar.gz.\n3. Edit the prometheus.yml file. For example, you can edit it with Notepad.\n4. Configure the scrape_configs section of prometheus.yml configuration file as follows to have prometheus scrape the windows_exporter.\n\nscrape_configs:"
+      },
+      {
+        "chunk_id": "context_4",
+        "text": "To advance to the dashboard selection menu, select Next and then Skip on the Choosing an installation method page. Accept the prompts that follow. You can then select the IBM Event Streams or IBM Event Streams (Enterprise) dashboard, depending on the plan that you use.\n\n\n\n\n\n\n\n Enabling enhanced Event Streams metrics \n\nThe enhanced Event Streams metrics consist of three groups; topic, partition and consumers. You can opt in to either one, two, or all. The metrics available are described in the [topic](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-topic), [partition](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-partition) and [consumers](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-consumers) tables.\n\nEnabling enhanced metrics introduces more global gauge metrics and therefore increases the costs.\n\nBefore you can start to use enhanced Event Streams metrics, you must first enable them by completing the following step:\n\n\n\n* Run the following command to update the service instance to start using enhanced metrics:\n\nibmcloud resource service-instance-update <instance-name> -p '{\"metrics\":[\"topic\",\"partition\",\"consumers\"]}'\n\n\n\nWhen enhanced metrics are enabled, depending on the selection, the following new dashboards are available; IBM Event Streams(Topic), IBM Event Streams(Partitions) and IBM Event Streams(Consumers).\n\nTo opt out of enhanced metrics, run the following command:\n\nibmcloud resource service-instance-update <instance-name> -p '{\"metrics\":[]}'\n\nDashboards are available only after metrics started to be recorded; it might take a few minutes to initialize.\n\n\n\n\n\n\n\n Event Streams metrics cost information \n\nBefore you opt in to using Monitoring metrics, be aware of the cost of doing so. The estimated cost depends on the following considerations:\n\n\n\n* The Event Streams plan that you use.\n* How many unique time series are sent for each plan.\n* The number of topics that you created."
+      },
+      {
+        "chunk_id": "context_5",
+        "text": "For example, you might change the split ratio to 60%-33%-7%.\nIBM Cloud Pak for Data\n\nIncrease the capacity of your deployed service instance by scaling up service pods.\n\n\n\n\n\n\n\n\n\n Evaluating the extractor \n\nTo review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab.\n\nThe following table describes the available evaluation metrics.\n\n\n\nMetrics details\n\n Metric Description \n\n Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets. Use it to compare entity type mentions that are labeled by the machine learning model to entity type mentions that are labeled in the training data. \n F1 Score Measures whether the optimal balance between precision and recall is reached. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0. Overall scores are lower if the model doesn't have enough training data to learn from. \n Precision Measures how many of the overall extracted mentions are classified as the correct entity type. A false positive is when an entity label is incorrect, but was predicted to be correct (Predicted = Positive, Actual = Negative). False positives typically mean low precision. \n Recall Measures how often entity type mentions that should be extracted are extracted. A false negative is when an entity type label is correct, but was predicted to be incorrect (Predicted = Negative, Actual = Positive). False negatives typically mean low recall. \n\n\n\n\n\n1. Review the metrics that are provided about the extractor model test run to determine whether more training is needed.\n2. Explore the test results in more detail by clicking Review training results in test set.\n\nDocuments from the test set are displayed with the predicted labels shown in one panel and the ground truth shown in the other.\n\n\n\n* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions"
+      }
+    ],
+    "context_provenance": {
+      "source_field": "contexts",
+      "scope": "saved_generator_context_only",
+      "historical_index_identity": "unverified"
+    },
+    "turns": [
+      {
+        "category": "claim_verification_questions",
+        "question": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for each host?",
+        "response": "The IBM Cloud Monitoring agent automatically collects the following types of metrics for each host:\n\n1. **System Hosts Metrics**: These provide information about CPU, memory, and storage usage metrics, which can be used to analyze the performance and resource utilization of all processes.\n\n2. **File and File System Metrics**: These provide information about files and file systems, allowing analysis of file interactions occurring in the system. For example, details about open files, bytes going in and out, or the percentage of usage of a given file system can be obtained.\n\n3. **Process Metrics**: These provide information about the processes running on the servers. They can be used to explore the number of processes or to get client or server information.\n\n4. **Network Metrics**: These provide information about the network, offering insights into the connections established between applications, containers, and servers. For example, details about bytes sent or received, the number of HTTP requests, connections, and latency can be obtained. Additionally, for SQL or MongoDB, the agent collects additional information when configured in troubleshooting mode.\n\nThese metrics are automatically collected by the agent without requiring additional instrumentation or configuration in the hosts.",
+        "question_review": {
+          "accepted": true,
+          "stop": false,
+          "reason": "The failed answer names host metric types but does not clearly tie them to what the agent automatically collects per host. This neutral claim-verification question tests that link, and the selected context provides a direct way to clarify it in response to the user's metrics query.",
+          "factual_target": "The types of metrics that the IBM Cloud Monitoring agent automatically collects for each host."
+        },
+        "rag_trace": {
+          "answer": "The IBM Cloud Monitoring agent automatically collects the following types of metrics for each host:\n\n1. **System Hosts Metrics**: These provide information about CPU, memory, and storage usage metrics, which can be used to analyze the performance and resource utilization of all processes.\n\n2. **File and File System Metrics**: These provide information about files and file systems, allowing analysis of file interactions occurring in the system. For example, details about open files, bytes going in and out, or the percentage of usage of a given file system can be obtained.\n\n3. **Process Metrics**: These provide information about the processes running on the servers. They can be used to explore the number of processes or to get client or server information.\n\n4. **Network Metrics**: These provide information about the network, offering insights into the connections established between applications, containers, and servers. For example, details about bytes sent or received, the number of HTTP requests, connections, and latency can be obtained. Additionally, for SQL or MongoDB, the agent collects additional information when configured in troubleshooting mode.\n\nThese metrics are automatically collected by the agent without requiring additional instrumentation or configuration in the hosts.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_09685-4-1903",
+              "title": "",
+              "text": "--------------------\n\n\n\n Monitoring in IBM Cloud \n\nYou can use IBM Cloud® Monitoring to monitor the performance and overall system health of your organization.\n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\nYou can monitor metrics through the Monitoring web UI, or through other platforms like Grafana.\n\nThe following figure shows the components overview for the IBM Cloud Monitoring service that is running on IBM Cloud:\n\nZoom\n\n![IBM Cloud Monitoring component overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/images/overview.svg)\n\nFigure 1. IBM Cloud Monitoring component overview on the IBM Cloud\n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nYou can monitor hosts in IBM Cloud, on-prem, and in other clouds.\n\n\n\nTable 1. Get started working with IBM Cloud Monitoring\n\n Source Info",
+              "score": 2.092398166656494,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09685-4-1903"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 2.092398166656494,
+              "rerank_score": 0.8652240791017536,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09679-4-2116",
+              "title": "",
+              "text": "--------------------\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics and labels \n\nA metric is a quantitative measure that has one or more labels to define its characteristics.\n\nUse metrics to analyze statistically data that has numerical values.\n\nA metric is represented by time series. A time-series is a unique combination of a metric name and label key-value pairs. For example: website_failedRequest |region='Asia', customer_ID='abc'. A data-point is the value generated for a time-series at a given point in time.\n\nLabels are classified as infrastructure labels and metric descriptor labels. Each metric has a set of pre-defined labels. For custom metrics, you can configure more labels.\n\nYou can use labels to identify and differentiate characteristics of a metric, for example,\n\n\n\n* You can group infrastructure objects into logical hierarchies.\n* You can filter out data.\n* You can split aggregated data into segments.\n\n\n\n\n\n\n\n Collecting default metrics by using the Monitoring agent \n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.",
+              "score": 2.062795639038086,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09679-4-2116"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 2.062795639038086,
+              "rerank_score": 0.9822877024632538,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09679-1519-3858",
+              "title": "",
+              "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster.",
+              "score": 2.0589122772216797,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09679-1519-3858"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 2.0589122772216797,
+              "rerank_score": 0.9857180664420003,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09707-7-2241",
+              "title": "",
+              "text": "Monitoring a Linux bare metal server \n\nYou can monitor a Bare Metal server with IBM Cloud Monitoring by configuring a monitoring agent in your server. The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics. You view metrics via the web-based user interface. You can monitor Bare metals in IBM Cloud, on-prem, and in other clouds.\n\nBy default, this agent collects core infrastructure and network time series that you can use to monitor the host. For a list of collected metrics, see [Metrics Available for non-orchestrated environments](https://docs.sysdig.com/en/docs/installation/sysdig-agent/agent-configuration/configure-agent-modes/metrics-available-in-monitor-light/).\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThrough the Monitoring UI, you can analyze data in the Advisor tab, the Explore tab, and in the Dashboard tab. You monitor the data through metric views and dashboards.\n\nConsider the following information when monitoring your data:",
+              "score": 2.0552966594696045,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-baremetal_linux"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09707-7-2241"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 2.0552966594696045,
+              "rerank_score": 0.9658995708520304,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09745-0-1466",
+              "title": "",
+              "text": "Frequently Asked Questions \n\nFrequently asked questions about IBM Cloud Monitoring.\n\n\n\n  Where can I find the list of Cloud services that generate metrics? \n\nYou can find information about the services that generate metrics in the following documentation topic: [Cloud services](https://cloud.ibm.com/docs/monitoring?topic=monitoring-cloud_services).\n\n\n\n\n\n  Are you seeing errors when there are no problems? \n\nAre you observing monitoring agent connection errors or receiving uptime alerts reporting an host is down when there are no problems?\n\nIBM Cloud Monitoring has identified an issue with a subset of agent versions:\n\n\n\n*  monitoring agent 10.3.0\n*  monitoring agent 10.3.1\n*  monitoring agent 10.4.0\n*  monitoring agent 10.4.1\n\n\n\nWhere connectivity between your infrastructure and Monitoring's hosted service may fail.\n\nYou must upgrade all monitoring agents to 10.5. [Learn more](https://cloud.ibm.com/docs/monitoring?topic=monitoring-troubleshoottroubleshoot-entry-3).\n\n\n\n\n\n  How can I find out the metrics that are collected per agent? \n\nIn IBM Cloud Monitoring, you can monitor your monitoring agent by using the dashboard template monitoring agent Health & Status that is available in Host Infrastructure. In this dashboard, you can see the number of monitoring agents that are deployed and connected to the monitoring instance, check the version of the monitoring agents, and find out how many metrics per host the agent is collecting.",
+              "score": 2.031965970993042,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-faq"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09745-0-1466"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 2.031965970993042,
+              "rerank_score": 0.9787126477020616,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09830-7-2188",
+              "title": "",
+              "text": "Monitoring an Ubuntu Linux VPC server instance \n\nUse this tutorial to learn how to configure an Ubuntu host to forward metrics to the IBM Cloud Monitoring service in the IBM Cloud.\n\nThese instructions are for Ubuntu systems but can be used for other Linux systems.\n\nTo configure an Ubuntu server to forward metrics, you must install a monitoring agent. The agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics.\n\nBy default, this agent collects core infrastructure and network time series that you can use to monitor the host. For a list of collected metrics, see [Metrics Available for non-orchestrated environments](https://docs.sysdig.com/en/docs/installation/sysdig-agent/agent-configuration/configure-agent-modes/metrics-available-in-monitor-light/).\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThrough the Monitoring UI, you can analyze data in the Advisor tab, the Explore tab, and in the Dashboard tab.",
+              "score": 2.0172955989837646,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-ubuntu"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09830-7-2188"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 2.0172955989837646,
+              "rerank_score": 0.9671630458657202,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09790-1410-3539",
+              "title": "",
+              "text": "* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThe Monitoring agent automatically collects the following types of metrics per Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Red Hat OpenShift components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Red Hat OpenShift State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).",
+              "score": 2.0105268955230713,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09790-1410-3539"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 2.0105268955230713,
+              "rerank_score": 0.9563089376473747,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09685-4338-6295",
+              "title": "",
+              "text": "When you configure a source by using an agent, data for default metrics is automatically collected.\n\nYou can also configure custom metrics and add labels to those metrics to describe their characteristics. Data for these custom metrics is also automatically collected.\n\nFor more information on how to configure sources to collect default metrics and custom metrics, see [Collecting metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics).\n\nFor example, you can configure a Monitoring agent to collect metrics from a Kubernetes cluster. You use the access key to configure the agent that is responsible for collecting and forwarding metric data to your instance. After the agent is deployed, collection and forwarding of metrics to the Monitoring instance is automatic. The Monitoring agent automatically collects and reports on pre-defined metrics. You can configure which metrics to monitor in an environment.\n* You can enable platform metrics to monitor IBM Cloud services. You can only configure 1 Monitoring instance per region to collect automatically platform metrics. [Learn more](https://cloud.ibm.com/docs/monitoring?topic=monitoring-platform_metrics_enabling).\n\n\n\n\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations. For more information, see [Collecting metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics).\n\n\n\n\n\n Sending metrics \n\nYou can send metrics via the public or the private endpoints by using the appropriate ingestion URL. Details can be found in the [endpoints](https://cloud.ibm.com/docs/monitoring?topic=monitoring-endpointsendpoints) section.\n\n\n\n\n\n Viewing metrics",
+              "score": 1.9928773641586304,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09685-4338-6295"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.9928773641586304,
+              "rerank_score": 0.9500414768174766,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09747-7466-9337",
+              "title": "",
+              "text": "[Learn more](https://cloud.ibm.com/docs/monitoring?topic=monitoring-platform_metrics_enabling).\n\nTo see the list of enabled-monitoring services, see [Cloud services](https://cloud.ibm.com/docs/monitoring?topic=monitoring-cloud_services).\n\nFor example, to configure platform metrics in a region, complete the following steps:\n\n\n\n1. From theIBM Cloud dashboard, go to the menu icon ![menu icon](https://cloud.ibm.com/docs-content/v1/content/icons/icon_hamburger.svg) > Observability to access the Observability dashboard.\n2. Select Monitoring > Options > Edit platform.\n3. Select a [region](https://cloud.ibm.com/docs/monitoring?topic=monitoring-endpointsendpoints_regions).\n4. Choose the Monitoring instance that will collect metrics from the enabled services on that location.\n5. Click Save.\n\n\n\nThe main Observability page opens.\n\nThe instance that you configured to receive metrics shows the flag Platform metrics.\n\n\n\n\n\n Configure a monitoring agent \n\nAfter you provision an instance, you can configure a monitoring agent for each host, where agents are supported, that you want to monitor. For example, a host can be a cloud resource that you want to monitor and control its performance and health such as a Kubernetes cluster. You might also monitor hosts outside the IBM Cloud.\n\nThe monitoring agent automatically collects and reports on pre-defined metrics. You use the access key to configure the monitoring agent that is responsible for collecting and forwarding metric data to your instance. For more information, see [Working with access keys](https://cloud.ibm.com/docs/monitoring?topic=monitoring-access_keyaccess_key).\n\nYou can configure a monitoring agent for different environments. For example, to configure your Kubernetes cluster to send metrics to your IBM Cloud Monitoring instance, you must install a monitoring-agent pod on each node of your cluster.",
+              "score": 1.9923394918441772,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-getting-started"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09747-7466-9337"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.9923394918441772,
+              "rerank_score": 0.9843363476410412,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09767-1417-3520",
+              "title": "",
+              "text": "* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThe Monitoring agent automatically collects the following types of metrics per Kubernetes cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).",
+              "score": 1.968822717666626,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09767-1417-3520"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.968822717666626,
+              "rerank_score": 0.9645892719595808,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09685-1354-3157",
+              "title": "",
+              "text": "To monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nYou can monitor hosts in IBM Cloud, on-prem, and in other clouds.\n\n\n\nTable 1. Get started working with IBM Cloud Monitoring\n\n Source Info \n\n IBM Cloud services [Enabling platform metrics](https://cloud.ibm.com/docs/docs/monitoring?topic=monitoring-platform_metrics_enabling) <br>[Working with platform metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-platform_metrics_working) <br>[Services generating metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-cloud_services) \n Kubernetes clusters [Monitoring a Kubernetes cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster) \n Red Hat OpenShift clusters [Monitoring a Red Hat OpenShift cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster) \n VPC/VSI [Monitoring a Linux VPC server instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-ubuntuubuntu) \n Bare metal [Monitoring a Linux bare metal server](https://cloud.ibm.com/docs/monitoring?topic=monitoring-baremetal_linux) \n Windows environments [Monitoring a Windows environment](https://cloud.ibm.com/docs/monitoring?topic=monitoring-windows) \n Linux environments [Working with the Linux agent](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux) <br>[Deploying the agent on a Linux host with no public access](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux_1)",
+              "score": 1.967567801475525,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09685-1354-3157"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.967567801475525,
+              "rerank_score": 0.9403530562190847,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09767-7-1925",
+              "title": "",
+              "text": "Monitoring a Kubernetes cluster \n\nUse this tutorial to learn how to configure an IBM Cloud® Kubernetes Service cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Kubernetes cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/kube.png)\n\nFigure 1. Components overview on the IBM Cloud\n\nFor example, to configure your Kubernetes cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-kube-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system.",
+              "score": 1.9424645900726318,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09767-7-1925"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.9424645900726318,
+              "rerank_score": 0.9864678544029266,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09790-7-1923",
+              "title": "",
+              "text": "Monitoring a Red Hat OpenShift cluster \n\nUse this tutorial to learn how to configure a Red Hat® OpenShift® cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Red Hat OpenShift cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/openshift.png)\n\nComponents overview\n\nFor example, to configure your Red Hat OpenShift cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-openshift-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system.",
+              "score": 1.9388988018035889,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09790-7-1923"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.9388988018035889,
+              "rerank_score": 0.9860442897811491,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09795-3202-4908",
+              "title": "",
+              "text": "To monitor how the IBM Cloud Monitoring service is used and the costs associated to its usage, see [Viewing your usage](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusageviewingusage).\n\nAll metrics that start with sysdig_* and kube_ are collected automatically by an agent and are included in the agent price.\n\n\n\n\n\n Service plans \n\nThe following service plans are available when you provision an instance of the IBM Cloud Monitoring service:\n\n\n\n Lite plan \n\nYou can provision a Monitoring instance with the Lite service plan to try out the Monitoring service for free for 30 days.\n\nAfter 30 days you must upgrade the instance to a graduated tier plan to continue working with the Monitoring service or delete it.\n\n\n\n\n\n Graduated tier plan \n\nThe graduated tier service plan is billed based on the number of hosts that you monitor, the agent mode that is configured per host, the number of containers, the number of API calls, and the number of time series collected.\n\nThe following table outlines the cost per host by agent mode and what is included in the price:\n\n\n\nTable 4. Cost per host and agent mode\n\n Agent mode Cost per host Default infrastructure metrics (CPU, memory, disk, and network) Includes up to 1K time-series (Prometheus, JMX, appchecks, StatsD) Monitoring of 50 containers 1M API calls \n\n Agent for non-orchestrated environments $9.36 ![Checkmark icon](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring//images/checkmark-icon.svg) \n Agent for orchestrated environments $36 ![Checkmark icon](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring//images/checkmark-icon.svg) !",
+              "score": 1.9258238077163696,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-pricing_plans"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09795-3202-4908"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.9258238077163696,
+              "rerank_score": 0.8962513682840824,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09778-0-1953",
+              "title": "",
+              "text": "Configuring which metrics to monitor \n\nYou can customize a Monitoring agent and specify which metrics to include and which ones to filter out.\n\n\n\n\n\n  Filtering custom metrics in a Monitoring agent \n\nTo filter custom metrics, you must customize the metrics_filter section in the agent configuration file. You can specify which metrics to include and which ones to filter out by configuring the include and exclude filtering parameters.\n\nFor more information on how to configure the Monitoring agent, see:\n\n\n\n*  Linux Monitoring agent: [Including and excluding metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_linux_agentchange_linux_agent_inc_exc_metrics)\n*  Kubernetes Monitoring agent: [Including and excluding metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_kube_agentchange_kube_agent_inc_exc_metrics)\n*  Docker container Monitoring agent: [Including and excluding metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_agentparams)\n\n\n\n\n\n  Logging into a file what metrics are included or excluded \n\nYou can log the custom metrics that are collected by an agent. You must set the metrics_excess_log to true in the log section will enable logging of the custom metrics that are included or excluded.\n\nFor more information on how to configure the Monitoring agent to report which metrics are collected, see:\n\n\n\n*  Linux Monitoring agent: [Logging into a file what metrics are included or excluded](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_linux_agentchange_linux_agent_log_level)\n*  Kubernetes Monitoring agent: [Logging into a file what metrics are included or excluded](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_kube_agentchange_kube_agent_log_metrics)\n*  Docker container Monitoring agent: [Logging into a file what metrics are included or excluded](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_agentlog_level)",
+              "score": 1.9162371158599854,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-mng_metrics_filter"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09778-0-1953"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.9162371158599854,
+              "rerank_score": 0.9635062370456858,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09685-2784-4807",
+              "title": "",
+              "text": "Windows environments [Monitoring a Windows environment](https://cloud.ibm.com/docs/monitoring?topic=monitoring-windows) \n Linux environments [Working with the Linux agent](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux) <br>[Deploying the agent on a Linux host with no public access](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux_1) \n\n\n\n\n\n Provisioning the Monitoring service \n\nTo start using the IBM Cloud Monitoring service in the IBM Cloud, you must provision an instance of the Monitoring service in each region where you operate within IBM Cloud.\n\nYou provision an instance within the context of a resource group. You use a resource group to organize your services in the IBM Cloud for access control and billing purposes. You can provision the Monitoring instance in the default resource group or in a custom resource group. For more information, see [Provisioning an instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-provision).\n\nWhen you [provision an instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-provisionprovision), you automatically get an [access key](https://cloud.ibm.com/docs/monitoring?topic=monitoring-access_keyaccess_key). The access key is used to authenticate the sender of metrics from a resource to a Monitoring instance.\n\n\n\n\n\n Configuring sources \n\nAfter you provision an instance, you must configure metric sources, enable platform metrics, or both.\n\n\n\n* A metric source is any resource that you want to monitor and control its performance and health.\n\nWhen you configure a source by using an agent, data for default metrics is automatically collected.\n\nYou can also configure custom metrics and add labels to those metrics to describe their characteristics. Data for these custom metrics is also automatically collected.\n\nFor more information on how to configure sources to collect default metrics and custom metrics, see [Collecting metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics).",
+              "score": 1.9049992561340332,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09685-2784-4807"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.9049992561340332,
+              "rerank_score": 0.9764905466517406,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09693-7-1954",
+              "title": "",
+              "text": "Working with the Docker agent \n\nAfter you provision an instance of the IBM Cloud Monitoring service in the IBM Cloud, you can deploy the Monitoring agent as a Docker container in supported hosts to collect data and metrics automatically. You can configure which metrics to monitor in each environment.\n\nYou can associate one or more tags to each monitoring agent. Tags are comma-separated values that are formatted as TAG_NAME:TAG_VALUE. When you monitor your environment, you can use these tags to identify metrics that are available from an agent. For example, you can include information about the service name and location with all of the metrics that are collected by this agent.\n\n\n\n Prereqs \n\nCheck the topic [Tuning Sysdig Agent](https://docs.sysdig.com/en/docs/installation/sysdig-agent/troubleshooting-agent-installation/tuning-sysdig-agent/)\n\n\n\n\n\n Deploying a monitoring agent as a Docker container \n\nWhen you configure a monitoring agent directly on a Linux host as a standard Docker container, you may need to install external linux headers to launch the monitoring agent correctly.\n\nFor example, you might need to run the following command to install external linux headers:\n\napt-get -y install linux-headers-$(uname -r)\n\nNotice that when you use a MacOS with a container that returns ...-linuxkit with the command uname -r, it is most likely not compatible.\n\nComplete the following steps to configure a monitoring agent on a Docker container to collect and forward metrics to an instance of the IBM Cloud Monitoring service:\n\n\n\n1. Obtain the access key. For more information, see [Getting the access key through the IBM Cloud UI](https://cloud.ibm.com/docs/monitoring?topic=monitoring-access_keyaccess_key_ibm_cloud_ui).\n2. Obtain the public or private ingestion URL. For more information, see [collector endpoints](https://cloud.ibm.com/docs/monitoring?topic=monitoring-endpointsendpoints_ingestion).\n3. Deploy the monitoring agent.",
+              "score": 1.904005527496338,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_docker"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09693-7-1954"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.904005527496338,
+              "rerank_score": 0.9671630471671337,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09698-7-1811",
+              "title": "",
+              "text": "Checking the number of custom time series that are collected per agent \n\nUse the Sysdig Agent Health & Status dashboard to determine the number of custom time series that are collected per agent. You can also check in this dashboard the number of time series that you are collecting.\n\nComplete the following steps:\n\n\n\n1. [Access your Monitoring instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-launch).\n2. Click ![Dashboard](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/images/dashboards.png).\n3. Click Host Infrastructure > Sysdig Agent Health & Status.\n\n\n\nThe dashboard displays the limit of custom time series that are collected per agent for each host.\n\nZoom\n\n![Sysdig Agent Health & Status dashboard showing agent versions](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/images/agent_version.png)\n\nFigure 1. Sysdig Agent Health & Status dashboard showing agent versions\n\n\n\n Checking the metrics that are collected per agent \n\nIn IBM Cloud Monitoring, you can monitor your monitoring agent by using the dashboard template monitoring agent Health & Status that is available in the dashboard templates available out-of-the-box. In this dashboard, you can see the number of monitoring agents that are deployed and connected to the instance, check the version of the monitoring agents, and find out how many metrics per host the agent is collecting.\n\nIn this dashboard, the panel TimeSeries Usage provides the number of time-series that are collected from each category (Prometheus, JMX, StatsD, Prometheus Remote Write and Platform Metrics). This panel uses the query sum(sysdig_ts_usage)by(metric_category) that you can also run in PromQL Explorer, in your dashboards or for alerts.",
+              "score": 1.8958168029785156,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_ts_limits"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09698-7-1811"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.8958168029785156,
+              "rerank_score": 0.9348724481703838,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_04028-7039-8220",
+              "title": "",
+              "text": "Finally, apply the modified configmap by running:\n\nkubectl apply -f cm-sysdig-agent-modified.yaml\n\nThe sysdig-agent pods should automatically restart when the daemonset is applied, but you should still manually restart them after applying the configmap, using either the CLI or the Kubernetes dashboard.\n\n\n\n\n\n Step five: View Prometheus metrics \n\nView Prometheus metrics by clicking the Explore tab in your IBM Cloud Monitoring dashboard. From Hosts & Containers, click Entire Infrastructure. Expand Overview by Host and scroll down to view the Prometheus metrics.\n\nZoom\n\n![Explore metrics](https://cloud.ibm.com/docs-content/v1/content/c5288bed34c3820e3a5251d820ee91adcd2591a3/blockchain/images/explore-metrics.png)\n\nFigure 1. Explore metrics in IBM Cloud Monitoring\n\nDashboards are useful for saving customizations to a chart for later viewing. Simply create a new IBM Cloud Monitoring dashboard and click + to add a new panel, where you can select the metric and segmentation type. The process for creating a new dashboard is described in the [IBM Cloud Monitoring documentation](https://cloud.ibm.com/docs/blockchain?topic=blockchain-ibp-monitoringibp-monitoring-configure-db).",
+              "score": 1.8926315307617188,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/blockchain?topic=blockchain-ibp-monitoring-prometheus"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_04028-7039-8220"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.8926315307617188,
+              "rerank_score": 0.8529354739335014,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09695-7-1647",
+              "title": "",
+              "text": "Deploying the agent on a Linux host with no public access \n\nAfter you provision an instance of the IBM Cloud Monitoring service in the IBM Cloud, you can deploy the Monitoring agent on your Linux hosts to collect data and metrics automatically. You can configure which metrics to monitor in each environment.\n\nYou can associate one or more tags to each monitoring agent. Tags are comma-separated values that are formatted as TAG_NAME:TAG_VALUE. When you monitor your environment, you can use these tags to identify metrics that are available from an agent. For example, you can include information about the service name and location with all of the metrics that are collected by this agent.\n\n\n\n Prereqs \n\nCheck the topic [Tuning Sysdig Agent](https://docs.sysdig.com/en/docs/installation/sysdig-agent/troubleshooting-agent-installation/tuning-sysdig-agent/)\n\n\n\n\n\n Deploying the agent \n\nFollow these steps if your bare metal or VM is running on the IBM Cloud private network and does not have access to the public sites.\n\nComplete the following steps to configure a monitoring agent on Linux to collect and forward metrics to an instance of the IBM Cloud Monitoring service:\n\n\n\n1. [Obtain the access key](https://cloud.ibm.com/docs/monitoring?topic=monitoring-access_keyaccess_key_ibm_cloud_ui).\n2. Obtain the private ingestion URL. For more information, see [collector endpoints](https://cloud.ibm.com/docs/monitoring?topic=monitoring-endpointsendpoints_ingestion).\n3. Check that you can reach the repo http://mirrors.service.networklayer.com/sysdig/.\n\nWhether you have a Bare metal or a Classic VSI, by default you get access to the repo.",
+              "score": 1.8873939514160156,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux_1"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09695-7-1647"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.8873939514160156,
+              "rerank_score": 0.76908023177796,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_09767-7-1925",
+              "text": "Monitoring a Kubernetes cluster \n\nUse this tutorial to learn how to configure an IBM Cloud® Kubernetes Service cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Kubernetes cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/kube.png)\n\nFigure 1. Components overview on the IBM Cloud\n\nFor example, to configure your Kubernetes cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-kube-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system."
+            },
+            {
+              "chunk_id": "ibmcld_09790-7-1923",
+              "text": "Monitoring a Red Hat OpenShift cluster \n\nUse this tutorial to learn how to configure a Red Hat® OpenShift® cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Red Hat OpenShift cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/openshift.png)\n\nComponents overview\n\nFor example, to configure your Red Hat OpenShift cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-openshift-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system."
+            },
+            {
+              "chunk_id": "ibmcld_09679-1519-3858",
+              "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster."
+            },
+            {
+              "chunk_id": "ibmcld_09747-7466-9337",
+              "text": "[Learn more](https://cloud.ibm.com/docs/monitoring?topic=monitoring-platform_metrics_enabling).\n\nTo see the list of enabled-monitoring services, see [Cloud services](https://cloud.ibm.com/docs/monitoring?topic=monitoring-cloud_services).\n\nFor example, to configure platform metrics in a region, complete the following steps:\n\n\n\n1. From theIBM Cloud dashboard, go to the menu icon ![menu icon](https://cloud.ibm.com/docs-content/v1/content/icons/icon_hamburger.svg) > Observability to access the Observability dashboard.\n2. Select Monitoring > Options > Edit platform.\n3. Select a [region](https://cloud.ibm.com/docs/monitoring?topic=monitoring-endpointsendpoints_regions).\n4. Choose the Monitoring instance that will collect metrics from the enabled services on that location.\n5. Click Save.\n\n\n\nThe main Observability page opens.\n\nThe instance that you configured to receive metrics shows the flag Platform metrics.\n\n\n\n\n\n Configure a monitoring agent \n\nAfter you provision an instance, you can configure a monitoring agent for each host, where agents are supported, that you want to monitor. For example, a host can be a cloud resource that you want to monitor and control its performance and health such as a Kubernetes cluster. You might also monitor hosts outside the IBM Cloud.\n\nThe monitoring agent automatically collects and reports on pre-defined metrics. You use the access key to configure the monitoring agent that is responsible for collecting and forwarding metric data to your instance. For more information, see [Working with access keys](https://cloud.ibm.com/docs/monitoring?topic=monitoring-access_keyaccess_key).\n\nYou can configure a monitoring agent for different environments. For example, to configure your Kubernetes cluster to send metrics to your IBM Cloud Monitoring instance, you must install a monitoring-agent pod on each node of your cluster."
+            },
+            {
+              "chunk_id": "ibmcld_09679-4-2116",
+              "text": "--------------------\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics and labels \n\nA metric is a quantitative measure that has one or more labels to define its characteristics.\n\nUse metrics to analyze statistically data that has numerical values.\n\nA metric is represented by time series. A time-series is a unique combination of a metric name and label key-value pairs. For example: website_failedRequest |region='Asia', customer_ID='abc'. A data-point is the value generated for a time-series at a given point in time.\n\nLabels are classified as infrastructure labels and metric descriptor labels. Each metric has a set of pre-defined labels. For custom metrics, you can configure more labels.\n\nYou can use labels to identify and differentiate characteristics of a metric, for example,\n\n\n\n* You can group infrastructure objects into logical hierarchies.\n* You can filter out data.\n* You can split aggregated data into segments.\n\n\n\n\n\n\n\n Collecting default metrics by using the Monitoring agent \n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for each host?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "How can I compare the metrics for different periods?"
+              },
+              {
+                "role": "assistant",
+                "content": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods."
+              },
+              {
+                "role": "user",
+                "content": "some example of alerts"
+              },
+              {
+                "role": "assistant",
+                "content": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels."
+              },
+              {
+                "role": "user",
+                "content": "weak understanding metrics"
+              },
+              {
+                "role": "assistant",
+                "content": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure. Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters. Metrics are represented as time series, which consist of a metric name and label key-value pairs. Labels help in identifying and differentiating characteristics of a metric, enabling grouping, filtering, and segmentation of data. Additionally, metrics can be collected from various platforms and applications, and custom metrics can be added through integrations. The passage also mentions that metrics can be filtered or excluded based on specific requirements, such as removing certain collector metrics or specific metrics that are not desired."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 231,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        }
+      },
+      {
+        "category": "claim_verification_questions",
+        "question": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for Kubernetes or Red Hat OpenShift clusters?",
+        "response": "The IBM Cloud Monitoring agent automatically collects the following types of metrics for Kubernetes or Red Hat OpenShift clusters:\n\n1. **State Metrics**: These metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes, and pods. They provide insights into the operational status of these components.\n\n2. **Resource Usage Metrics**: These metrics report on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.",
+        "question_review": {
+          "accepted": true,
+          "stop": false,
+          "reason": "The prior probe covered metrics collected per host, while the failed answer separately claimed that Kubernetes or Red Hat OpenShift clusters have state and resource-usage metrics. This question tests that distinct claim, and the selected context describes those cluster metric types, clarifying the metrics relevant to the user's current query.",
+          "factual_target": "The types of metrics the IBM Cloud Monitoring agent automatically collects for Kubernetes or Red Hat OpenShift clusters."
+        },
+        "rag_trace": {
+          "answer": "The IBM Cloud Monitoring agent automatically collects the following types of metrics for Kubernetes or Red Hat OpenShift clusters:\n\n1. **State Metrics**: These metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes, and pods. They provide insights into the operational status of these components.\n\n2. **Resource Usage Metrics**: These metrics report on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_09790-7-1923",
+              "title": "",
+              "text": "Monitoring a Red Hat OpenShift cluster \n\nUse this tutorial to learn how to configure a Red Hat® OpenShift® cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Red Hat OpenShift cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/openshift.png)\n\nComponents overview\n\nFor example, to configure your Red Hat OpenShift cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-openshift-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system.",
+              "score": 2.244892120361328,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09790-7-1923"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 2.244892120361328,
+              "rerank_score": 0.9866748539593904,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09790-1410-3539",
+              "title": "",
+              "text": "* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThe Monitoring agent automatically collects the following types of metrics per Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Red Hat OpenShift components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Red Hat OpenShift State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).",
+              "score": 2.234703540802002,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09790-1410-3539"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 2.234703540802002,
+              "rerank_score": 0.961533805363749,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09767-7-1925",
+              "title": "",
+              "text": "Monitoring a Kubernetes cluster \n\nUse this tutorial to learn how to configure an IBM Cloud® Kubernetes Service cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Kubernetes cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/kube.png)\n\nFigure 1. Components overview on the IBM Cloud\n\nFor example, to configure your Kubernetes cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-kube-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system.",
+              "score": 2.1985037326812744,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09767-7-1925"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 2.1985037326812744,
+              "rerank_score": 0.9869795094552951,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09679-1519-3858",
+              "title": "",
+              "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster.",
+              "score": 2.17388916015625,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09679-1519-3858"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 2.17388916015625,
+              "rerank_score": 0.989264838429419,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10246-4147-6041",
+              "title": "",
+              "text": "endpoint instance job metrics_path namespace node persistentvolumeclaim prometheus service value\nhttps-metrics 11.111.1.1:XX kubelet /metrics default 11.111.1.1 PVC-NAME openshift-monitoring/k8s kubelet 0.003596851526321722\n\n\n\nFor more information, see [Monitoring](https://docs.openshift.com/container-platform/4.11/monitoring/monitoring-overview.html).\n\nIf your volume is reaching capacity, try setting up [volume expansion](https://cloud.ibm.com/docs/openshift?topic=openshift-vpc-blockvpc-block-volume-expand).\n\n\n\n\n\n\n\n Forwarding cluster and app metrics to IBM Cloud Monitoring \n\nUse the Red Hat OpenShift on IBM Cloud observability plug-in to create a monitoring configuration for IBM Cloud Monitoring in your cluster, and use this monitoring configuration to automatically collect and forward metrics to IBM Cloud Monitoring.\n\nWith IBM Cloud Monitoring, you can collect cluster and pod metrics, such as the CPU and memory usage of your worker nodes, incoming and outgoing HTTP traffic for your pods, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a statsd facade.\n\nConsiderations for using the Red Hat OpenShift on IBM Cloud observability plug-in:\n\n\n\n* You can have only one monitoring configuration for IBM Cloud Monitoring in your cluster at a time. If you want to use a different IBM Cloud Monitoring service instance to send metrics to, use the [ibmcloud ob monitoring config replace](https://cloud.ibm.com/docs/containers?topic=containers-observability_climonitoring_config_replace) command.\n* Red Hat OpenShift clusters in Satellite can't currently use the Red Hat OpenShift on IBM Cloud console or the observability plug-in CLI to enable monitoring for Satellite clusters. You must manually deploy monitoring agents to your cluster to forward metrics to Monitoring.",
+              "score": 2.164964199066162,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-health-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10246-4147-6041"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 2.164964199066162,
+              "rerank_score": 0.976490547164864,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09767-1417-3520",
+              "title": "",
+              "text": "* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThe Monitoring agent automatically collects the following types of metrics per Kubernetes cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).",
+              "score": 2.1643950939178467,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09767-1417-3520"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 2.1643950939178467,
+              "rerank_score": 0.962673116404036,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05838-1831-3943",
+              "title": "",
+              "text": "To set up the Monitoring agent in your cluster, see [Viewing cluster and app metrics with IBM Cloud Monitoring](https://cloud.ibm.com/docs/containers?topic=containers-health-monitormonitoring).\n\nKubernetes dashboard\n: The Kubernetes dashboard is an administrative web interface where you can review the health of your worker nodes, find Kubernetes resources, deploy containerized apps, and troubleshoot apps with logging and monitoring information. For more information about how to access your Kubernetes dashboard, see [Launching the Kubernetes dashboard for IBM Cloud Kubernetes Service](https://cloud.ibm.com/docs/containers?topic=containers-deploy_appcli_dashboard).\n\n\n\n\n\n Forwarding cluster and app metrics to IBM Cloud Monitoring \n\nUse the IBM Cloud Kubernetes Service observability plug-in to create a monitoring configuration for IBM Cloud Monitoring in your cluster, and use this monitoring configuration to automatically collect and forward metrics to IBM Cloud Monitoring.\n\nWith IBM Cloud Monitoring, you can collect cluster and pod metrics, such as the CPU and memory usage of your worker nodes, incoming and outgoing HTTP traffic for your pods, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a statsd facade.\n\nConsiderations for using the IBM Cloud Kubernetes Service observability plug-in:\n\n\n\n* You can have only one monitoring configuration for IBM Cloud Monitoring in your cluster at a time. If you want to use a different IBM Cloud Monitoring service instance to send metrics to, use the [ibmcloud ob monitoring config replace](https://cloud.ibm.com/docs/containers?topic=containers-observability_climonitoring_config_replace) command.\n* If you created a Monitoring configuration in your cluster without using the IBM Cloud Kubernetes Service observability plug-in, you can use the [ibmcloud ob monitoring agent discover](https://cloud.ibm.com/docs/containers?topic=containers-observability_climonitoring_agent_discover) command to make the configuration visible to the plug-in.",
+              "score": 2.148811101913452,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-health-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05838-1831-3943"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 2.148811101913452,
+              "rerank_score": 0.9740426422370712,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_08258-0-1053",
+              "title": "",
+              "text": "Monitoring cluster health and application metrics \n\nTo enable IBM Cloud® Monitoring for your Red Hat® OpenShift® cluster, you need to ensure that the enable_monitoring deployment value is set to true. By doing so, the offering's automation deploys and configures an IBM Cloud Monitoring instance that allows you to collect (1) cluster metrics to monitor the health and resource usage of your worker nodes and (2) custom application metrics to monitor the status of your workloads.\n\nAfter your cluster is provisioned, you can monitor your workloads by completing the following steps:\n\n\n\n1.  From your Red Hat OpenShift cluster page, click your name.\n2.  In the Integrations > Monitoring section, click Launch.\n3.  You will see a number of default templates in Dashboards > Featured > Kubernetes.\n4.  Select Workload Status & Performance. A dashboard opens that displays statistics of your cluster and workloads.\n\n\n\nFor more information, see [Monitoring cluster health](https://cloud.ibm.com/docs/openshift?topic=openshift-health-monitor).",
+              "score": 2.1229748725891113,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/hpc-openshift?topic=hpc-openshift-monitor-cluster-health-application-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_08258-0-1053"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 2.1229748725891113,
+              "rerank_score": 0.9825575174664448,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09685-4338-6295",
+              "title": "",
+              "text": "When you configure a source by using an agent, data for default metrics is automatically collected.\n\nYou can also configure custom metrics and add labels to those metrics to describe their characteristics. Data for these custom metrics is also automatically collected.\n\nFor more information on how to configure sources to collect default metrics and custom metrics, see [Collecting metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics).\n\nFor example, you can configure a Monitoring agent to collect metrics from a Kubernetes cluster. You use the access key to configure the agent that is responsible for collecting and forwarding metric data to your instance. After the agent is deployed, collection and forwarding of metrics to the Monitoring instance is automatic. The Monitoring agent automatically collects and reports on pre-defined metrics. You can configure which metrics to monitor in an environment.\n* You can enable platform metrics to monitor IBM Cloud services. You can only configure 1 Monitoring instance per region to collect automatically platform metrics. [Learn more](https://cloud.ibm.com/docs/monitoring?topic=monitoring-platform_metrics_enabling).\n\n\n\n\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations. For more information, see [Collecting metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics).\n\n\n\n\n\n Sending metrics \n\nYou can send metrics via the public or the private endpoints by using the appropriate ingestion URL. Details can be found in the [endpoints](https://cloud.ibm.com/docs/monitoring?topic=monitoring-endpointsendpoints) section.\n\n\n\n\n\n Viewing metrics",
+              "score": 2.119209051132202,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09685-4338-6295"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 2.119209051132202,
+              "rerank_score": 0.9469902320983334,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09778-0-1953",
+              "title": "",
+              "text": "Configuring which metrics to monitor \n\nYou can customize a Monitoring agent and specify which metrics to include and which ones to filter out.\n\n\n\n\n\n  Filtering custom metrics in a Monitoring agent \n\nTo filter custom metrics, you must customize the metrics_filter section in the agent configuration file. You can specify which metrics to include and which ones to filter out by configuring the include and exclude filtering parameters.\n\nFor more information on how to configure the Monitoring agent, see:\n\n\n\n*  Linux Monitoring agent: [Including and excluding metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_linux_agentchange_linux_agent_inc_exc_metrics)\n*  Kubernetes Monitoring agent: [Including and excluding metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_kube_agentchange_kube_agent_inc_exc_metrics)\n*  Docker container Monitoring agent: [Including and excluding metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_agentparams)\n\n\n\n\n\n  Logging into a file what metrics are included or excluded \n\nYou can log the custom metrics that are collected by an agent. You must set the metrics_excess_log to true in the log section will enable logging of the custom metrics that are included or excluded.\n\nFor more information on how to configure the Monitoring agent to report which metrics are collected, see:\n\n\n\n*  Linux Monitoring agent: [Logging into a file what metrics are included or excluded](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_linux_agentchange_linux_agent_log_level)\n*  Kubernetes Monitoring agent: [Logging into a file what metrics are included or excluded](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_kube_agentchange_kube_agent_log_metrics)\n*  Docker container Monitoring agent: [Logging into a file what metrics are included or excluded](https://cloud.ibm.com/docs/monitoring?topic=monitoring-change_agentlog_level)",
+              "score": 2.115652561187744,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-mng_metrics_filter"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09778-0-1953"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 2.115652561187744,
+              "rerank_score": 0.9664104977358681,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16729-178834-180598",
+              "title": "",
+              "text": "It automatically collects metrics. You view metrics via the web-based user interface. You can monitor Bare metals in IBM Cloud, on-prem, and in other clouds.\n\nMonitoring\n\n\n\n* 1 hour\n* 2023-07-05\n\n\n\n[Monitoring a Kubernetes cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster)Monitoring a Kubernetes cluster\n\nUse this tutorial to learn how to configure an IBM Cloud® Kubernetes Service cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nMonitoring\n\n\n\n* 1 hour\n* 2023-07-05\n\n\n\n[Monitoring an Ubuntu Linux VPC server instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-ubuntu)Monitoring an Ubuntu Linux VPC server instance\n\nUse this tutorial to learn how to configure an Ubuntu host to forward metrics to the IBM Cloud Monitoring service in the IBM Cloud.\n\nMonitoring\n\n\n\n* 1 hour\n* 2023-07-05\n\n\n\n[Monitoring a Windows environment](https://cloud.ibm.com/docs/monitoring?topic=monitoring-windows)Monitoring a Windows environment\n\nThe standard monitoring agent cannot be installed on a Windows platform. In order to monitor a Windows system with IBM Cloud Monitoring, you can leverage the Prometheus Windows Exporter to perform the collection of the metrics on the system.\n\nMonitoring\n\n\n\n* 1 hour\n* 2023-04-28\n\n\n\n[Collecting availability metrics by using the Prometheus Blackbox exporter](https://cloud.ibm.com/docs/monitoring?topic=monitoring-blackbox)Collecting availability metrics by using the Prometheus Blackbox exporter\n\nThe Prometheus Blackbox exporter allows blackbox probing of endpoints over HTTP, HTTPS, DNS, TCP and ICMP. The monitoring agent can be used in conjunction with the Blackbox exporter to collect availability metrics.",
+              "score": 2.112333059310913,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs?tab=tutorials"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16729-178834-180598"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 2.112333059310913,
+              "rerank_score": 0.9623913627413514,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09685-1354-3157",
+              "title": "",
+              "text": "To monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nYou can monitor hosts in IBM Cloud, on-prem, and in other clouds.\n\n\n\nTable 1. Get started working with IBM Cloud Monitoring\n\n Source Info \n\n IBM Cloud services [Enabling platform metrics](https://cloud.ibm.com/docs/docs/monitoring?topic=monitoring-platform_metrics_enabling) <br>[Working with platform metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-platform_metrics_working) <br>[Services generating metrics](https://cloud.ibm.com/docs/monitoring?topic=monitoring-cloud_services) \n Kubernetes clusters [Monitoring a Kubernetes cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster) \n Red Hat OpenShift clusters [Monitoring a Red Hat OpenShift cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster) \n VPC/VSI [Monitoring a Linux VPC server instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-ubuntuubuntu) \n Bare metal [Monitoring a Linux bare metal server](https://cloud.ibm.com/docs/monitoring?topic=monitoring-baremetal_linux) \n Windows environments [Monitoring a Windows environment](https://cloud.ibm.com/docs/monitoring?topic=monitoring-windows) \n Linux environments [Working with the Linux agent](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux) <br>[Deploying the agent on a Linux host with no public access](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_linux_1)",
+              "score": 2.104379892349243,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09685-1354-3157"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 2.104379892349243,
+              "rerank_score": 0.9546474228327655,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09679-3316-5380",
+              "title": "",
+              "text": "In addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\n\n\n Agent for non-orchestrated environments \n\nBy default, this agent collects core infrastructure and network time series that you can use to monitor the host.\n\nFor a list of collected metrics, see [Metrics Available for non-orchestrated environments](https://docs.sysdig.com/en/docs/installation/sysdig-agent/agent-configuration/configure-agent-modes/metrics-available-in-monitor-light/).\n\n\n\n\n\n Agent for orchestrated environments \n\nBy default, this agent collects the same metrics as the agent for non-orchestrated environments and also Kubernetes state and resource usage metrics.\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).\n\n\n\n\n\n\n\n Collecting custom metrics by using the Monitoring agent \n\nThe Monitoring agent includes components that collect metrics via Syscall, StatsD, JMX, and Promscrape.\n\n\n\n* The agent extracts information directly from the kernel through server system calls. System calls provide information about the processes that are running, memory allocation, network connections, access to the filesystem, resource usage, and more.\n* The agent includes a lightweight Prometheus server known as Promscrape. You can configure the agent to collect Prometheus metrics and send them to a Monitoring instance for storage and processing.",
+              "score": 2.104288101196289,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09679-3316-5380"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 2.104288101196289,
+              "rerank_score": 0.9863631677751823,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_11801-19424-20230",
+              "title": "",
+              "text": "Service instance ibm_service_instance The service instance segment identifies the instance the metric is associated with \n Service instance name ibm_service_instance_name The user-provided name of the service instance, which might not be unique across regions in the account \n\n\n\n\n\n\n\n\n\n\n\n Setting up monitoring for clusters \n\nYou cannot currently use the Red Hat OpenShift on IBM Cloud console or the observability plug-in CLI (ibmcloud ob) to enable monitoring for Satellite clusters. You must manually deploy monitoring agents to your cluster to forward metrics to Monitoring.\n\nTo set up monitoring for Red Hat OpenShift clusters that run in your Satellite location, see [Deploying a monitoring agent in a Red Hat OpenShift cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift).",
+              "score": 2.0973422527313232,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/satellite?topic=satellite-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_11801-19424-20230"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 2.0973422527313232,
+              "rerank_score": 0.9433475760856591,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09747-8966-10891",
+              "title": "",
+              "text": "For more information, see [Working with access keys](https://cloud.ibm.com/docs/monitoring?topic=monitoring-access_keyaccess_key).\n\nYou can configure a monitoring agent for different environments. For example, to configure your Kubernetes cluster to send metrics to your IBM Cloud Monitoring instance, you must install a monitoring-agent pod on each node of your cluster. The monitoring agent collects data from the pod where it is installed, and forwards it to your IBM Cloud Monitoring instance.\n\nComplete one of the following tutorials to learn how to deploy a monitoring agent:\n\n\n\nTable 1. Tutorials to get started working with IBM Cloud Monitoring\n\n Tutorial \n\n [Monitoring a Linux VPC server instance](https://cloud.ibm.com/docs/monitoring?topic=monitoring-ubuntuubuntu) \n [Monitoring a Linux bare metal server](https://cloud.ibm.com/docs/monitoring?topic=monitoring-baremetal_linux) \n [Monitoring a Windows environment](https://cloud.ibm.com/docs/monitoring?topic=monitoring-windows) \n [Monitoring a Kubernetes cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster) \n [Monitoring a Red Hat OpenShift cluster](https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster) \n\n\n\nAfter the monitoring agent is deployed, the monitoring agent automatically collects and reports on pre-defined and custom metrics. These metrics are forwarded to the IBM Cloud Monitoring instance. You can configure which metrics are monitored in an environment.\n\n\n\n\n\n\n\n Step 4. Launch the web UI \n\nAfter you provision an instance of the IBM Cloud Monitoring service in the IBM Cloud, and configure a monitoring agent for your node, you can view, monitor, and manage data through the service's web UI.\n\nYou launch the web UI within the context of the IBM Cloud Monitoring instance, from the IBM Cloud UI.\n\nComplete the following steps to launch the monitoring UI:\n\n\n\n1. Log in to your IBM Cloud account.",
+              "score": 2.096653938293457,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-getting-started"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09747-8966-10891"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 2.096653938293457,
+              "rerank_score": 0.8615382129861582,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10407-23995-25070",
+              "title": "",
+              "text": "Cluster add-ons Review the [unsupported managed add-ons for Red Hat OpenShift clusters](https://cloud.ibm.com/docs/openshift?topic=openshift-managed-addonsaddons-satellite) in a Satellite location. For example, the cluster autoscaler and Istio are not supported. \n Logging and monitoring You can't currently use the Red Hat OpenShift on IBM Cloud console or the observability plug-in CLI (ibmcloud ob) to enable logging and monitoring for Satellite clusters. Instead, you can manually deploy [Log Analysis agents](https://cloud.ibm.com/docs/log-analysis?topic=log-analysis-tutorial-use-logdna) and [Monitoring agents](https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_clusterkubernetes_cluster) to your cluster to forward logs and metrics to IBM Log Analysis and IBM Cloud Monitoring. \n Network <br><br> * By default, there is no load balancer controller deployed with Satellite clusters and therefore, [Kubernetes LoadBalancer services](https://kubernetes.io/docs/tasks/access-application-cluster/create-external-load-balancer/) are not provision by default.",
+              "score": 2.076223850250244,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_limitations"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10407-23995-25070"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 2.076223850250244,
+              "rerank_score": 0.7905303285397349,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10246-7-2068",
+              "title": "",
+              "text": "Monitoring cluster health \n\nFor cluster metrics and app monitoring, Red Hat® OpenShift® on IBM Cloud® clusters include built-in tools to help you manage the health of your single cluster instance. You can also set up IBM Cloud tools for multi-cluster analysis or other use cases, such as IBM Cloud Kubernetes Service add-ons: IBM Log Analysis and IBM Cloud Monitoring.\n\n\n\n Understanding options for monitoring \n\nTo help understand when to use the built-in Red Hat OpenShift tools or IBM Cloud integrations, review the following information.\n\n\n\n IBM Cloud Monitoring \n\nReview the following details about IBM Cloud Monitoring.\n\n\n\n* Customizable user interface for a unified look at your cluster metrics, container security, resource usage, alerts, and custom events.\n* Quick integration with the cluster via a script.\n* Aggregated metrics and container monitoring across clusters and cloud providers.\n* Historical access to metrics that is based on the timeline and plan, and ability to capture and download trace files.\n* Highly available, scalable, and compliant with industry security standards.\n* Integrated with IBM Cloud IAM for user access management.\n* Free trial to try out the capabilities.\n* To get started, see [Forwarding cluster and app metrics to IBM Cloud Monitoring](https://cloud.ibm.com/docs/openshift?topic=openshift-health-monitoropenshift_monitoring).\n\n\n\nFor more information, see [Monitoring](https://docs.openshift.com/container-platform/4.11/monitoring/monitoring-overview.html).\n\n\n\n\n\n Built-in Red Hat OpenShift monitoring tools \n\nReview the following details about built-in monitoring tools for your cluster.\n\n\n\n* Built-in Prometheus and Grafana deployments in the openshift-monitoring project for cluster metrics.\n* At-a-glance, real-time view of how your pods consume cluster resources that can be accessed from the Red Hat OpenShift Cluster Console.\n* Monitoring is on a per-cluster basis.\n* The openshift-monitoring project stack is set up in a single zone only. No persistent storage is available to back up or view metric history.",
+              "score": 2.0684995651245117,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-health-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10246-7-2068"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 2.0684995651245117,
+              "rerank_score": 0.9629528270781719,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10380-12422-14698",
+              "title": "",
+              "text": "* Administrator platform access role and Manager service access role for the ibm-observe Kubernetes namespaces in IBM Cloud Kubernetes Service.\n* Viewer platform access role for IBM Log Analysis\n\n\n\nCommand options:\n\n--cluster CLUSTER\n: The name or ID of the cluster for which you want to list existing Log Analysis configurations. To retrieve your cluster name or ID, run ibmcloud oc clusters. This value is required.\n\n--instance LOGGING_INSTANCE\n: The ID or name of the IBM Log Analysis service instance for which you want to show the logging configuration. To retrieve the name, run ibmcloud resource service-instances. This value is required.\n\n\n\n\n\n\n\n Monitoring commands \n\n\n\n ibmcloud ob monitoring agent discover \n\nVirtual Private Cloud\n\nClassic infrastructure\n\nDiscover Monitoring agents that you manually installed in your cluster without using the Red Hat OpenShift on IBM Cloud observability plug-in, and make this monitoring configuration visible to the plug-in so that you can use the observability plug-in commands and functionality in the IBM Cloud console to manage this configuration.\n\nibmcloud ob monitoring agent discover --cluster CLUSTER [--instance MONITORING_INSTANCE]\n\nMinimum required permissions:\n\n\n\n* Administrator platform access role and Manager service access role for all Kubernetes namespaces in IBM Cloud Kubernetes Service\n* Viewer platform access role for IBM Cloud Monitoring\n\n\n\nCommand options:\n\n--cluster CLUSTER\n: The name or ID of the cluster where you manually created a Monitoring configuration without using the Red Hat OpenShift on IBM Cloud observability plug-in. To retrieve your cluster name or ID, run ibmcloud oc clusters. This value is required.\n\n--instance MONITORING_INSTANCE\n: The ID or name of the IBM Cloud Monitoring service instance that you use in your monitoring configuration. This value is optional. If you don't provide this value, the IBM Cloud Monitoring service instance is automatically retrieved\n\n\n\n\n\n ibmcloud ob monitoring config create \n\nVirtual Private Cloud\n\nClassic infrastructure\n\nCreate a monitoring configuration for your cluster to automatically collect cluster and pod metrics, and send them to IBM Cloud Monitoring.\n\nThis command deploys a Monitoring agent as a Kubernetes daemon set in your cluster.",
+              "score": 2.054924249649048,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-observability_cli"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10380-12422-14698"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 2.054924249649048,
+              "rerank_score": 0.9719924824871372,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10510-46092-47953",
+              "title": "",
+              "text": "If vulnerabilities are found, Red Hat OpenShift on IBM Cloud automatically applies fixes and resolves vulnerabilities on behalf of the user to ensure master node protection.\n\nWhat information is logged?\n: By default, Red Hat OpenShift on IBM Cloud automatically collects logs for the following cluster components:\n\n\n\n* Containers: Logs that are written to STDOUT or STDERR.\n* Apps: Logs that are written to a specific path inside your app.\n* Workers: Logs from the Red Hat Enterprise Linux operating system that are sent to /var/log/syslog and /var/log/auth.log.\n* Red Hat OpenShift API server: Every cluster-related action that is sent to the Red Hat OpenShift API server is logged for auditing reasons, including the time, the user, and the affected resource. For more information, see [Kubernetes audit logs](https://kubernetes.io/docs/tasks/debug/debug-cluster/audit/). You can access these logs by using IBM Cloud Activity Tracker. For more information, see the [getting started tutorial](https://cloud.ibm.com/docs/activity-tracker?topic=activity-tracker-getting-started).\n* Routers: Logs inbound network traffic on routes.\n* Kubernetes system components: Logs from the kubelet, the kube-proxy, and other components that run in the kube-system namespace.\n\n\n\nTo access the logs of your cluster components, set up [IBM Log Analysis](https://cloud.ibm.com/docs/openshift?topic=openshift-healthopenshift_logging). IBM Log Analysis provides access to all your logs and you can aggregate logs and build your own customized views across multiple clusters.\n\nHow can I monitor the health and performance of my cluster?\n: You can verify the health, capacity, and performance of your apps, services, and worker nodes by monitoring your cluster components and compute resources from the Red Hat OpenShift on IBM Cloud console or CLI, such as the CPU and memory usage.",
+              "score": 2.044666290283203,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-security"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10510-46092-47953"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 2.044666290283203,
+              "rerank_score": 0.9385759620930015,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10246-5521-7558",
+              "title": "",
+              "text": "If you want to use a different IBM Cloud Monitoring service instance to send metrics to, use the [ibmcloud ob monitoring config replace](https://cloud.ibm.com/docs/containers?topic=containers-observability_climonitoring_config_replace) command.\n* Red Hat OpenShift clusters in Satellite can't currently use the Red Hat OpenShift on IBM Cloud console or the observability plug-in CLI to enable monitoring for Satellite clusters. You must manually deploy monitoring agents to your cluster to forward metrics to Monitoring.\n* If you created a Monitoring configuration in your cluster without using the Red Hat OpenShift on IBM Cloud observability plug-in, you can use the [ibmcloud ob monitoring agent discover](https://cloud.ibm.com/docs/containers?topic=containers-observability_climonitoring_agent_discover) command to make the configuration visible to the plug-in. Then, you can use the observability plug-in commands and functionality in the IBM Cloud console to manage the configuration.\n\n\n\nBefore you begin:\n\n\n\n* Verify that you are assigned the Editor platform access role and Manager server access role for IBM Cloud Monitoring.\n* Verify that you are assigned the Administrator platform access role and the Manager service access role for all Kubernetes namespaces in IBM Cloud Kubernetes Service to create the monitoring configuration. To view a monitoring configuration or launch the Monitoring dashboard after the monitoring configuration is created, users must be assigned the Administrator platform access role and the Manager service access role for the ibm-observe Kubernetes namespace in IBM Cloud Kubernetes Service.\n* If you want to use the CLI to set up the monitoring configuration:\n\n\n\n* [Install the Red Hat OpenShift on IBM Cloud observability CLI plug-in (ibmcloud ob)](https://cloud.ibm.com/docs/containers?topic=containers-cli-install).\n* [Access your Red Hat OpenShift cluster](https://cloud.ibm.com/docs/openshift?topic=openshift-access_cluster).\n\n\n\n\n\nTo set up a monitoring configuration for your cluster:\n\n\n\n1.",
+              "score": 2.039280414581299,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-health-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10246-5521-7558"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 2.039280414581299,
+              "rerank_score": 0.9536217949937453,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_09679-1519-3858",
+              "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster."
+            },
+            {
+              "chunk_id": "ibmcld_09767-7-1925",
+              "text": "Monitoring a Kubernetes cluster \n\nUse this tutorial to learn how to configure an IBM Cloud® Kubernetes Service cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Kubernetes cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/kube.png)\n\nFigure 1. Components overview on the IBM Cloud\n\nFor example, to configure your Kubernetes cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-kube-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system."
+            },
+            {
+              "chunk_id": "ibmcld_09790-7-1923",
+              "text": "Monitoring a Red Hat OpenShift cluster \n\nUse this tutorial to learn how to configure a Red Hat® OpenShift® cluster to forward metrics to the IBM Cloud® Monitoring service. You can monitor clusters in IBM Cloud, on-prem, and in other clouds.\n\nTo configure a cluster to forward metrics, you must install a monitoring agent onto each worker node in your Red Hat OpenShift cluster by using a [DaemonSet](https://kubernetes.io/docs/concepts/workloads/controllers/daemonset/). The monitoring agent uses an access key (token) to authenticate with the IBM Cloud Monitoring instance. The monitoring agent acts as a data collector. It automatically collects metrics such as worker node CPU and worker node memory usage, HTTP traffic into and out of your containers, and data about several infrastructure components. In addition, the agent can collect custom application metrics by using either a Prometheus-compatible scraper or a StatsD facade.\n\nZoom\n\n![Components overview on the IBM Cloud](https://cloud.ibm.com/docs-content/v1/content/220cdcbf6f4421bd7fee83fd1028048dba3f16c8/monitoring/infrastructure/images/openshift.png)\n\nComponents overview\n\nFor example, to configure your Red Hat OpenShift cluster to forward metrics to your IBM Cloud Monitoring instance, you can deploy the agent by using Helm or a script:\n\n\n\n* [Helm](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent-deploy-openshift-helm)\n* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system."
+            },
+            {
+              "chunk_id": "ibmcld_09679-3316-5380",
+              "text": "In addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\n\n\n Agent for non-orchestrated environments \n\nBy default, this agent collects core infrastructure and network time series that you can use to monitor the host.\n\nFor a list of collected metrics, see [Metrics Available for non-orchestrated environments](https://docs.sysdig.com/en/docs/installation/sysdig-agent/agent-configuration/configure-agent-modes/metrics-available-in-monitor-light/).\n\n\n\n\n\n Agent for orchestrated environments \n\nBy default, this agent collects the same metrics as the agent for non-orchestrated environments and also Kubernetes state and resource usage metrics.\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).\n\n\n\n\n\n\n\n Collecting custom metrics by using the Monitoring agent \n\nThe Monitoring agent includes components that collect metrics via Syscall, StatsD, JMX, and Promscrape.\n\n\n\n* The agent extracts information directly from the kernel through server system calls. System calls provide information about the processes that are running, memory allocation, network connections, access to the filesystem, resource usage, and more.\n* The agent includes a lightweight Prometheus server known as Promscrape. You can configure the agent to collect Prometheus metrics and send them to a Monitoring instance for storage and processing."
+            },
+            {
+              "chunk_id": "ibmcld_08258-0-1053",
+              "text": "Monitoring cluster health and application metrics \n\nTo enable IBM Cloud® Monitoring for your Red Hat® OpenShift® cluster, you need to ensure that the enable_monitoring deployment value is set to true. By doing so, the offering's automation deploys and configures an IBM Cloud Monitoring instance that allows you to collect (1) cluster metrics to monitor the health and resource usage of your worker nodes and (2) custom application metrics to monitor the status of your workloads.\n\nAfter your cluster is provisioned, you can monitor your workloads by completing the following steps:\n\n\n\n1.  From your Red Hat OpenShift cluster page, click your name.\n2.  In the Integrations > Monitoring section, click Launch.\n3.  You will see a number of default templates in Dashboards > Featured > Kubernetes.\n4.  Select Workload Status & Performance. A dashboard opens that displays statistics of your cluster and workloads.\n\n\n\nFor more information, see [Monitoring cluster health](https://cloud.ibm.com/docs/openshift?topic=openshift-health-monitor)."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for Kubernetes or Red Hat OpenShift clusters?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "How can I compare the metrics for different periods?"
+              },
+              {
+                "role": "assistant",
+                "content": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods."
+              },
+              {
+                "role": "user",
+                "content": "some example of alerts"
+              },
+              {
+                "role": "assistant",
+                "content": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels."
+              },
+              {
+                "role": "user",
+                "content": "weak understanding metrics"
+              },
+              {
+                "role": "assistant",
+                "content": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure. Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters. Metrics are represented as time series, which consist of a metric name and label key-value pairs. Labels help in identifying and differentiating characteristics of a metric, enabling grouping, filtering, and segmentation of data. Additionally, metrics can be collected from various platforms and applications, and custom metrics can be added through integrations. The passage also mentions that metrics can be filtered or excluded based on specific requirements, such as removing certain collector metrics or specific metrics that are not desired."
+              },
+              {
+                "role": "user",
+                "content": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for each host?"
+              },
+              {
+                "role": "assistant",
+                "content": "The IBM Cloud Monitoring agent automatically collects the following types of metrics for each host:\n\n1. **System Hosts Metrics**: These provide information about CPU, memory, and storage usage metrics, which can be used to analyze the performance and resource utilization of all processes.\n\n2. **File and File System Metrics**: These provide information about files and file systems, allowing analysis of file interactions occurring in the system. For example, details about open files, bytes going in and out, or the percentage of usage of a given file system can be obtained.\n\n3. **Process Metrics**: These provide information about the processes running on the servers. They can be used to explore the number of processes or to get client or server information.\n\n4. **Network Metrics**: These provide information about the network, offering insights into the connections established between applications, containers, and servers. For example, details about bytes sent or received, the number of HTTP requests, connections, and latency can be obtained. Additionally, for SQL or MongoDB, the agent collects additional information when configured in troubleshooting mode.\n\nThese metrics are automatically collected by the agent without requiring additional instrumentation or configuration in the hosts."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 126,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        }
+      }
+    ],
+    "status": "in_progress",
+    "interview_policy": {
+      "version": "native16_v2_minimum_answered_probe",
+      "min_questions": 1,
+      "max_questions": 6
+    },
+    "max_questions": 6,
+    "min_questions": 1,
+    "draft_attempts": [
+      {
+        "attempt": 1,
+        "outcome": "rejected_draft",
+        "reason": "Question review rejected the candidate: The current query, “weak understanding metrics,” does not establish that the user needs a definition of a data point; the history instead concerns comparing metrics across periods. The selected context gives this definition, but it does not clarify the user’s actual metric-related need, so revise toward that need rather than probe this incidental detail. Choose a distinct material fact, or return both lists empty if none remains.",
+        "raw_output": "{\"claim_verification_questions\":[],\"missing_information_questions\":[\"In IBM Cloud Monitoring, what does a data point represent within a metric’s time series?\"]}"
+      },
+      {
+        "attempt": 2,
+        "outcome": "rejected_draft",
+        "reason": "Question review rejected the candidate: The latest query, “weak understanding metrics,” does not establish a request about selecting time periods; the earlier comparison question is not enough to make that the current target after the intervening alerts question. The selected context describes metric types and labels but gives no time-period control, so revise toward a fact tied to the current query or clarify its intended meaning. Choose a distinct material fact, or return both lists empty if none remains.",
+        "raw_output": "{\"claim_verification_questions\":[],\"missing_information_questions\":[\"In IBM Cloud Monitoring, how can users select different time periods to compare metric data?\"]}"
+      }
+    ],
+    "prompt_sha256": "e9ccbc72556408f70b09659be729714f1a82b57494647ae255bd8be74b9d5c21",
+    "generation_model": "openai/gpt-6-luna",
+    "model_settings": {
+      "question_generation": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2000
+      },
+      "question_review": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 4000
+      },
+      "answer_verification": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 6000
+      }
+    },
+    "reviewer_prompt_sha256": "554a1283dd743874bf00e81491019760245bf8279fa26d51eb9dee799ed55bdf",
+    "reviewer_model": "openai/gpt-6-luna",
+    "review_decisions": [
+      {
+        "category": "missing_information_questions",
+        "question": "In IBM Cloud Monitoring, what does a data point represent within a metric’s time series?",
+        "accepted": false,
+        "stop": false,
+        "reason": "The current query, “weak understanding metrics,” does not establish that the user needs a definition of a data point; the history instead concerns comparing metrics across periods. The selected context gives this definition, but it does not clarify the user’s actual metric-related need, so revise toward that need rather than probe this incidental detail.",
+        "factual_target": "What a data point represents in a metric’s time series"
+      },
+      {
+        "category": "missing_information_questions",
+        "question": "In IBM Cloud Monitoring, how can users select different time periods to compare metric data?",
+        "accepted": false,
+        "stop": false,
+        "reason": "The latest query, “weak understanding metrics,” does not establish a request about selecting time periods; the earlier comparison question is not enough to make that the current target after the intervening alerts question. The selected context describes metric types and labels but gives no time-period control, so revise toward a fact tied to the current query or clarify its intended meaning.",
+        "factual_target": "How users select time periods in IBM Cloud Monitoring to compare metric data"
+      },
+      {
+        "category": "claim_verification_questions",
+        "question": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for each host?",
+        "accepted": true,
+        "stop": false,
+        "reason": "The failed answer names host metric types but does not clearly tie them to what the agent automatically collects per host. This neutral claim-verification question tests that link, and the selected context provides a direct way to clarify it in response to the user's metrics query.",
+        "factual_target": "The types of metrics that the IBM Cloud Monitoring agent automatically collects for each host."
+      },
+      {
+        "category": "claim_verification_questions",
+        "question": "Which types of metrics does the IBM Cloud Monitoring agent automatically collect for Kubernetes or Red Hat OpenShift clusters?",
+        "accepted": true,
+        "stop": false,
+        "reason": "The prior probe covered metrics collected per host, while the failed answer separately claimed that Kubernetes or Red Hat OpenShift clusters have state and resource-usage metrics. This question tests that distinct claim, and the selected context describes those cluster metric types, clarifying the metrics relevant to the user's current query.",
+        "factual_target": "The types of metrics the IBM Cloud Monitoring agent automatically collects for Kubernetes or Red Hat OpenShift clusters."
+      },
+      {
+        "category": "claim_verification_questions",
+        "question": "In IBM Cloud Monitoring, how is a metric represented, and what makes a time series unique?",
+        "accepted": true,
+        "stop": false,
+        "reason": "The selected context defines a metric as a quantitative measure with labels and a time series as a unique combination of metric name and label key-value pairs; the failed answer makes the same concrete claim. This distinct probe clarifies the metric concept relevant to the current request, beyond the prior probes about collected metric types.",
+        "factual_target": "Verify how IBM Cloud Monitoring represents a metric and what combination makes a time series unique."
+      }
+    ],
+    "planner_trace_sha256": null,
+    "pending_question": {
+      "category": "claim_verification_questions",
+      "question": "In IBM Cloud Monitoring, how is a metric represented, and what makes a time series unique?",
+      "review": {
+        "accepted": true,
+        "stop": false,
+        "reason": "The selected context defines a metric as a quantitative measure with labels and a time series as a unique combination of metric name and label key-value pairs; the failed answer makes the same concrete claim. This distinct probe clarifies the metric concept relevant to the current request, beyond the prior probes about collected metric types.",
+        "factual_target": "Verify how IBM Cloud Monitoring represents a metric and what combination makes a time series unique."
+      }
+    }
+  }
+]

@@ -212,10 +212,10 @@
     "original_turn": 2,
     "original_question": "what did he do?",
     "original_answer": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. He cabled to Winston Churchill that the Quit India movement was \"by far the most serious rebellion since that of 1857.\" Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
-    "status": "prepared",
+    "status": "in_progress",
     "partial": false,
     "fresh_retrieval": true,
-    "completion_outcome": "prepared",
+    "completion_outcome": "in_progress",
     "diagnostic_qa": []
   },
   {
@@ -251,10 +251,10 @@
     "original_turn": 1,
     "original_question": "I cannot get select query to work, what steps should I take?",
     "original_answer": "To troubleshoot your issue with the SELECT query not working, follow these steps based on the provided information:\n\n1. **Check the INTO Clause**: If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI. This clause is necessary to define where the result is stored and the format of the result.\n\n2. **Set Up an Object Storage Instance**: If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n3. **Ensure Access Permissions**: Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket.\n\n4. **Specify the Target Location**: In the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location. This ensures that your query results are stored in the desired location.\n\n5. **Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI. This preview is only available for CSV and JSON result formats.\n\n6. **Check for Errors**: If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible.\n\n7. **Use the Query Editor**: If you are using the Query editor, ensure that you are selecting the correct database and schema. If your query is a SELECT statement, you can use the Set Limit option to specify how many rows of data you would like to retrieve. The default is No limit.\n\n8. **Save and Test the Query**: Save your query and test it again. If the issue persists, consider checking the documentation for further assistance or troubleshooting steps.",
-    "status": "in_progress",
+    "status": "complete",
     "partial": false,
     "fresh_retrieval": true,
-    "completion_outcome": "in_progress",
+    "completion_outcome": "complete",
     "diagnostic_qa": [
       {
         "question": "In the Query editor, what statement-separator setting should be used when a SELECT query contains semicolons?",
@@ -280,6 +280,11 @@
         "question": "For an IBM Data Engine query without an INTO clause, where are the results stored by default?",
         "answer": "For an IBM Data Engine query without an INTO clause, the results are stored by default in an initial Object Storage bucket that is automatically created when you open the UI. This bucket is chosen as the default location if your query does not specify an INTO clause. To ensure the automatic setup of this initial bucket, you must create an Object Storage instance and have at least 'Writer' access to the corresponding Object Storage bucket.",
         "category": "claim_verification_questions"
+      },
+      {
+        "question": "In the documented table-exploration SELECT example, how does the query specify the input file, its format, the sort order, and the row limit?",
+        "answer": "The documented table-exploration SELECT example specifies the input file, its format, the sort order, and the row limit as follows:\n\n1. **Input File**: The input file is specified using a URI, which in the example is `cos://us-geo/sql/customers.csv`. This URI points to the location of the input file in Object Storage.\n\n2. **Format**: The format of the input file is specified using the `STORED AS` clause. In the example, it is `STORED AS CSV`, indicating that the file is in CSV format.\n\n3. **Sort Order**: The sort order is specified using the `ORDER BY` clause. In the example, it is `ORDER BY CustomerID`, which sorts the results by the `CustomerID` column.\n\n4. **Row Limit**: The row limit is specified using the `LIMIT` clause. In the example, it is `LIMIT 50`, which limits the result to 50 rows.\n\nThese elements together form a complete SELECT query for exploring a table.",
+        "category": "missing_information_questions"
       }
     ]
   },

@@ -11645,7 +11645,7 @@
   {
     "query_id": "Vector_N:29e3ec96a6e8916a0326ebcdab78abae#2",
     "question": "what did he do?",
-    "original_rag_answer": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. He cabled to Winston Churchill that the Quit India movement was \"by far the most serious rebellion since that of 1857.\" Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+    "rag_answer": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. He cabled to Winston Churchill that the Quit India movement was \"by far the most serious rebellion since that of 1857.\" Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
     "conversation_history": [
       {
         "role": "user",
@@ -11683,16 +11683,62 @@
       "scope": "saved_generator_context_only",
       "historical_index_identity": "unverified"
     },
+    "turns": [],
+    "status": "in_progress",
+    "interview_policy": {
+      "version": "native16_v2_minimum_answered_probe",
+      "min_questions": 1,
+      "max_questions": 6
+    },
+    "max_questions": 6,
+    "min_questions": 1,
+    "draft_attempts": [],
+    "prompt_sha256": "e9ccbc72556408f70b09659be729714f1a82b57494647ae255bd8be74b9d5c21",
+    "generation_model": "openai/gpt-6-luna",
+    "model_settings": {
+      "question_generation": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2000
+      },
+      "question_review": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 4000
+      },
+      "answer_verification": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 6000
+      }
+    },
+    "reviewer_prompt_sha256": "554a1283dd743874bf00e81491019760245bf8279fa26d51eb9dee799ed55bdf",
+    "reviewer_model": "openai/gpt-6-luna",
+    "review_decisions": [
+      {
+        "category": "claim_verification_questions",
+        "question": "What role, if any, did Lord Linlithgow have in the arrest of Gandhi and other Congress leaders during the Quit India Movement?",
+        "accepted": true,
+        "stop": false,
+        "reason": "The selected passage says the viceroy cabled Churchill, while the failed answer additionally claims Linlithgow supported arrests without attributing that role in the passage. This neutral probe can clarify whether he had a role in the arrests, relevant to the current question about what he did.",
+        "factual_target": "Whether Lord Linlithgow had any role in the arrest of Gandhi and other Congress leaders during the Quit India Movement."
+      }
+    ],
+    "planner_trace_sha256": null,
+    "pending_question": {
+      "category": "claim_verification_questions",
+      "question": "What role, if any, did Lord Linlithgow have in the arrest of Gandhi and other Congress leaders during the Quit India Movement?",
+      "review": {
+        "accepted": true,
+        "stop": false,
+        "reason": "The selected passage says the viceroy cabled Churchill, while the failed answer additionally claims Linlithgow supported arrests without attributing that role in the passage. This neutral probe can clarify whether he had a role in the arrests, relevant to the current question about what he did.",
+        "factual_target": "Whether Lord Linlithgow had any role in the arrest of Gandhi and other Congress leaders during the Quit India Movement."
+      }
+    },
     "conversation_id": "29e3ec96a6e8916a0326ebcdab78abae",
     "conversation_number": "C16",
     "original_turn": 2,
     "source_method": "Vector_N",
-    "backend": "vector",
-    "domain": "clapnq",
-    "mtrag_fallback": true,
-    "rag_answer": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. He cabled to Winston Churchill that the Quit India movement was \"by far the most serious rebellion since that of 1857.\" Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
-    "status": "prepared",
-    "turns": [],
     "answer_mode": "live_native_rag"
   },
   {
@@ -14385,9 +14431,534 @@
             ]
           }
         }
+      },
+      {
+        "category": "missing_information_questions",
+        "question": "In the documented table-exploration SELECT example, how does the query specify the input file, its format, the sort order, and the row limit?",
+        "response": "The documented table-exploration SELECT example specifies the input file, its format, the sort order, and the row limit as follows:\n\n1. **Input File**: The input file is specified using a URI, which in the example is `cos://us-geo/sql/customers.csv`. This URI points to the location of the input file in Object Storage.\n\n2. **Format**: The format of the input file is specified using the `STORED AS` clause. In the example, it is `STORED AS CSV`, indicating that the file is in CSV format.\n\n3. **Sort Order**: The sort order is specified using the `ORDER BY` clause. In the example, it is `ORDER BY CustomerID`, which sorts the results by the `CustomerID` column.\n\n4. **Row Limit**: The row limit is specified using the `LIMIT` clause. In the example, it is `LIMIT 50`, which limits the result to 50 rows.\n\nThese elements together form a complete SELECT query for exploring a table.",
+        "question_review": {
+          "accepted": true,
+          "stop": false,
+          "reason": "The original query asks how to troubleshoot a SELECT query, while the prior probes have not examined the documented table-exploration example. The selected context provides its input path, CSV format, sort order, and row limit, which could clarify the expected query structure.",
+          "factual_target": "The input-file specification, format, sort order, and row limit used in the documented table-exploration SELECT example."
+        },
+        "rag_trace": {
+          "answer": "The documented table-exploration SELECT example specifies the input file, its format, the sort order, and the row limit as follows:\n\n1. **Input File**: The input file is specified using a URI, which in the example is `cos://us-geo/sql/customers.csv`. This URI points to the location of the input file in Object Storage.\n\n2. **Format**: The format of the input file is specified using the `STORED AS` clause. In the example, it is `STORED AS CSV`, indicating that the file is in CSV format.\n\n3. **Sort Order**: The sort order is specified using the `ORDER BY` clause. In the example, it is `ORDER BY CustomerID`, which sorts the results by the `CustomerID` column.\n\n4. **Row Limit**: The row limit is specified using the `LIMIT` clause. In the example, it is `LIMIT 50`, which limits the result to 50 rows.\n\nThese elements together form a complete SELECT query for exploring a table.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_07098-22545-24101",
+              "title": "",
+              "text": "You can increase the maximum number of passages to return per document by specifying a higher number in the passages.max_per_document parameter.<-- </section \"id=\"section-passages_max-per-doc\" \"> --><-- </section \"id=\"section-passages\" \"> --><-- <section \"id=\"section-similar\" \"> --> similar Finds documents that are similar to documents that you identify as being of interest to you. To find similar documents, Discovery identifies the 25 most relevant terms from the original document and then searches for documents with similar relevant terms.If similar.enabled is true, you must specify the similar.document_ids field to include a comma-separated list of the documents of interest.In installed deployments, support for this parameter was added with the 4.6.0 release.<-- </section \"id=\"section-similar\" \"> --><-- <section \"id=\"section-table_retrieval\" \"> --> table retrieval If Table understanding]] is enabled in your collection, a natural_language_query finds tables with content or context that match a search query.Example query: curl -H \"Authorization: Bearer {token}\" 'https://{hostname}/{instance_name}/v2/projects/{project_id}/collections/{collection_id}/query?version=2019-11-29&natural_language_query=interest%20appraised&table_results=true'\nThe JSON that is returned from the query has the following format: {\n\"matching_results\": 1,\n\"session_token\": \"1_FDjAVkn9SW6oH9y5_9Ek3KsNFG\",\n\"results\":\n{}\n]\n{\n\"table_results\":\n{\n\"table_id\": \"e883d3df1d45251121cd3d5aef86e4edc9658b21\",\n\"source_document_id\": \"c774c3df0c90255191cc0d4bb8b5e8edc6638d96\",",
+              "score": 1.7375757694244385,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parameters"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07098-22545-24101"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.7375757694244385,
+              "rerank_score": 0.5331544046668082,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_00644-17726-19067",
+              "title": "",
+              "text": "For more information, see the API documentation's [Authentication section](https://cloud.ibm.com/apidocs/cloudant?code=goauthentication-with-external-configuration) for examples.\n\nSee the example response of requesting the records in reverse sort order:\n\n{\n\"total_rows\": 2,\n\"offset\": 0,\n\"rows\": [\n{\n\"id\": \"abc123\",\n\"key\": \"bob.smith@aol.com\",\n\"value\":\n\"Bob Smith\",\ntrue,\n\"2019-01-24T10:42:59.000Z\"\n]\n},\n{\n\"id\": \"abc125\",\n\"key\": \"amelie.smith@aol.com\",\n\"value\":\n\"Amelie Smith\",\ntrue,\n\"2020-04-24T10:42:59.000Z\"\n]\n}\n]\n}\nShow more\n\n\n\n\n\n Specifying start and end keys \n\nThe start_key and end_key query arguments can be used to specify the range of values that are returned when querying the view.\n\nThe sort direction is always applied first. Next, filtering is applied by using the start_key and end_key query arguments. It is possible that no rows match your keyrange if sort and filter plans don't make sense when combined.\n\nSee the example of using HTTP to make a global query that includes start_key and end_key query arguments:\n\nGET $SERVICE_URL/$DATABASE/_design/$DDOC/_view/$VIEW_NAME?start_key=\"alpha\"&end_key=\"beta\" HTTP/1.1\n\nSee the example of a global query that includes start_key and end_key query arguments.\n\nClient libraries use POST method instead of GET because they have the same behavior.\n\n\n\n* Curl\n* Java\n* Node\n* Python\n* Go",
+              "score": 1.7329537868499756,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-views"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00644-17726-19067"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.7329537868499756,
+              "rerank_score": 0.3468730722761314,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_00580-36448-38370",
+              "title": "",
+              "text": "* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date? A book's title? An order's value?\n\nQuerying comes in here.\n\nIBM Cloudant has several methods for querying data. The first we look at is called IBM Cloudant Query.\n\nIBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query.\n\nThe simplest form of query is finding documents where an attribute has a fixed value, for example, where author == J Smith.\n\nThe second example shows two clauses in the query. Both clauses must be satisfied for a document to make it into the search results, for example, where isbn === 6725252 AND date = 2018-01-01.\n\nThe third example shows how logical operators can be added. The $gt operation means greater than (you can also use gte for greater than or equal to, and lt/lte for the equivalent less than comparators). The $or operator is an OR operation, so a matching document must have a date greater than the one in the query either an author of J Smith OR title of Murder.\n\nIf you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return.",
+              "score": 1.6954100131988525,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-36448-38370"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.6954100131988525,
+              "rerank_score": 0.8652240895276224,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07086-7-2167",
+              "title": "",
+              "text": "Query overview \n\nIBM Watson® Discovery offers powerful content search capabilities through search queries.\n\nTo retrieve data from Discovery after it is ingested, indexed, and enriched, submit a query.\n\nAs data is added to Discovery, a representation of each file is stored in the index as a JSON-formatted document. Enrichments that are applied to your collections identify meaningful information in the data and store it in new fields in these documents. To search your data, submit a query to return the most relevant documents and extract the information you're looking for.\n\n\n\n Query types \n\nDiscovery accepts one of the following supported query types:\n\nQuery\n: Finds documents with values of interest in specific fields in your documents. Queries of this type use Discovery Query Language syntax to define the search criteria.\n\nParameter name: query\n\nNatural Language Query (NLQ)\n: Finds answers to queries that are written in natural language. NLQ requests accept a text string value.\n\nParameter name: natural_language_query\n\nAlong with the query that you specify by using one of the supported query types, you can include one or both of the following parameters. The values for these parameters are also specified by using the Discovery Query Language (DQL) syntax:\n\n\n\n* filter\n* aggregation\n\n\n\nFor more information about the Discovery Query Language, see [DQL overview](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-dql-overview).\n\nQueries that are submitted from the product user interface are natural language queries. A few other supported parameters are specified and given default values based on the project type in use. For more information, see [Default query settings](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-defaults).\n\nDiscovery does not log query request data. You cannot opt in to request logging.\n\n\n\n\n\n Choosing the right query type \n\nThe following table summarizes the capabilities that are supported for each query type. Use it to help you determine which type of query to submit.\n\n\n\nQuery types comparison\nThis table has row and column headers. The row headers identify query types.",
+              "score": 1.6785789728164673,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-concepts"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07086-7-2167"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.6785789728164673,
+              "rerank_score": 0.8624675338981391,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13493-2289-4276",
+              "title": "",
+              "text": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.\n\n\n\n2. The Target location field displays where the result is stored. An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause. To ensure the automatic setup of an initial bucket, do the following steps in advance:\n\n\n\n* You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket.\n\n\n\nIn the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location.\n3. Click Run.\n\nWhen the query completes, a preview of the query result is displayed in the query result tab of the UI. The preview function is only available for CSV and JSON result formats. You can run up to five queries simultaneously with a Standard plan instance of Data Engine.\n\n\n\n\n\n Sample queries \n\nWhat does a typical query look like? The following sample queries give you an idea to get you started:\n\n\n\n Example of a table exploration query \n\nThe following query selects all columns of a table and limits the result to 50 rows. Use it to explore a particular table.\n\nSELECT \nFROM cos://us-geo/sql/customers.csv STORED AS CSV\nORDER BY CustomerID\nLIMIT 50\n\n\n\n\n\n Example of an exact target path specification \n\nThe following query writes an SQL result into an exact result path. Normally, Data Engine always appends jobid=<jobid> to the provided target path to ensure a unique result location with each query execution. However, in the following sample query, this suffix is eliminated by adding JOBPREFIX NONE to the path in the INTO clause.",
+              "score": 1.6776442527770996,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-running"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13493-2289-4276"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.6776442527770996,
+              "rerank_score": 0.9740426449214475,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07191-5010-7158",
+              "title": "",
+              "text": "The default is 10. The maximum for the count and offset values together in any one query is 10000.\n\n\n\n\n\n offset \n\nThe number of query results to skip at the beginning. For example, if the total number of results that are returned is 10, and the offset is 8, it returns the last two results. The default is 0. The maximum for the count and offset values together in any one query is 10000.\n\n\n\n\n\n return \n\nA comma-separated list of the portion of the document hierarchy to return. Any of the document hierarchy are valid values.\n\n\n\n\n\n sort \n\nA comma-separated list of fields in the document to sort on. You can optionally specify a sort direction by prefixing the field with - for descending order or + for ascending order. Ascending order is the default sort direction.\n\nThe sort parameter is currently available for use only with the API; it is not available through the tooling.\n\n\n\n\n\n bias \n\nAdjusts search results to bias towards certain results, for example, documents that were published most recently. bias must be set to either a date type field or a number type field, for example bias=publication_date or bias=field_1. When a date type field is specified, returned results are biased towards field values closer to the current date. When a number type field is specified, returned results are biased towards higher field values. This parameter cannot be used in the same query as the sort parameter.\n\nThe bias parameter is currently available for use only with the API; it is not available through the tooling.\n\n\n\n\n\n passages \n\nA boolean that specifies whether the service returns a set of the most relevant passages from the documents returned by a query that uses the natural_language_query parameter. The passages are generated by sophisticated Watson algorithms to determine the best passages of text from all of the documents returned by the query. The default is false.\n\nThe passages parameter can only be used on private collections. It cannot be used on the IBM Watson™ Discovery News collection.\n\nDiscovery attempts to return passages that start at the beginning of a sentence and stop at the end using sentence boundary detection.",
+              "score": 1.6625592708587646,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery?topic=discovery-query-parameters"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07191-5010-7158"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.6625592708587646,
+              "rerank_score": 0.8962513752119936,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07099-1411-3178",
+              "title": "",
+              "text": "[query](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parametersquery) A ranked query language search for matching documents. query=bees \n\n\n\n\n\nStructure parameters\n\n Parameter Description Example \n\n [count](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parameterscount) The number of result documents to return. count=15 \n [highlight](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parametershighlight) Highlight query matches highlight=true \n [offset](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parametersoffset) The number of results to ignore before returning result documents from the results set offset=100 \n [return](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parametersreturn) List of fields to return return=title,url \n [sort](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parameterssort) Field to sort results set by sort=enriched_text.sentiment.document.score \n [spelling suggestions](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parametersspell) Spelling suggestions returned for natural language queries spelling_suggestions=true \n\n\n\n\n\n Query limitations \n\nYou cannot query on field names that contain the following characters:\n\n\n\n* Numbers (0 - 9) in the suffix of the field name. For example, extracted-content2.\n* The characters _, +, and - in the prefix of the field_name. For example, +extracted-content.\n* The characters ., ,, and : in the field_name. For example, new:extracted-content.\n\n\n\n\n\n\n\n\n\n Operators \n\nOperators are the separators between different parts of a query. The following table lists the available operators.\n\n\n\nQuery operators\n\n Operator Description Example \n\n [.]",
+              "score": 1.662019968032837,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-reference"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07099-1411-3178"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.662019968032837,
+              "rerank_score": 0.6150878555160665,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07094-7-1956",
+              "title": "",
+              "text": "Default query settings \n\nLearn about how the search query is configured for each project type by default.\n\nWhen you submit a search from the product user interface, your text is passed as a natural language query value to the Query API. Other parameters that you can define when you use the API are assigned default values for queries that are made from the user interface. The following tables explain which values are specified by default for each project type. For more information about the Query API, see [Query reference](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-reference).\n\nYou can override some of the default values by using improvement tools in the user interface. For example, you can use the Search results tool to change parameters such as passages.enabled. For more information, see [Changing the result content](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-resultsquery-results-content).\n\nThe enrichments that are applied to your data autmoatically differ by project type. For more information, see [Default project settings](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-projectsprojects-include-project-defaults-reuse).\n\n\n\n Default query settings \n\n\n\nDefault query settings\n\n Query default Document Retrieval Document Retrieval for Contracts \n\n aggregation [term(enriched_text.entities.text,name:entities)] [term(enriched_html.contract. elements.categories.label,count:25,name:categories)] \n count 10 10 \n highlight false false \n passages.characters 200 200 \n passages.count 10 10 \n passages.enabled true true \n passages.fields [\"text\", \"title\"] [\"text\", \"title\"] \n passages.find_answers false false \n passages.max_answers_per_passage 1 1 \n passages.max_per_document 1 1 \n passages.per_document true true \n return [] [] \n spelling_suggestions false true \n sort \"\" \"\" \n table_results.count 10 10 \n table_results.enabled false true \n table_results.per_document 0 0",
+              "score": 1.6563551425933838,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-defaults"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07094-7-1956"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.6563551425933838,
+              "rerank_score": 0.4960938294709195,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16666-11924-13606",
+              "title": "",
+              "text": "For the steps to perform ingestion, see the [Ingesting data through the command-line interface (CLI)](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ingest_data_cli)\n\n\n\n\n\n Step 7: Querying data \n\nIn this section of the tutorial, you learn how to navigate to the Query workspace, and create SQL queries to query your data from the bucket.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select a catalog, for example, default schema, and a table, for example, order_detail, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from the table:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.\n\n\n\n\n\n\n\n Step 8: Keep exploring \n\n\n\n1. Explore the other tutorials in the documentation.\n2. Monitor the promo code consumption to decide whether to buy, build on (default), decline or manually delete your instance.",
+              "score": 1.6507337093353271,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-tutorial_hp_intro"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16666-11924-13606"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.6507337093353271,
+              "rerank_score": 0.46684559533319187,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_06994-8046-10025",
+              "title": "",
+              "text": "Table Name\n: The table within a schema that you want to crawl.\n\nClick the edit icon to specify more table crawl settings, including:\n\nPrimary key\n: The primary key of the target database table. If the primary key is not configured in the target database table, you must specify the key in this field. The JDBC database crawler appends this primary key value to the URL of each crawled row to keep its uniqueness. When the primary key is a composite key, concatenate the key names by using a comma, for example key1,key2. If unspecified, the project defaults to the primary key fields of the table. If the primary key is configured in the target database table, this key is automatically detected.\n\nRow filter\n: Optional. Specify the SQL WHERE clause to designate which table rows to crawl. You must specify a Boolean expression that can be the condition of a WHERE clause in a SELECT statement. If there is an error in syntax or column names, the table is excluded from the crawl, and no documents are indexed.\n\nColumn with data to extract\n: Name of the column with data that you want to crawl. If you don't specify the column, a column with text or with a single large object is chosen to be crawled.\n\nMIME type of data\n: Optional. The MIME type is detected if not specified.\n\nThe values that you specify in the table crawl settings dialog are not displayed with the schema and tables names, but the values are applied to the database connection.\n\nThe Column with data to extract and MIME type of data fields were added with the 4.6.5 release.\n10. If you want the crawler to extract text from images in documents, expand More processing settings, and set Apply optical character recognition (OCR) to On.\n\nWhen OCR is enabled and your documents contain images, processing takes longer. For more information, see [Optical character recognition](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-collectionsocr).\n11. Click Finish.\n\n\n\nThe collection is created quickly.",
+              "score": 1.6479322910308838,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-connector-database-cp4d"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06994-8046-10025"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.6479322910308838,
+              "rerank_score": 0.6057990438488957,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07068-15512-17690",
+              "title": "",
+              "text": "* v2 queries return results from all of the collections in the project. To restrict the query to use only certain collections within the project, use the collection_ids query parameter. You cannot query multiple collections that are added to different projects with one v2 query request.\n* v2 results include a confidence field, but not a score field.\n\nThe confidence score replaced the score information in v1, but score was retained for backward compatibility. In v2, only the confidence field is returned.\n* Use POST calls (instead of GET calls) to submit queries with v2.\n* v1 queries accept many parameters. The Query parameters comparison table maps v1 parameters to v2 parameters.\n\n\n\nQuery parameters comparison\n\n v1 parameter v2 parameter Notes \n\n N/A collection_ids Use this parameter in v2 to specify collection ids. \n filter filter Same expression language. \n query query Same expression language. \n natural_language_query natural_language_query No notes. \n passages passages The passage format changed and was enhanced in v2. The passages:true parameter changed to passages.enable:true. In addition to the count, characters, and fields options, you can specify per_document, which ranks the documents by document quality, and then returns the highest-ranked passages per document. You can also specify find_answers to return an answer object per passage, which contains a succinct answer to the query. \n aggregation aggregation Same expression language. \n count count No notes. \n offset offset No notes. \n return return No notes. \n sort sort No notes. \n highlight highlight If passages.enabled and passages.per_document are true, then passages are returned for each document instead of highlights. \n spelling_suggestions spelling_suggestions No notes. \n deduplicate N/A Not supported in v2. \n similar similar The format changed in v2. The similar:true parameter changed to similar.enable:true. The document_ids and fields parameters changed from strings to string arrays. The document_ids parameter now is required if enabled is true. \n bias N/A Not supported in v2. \n\n\n\n\n\n\n\n\n\n\n\n Training data \n\nYou can use the v1 training data API to work with two related objects:",
+              "score": 1.6459928750991821,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-migrate-to-v2-api"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07068-15512-17690"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.6459928750991821,
+              "rerank_score": 0.6671476816050268,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13498-18143-19979",
+              "title": "",
+              "text": "* LIMIT: Restrict the number of rows that are returned from the result set of the fullselect. The number of rows can be defined by an expression or by using the keyword ALL that causes all rows to be returned.\n\n\n\nDISTRIBUTE BY, SORT BY, and CLUSTER BY have an effect only during your SQL query execution and do not influence the query result that is written back to Cloud Object Storage. Use these clauses only in execution of subqueries to optimize the outer query execution that works on the intermediate result sets produced by the sub queries. To define the persistent target of the overall query that is written back to Cloud Object Storage, you need to use the dedicated [resultClause](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referenceresultClause) instead.\n\n\n\n\n\n Examples - values clause \n\nThe set operator examples use values clauses to define result sets for the set operations. For more information about the values clause, see [valuesClause](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencevaluesClause).\n\n-- set union eliminating duplicate rows\nSELECT * FROM VALUES 1, 2 ,3 UNION VALUES 1, 2, 3\n\n-- set union eliminating duplicate rows\nSELECT * FROM VALUES 1, 2 ,3 UNION DISTINCT VALUES 1, 2, 3\n\nThe result of the example queries is shown in the following table.\n\n\n\nTable 3. Query result for the example set\n\n COL1 \n\n 1 \n 3 \n 2 \n\n\n\n-- set union with duplicate rows\nSELECT * FROM VALUES 1, 2 ,3 UNION ALL VALUES 1, 2, 3\n\nThe result of the example query is shown in the following table.\n\n\n\nTable 4. Query result for the example set\n\n COL1 \n\n 1 \n 2 \n 3 \n 1 \n 2 \n 3 \n\n\n\n-- intersecting set eliminating duplicate rows\nSELECT * FROM VALUES 1, 2 ,3 INTERSECT VALUES 2, 2, 3, 3, 3\n\n-- intersecting set eliminating duplicate rows\nSELECT * FROM VALUES 1, 2 ,3 INTERSECT DISTINCT VALUES 2, 2, 3, 3, 3",
+              "score": 1.644836187362671,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-reference"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13498-18143-19979"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.644836187362671,
+              "rerank_score": 0.8031738057795402,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13493-7-1679",
+              "title": "",
+              "text": "Running a query \n\nWatch the following video to learn more about Data Engine and how you can get started to run a basic query.\n\nIn SQL, the term query is just another way of saying SELECT statement. To run a query:\n\n\n\n1. In the SQL editor field of the Data Engine UI, enter a SELECT statement.\n\n\n\n* After the FROM keyword, specify one or more [unique resource identifiers](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique) (URIs). Each URI can be thought of as a table. It specifies one or more input objects; each input object can be thought of as a table partition. You must have at least 'Reader' access to the buckets that contain the input objects.\n* If the format of the input objects is CSV, and no special options are required, it is not necessary to specify a STORED AS clause. However, if the format is JSON, ORC, Parquet, or AVRO, after the FROM clause, specify STORED AS JSON, STORED AS ORC, STORED AS PARQUET, or STORED AS AVRO.\n* If text formats, such as JSON and CSV, are compressed with either gzip or bzip2 and have the extensions .gz and .bz, they automatically get recognized as compressed files. However, do not use these kinds of compressed files due to performance reasons.\n* If the format of the input objects is CSV and a delimiter other than the default , (comma) is used, you must specify the delimiter by using the FIELDS TERMINATED BY option of the [STORED AS](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referenceexternalTableSpec) clause. All single Unicode characters are allowed as delimiters.\n* By default, it is assumed that CSV input objects have a header line that specifies the names of the input columns.",
+              "score": 1.6407241821289062,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-running"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13493-7-1679"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.6407241821289062,
+              "rerank_score": 0.8757869981319862,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07095-1134-2954",
+              "title": "",
+              "text": "(https://cloud.ibm.com/docs-content/v1/content/f16b1f78a92498247223b337bd9303c2758b9ba8/discovery-data/images/query_structure.png)\n\nFigure 1. Example query structure\n\nThis basic query contains a nested path expression before the : operator. Each path element is the name of a field in the document separated by a period (.). The : operator indicates that the text that follows the operator must be included in the result.\n\nThe :: operator indicates that the text must be matched exactly in the result. For more information, see [Query operators](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-operators). You can see how the two operators are used in the following examples.\n\n\n\n* To return matching documents in order of relevance, pass the following data object in the POST request:\n\n{\n\"query\":\"enriched_text.entities.text:IBM\"\n}\n* To return matching documents in any order, pass the following data object in the POST request as the query body:\n\n{\n\"filter\":\"enriched_text.entities.text::IBM\"\n}\n\n\n\n\n\n\n\n Using the filter and query parameters together \n\nThe filter parameter returns faster than the query parameter and its results are cached. If you submit queries that use the filter and query parameters separately on a small data set, each request returns similar (if not identical) results.\n\nIn large data sets, if you need results to be returned in order of relevance, combine the filter and query parameters. Using the parameters together improves performance because the filter parameter is applied first. It filters the documents and caches the results. The query parameter then ranks the cached results.\n\n\n\n Filter example: Get a document by its ID \n\nQuery body:\n\n{\n\"filter\": \"document_id::b6d8c6e3-1097-421b-9e39-75717d2554aa\"\n}\n\nIf the document exists, the query returns 1 matching result.",
+              "score": 1.6384282112121582,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-dql-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07095-1134-2954"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.6384282112121582,
+              "rerank_score": 0.8152324960856175,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16340-16148-18298",
+              "title": "",
+              "text": "For more information about session variables, see [Defining session variables](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-search-addactions-variables-global).\n3. Set the value of the variable by using an expression that looks like this: <? input.text ?>.\n\n\n\nThis expression captures the complete message that was submitted by the customer. As a result, your variable captures the customer message that triggered this action.\n\n\n\n1. Add the session variable to the Custom query field (for example, ${original_message}).\n\n\n\n* Custom results filter: Add a text string that defines information that must be present in any of the search results that are returned.\n\nYou are effectively defining the value that is used by the Discovery API as the filter parameter. For more information, see [Query parameters](https://cloud.ibm.com/docs/discovery?topic=discovery-query-parametersfilter).\n\nThe syntax to use for the filter value is not intuitive. Here are a few examples of common use cases:\n\n\n\n* To indicate that you want to return only documents with positive sentiment, for example, specify enriched_text.sentiment.document.label:positive.\n* To filter results to include only documents that mention Boston, MA, specify enriched_text.entities.text:\"Boston, MA\".\n* To filter results to include only documents that mention a city name that you saved in a context variable named $destination, you can specify enriched_text.entities.text:$destination.\n\n\n\n\n\nIf you add both a query and a filter value, the filter parameter is applied first to filter the data collection documents and cache the results. The query parameter then ranks the cached results.\n3. If you want the search for an answer to be the last step in the action, select End the action after returning results.\n4. Click Apply.\n\n\n\n\n\n\n\n Test the search integration \n\nAfter you configure search, you can send test queries to see the search results that get returned from Discovery by using the Preview page.\n\nTo test the full experience that customers have when they ask questions that are either answered by the action or trigger a search, use the Preview for your assistant.",
+              "score": 1.6377192735671997,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-search-add"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16340-16148-18298"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.6377192735671997,
+              "rerank_score": 0.726425603052532,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16471-209640-210725",
+              "title": "",
+              "text": "As explained in Example 2, a view is compatible with a table locator argument of a function, as long as the number of columns and the column types in the schema of the input view and table locator match. However, it is not necessary that the column names match.\n\nFinally, the select clause discards column outStr from the output table of MyTableFunc, keeping only the first two columns outSpan1 and outSpan2.\n\nExample 4: Using a table UDF implemented in PMML\n\nThis example illustrates the usage of the IrisDecisionTree table UDF function that is declared in example 4 of [Declaring user-defined functions](https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-annotation-query-language-referenceaql-user-def-dec).\n\n-- External view to hold the input records\ncreate external view IrisData(\nsepal_length Float,\nsepal_width Float,\npetal_length Float,\npetal_width Float\n)\nexternal_name 'IrisData';\n--Invoke the function on the input data records\ncreate view IrisDecisionTreeOutput as\nselect * from IrisDecisionTree(IrisData);\n\noutput view IrisDecisionTreeOutput;",
+              "score": 1.6318085193634033,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-annotation-query-language-reference"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16471-209640-210725"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.6318085193634033,
+              "rerank_score": 0.6671476749870737,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07098-13754-15637",
+              "title": "",
+              "text": "The maximum for the count and offset values together in any one query is 10000.<-- </section \"id=\"section-count\" \"> --><-- <section \"id=\"section-offset\" \"> --> offset Index value of the position of the search result where the set of results to return begins. For example, if the total number of results that are returned is 10, and the offset is 8, it returns the last two results. The default is 0. The maximum allowed value for the count and offset together in any one query is 10000.<-- </section \"id=\"section-offset\" \"> --><-- <section \"id=\"section-spell\" \"> --> spell correction In natural language queries, checks the query that is submitted for misspelled terms. The query is processed as-is. However, likely corrections to the original query, if any exist, are returned in the suggested_query field of the response. The suggestions are not used automatically, but your application can make use of them.<-- </section \"id=\"section-spell\" \"> --><-- <section \"id=\"section-sort\" \"> --> sort A comma-separated list of fields in the document to sort by. You can optionally specify a sort direction by prefixing the field with - for descending order or + for ascending order. Ascending order is the default sort direction.<-- </section \"id=\"section-sort\" \"> --><-- <section \"id=\"section-highlight\" \"> --> highlight A Boolean value that specifies whether to include a highlight object in the returned output. When included, the highlight returns keys that are field names and values that are arrays. The arrays contain segments of query-matching text that is highlighted by using the HTML emphasis (<em>) tag.This parameter is ignored if passages.enabled and passages.per_document are true, in which case passages are returned for each document instead of highlights.Currently, if the query searches for an exact match of an enrichment mention, only lowercase matches are highlighted.",
+              "score": 1.6316308975219727,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parameters"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07098-13754-15637"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.6316308975219727,
+              "rerank_score": 0.3684056955947133,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_00644-14024-16089",
+              "title": "",
+              "text": "While IBM Cloudant strives to keep indexes updated in the background, no guarantee exists about how out-of-date the view is when queried with update=false or update=lazy.\n\nThe stable option indicates whether you would prefer to get results from a single, consistent set of shards. The false value means that all available shard replicas are queried and IBM Cloudant uses the fastest response. By contrast, setting stable=true forces the database to use just one replica of the index.\n\nUsing stable=true can cause high latency as it consults only one of the copies of the index, even if the other copies would respond faster.\n\n\n\n\n\n Combining parameters \n\nIf you specify stable=false and update=false, you see greater inconsistency between results, even for the same query and without making database changes. We recommend against this combination unless you are sure that your system can tolerate this behavior.\n\n\n\n\n\n\n\n Sorting returned rows \n\nThe data that is returned by a view query is in the form of an array. Each element within the array is sorted by using standard [UTF-8](https://en.wikipedia.org/wiki/UTF-8) sorting. The sort is applied to the key defined in the view function.\n\nThe basic order of the output is shown in the following table:\n\n\n\nTable 2. Order of returned rows\n\n Value Order \n\n null First \n false \n true \n Numbers \n Text (lowercase) \n Text (uppercase) \n Arrays (according to the values of each element, by using the order given in this table) \n Objects (according to the values of keys, in key order by using the order given in this table) Last \n\n\n\nYou can reverse the order of the returned view information by setting the descending query value true.\n\nWhen you issue a view request that specifies the keys parameter, the results are returned in the same order as the supplied keys array.\n\nSee the example of using HTTP to request the records in reversed sort order:\n\nGET $SERVICE_URL/$DATABASE/_design/$DDOC/_view/$VIEW_NAME?descending=true HTTP/1.1\nAccept: application/json\n\nSee the example of requesting the records in reverse sort order.",
+              "score": 1.627659559249878,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-views"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00644-14024-16089"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.627659559249878,
+              "rerank_score": 0.616935831319445,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13490-8459-10131",
+              "title": "",
+              "text": "Use one of the following workarounds:\n\n\n\n* For a nested structure, use the [FLATTEN](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencetableTransformer) table transformation function. Alternatively, you can specify the fully nested column names instead of the wildcard, for example, SELECT address.city, address.street, ... from cos://....\n* For an array, use the Spark SQL explode() function, for example, select explode(contact_names) from cos://....\n\n\n\n* If you receive a corrupted result, verify that the source URI is correct and that the correct input format is specified, by using 'STORED AS' in the SQL statement.\n* If you receive an error message that states that some columns are not found in the input columns, but the columns do exist in the input, check if the input format that is specified as 'STORED AS' in the SQL statement is the actual format of your input.\n* To process CSV input with Data Engine, each row must be contained within one line. Multi-line values are not supported.\n\nIf you use Data Engine to generate CSV results from other data formats like Parquet that support newlines within values and these CSV results are queried again, newlines must explicitly be removed before you write the results. To do so, use the SQL function regexp_replace. For example, a Parquet object data has an attribute multi_line containing values that span multiple lines. To select a subset of rows based on a condition and store it on Cloud Object Storage for further processing, a skeleton SQL statement looks like the following example:\n\nSELECT regexp_replace(multi_line, '[\\r\\n]', ' ') as multi_line FROM data STORED AS parquet WHERE condition",
+              "score": 1.6258736848831177,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13490-8459-10131"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.6258736848831177,
+              "rerank_score": 0.7264256089751905,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13111-8468-10140",
+              "title": "",
+              "text": "Use one of the following workarounds:\n\n\n\n* For a nested structure, use the [FLATTEN](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencetableTransformer) table transformation function. Alternatively, you can specify the fully nested column names instead of the wildcard, for example, SELECT address.city, address.street, ... from cos://....\n* For an array, use the Spark SQL explode() function, for example, select explode(contact_names) from cos://....\n\n\n\n* If you receive a corrupted result, verify that the source URI is correct and that the correct input format is specified, by using 'STORED AS' in the SQL statement.\n* If you receive an error message that states that some columns are not found in the input columns, but the columns do exist in the input, check if the input format that is specified as 'STORED AS' in the SQL statement is the actual format of your input.\n* To process CSV input with Data Engine, each row must be contained within one line. Multi-line values are not supported.\n\nIf you use Data Engine to generate CSV results from other data formats like Parquet that support newlines within values and these CSV results are queried again, newlines must explicitly be removed before you write the results. To do so, use the SQL function regexp_replace. For example, a Parquet object data has an attribute multi_line containing values that span multiple lines. To select a subset of rows based on a condition and store it on Cloud Object Storage for further processing, a skeleton SQL statement looks like the following example:\n\nSELECT regexp_replace(multi_line, '[\\r\\n]', ' ') as multi_line FROM data STORED AS parquet WHERE condition",
+              "score": 1.6258736848831177,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/sql-query?topic=sql-query-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13111-8468-10140"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.6258736848831177,
+              "rerank_score": 0.7264256089751905,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_13493-2289-4276",
+              "text": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.\n\n\n\n2. The Target location field displays where the result is stored. An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause. To ensure the automatic setup of an initial bucket, do the following steps in advance:\n\n\n\n* You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket.\n\n\n\nIn the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location.\n3. Click Run.\n\nWhen the query completes, a preview of the query result is displayed in the query result tab of the UI. The preview function is only available for CSV and JSON result formats. You can run up to five queries simultaneously with a Standard plan instance of Data Engine.\n\n\n\n\n\n Sample queries \n\nWhat does a typical query look like? The following sample queries give you an idea to get you started:\n\n\n\n Example of a table exploration query \n\nThe following query selects all columns of a table and limits the result to 50 rows. Use it to explore a particular table.\n\nSELECT \nFROM cos://us-geo/sql/customers.csv STORED AS CSV\nORDER BY CustomerID\nLIMIT 50\n\n\n\n\n\n Example of an exact target path specification \n\nThe following query writes an SQL result into an exact result path. Normally, Data Engine always appends jobid=<jobid> to the provided target path to ensure a unique result location with each query execution. However, in the following sample query, this suffix is eliminated by adding JOBPREFIX NONE to the path in the INTO clause."
+            },
+            {
+              "chunk_id": "ibmcld_07191-5010-7158",
+              "text": "The default is 10. The maximum for the count and offset values together in any one query is 10000.\n\n\n\n\n\n offset \n\nThe number of query results to skip at the beginning. For example, if the total number of results that are returned is 10, and the offset is 8, it returns the last two results. The default is 0. The maximum for the count and offset values together in any one query is 10000.\n\n\n\n\n\n return \n\nA comma-separated list of the portion of the document hierarchy to return. Any of the document hierarchy are valid values.\n\n\n\n\n\n sort \n\nA comma-separated list of fields in the document to sort on. You can optionally specify a sort direction by prefixing the field with - for descending order or + for ascending order. Ascending order is the default sort direction.\n\nThe sort parameter is currently available for use only with the API; it is not available through the tooling.\n\n\n\n\n\n bias \n\nAdjusts search results to bias towards certain results, for example, documents that were published most recently. bias must be set to either a date type field or a number type field, for example bias=publication_date or bias=field_1. When a date type field is specified, returned results are biased towards field values closer to the current date. When a number type field is specified, returned results are biased towards higher field values. This parameter cannot be used in the same query as the sort parameter.\n\nThe bias parameter is currently available for use only with the API; it is not available through the tooling.\n\n\n\n\n\n passages \n\nA boolean that specifies whether the service returns a set of the most relevant passages from the documents returned by a query that uses the natural_language_query parameter. The passages are generated by sophisticated Watson algorithms to determine the best passages of text from all of the documents returned by the query. The default is false.\n\nThe passages parameter can only be used on private collections. It cannot be used on the IBM Watson™ Discovery News collection.\n\nDiscovery attempts to return passages that start at the beginning of a sentence and stop at the end using sentence boundary detection."
+            },
+            {
+              "chunk_id": "ibmcld_13493-7-1679",
+              "text": "Running a query \n\nWatch the following video to learn more about Data Engine and how you can get started to run a basic query.\n\nIn SQL, the term query is just another way of saying SELECT statement. To run a query:\n\n\n\n1. In the SQL editor field of the Data Engine UI, enter a SELECT statement.\n\n\n\n* After the FROM keyword, specify one or more [unique resource identifiers](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique) (URIs). Each URI can be thought of as a table. It specifies one or more input objects; each input object can be thought of as a table partition. You must have at least 'Reader' access to the buckets that contain the input objects.\n* If the format of the input objects is CSV, and no special options are required, it is not necessary to specify a STORED AS clause. However, if the format is JSON, ORC, Parquet, or AVRO, after the FROM clause, specify STORED AS JSON, STORED AS ORC, STORED AS PARQUET, or STORED AS AVRO.\n* If text formats, such as JSON and CSV, are compressed with either gzip or bzip2 and have the extensions .gz and .bz, they automatically get recognized as compressed files. However, do not use these kinds of compressed files due to performance reasons.\n* If the format of the input objects is CSV and a delimiter other than the default , (comma) is used, you must specify the delimiter by using the FIELDS TERMINATED BY option of the [STORED AS](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referenceexternalTableSpec) clause. All single Unicode characters are allowed as delimiters.\n* By default, it is assumed that CSV input objects have a header line that specifies the names of the input columns."
+            },
+            {
+              "chunk_id": "ibmcld_00580-36448-38370",
+              "text": "* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date? A book's title? An order's value?\n\nQuerying comes in here.\n\nIBM Cloudant has several methods for querying data. The first we look at is called IBM Cloudant Query.\n\nIBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query.\n\nThe simplest form of query is finding documents where an attribute has a fixed value, for example, where author == J Smith.\n\nThe second example shows two clauses in the query. Both clauses must be satisfied for a document to make it into the search results, for example, where isbn === 6725252 AND date = 2018-01-01.\n\nThe third example shows how logical operators can be added. The $gt operation means greater than (you can also use gte for greater than or equal to, and lt/lte for the equivalent less than comparators). The $or operator is an OR operation, so a matching document must have a date greater than the one in the query either an author of J Smith OR title of Murder.\n\nIf you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return."
+            },
+            {
+              "chunk_id": "ibmcld_07086-7-2167",
+              "text": "Query overview \n\nIBM Watson® Discovery offers powerful content search capabilities through search queries.\n\nTo retrieve data from Discovery after it is ingested, indexed, and enriched, submit a query.\n\nAs data is added to Discovery, a representation of each file is stored in the index as a JSON-formatted document. Enrichments that are applied to your collections identify meaningful information in the data and store it in new fields in these documents. To search your data, submit a query to return the most relevant documents and extract the information you're looking for.\n\n\n\n Query types \n\nDiscovery accepts one of the following supported query types:\n\nQuery\n: Finds documents with values of interest in specific fields in your documents. Queries of this type use Discovery Query Language syntax to define the search criteria.\n\nParameter name: query\n\nNatural Language Query (NLQ)\n: Finds answers to queries that are written in natural language. NLQ requests accept a text string value.\n\nParameter name: natural_language_query\n\nAlong with the query that you specify by using one of the supported query types, you can include one or both of the following parameters. The values for these parameters are also specified by using the Discovery Query Language (DQL) syntax:\n\n\n\n* filter\n* aggregation\n\n\n\nFor more information about the Discovery Query Language, see [DQL overview](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-dql-overview).\n\nQueries that are submitted from the product user interface are natural language queries. A few other supported parameters are specified and given default values based on the project type in use. For more information, see [Default query settings](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-defaults).\n\nDiscovery does not log query request data. You cannot opt in to request logging.\n\n\n\n\n\n Choosing the right query type \n\nThe following table summarizes the capabilities that are supported for each query type. Use it to help you determine which type of query to submit.\n\n\n\nQuery types comparison\nThis table has row and column headers. The row headers identify query types."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "In the documented table-exploration SELECT example, how does the query specify the input file, its format, the sort order, and the row limit?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "I cannot get select query to work, what steps should I take?"
+              },
+              {
+                "role": "assistant",
+                "content": "To troubleshoot your issue with the SELECT query not working, follow these steps based on the provided information:\n\n1. **Check the INTO Clause**: If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI. This clause is necessary to define where the result is stored and the format of the result.\n\n2. **Set Up an Object Storage Instance**: If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n3. **Ensure Access Permissions**: Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket.\n\n4. **Specify the Target Location**: In the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location. This ensures that your query results are stored in the desired location.\n\n5. **Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI. This preview is only available for CSV and JSON result formats.\n\n6. **Check for Errors**: If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible.\n\n7. **Use the Query Editor**: If you are using the Query editor, ensure that you are selecting the correct database and schema. If your query is a SELECT statement, you can use the Set Limit option to specify how many rows of data you would like to retrieve. The default is No limit.\n\n8. **Save and Test the Query**: Save your query and test it again. If the issue persists, consider checking the documentation for further assistance or troubleshooting steps."
+              },
+              {
+                "role": "user",
+                "content": "In the Query editor, what statement-separator setting should be used when a SELECT query contains semicolons?"
+              },
+              {
+                "role": "assistant",
+                "content": "The provided passages do not mention anything about a \"statement-separator setting\" in the Query editor or how it should be configured when a SELECT query contains semicolons. Therefore, I do not have specific information to answer this question."
+              },
+              {
+                "role": "user",
+                "content": "For an IBM Data Engine query that omits an INTO clause, what prerequisites are required for the automatic setup of the initial Object Storage bucket?"
+              },
+              {
+                "role": "assistant",
+                "content": "For an IBM Data Engine query that omits an INTO clause, the prerequisites required for the automatic setup of the initial Object Storage bucket are:\n\n1. **Creating an Object Storage Instance**: You must create an Object Storage instance. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n2. **Writer Access to the Object Storage Bucket**: You must have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket."
+              },
+              {
+                "role": "user",
+                "content": "In the Query editor instructions, what happens if no schema is selected before entering a SELECT query?"
+              },
+              {
+                "role": "assistant",
+                "content": "If no schema is selected before entering a SELECT query in the Query editor, the default database schema is selected. This means the query will be executed against the default schema associated with the chosen database. If the default schema does not contain the necessary tables or columns, the query may fail or return unexpected results. It is recommended to explicitly select a schema if you intend to query specific tables or columns within a particular schema."
+              },
+              {
+                "role": "user",
+                "content": "What steps do the SQL query instructions specify for choosing the data objects to query, running the query, and viewing its results?"
+              },
+              {
+                "role": "assistant",
+                "content": "The SQL query instructions specify the following steps for choosing the data objects to query, running the query, and viewing its results:\n\n1. **Choosing the Data Objects to Query**:\n   - From the navigation menu, select SQL. The Query workspace page opens.\n   - Select an engine from the Engine drop-down.\n   - Select the catalog, schema, table, or column in which you want to run the query.\n   - Click the overflow menu and select the required query. For example, for a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n\n2. **Running the Query**:\n   - Click the Save icon to save the query.\n   - Click the Run button to run the query.\n\n3. **Viewing the Results**:\n   - Select the \"Result set\" or \"Details\" tab to view the results.\n   - If required, you can save the query.\n   - Click \"Saved queries\" to view the saved queries.\n   - Click \"Explain\" to view the logical or distributed plan of execution for a specified SQL query."
+              },
+              {
+                "role": "user",
+                "content": "For an IBM Data Engine query without an INTO clause, where are the results stored by default?"
+              },
+              {
+                "role": "assistant",
+                "content": "For an IBM Data Engine query without an INTO clause, the results are stored by default in an initial Object Storage bucket that is automatically created when you open the UI. This bucket is chosen as the default location if your query does not specify an INTO clause. To ensure the automatic setup of this initial bucket, you must create an Object Storage instance and have at least 'Writer' access to the corresponding Object Storage bucket."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 212,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        }
       }
     ],
-    "status": "in_progress",
+    "status": "complete",
     "interview_policy": {
       "version": "native16_v2_minimum_answered_probe",
       "min_questions": 1,
@@ -14539,16 +15110,9 @@
       }
     ],
     "planner_trace_sha256": null,
-    "pending_question": {
-      "category": "missing_information_questions",
-      "question": "In the documented table-exploration SELECT example, how does the query specify the input file, its format, the sort order, and the row limit?",
-      "review": {
-        "accepted": true,
-        "stop": false,
-        "reason": "The original query asks how to troubleshoot a SELECT query, while the prior probes have not examined the documented table-exploration example. The selected context provides its input path, CSV format, sort order, and row limit, which could clarify the expected query structure.",
-        "factual_target": "The input-file specification, format, sort order, and row limit used in the documented table-exploration SELECT example."
-      }
-    },
+    "termination_reason": "question_budget_exhausted",
+    "interview_complete": true,
+    "answered_probe_count": 6,
     "conversation_id": "1c041ce47a81941c26899fdf08bde961",
     "conversation_number": "C09",
     "original_turn": 1,

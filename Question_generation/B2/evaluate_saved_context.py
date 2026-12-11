@@ -7,6 +7,7 @@ from pathlib import Path
 
 from .json_io import write_json as _write_json
 from .mesec_adapter import predicted_labels
+from .annotation_gold import gold_vote_summary
 from failure_classification.errorclassification.evidence.assessment import pipeline_diagnostics
 
 
@@ -15,21 +16,7 @@ def read(path):
 
 
 def _gold_for_entry(annotations, entry):
-    votes, reviewers = Counter(), set()
-    method = entry.get('source_run') or entry['source_method']
-    for path in (annotations / method).glob(f'annotations_{method}_*.json'):
-        records = read(path)
-        if isinstance(records, dict):
-            if records.get('run') != method:
-                raise ValueError(f'Annotation run mismatch in {path}')
-            records = records['annotations'].values()
-        for record in records:
-            if record.get('id') == entry['conversation_id'] and str(record.get('turn')) == str(entry['original_turn']):
-                reviewer = record.get('annotator') or path.stem.rsplit('_', 1)[-1]
-                if reviewer not in reviewers:
-                    reviewers.add(reviewer)
-                    votes.update(set(record.get('failure_types') or ([record['failure_type']] if record.get('failure_type') else [])))
-    return {code for code, count in votes.items() if count >= 2 and count > len(reviewers) / 2}
+    return gold_vote_summary(annotations, entry)['labels']
 
 
 def _score_counts(totals):

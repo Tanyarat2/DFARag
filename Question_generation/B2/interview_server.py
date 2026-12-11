@@ -1,7 +1,6 @@
 """Browse saved B2 pilot interviews locally, including in-progress checkpoints."""
 import argparse
 import hashlib
-from collections import Counter
 import json
 from functools import partial
 from html import escape
@@ -11,6 +10,8 @@ from urllib.parse import parse_qs, urlsplit
 
 from failure_classification.errorclassification.taxonomy.labels import CODE_TO_NAME, CODE_TO_STAGE
 from .mesec_adapter import predicted_labels
+from .annotation_gold import gold_vote_summary
+from .interview_classification import classification_comparison
 
 
 DEFAULT_RUN = Path('outputs/question_generation/b2_followup_pilot_v1')
@@ -50,8 +51,10 @@ def review_key(case, turn):
 
 def failure_tags(case, turn, reviews, pending):
     heading = '<div class="failure"><h3>What this tells us about the original failure</h3>'
-    if pending or not turn.get('evidence_verification'):
+    if pending:
         return heading + '<p>Waiting for the answer and its evidence check.</p></div>'
+    if not turn.get('evidence_verification'):
+        return heading + '<p>No separate evidence check was saved for this follow-up. Case-level classifications are shown separately.</p></div>'
     note = reviews.get(review_key(case, turn))
     if not note:
         # The verifier checks the follow-up answer. Its verdict is never a diagnosis of the original.
@@ -89,7 +92,14 @@ def findings(turn):
     gaps = review.get('unresolved') or []
     if gaps:
         body += '<h3>Still unclear</h3><ul>' + ''.join(f'<li>{h(g)}</li>' for g in gaps) + '</ul>'
-    cited = (turn.get('rag_trace') or {}).get('answer_evidence', [])
+    trace = turn.get('rag_trace') or {}
+    passages = trace.get('generation_context') or []
+    if passages:
+        excerpts = ''.join('<blockquote>' + h(p.get('text', '')) + '<cite>'
+                           + h(p.get('chunk_id') or p.get('id') or '') + '</cite></blockquote>'
+                           for p in passages)
+        body += details('Passages used for this follow-up', excerpts)
+    cited = trace.get('answer_evidence', [])
     if cited:
         body += details('Passages cited by the answer', evidence(cited))
     return body
@@ -239,6 +249,13 @@ def classifier_sidebar_tags(folder, number, filename='classification_result.json
 
 
 def classifier_coverage_tags(folder, number, saved, prediction):
+    if saved.get('engine') == 'failure_classification':
+        # Published native results carry the diagnostics from the frozen run.
+        findings = (prediction.get('pipeline_diagnostics') or {}).get('findings') or {}
+        unknown = [code for code, finding in findings.items()
+                   if isinstance(finding, dict) and finding.get('status') == 'unknown']
+        return ('<span class="mini-code check">' + h('/'.join(unknown))
+                + ': insufficient evidence</span>') if unknown else ''
     from failure_classification.errorclassification.evidence.assessment import pipeline_diagnostics
     path = folder / 'cases' / f'case_{number:03d}' / 'classification_input.json'
     tags = []
@@ -264,24 +281,18 @@ def classifier_coverage_tags(folder, number, saved, prediction):
 
 
 def gold_tags(entry):
-    folder = Path(__file__).resolve().parents[2] / 'Annotate_result' / entry['source_method']
-    votes = Counter()
-    reviewers = set()
-    for path in folder.glob(f'annotations_{entry["source_method"]}_*.json'):
-        for row in read_json(path):
-            if entry.get('conversation_id') and row.get('id') == entry['conversation_id'] and str(row.get('turn')) == str(entry['original_turn']):
-                reviewer = row.get('annotator') or path.stem
-                if reviewer not in reviewers:
-                    reviewers.add(reviewer)
-                    votes.update(set(row.get('failure_types') or []))
-    labels = [code for code, count in votes.items() if count >= 2 and count > len(reviewers) / 2]
+    summary = gold_vote_summary(Path(__file__).resolve().parents[2] / 'Annotate_result', entry)
+    votes, reviewers, labels = summary['votes'], summary['reviewers'], list(summary['labels'])
     if not labels:
         return '<span class="mini-code gold" title="No majority annotation">Gold pending</span>'
     labels.sort(key=lambda code: (0, int(code[1:])) if code in CODE_TO_NAME else (1, code))
-    return ''.join(
+    badges = ''.join(
         f'<span class="mini-code gold" title="{h("Gold · " + CODE_TO_NAME.get(code, code) + " · " + str(votes[code]) + "/" + str(len(reviewers)) + " annotators")}">{h(code if code in CODE_TO_NAME else code.replace("_", " "))}</span>'
         for code in labels
     )
+    if entry.get('gold_note'):
+        badges += '<span class="mini-code gold" title="' + h(entry['gold_note']) + '">Variant alignment unverified</span>'
+    return badges
 
 
 def case_page(folder, number, runs=None, run_key=None):
@@ -306,14 +317,25 @@ def case_page(folder, number, runs=None, run_key=None):
         badges = sidebar_tags(cases[entry['query_id']], other, reviews)
         classifier_badges = classifier_sidebar_tags(folder, i)
         b0_badges = classifier_sidebar_tags(folder, i, 'classification_result_b0.json')
+        b0_path = folder / 'cases' / f'case_{i:03d}' / 'classification_result_b0.json'
+        b0_label = 'MESEC B0' if b0_path.is_file() and read_json(b0_path).get('engine') == 'mesec' else 'B0'
         nav.append(f'<a href="/?run={h(run_key or "default")}&case={i}"{current}><span class="case-heading"><span class="case-name">{h(name)}</span>'
                    f'<span class="gold-tags"><span class="tag-label">Gold</span>{gold_tags(entry)}</span></span>'
-                   + (f'<span class="case-tags"><span class="tag-label">MESEC B0</span>{b0_badges}</span>' if b0_badges else '')
-                   + f'<span class="case-tags"><span class="tag-label">Classifier</span>{classifier_badges}</span>'
+                   + (f'<span class="case-tags"><span class="tag-label">{h(b0_label)}</span>{b0_badges}</span>' if b0_badges else '')
+                   + f'<span class="case-tags"><span class="tag-label">B2</span>{classifier_badges}</span>'
                    + (f'<span class="case-tags"><span class="tag-label">Questions</span>{badges}</span>' if badges else '')
                    + '</a>')
+    fresh_retrieval = (manifest.get('answer_mode') == 'live_native_rag'
+                       or any((turn.get('rag_trace') or {}).get('fresh_retrieval') for turn in turns))
+    scope_note = ('Each follow-up runs the selected native RAG backend with fresh retrieval. '
+                  'Its passages can differ from those used for the original answer.' if fresh_retrieval else
+                  'Each follow-up uses the same passages as the original answer. '
+                  'Open a follow-up to see what it tells you about the original failure.')
+    comparison = classification_comparison(folder, number, gold_tags(item))
     original = case['original_rag_answer']
     blocks = [f'<section id="q0"><h2>Original exchange</h2>{qa(case["question"], original)}{original_trace(case)}</section>']
+    if comparison:
+        blocks.insert(0, comparison)
     earlier = [original]
     for i, turn in enumerate(turns, 1):
         blocks.append(probe(i, turn, earlier, case, reviews))
@@ -342,6 +364,8 @@ def case_page(folder, number, runs=None, run_key=None):
                      for i in range(len(turns) + 1 + (1 if pending else 0)))
     if ledger_html:
         links += ' <a href="#ledger">3-Stage Ledger</a>'
+    if comparison:
+        links = '<a href="#classification">Gold / B0 / B2</a> ' + links
     run_select = ''
     if runs and len(runs) > 1:
         options = ''.join(
@@ -356,7 +380,7 @@ def case_page(folder, number, runs=None, run_key=None):
             f'<title>{title} | B2 interviews</title><link rel="stylesheet" href="/style.css">'
             f'<aside><strong>B2 interviews</strong>{run_select}<nav aria-label="Choose an interview">{"".join(nav)}</nav></aside>'
             f'<main><header><h1>{title}</h1><a href="/?run={h(run_key or "default")}&case={number}">Reload results</a></header>'
-            '<p class="note">Each follow-up uses the same passages as the original answer. Open a follow-up to see what it tells you about the original failure.</p>'
+            f'<p class="note">{h(scope_note)}</p>'
             f'<div class="jump">{links}</div>{"".join(blocks)}{end}</main></html>')
 
 
@@ -412,6 +436,7 @@ def main():
     parser.add_argument('--output-dir', type=Path, default=DEFAULT_RUN)
     parser.add_argument('--runs-dir', type=Path, default=Path('outputs/question_generation'))
     parser.add_argument('--port', type=int, default=8772)
+    parser.add_argument('--open-browser', action='store_true')
     args = parser.parse_args()
     for name in ('inputs.json', 'selection.json'):
         if not (args.output_dir / name).is_file():
@@ -422,7 +447,14 @@ def main():
                       runs_dir=args.runs_dir.resolve())
     with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:
         print(f'B2 interviews at http://127.0.0.1:{server.server_port}', flush=True)
-        server.serve_forever()
+        print(f'Results folder: {args.output_dir.resolve()}', flush=True)
+        if args.open_browser:
+            import webbrowser
+            webbrowser.open(f'http://127.0.0.1:{server.server_port}/?case=1')
+        try:
+            server.serve_forever()
+        except KeyboardInterrupt:
+            print('\nInterview server stopped.', flush=True)
 
 
 if __name__ == '__main__':

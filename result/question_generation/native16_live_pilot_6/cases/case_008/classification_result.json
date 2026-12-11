@@ -1,0 +1,371 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "HippoRag_N:1c041ce47a81941c26899fdf08bde961#8",
+  "input_sha256": "b337913e7b2d2040059f060d65b7392909026ee33a36b720fc08a80a283c163b",
+  "base_input_sha256": "b80d9181bfb0a2c96b28c270b136e4211d6ba198ae8f1f922744758a764f5f5f",
+  "classification_input_sha256": "e5684bc6e40c96f4071c99ec86cfc8d074ddfaab0620b0e1e40e4bfa0e4c09f2",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer is only “1862.” and does not explain how to use IBM Cloudant Query; the number has no support in the actual generator input."
+    },
+    "supported_failures": [
+      "E10"
+    ],
+    "failures": [
+      "E10"
+    ],
+    "unresolved_failures": [
+      "E7",
+      "E8"
+    ],
+    "label_assessments": {
+      "E7": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Recall",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_00491-1283-3050",
+            "quote": "IBM Cloudant Query uses Mongo-style query syntax to search for documents by using logical operators.",
+            "observation": "A chunk grouped under reference document ibmcld_00491 is in the initial candidate pool."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_00539-7-1755",
+            "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint",
+            "observation": "Reference document ibmcld_00539 survives in the final context."
+          },
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete five-item context has no chunk grouped under reference document ibmcld_00491; the 50% loss calculation depends on grouping documents by the common prefixes in these chunk IDs."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Under common-prefix document grouping, the two reference documents in the candidate pool are ibmcld_00539 and ibmcld_00491.",
+          "The final context retains ibmcld_00539 but not ibmcld_00491: 1/2 documents lost, or 50%."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_00539-7-1755",
+            "quote": "Using IBM Cloudant Query FAQ",
+            "observation": "First result belongs to reference document ibmcld_00539."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_00580-36448-38370",
+            "quote": "IBM Cloudant has several methods for querying data.",
+            "observation": "Second result belongs to non-reference document ibmcld_00580."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_00522-1329-3028",
+            "quote": "Step 2. Querying books by publisher and year - IBM Cloudant Query",
+            "observation": "Third result belongs to non-reference document ibmcld_00522."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The first three context document prefixes are ibmcld_00539, ibmcld_00580, and ibmcld_00522.",
+          "Only ibmcld_00539 is a reference document; top-three reference-document coverage is 1."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "1862.",
+            "observation": "Unsupported factual assertion in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_00539-7-1755",
+            "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body.",
+            "observation": "Actual input supports a usage response, not the asserted year."
+          },
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "Scoped absence observation: the complete recorded generation context contains no support for 1862."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer is exactly “1862.”",
+          "The actual context instead provides Cloudant Query usage instructions; the complete recorded context and history do not support 1862."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E10",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E10",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The observed answer defect is the unsupported year itself. The context contains relevant usage guidance, so the independently established reranking coverage loss does not explain the year.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "1862.",
+          "observation": "Exact affected original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_00539-7-1755",
+          "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body.",
+          "observation": "Relevant supplied evidence that the answer did not use."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E10": [
+        "The answer is exactly “1862.”",
+        "The actual context instead provides Cloudant Query usage instructions; the complete recorded context and history do not support 1862."
+      ]
+    },
+    "label_evidence": {
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "1862.",
+          "observation": "Unsupported factual assertion in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_00539-7-1755",
+          "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body.",
+          "observation": "Actual input supports a usage response, not the asserted year."
+        },
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "Scoped absence observation: the complete recorded generation context contains no support for 1862."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E7",
+      "E8"
+    ],
+    "missing_evidence": [
+      "Full source_documents and indexed_chunks are unavailable, preventing chunk-boundary analysis.",
+      "The frozen answerability-first assessment is invalid/unknown, so E9 is not classified here."
+    ],
+    "limitations": [
+      "Reference document IDs are inferred by grouping chunk IDs with common prefixes; E7/E8 calculations are conditional on that convention.",
+      "The later probes are separate executions and do not establish additional facts about the original run beyond what its own candidate and context records show."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The frozen answerability-first assessment did not pass its evidence/format checks. Independently, the recorded answer is “1862.” while actual context contains Cloudant Query usage guidance and no supplied support for that year.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "1862.",
+          "observation": "The original answer is a bare year and contains no usage instructions."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_00539-7-1755",
+          "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body.",
+          "observation": "Actual generator input directly provides pertinent usage information."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The answer asserts “1862.”, which is unsupported by the complete recorded generator context and history; the answer is also nonresponsive to the usage request."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "No observable trace establishes that the year came from internal knowledge rather than another source or generation error."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The answer does not correctly address a portion of the request before omitting another detail; an omission-only finding is not established."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "No supplied fact is demonstrably transformed or applied to produce the year 1862."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer does not provide supported facts addressing a distinct information need; its defect is unsupported, nonresponsive content."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No supplied timeline or event ordering is contradicted."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "The year is unsupported, but no supplied quantity or calculation establishes a numerical-copying or arithmetic error."
+        },
+        "E9": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E10",
+      "failures": [
+        "E10"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The answerability-first assessment did not pass its evidence/format checks",
+      "requirements": [],
+      "validation_errors": [
+        "Requirement 1: Citation is not an object"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

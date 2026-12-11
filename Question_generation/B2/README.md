@@ -3,6 +3,21 @@
 See [ARCHITECTURE.md](ARCHITECTURE.md) for the current V3 pipeline, question rules,
 research provenance, run command and complete file map.
 
+## Completed native 16-case run: Gold / B0 / B2
+
+The repository includes the 35 saved follow-up Q&A pairs and both B0/B2 results
+for all 16 native cases. After pulling, start the viewer from the repository root:
+
+```sh
+python -B -m Question_generation.B2.interview_server --output-dir result/question_generation/native16_live_pilot_6 --port 8773 --open-browser
+```
+
+On Windows, `START_NATIVE16_B0_B2.bat` selects an available port automatically.
+The purple Gold badges read the existing human annotations; B0/B2 panels read
+the saved `failure_classification` predictions. Viewing makes no model calls.
+See [the run guide](../../result/question_generation/native16_live_pilot_6/README.md)
+for provenance and the SelfRAG C01 annotation-variant note.
+
 ## Version 3 pilot (4-step pipeline + 3-stage trace evidence ledger)
 
 V3 implements the domain-agnostic 4-step diagnostic pipeline:

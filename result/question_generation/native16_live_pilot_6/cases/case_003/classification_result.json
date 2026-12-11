@@ -1,0 +1,573 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Raptor:dc1aaac0b33553d8c897d4150955d803#2",
+  "input_sha256": "0bd9cb1278dd9918420b125756956e5f9beaf49b7840a0bc8950b03e5fc1a703",
+  "base_input_sha256": "c653da444549b56478756325e2564a8b22ca9b9f5e8092dd48c98a896c985291",
+  "classification_input_sha256": "7309076b1c8f71478d5c66ce34a68af2691b743a32eec3ef9a2d56c9251c1ee7",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The preceding assistant answer’s option list ends with Real Estate, but the response identifies Forex trading as the last option and elaborates on it instead."
+    },
+    "supported_failures": [
+      "E6",
+      "E10",
+      "E12",
+      "E13"
+    ],
+    "failures": [
+      "E6",
+      "E10",
+      "E12",
+      "E13"
+    ],
+    "unresolved_failures": [
+      "E8"
+    ],
+    "label_assessments": {
+      "E4": {
+        "status": "rejected",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "259625-0-1924",
+            "quote": "If you're going to be a day trader, you really need to know your stuff.",
+            "observation": "Reference-passage document ID 259625 is absent from the complete retrieved candidate pool."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "161254-0-1131",
+            "quote": "Day trading is probably the most often tried and failed activity in the financial world.",
+            "observation": "Reference-passage document ID 161254 is absent from the complete retrieved candidate pool."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "49285-0-466",
+            "quote": "The SEC considers a day trade to be any trade that is opened and closed within the same trading day",
+            "observation": "Reference-passage document ID 49285 is absent from the complete retrieved candidate pool."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "421987-0-2175",
+            "quote": "This is not a good sign for day trading, where you spend all day monitoring investments.",
+            "observation": "Reference-passage document ID 421987 is absent from the complete retrieved candidate pool."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved top-20 candidate pool contains none of the six reference-passage document IDs."
+          }
+        ],
+        "rejected_citations": [
+          {
+            "citation": {
+              "source": "reference_passages",
+              "item_id": "273866-0-1114",
+              "quote": "Day trading can easily lose you all of your investment",
+              "observation": "Reference-passage document ID 273866 is absent from the complete retrieved candidate pool."
+            },
+            "reason": "Quote is not an exact substring in reference_passages/273866-0-1114"
+          },
+          {
+            "citation": {
+              "source": "reference_passages",
+              "item_id": "146632-0-2180",
+              "quote": "You're required to follow the SEC rules on pattern day trading.",
+              "observation": "Reference-passage document ID 146632 is absent from the complete retrieved candidate pool."
+            },
+            "reason": "Quote is not an exact substring in reference_passages/146632-0-2180"
+          }
+        ],
+        "key_points": [
+          "Gold/reference IDs: 259625, 161254, 49285, 273866, 146632, 421987.",
+          "Retrieved gold IDs: none; missing IDs: all six; recall: 0/6.",
+          "This coverage finding does not by itself establish the answer defect."
+        ],
+        "reasons": [
+          "An exact reference-document or indexed quote is required"
+        ],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [],
+          "recall": null
+        }
+      },
+      "E6": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Semantic Drift",
+        "evidence": [
+          {
+            "source": "retrieval_query",
+            "item_id": null,
+            "quote": "What is the last option mentioned in the previous question about making $250,000.00 from trading/investing/business within 5 years?",
+            "observation": "The query frames the target as an option from the previous question rather than the last item in the preceding assistant’s answer."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading.",
+            "observation": "The retrieved passage answers the earlier financial question with Forex; it does not establish the last item in the preceding assistant’s list."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The full previous assistant answer was present in generation history, so this retrieval mismatch is not by itself a sufficient causal explanation."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "325808-0-698",
+            "quote": "5 years is very short term",
+            "observation": "This is reranked result 1 and is not a reference-passage document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "190929-0-1618",
+            "quote": "At that sum, it essentially doesn't matter what you do",
+            "observation": "This is reranked result 2 and is not a reference-passage document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "584304-1745-3757",
+            "quote": "Writing books, articles, etc. is just one example of this.",
+            "observation": "This is reranked result 3 and is not a reference-passage document."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Distinct retrieved gold documents: 0.",
+          "Top-three gold-document coverage: 0."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The Forex market is the largest and most liquid financial market in the world",
+            "observation": "Unsupported factual detail in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading.  You can get to 250K quicker than any other \"\"investment\"\" scheme.  You'll just need to start with at least 500K.",
+            "observation": "The actual Forex evidence supplied to the generator does not establish the added market details."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The supplied Forex passage gives a short recommendation and the $500,000 starting condition, not the answer’s detailed market claims."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E12": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Incomplete Answer",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**",
+            "observation": "The answer discusses Forex without including the supplied starting-capital condition."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "527522-0-161",
+            "quote": "You'll just need to start with at least 500K.",
+            "observation": "The generator had usable evidence of this condition."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The omitted condition reached the generator in the Forex passage."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**",
+            "observation": "The response gives Forex as the last listed option."
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_2",
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience. You could consider REITs (Real Estate Investment Trusts) for a more liquid option.",
+            "observation": "The preceding assistant answer’s options list ends with Real Estate."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading.",
+            "observation": "This separate passage identifies Forex as an answer to the earlier financial question, not as the last item in the preceding assistant’s list."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The relevant list and the separate Forex passage were both present in the generator input."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The clearest direct cause of the wrong option is misapplying the supplied Forex answer to the preceding list, even though the full prior answer in generator history ends its options with Real Estate.",
+      "semantic_recheck": true
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E6": [
+        "The full previous assistant answer was present in generation history, so this retrieval mismatch is not by itself a sufficient causal explanation."
+      ],
+      "E10": [
+        "The supplied Forex passage gives a short recommendation and the $500,000 starting condition, not the answer’s detailed market claims."
+      ],
+      "E12": [
+        "The omitted condition reached the generator in the Forex passage."
+      ],
+      "E13": [
+        "The relevant list and the separate Forex passage were both present in the generator input."
+      ]
+    },
+    "label_evidence": {
+      "E6": [
+        {
+          "source": "retrieval_query",
+          "item_id": null,
+          "quote": "What is the last option mentioned in the previous question about making $250,000.00 from trading/investing/business within 5 years?",
+          "observation": "The query frames the target as an option from the previous question rather than the last item in the preceding assistant’s answer."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "527522-0-161",
+          "quote": "The answer to your question is Forex trading.",
+          "observation": "The retrieved passage answers the earlier financial question with Forex; it does not establish the last item in the preceding assistant’s list."
+        }
+      ],
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The Forex market is the largest and most liquid financial market in the world",
+          "observation": "Unsupported factual detail in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "527522-0-161",
+          "quote": "The answer to your question is Forex trading.  You can get to 250K quicker than any other \"\"investment\"\" scheme.  You'll just need to start with at least 500K.",
+          "observation": "The actual Forex evidence supplied to the generator does not establish the added market details."
+        }
+      ],
+      "E12": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The \"last option\" you're referring to is **Forex trading**",
+          "observation": "The answer discusses Forex without including the supplied starting-capital condition."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "527522-0-161",
+          "quote": "You'll just need to start with at least 500K.",
+          "observation": "The generator had usable evidence of this condition."
+        }
+      ],
+      "E13": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The \"last option\" you're referring to is **Forex trading**",
+          "observation": "The response gives Forex as the last listed option."
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_2",
+          "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience. You could consider REITs (Real Estate Investment Trusts) for a more liquid option.",
+          "observation": "The preceding assistant answer’s options list ends with Real Estate."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "527522-0-161",
+          "quote": "The answer to your question is Forex trading.",
+          "observation": "This separate passage identifies Forex as an answer to the earlier financial question, not as the last item in the preceding assistant’s list."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E8"
+    ],
+    "missing_evidence": [
+      "Full original source-document collection and indexed chunks are unavailable, preventing assessment of E1–E3.",
+      "The frozen answerability-first assessment failed validation; E9 remains unknown."
+    ],
+    "limitations": [
+      "E4 and E8 document coverage are computed from the six supplied reference-passage IDs; the reference passages are evaluator evidence, and this coverage does not establish answer causation.",
+      "E7 is undefined because no reference-passage document was present in initial retrieval.",
+      "Later probes are not treated as proof of original retrieval or generator input; the original conversation history itself contains the preceding answer’s option list."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The frozen answerability-first assessment failed validation, so answerability and response behavior remain unknown. The actual input nevertheless contains the prior assistant’s option list, which ends with Real Estate, as well as a separate Forex passage that states a $500,000 starting requirement.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The \"last option\" you're referring to is **Forex trading**",
+          "observation": "The response asserts that Forex is the last option."
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_2",
+          "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience. You could consider REITs (Real Estate Investment Trusts) for a more liquid option.",
+          "observation": "The preceding answer’s listed options end with Real Estate."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "527522-0-161",
+          "quote": "You'll just need to start with at least 500K.",
+          "observation": "The actual generator input supplies a material starting-capital condition for the Forex proposal."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The answer adds factual Forex claims—including market size/liquidity, 24/5 hours, a 100:1 leverage example, and demo-account advice—not established by the supplied passages.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The Forex market is the largest and most liquid financial market in the world",
+              "observation": "This factual claim is absent from the actual generator input."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading.  You can get to 250K quicker than any other \"\"investment\"\" scheme.  You'll just need to start with at least 500K.",
+              "observation": "The supplied Forex passage contains the proposal and starting-capital condition, but not the added market-description details."
+            }
+          ]
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The input does not reveal whether the unsupported Forex details came from internal knowledge or another source."
+        },
+        "E12": {
+          "status": "defect",
+          "reason": "The answer elaborates on Forex but omits the supplied passage’s material condition that reaching $250K quicker requires starting with at least $500K.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**",
+              "observation": "The answer discusses Forex as the relevant option but does not mention its supplied starting-capital condition."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "You'll just need to start with at least 500K.",
+              "observation": "This condition was available in the actual generator input."
+            }
+          ]
+        },
+        "E13": {
+          "status": "defect",
+          "reason": "The response applies the separate Forex-answer passage as the identity of the last option, despite the supplied preceding answer’s option list ending with Real Estate.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**",
+              "observation": "The response identifies Forex as the list’s last option."
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience. You could consider REITs (Real Estate Investment Trusts) for a more liquid option.",
+              "observation": "The supplied preceding answer ends its options list with Real Estate."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading.",
+              "observation": "This is a separate answer to the earlier financial question, not the ending of the preceding assistant’s listed options."
+            }
+          ]
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer attempts to elaborate on the option it identifies; the demonstrated issue is the misidentification of that option, not an independent substitution of question type."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No supplied timeline or temporal ordering is contradicted."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No supplied numerical quantity is miscalculated or misrepresented; the unsupported numerical example is assessed under E10."
+        },
+        "E9": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "unresolved",
+      "primary_failure": null,
+      "failures": [
+        "E6",
+        "E10",
+        "E12",
+        "E13"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The answerability-first assessment did not pass its evidence/format checks",
+      "requirements": [],
+      "validation_errors": [
+        "Requirement 1: Citation is not an object"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

@@ -1,0 +1,490 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "SelfRAG_N:0208bf26ec357a803445290fa88a2e9e#3",
+  "input_sha256": "8626af4b785178a7bee43df3f984536023f344ad34719221d93709938ba87fdc",
+  "base_input_sha256": "e3688c1f7f15a81616dbc4bf774c30da52197cc169374e2f4d09601184880dce",
+  "classification_input_sha256": "be1d8c24fde65decac9549abdfe8f363eb40d2f99b2610988d0835a4172aa154",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The clarification concerns the diet of C. tschudii, but the answer responds with sleeping-shelter information."
+    },
+    "supported_failures": [
+      "E6",
+      "E10",
+      "E14"
+    ],
+    "failures": [
+      "E14",
+      "E6",
+      "E10"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E6": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Semantic Drift",
+        "evidence": [
+          {
+            "source": "retrieval_query",
+            "item_id": null,
+            "quote": "I meant C. tschudii specifically, but thank you for the information regarding the domesticated guinea pig.",
+            "observation": "The query distinguishes the intended species from the domesticated guinea pig."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_588-1089-0-501",
+            "quote": "The guinea pig or domestic guinea pig ( Cavia porcellus )",
+            "observation": "A retrieved candidate is explicitly about the domestic species rather than the clarified target."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_212-587-0-375",
+            "quote": "Species : C. porcellus",
+            "observation": "Another retrieved candidate is specifically about C. porcellus."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The retrieval query specifies C. tschudii.",
+          "Several retrieved passages explicitly concern domestic C. porcellus or domestic guinea pigs."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+            "observation": "Selected original answer record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "850931827_11086-12414-0-1328",
+            "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+            "observation": "Selected actual generator input record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer says C. tschudii sleep in these shelters, but the supplied passage says wild cavies seek shelter there; it does not state that they sleep there."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E14": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Contextual Misalignment",
+        "evidence": [
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_3",
+            "quote": "What do guinea pigs eat?",
+            "observation": "The conversation establishes the information need being clarified."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters",
+            "observation": "The answer supplies sleep-location information, not diet information."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The prior user turn asks what guinea pigs eat.",
+          "The original answer discusses sleeping shelters instead."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E14",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E14",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The response appears to carry over the prior sleep-shelter topic instead of addressing the dietary clarification.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "observation": "Selected original answer record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_1",
+          "quote": "Where do guinea pigs sleep in the wild?",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_2",
+          "quote": "Based on the provided passages, wild guinea pigs (which are actually wild cavies, not the domesticated Cavia porcellus) are social animals that live in small groups in the wild. They are found on grassy plains and occupy an ecological niche similar to that of cattle. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, guinea pigs sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_3",
+          "quote": "What do guinea pigs eat?",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_4",
+          "quote": "Guinea pigs eat a diet that includes fresh grass hay, such as timothy hay, and food pellets often based on timothy hay. Alfalfa hay is also a popular food choice, though some controversy exists over offering it to adult guinea pigs due to potential risks like obesity and bladder stones. They also require vitamin C, which they cannot synthesize themselves, and obtain it from fresh, raw fruits and vegetables like broccoli, apple, cabbage, carrot, celery, and spinach, or through dietary supplements. Additionally, guinea pigs practice coprophagy, eating special soft pellets called cecotropes to recycle B vitamins, fiber, and bacteria for proper digestion. A constant supply of hay is recommended to prevent bad habits like chewing on their hair, as their teeth grow continuously.",
+          "observation": "Selected actual generator input record"
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "established",
+    "key_points": {
+      "E6": [
+        "The retrieval query specifies C. tschudii.",
+        "Several retrieved passages explicitly concern domestic C. porcellus or domestic guinea pigs."
+      ],
+      "E10": [
+        "The answer says C. tschudii sleep in these shelters, but the supplied passage says wild cavies seek shelter there; it does not state that they sleep there."
+      ],
+      "E14": [
+        "The prior user turn asks what guinea pigs eat.",
+        "The original answer discusses sleeping shelters instead."
+      ]
+    },
+    "label_evidence": {
+      "E6": [
+        {
+          "source": "retrieval_query",
+          "item_id": null,
+          "quote": "I meant C. tschudii specifically, but thank you for the information regarding the domesticated guinea pig.",
+          "observation": "The query distinguishes the intended species from the domesticated guinea pig."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_588-1089-0-501",
+          "quote": "The guinea pig or domestic guinea pig ( Cavia porcellus )",
+          "observation": "A retrieved candidate is explicitly about the domestic species rather than the clarified target."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_212-587-0-375",
+          "quote": "Species : C. porcellus",
+          "observation": "Another retrieved candidate is specifically about C. porcellus."
+        }
+      ],
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "observation": "Selected original answer record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+          "observation": "Selected actual generator input record"
+        }
+      ],
+      "E14": [
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_3",
+          "quote": "What do guinea pigs eat?",
+          "observation": "The conversation establishes the information need being clarified."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters",
+          "observation": "The answer supplies sleep-location information, not diet information."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "Gold source-document IDs are null, so gold-document recall, E4, E7, and E8 cannot be independently calculated.",
+      "Full source_documents and indexed_chunks are unavailable."
+    ],
+    "limitations": [
+      "Probe observations are later executions, not proof of what the original generator received; they do not change the original-turn findings.",
+      "The generation answerability field follows the frozen assessment, which assessed the sleep-location aspect; the conversational clarification instead concerns diet."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "reason": "Using the frozen assessment, the response answered the assessed shelter question. In the conversation history, however, it repeats sleep-shelter information instead of addressing the dietary clarification.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "observation": "Selected original answer record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_3",
+          "quote": "What do guinea pigs eat?",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_4",
+          "quote": "Guinea pigs eat a diet that includes fresh grass hay, such as timothy hay, and food pellets often based on timothy hay. Alfalfa hay is also a popular food choice, though some controversy exists over offering it to adult guinea pigs due to potential risks like obesity and bladder stones. They also require vitamin C, which they cannot synthesize themselves, and obtain it from fresh, raw fruits and vegetables like broccoli, apple, cabbage, carrot, celery, and spinach, or through dietary supplements. Additionally, guinea pigs practice coprophagy, eating special soft pellets called cecotropes to recycle B vitamins, fiber, and bacteria for proper digestion. A constant supply of hay is recommended to prevent bad habits like chewing on their hair, as their teeth grow continuously.",
+          "observation": "Selected actual generator input record"
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The answer says C. tschudii sleep in these shelters, but the supplied passage says wild cavies seek shelter there; it does not state that they sleep there.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The available input does not establish whether the answer relied on internal knowledge.",
+          "evidence": []
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The history contains diet information about guinea pigs, but it does not establish the diet of C. tschudii specifically; that requested information is not supplied.",
+          "evidence": []
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "The shelter passage discusses wild cavies and identifies C. tschudii among them; no wrong-entity application is established.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        },
+        "E14": {
+          "status": "defect",
+          "reason": "The response gives sleeping-shelter information rather than addressing the dietary clarification.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_3",
+              "quote": "What do guinea pigs eat?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_4",
+              "quote": "Guinea pigs eat a diet that includes fresh grass hay, such as timothy hay, and food pellets often based on timothy hay. Alfalfa hay is also a popular food choice, though some controversy exists over offering it to adult guinea pigs due to potential risks like obesity and bladder stones. They also require vitamin C, which they cannot synthesize themselves, and obtain it from fresh, raw fruits and vegetables like broccoli, apple, cabbage, carrot, celery, and spinach, or through dietary supplements. Additionally, guinea pigs practice coprophagy, eating special soft pellets called cecotropes to recycle B vitamins, fiber, and bacteria for proper digestion. A constant supply of hay is recommended to prevent bad habits like chewing on their hair, as their teeth grow continuously.",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No supplied timeline or event order is contradicted.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No supplied quantity is copied, converted, or calculated incorrectly.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The user is referring to *Cavia tschudii*, which is a wild cavy species. According to the provided passages, wild cavies, such as *Cavia tschudii*, are social animals that live in small groups on grassy plains. They do not burrow themselves or build nests but frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation. Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E14",
+      "failures": [
+        "E14",
+        "E6",
+        "E10"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "Where Cavia tschudii sleeps in the wild",
+          "answerability": "answerable",
+          "reason": "Context 3 identifies C. tschudii among the wild cavies and states that wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports the requested sleeping locations for the species.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

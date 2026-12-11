@@ -1,0 +1,513 @@
+{
+  "input_sha256": "7f9b609b15b0a615db1ad5754d59ad62a2125612aa562d35db7a9c6deeba2c6a",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Raptor:1c74814752c3f9d4ed0b99c16e1ed192#1",
+  "base_input_sha256": "23eff7d3ba7b8e846ebc170a74baedba6b6fe0bcf481916e170e8d67cded326f",
+  "classification_input_sha256": "0d363c02570d02df328ead50b48c44dbeb4ecdd25069287b52d5d6a512cc3d3f",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 83351,
+    "completion_tokens": 11574,
+    "total_tokens": 94925
+  },
+  "api_calls": 3,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer reverses supplied evidence about subjective evaluation and salary transparency, and presents additional compensation claims and recommendations not established by the generator context."
+    },
+    "supported_failures": [
+      "E4",
+      "E8",
+      "E10",
+      "E13"
+    ],
+    "failures": [
+      "E13",
+      "E4",
+      "E8",
+      "E10"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E4": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "280081-0-1578",
+            "quote": "In the U.S., virtually all salaries are expressed as \"\"gross salaries\"\"",
+            "observation": "Identifies reference document 280081; it is absent from the complete saved retrieved-candidate membership."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "582308-0-367",
+            "quote": "Salary pay does not compute to hourly wages.",
+            "observation": "Identifies reference document 582308; it is absent from the complete saved retrieved-candidate membership."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "Scoped membership check of the complete saved top-20 candidate list: no candidate has doc_id 280081 or 582308; retrieved gold-document recall is 0/2."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold document IDs: 280081 and 582308.",
+          "Retrieved gold IDs: none; missing IDs: 280081 and 582308; recall: 0/2."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "incomplete",
+          "gold_document_ids": [
+            "280081",
+            "582308"
+          ],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [
+            "280081",
+            "582308"
+          ],
+          "recall": 0.0
+        }
+      },
+      "E8": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "The ordered five-result context begins with chunk IDs 302310-1648-3633, 365558-0-528, and 368045-0-298; none belongs to gold document 280081 or 582308."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete candidate membership contains neither gold document, so top-three distinct retrieved-gold coverage is 0, below the threshold of 2."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold IDs: 280081 and 582308.",
+          "Top-three retrieved gold IDs: none; coverage 0/2."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": true
+        }
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "This model works well in stable environments but may not be ideal for high-performance or high-risk roles.",
+            "observation": "Specific effectiveness claim about flat salary with company-performance bonuses."
+          },
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "Across the complete five supplied passages, neither asserted outcome is established; the context discusses drawbacks, salary-setting research, equity/dividends, local costs, and transparency."
+          }
+        ],
+        "rejected_citations": [
+          {
+            "citation": {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Aligns with Market Rates: Helps attract and retain top talent.",
+              "observation": "Specific claim about performance-based pay and talent attraction/retention."
+            },
+            "reason": "Quote is not an exact substring in original_rag_answer/None"
+          }
+        ],
+        "key_points": [
+          "The answer says flat salary plus company-performance bonuses work well in stable environments.",
+          "The answer attributes attracting and retaining talent to clear performance metrics."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "While it can foster a collaborative environment",
+            "observation": "Conflicting interpretation of the supplied passage about subjective evaluation."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "302310-1648-3633",
+            "quote": "Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach.",
+            "observation": "Supplied evidence says subjective evaluation undermines the collaborative approach the answer attributes to it."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Reduces jealousy and competition.",
+            "observation": "Conflicting interpretation of the supplied passage about salary transparency."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "355244-0-483",
+            "quote": "the majority of people will be bitter and thus less productive.",
+            "observation": "Supplied evidence says salary knowledge can produce bitterness and lower productivity."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer says subjective evaluation can foster collaboration, contrary to the supplied account.",
+          "The answer says transparent pay reduces jealousy and encourages collaboration, contrary to the supplied account of bitterness and reduced productivity."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E13",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E13",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The clearest demonstrated cause of the answer's observed defect is its reversal of supplied evidence about subjective evaluation and salary transparency. The missing gold documents are an independent coverage failure and do not explain these contradictions.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Reduces jealousy and competition.",
+          "observation": "The answer makes a specific claim contradicted by supplied evidence."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "355244-0-483",
+          "quote": "the majority of people will be bitter and thus less productive.",
+          "observation": "The actual generator input supplies the conflicting account."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "established",
+    "key_points": {
+      "E4": [
+        "Gold document IDs: 280081 and 582308.",
+        "Retrieved gold IDs: none; missing IDs: 280081 and 582308; recall: 0/2."
+      ],
+      "E8": [
+        "Gold IDs: 280081 and 582308.",
+        "Top-three retrieved gold IDs: none; coverage 0/2."
+      ],
+      "E10": [
+        "The answer says flat salary plus company-performance bonuses work well in stable environments.",
+        "The answer attributes attracting and retaining talent to clear performance metrics."
+      ],
+      "E13": [
+        "The answer says subjective evaluation can foster collaboration, contrary to the supplied account.",
+        "The answer says transparent pay reduces jealousy and encourages collaboration, contrary to the supplied account of bitterness and reduced productivity."
+      ]
+    },
+    "label_evidence": {
+      "E4": [
+        {
+          "source": "reference_passages",
+          "item_id": "280081-0-1578",
+          "quote": "In the U.S., virtually all salaries are expressed as \"\"gross salaries\"\"",
+          "observation": "Identifies reference document 280081; it is absent from the complete saved retrieved-candidate membership."
+        },
+        {
+          "source": "reference_passages",
+          "item_id": "582308-0-367",
+          "quote": "Salary pay does not compute to hourly wages.",
+          "observation": "Identifies reference document 582308; it is absent from the complete saved retrieved-candidate membership."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": null,
+          "quote": null,
+          "observation": "Scoped membership check of the complete saved top-20 candidate list: no candidate has doc_id 280081 or 582308; retrieved gold-document recall is 0/2."
+        }
+      ],
+      "E8": [
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "The ordered five-result context begins with chunk IDs 302310-1648-3633, 365558-0-528, and 368045-0-298; none belongs to gold document 280081 or 582308."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": null,
+          "quote": null,
+          "observation": "The complete candidate membership contains neither gold document, so top-three distinct retrieved-gold coverage is 0, below the threshold of 2."
+        }
+      ],
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "This model works well in stable environments but may not be ideal for high-performance or high-risk roles.",
+          "observation": "Specific effectiveness claim about flat salary with company-performance bonuses."
+        },
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "Across the complete five supplied passages, neither asserted outcome is established; the context discusses drawbacks, salary-setting research, equity/dividends, local costs, and transparency."
+        }
+      ],
+      "E13": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While it can foster a collaborative environment",
+          "observation": "Conflicting interpretation of the supplied passage about subjective evaluation."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "302310-1648-3633",
+          "quote": "Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach.",
+          "observation": "Supplied evidence says subjective evaluation undermines the collaborative approach the answer attributes to it."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Reduces jealousy and competition.",
+          "observation": "Conflicting interpretation of the supplied passage about salary transparency."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "355244-0-483",
+          "quote": "the majority of people will be bitter and thus less productive.",
+          "observation": "Supplied evidence says salary knowledge can produce bitterness and lower productivity."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "Full original source documents and indexed chunks are unavailable, preventing a conclusive E1–E3 chunking assessment."
+    ],
+    "limitations": [
+      "The complete saved candidate list and frozen generation context support the membership and input observations reported here; the retrieved candidate list is not a complete corpus or index.",
+      "The exact original input and answer are available, but the frozen answerability-first assessment failed validation; E9 and the generation assessment's answerability and response_behavior fields remain unknown.",
+      "The follow-up probes are separate executions and are not used to infer what the original generator received."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "unknown",
+      "reason": "A valid answerability-first assessment is unavailable",
+      "affected_requirements": []
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The frozen answerability-first assessment did not pass its evidence/format checks; its answerability and response-behavior determinations are therefore left unknown. The actual context supports discussion of several compensation approaches, while the answer also asserts claims contradicted by that context and other claims it does not establish.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "While it can foster a collaborative environment, it is prone to manipulation and can undermine team performance.",
+          "observation": "The answer attributes collaborative benefits to subjective evaluation."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "302310-1648-3633",
+          "quote": "Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach.",
+          "observation": "The supplied passage directly conflicts with the answer's characterization of subjective evaluation."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The answer states that flat salary with company-performance bonuses works well in stable environments and that clear performance metrics align with market rates and attract and retain talent. The complete supplied context does not establish those claims; unsupported additions are distinct from the specific supplied-fact contradictions assessed under E13."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The answer's origin cannot be established from the available trace. Unsupported or conflicting claims alone do not demonstrate reliance on internal knowledge."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The broad request does not establish an essential specific detail that the answer omitted despite usable supplied support. No required omission is demonstrated."
+        },
+        "E13": {
+          "status": "defect",
+          "reason": "The answer reverses supplied facts: it says subjective evaluation can foster collaboration, while the supplied passage says it undermines team-oriented problem-solving; it also says salary transparency reduces jealousy and encourages collaboration, while the supplied passage says salary knowledge can cause bitterness and lower productivity."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer addresses alternative employee compensation approaches, which is responsive to the original broad request; a different information need is not demonstrated."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No answer claim contradicts an event sequence or temporal relationship established by the supplied context."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No incorrect calculation, conversion, or representation of a supplied quantity is demonstrated."
+        },
+        "E9": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "needs_review",
+      "errors": [
+        "Answerability-first assessment is incomplete",
+        "Requirement 5: answered requires an exact original-answer assertion",
+        "Requirement 5: actual original-answer evidence is required"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 0,
+    "review_output_valid": null,
+    "failure_cause_status": "primary_established",
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E13",
+      "failures": [
+        "E13",
+        "E4",
+        "E8",
+        "E10"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The answerability-first assessment did not pass its evidence/format checks",
+      "requirements": [],
+      "validation_errors": [
+        "Requirement 5: answered requires an exact original-answer assertion",
+        "Requirement 5: actual original-answer evidence is required"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4",
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "280081",
+          "582308"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "280081",
+          "582308"
+        ],
+        "recall": 0.0
+      },
+      "reranking": {
+        "status": "observed",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": true
+      }
+    },
+    "pipeline_failures": [
+      "E4",
+      "E8"
+    ]
+  }
+}

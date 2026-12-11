@@ -1,0 +1,40 @@
+--- original/Question_generation/B2/dynamic_followup_q.py
++++ runtime/Question_generation/B2/dynamic_followup_q.py
+@@ -179,7 +179,9 @@
+         raise ValueError('max_questions must be an integer from 1 through 16')
+     if max_questions == MAX_QUESTIONS:
+         return template
+-    return (template.replace('three-question', f'{max_questions}-question')
++    return (template.replace('The total budget is THREE questions', f'The total budget is {max_questions} questions')
++            .replace('Three is a maximum', f'{max_questions} is a maximum')
++            .replace('three-question', f'{max_questions}-question')
+             .replace('three real probes', f'{max_questions} real probes')
+             .replace('all three questions', f'all {max_questions} questions'))
+ 
+--- original/failure_classification/errorclassification/validation/validator.py
++++ runtime/failure_classification/errorclassification/validation/validator.py
+@@ -83,7 +83,13 @@
+         if code == 'E4':
+             sources, quoted, errors, missing, semantic_errors = prepare(
+                 case, valid, {'retrieved_candidates'})
+-            if not quoted & {'source_documents', 'indexed_chunks'}:
++            # Corpus identity is independently verified before these reference
++            # excerpts enter the packet. They remain evaluator evidence and are
++            # never promoted into the original generator context.
++            identity = case.get('pipeline_metadata', {}).get('document_membership_enrichment', {})
++            verified_reference = (identity.get('reference_passages_verified') is True
++                                  and 'reference_passages' in quoted)
++            if not quoted & {'source_documents', 'indexed_chunks'} and not verified_reference:
+                 errors.append('An exact reference-document or indexed quote is required')
+             if errors or missing:
+                 return findings(errors, missing, semantic_errors)
+@@ -279,7 +285,8 @@
+         else:
+             observed.add(str(doc_id))
+     missing = gold - observed
+-    unknown = (not gold or not isinstance(candidates, list) or
++    identity_incomplete = case.get('pipeline_metadata', {}).get('document_membership_enrichment', {}).get('all_recorded_passages_verified') is False
++    unknown = (identity_incomplete or not gold or not isinstance(candidates, list) or
+                (bool(missing) and (unknown_membership or trace.startswith(('partial', 'missing', 'unknown')))))
+     return {'status': 'unknown' if unknown else 'complete' if not missing else 'incomplete',
+             'gold_document_ids': sorted(gold), 'retrieved_gold_document_ids': sorted(gold & observed),

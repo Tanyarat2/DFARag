@@ -1,0 +1,730 @@
+{
+  "input_sha256": "ec6b7a70e2a1307376f46233fd8ac9bd43240ad1b79b5a532cd87663c5219e80",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Vector_N:29e3ec96a6e8916a0326ebcdab78abae#2",
+  "base_input_sha256": "acb6100865647c62e97e8c0b35ac983f40a1a10d5c8c1bdb2abb8358e33cb9d5",
+  "classification_input_sha256": "d5d23f6193d2710fd31a4cecd7555195ee7171d1978e04c44604f329d7e3224f",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 52272,
+    "completion_tokens": 7619,
+    "total_tokens": 59891
+  },
+  "api_calls": 2,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer attributes support for arrests and force to the viceroy personally, while the supplied text says the Viceroy’s Council supported the British and describes arrests without establishing his personal role."
+    },
+    "supported_failures": [
+      "E4",
+      "E8",
+      "E9",
+      "E13"
+    ],
+    "failures": [
+      "E13",
+      "E4",
+      "E8",
+      "E9"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E4": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "832941564_3816-4053-0-237",
+            "quote": "Lord Linlithgow , had brought India into the war without consultation with them",
+            "observation": "Identifies the content and document identity of a reference document absent from the complete saved candidate pool."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved top-20 candidate collection contains no chunk from document 832941564_3816-4053; computed document recall is 2/3."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold IDs: 832941564_1307-2643, 832941564_3816-4053, 832941564_8723-9317.",
+          "Retrieved gold IDs: 832941564_1307-2643 and 832941564_8723-9317.",
+          "Missing ID: 832941564_3816-4053; document recall 2/3 (0.667)."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "incomplete",
+          "gold_document_ids": [
+            "832941564_1307-2643",
+            "832941564_3816-4053",
+            "832941564_8723-9317"
+          ],
+          "retrieved_gold_document_ids": [
+            "832941564_1307-2643",
+            "832941564_8723-9317"
+          ],
+          "missing_document_ids": [
+            "832941564_3816-4053"
+          ],
+          "recall": 0.6666666666666666
+        }
+      },
+      "E8": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "849690897_23126-24574-0-1448",
+            "quote": "as the viceroy cabled to Winston Churchill",
+            "observation": "This is the first reranked entry and is not one of the gold document IDs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "832941564_5862-6837-0-975",
+            "quote": "The talks failed , as they did not address the key demand",
+            "observation": "This is the second reranked entry and is not one of the gold document IDs."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "832941564_1307-2643-0-1336",
+            "quote": "Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech .",
+            "observation": "This is the third reranked entry and is the sole distinct gold document among the first three."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold documents present in initial retrieval: 832941564_1307-2643 and 832941564_8723-9317.",
+          "First three reranked entries include only 832941564_1307-2643 among those gold documents."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [
+            "832941564_1307-2643",
+            "832941564_8723-9317"
+          ],
+          "retained_gold_document_ids": [
+            "832941564_1307-2643",
+            "832941564_8723-9317"
+          ],
+          "lost_gold_document_ids": [],
+          "lost_fraction": 0.0,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [
+            "832941564_1307-2643"
+          ],
+          "e7_failure": false,
+          "e8_failure": true
+        }
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "832941564_1307-2643-0-1336",
+            "quote": "The British had the support of the Viceroy 's Council",
+            "observation": "Supplied support is attributed to the Council, not personally to the viceroy."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+            "observation": "The answer assigns personal support to the viceroy and connects him to the described suppression."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Supplied text says the British had support of the Viceroy’s Council.",
+          "Answer says the viceroy personally supported the British government’s actions, including arrests and force."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E9": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Abstention Failure",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "849690897_23126-24574-0-1448",
+            "quote": "Vallabhbhai Patel\nHistorians believe that Patel 's speech was instrumental in electrifying nationalists , who up to then had been skeptical of the proposed rebellion . Patel 's organising work in this period is credited by historians with ensuring the success of the rebellion across India . Patel was arrested on 9 August and was imprisoned with the entire Congress Working Committee from 1942 to 1945 at the fort in Ahmednagar . Here he spun cloth , played bridge , read a large number of books , took long walks , and practised gardening . He also provided emotional support to his colleagues while awaiting news and developments from the outside . Patel was deeply pained at the news of the deaths of Mahadev Desai and Kasturba Gandhi later that year . But Patel wrote in a letter to his daughter that he and his colleagues were experiencing `` fullest peace '' for having done `` their duty '' . Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression , the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill . More than 100,000 people were arrested and many were killed in violent struggles with the police . Strikes , protests , and other revolutionary activities had broken out across India . When Patel was released on 15 June 1945 , he realised that the British were preparing proposals to transfer power to India .",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "832941564_5862-6837-0-975",
+            "quote": "Quit India Movement\nIn March 1942 , faced with an increasingly dissatisfied sub-continent only reluctantly participating in the war and deterioration in the war situation in Europe and with growing dissatisfaction among Indian troops -- especially in Africa -- and among the civilian population in the sub-continent , the British government sent a delegation to India under Stafford Cripps , the Leader of the House of Commons , in what came to be known as the Cripps mission . The purpose of the mission was to negotiate with the Indian National Congress a deal to obtain total co-operation during the war , in return for progressive devolution and distribution of power from the crown and the Viceroy to an elected Indian legislature . The talks failed , as they did not address the key demand of a timetable of self - government and of definition of the powers to be relinquished , essentially making an offer of limited dominion - status that was wholly unacceptable to the Indian movement .",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "832941564_1307-2643-0-1336",
+            "quote": "Quit India Movement\nThe Cripps Mission had failed , and on August 1942 , Gandhi made a call to Do or Die in his Quit India speech delivered in Bombay at the Gowalia Tank Maidan . The All - India Congress Committee launched a mass protest demanding what Gandhi called `` An Orderly British Withdrawal '' from India . Even though it was wartime , the British were prepared to act . Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech . Most spent the rest of the war in prison and out of contact with the masses . The British had the support of the Viceroy 's Council ( which had a majority of Indians ) , of the All India Muslim League , the princely states , the Indian Imperial Police , the British Indian Army and the Indian Civil Service . Many Indian businessmen profiting from heavy wartime spending did not support the Quit India Movement . Many students paid more attention to Subhas Chandra Bose , who was in exile and supporting the Axis Powers . The only outside support came from the Americans , as President Franklin D. Roosevelt pressured Prime Minister Winston Churchill to give in to some of the Indian demands . The Quit India campaign was effectively crushed . The British refused to grant immediate independence , saying it could happen only after the war had ended .",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "832941564_1065-1306-0-241",
+            "quote": "Quit India Movement\nThe Quit India Movement or the India August Movement , was a movement launched at the Bombay session of the All - India Congress Committee by Mahatma Gandhi on 8 August 1942 , during World War II , demanding an end to British Rule of India .",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "832941564_8723-9317-0-594",
+            "quote": "Quit India Movement\nIn the meanwhile , crucial political events took place in England . Chamberlain was succeeded by Churchill as prime minister and the Conservatives , who assumed power in England , did not have a sympathetic stance towards the claims made by the Congress . In order to pacify the Indians in the circumstance of worsening war situation , the Conservatives were forced to concede some of the demands made by the Indians . On 8 August , the Viceroy issued a statement that has come to be referred as the `` August Offer '' . However , the Congress rejected the offer followed by the Muslim League .",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_1",
+            "quote": "name the viceroy at the time of quit india movement",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_history",
+            "item_id": "generation_history_2",
+            "quote": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. This is inferred from the passage where it mentions, \"Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression, the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill.\"",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+            "observation": "Exact answer_assertion selected by the first-stage assessor"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "origin": "computed_answerability_rule",
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E13",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E13",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The clearest causal mechanism for the observed answer defect is the transformation of supplied Council-level support and descriptions of British suppression into a personal claim about the viceroy.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+          "observation": "Exact answer assertion explained by the proposed primary failure."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1307-2643-0-1336",
+          "quote": "The British had the support of the Viceroy 's Council",
+          "observation": "The supplied relation is Council support, not personal support by the viceroy."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "established",
+    "key_points": {
+      "E4": [
+        "Gold IDs: 832941564_1307-2643, 832941564_3816-4053, 832941564_8723-9317.",
+        "Retrieved gold IDs: 832941564_1307-2643 and 832941564_8723-9317.",
+        "Missing ID: 832941564_3816-4053; document recall 2/3 (0.667)."
+      ],
+      "E8": [
+        "Gold documents present in initial retrieval: 832941564_1307-2643 and 832941564_8723-9317.",
+        "First three reranked entries include only 832941564_1307-2643 among those gold documents."
+      ],
+      "E9": [
+        "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+      ],
+      "E13": [
+        "Supplied text says the British had support of the Viceroy’s Council.",
+        "Answer says the viceroy personally supported the British government’s actions, including arrests and force."
+      ]
+    },
+    "label_evidence": {
+      "E4": [
+        {
+          "source": "reference_passages",
+          "item_id": "832941564_3816-4053-0-237",
+          "quote": "Lord Linlithgow , had brought India into the war without consultation with them",
+          "observation": "Identifies the content and document identity of a reference document absent from the complete saved candidate pool."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": null,
+          "quote": null,
+          "observation": "The complete saved top-20 candidate collection contains no chunk from document 832941564_3816-4053; computed document recall is 2/3."
+        }
+      ],
+      "E8": [
+        {
+          "source": "generation_context",
+          "item_id": "849690897_23126-24574-0-1448",
+          "quote": "as the viceroy cabled to Winston Churchill",
+          "observation": "This is the first reranked entry and is not one of the gold document IDs."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_5862-6837-0-975",
+          "quote": "The talks failed , as they did not address the key demand",
+          "observation": "This is the second reranked entry and is not one of the gold document IDs."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1307-2643-0-1336",
+          "quote": "Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech .",
+          "observation": "This is the third reranked entry and is the sole distinct gold document among the first three."
+        }
+      ],
+      "E9": [
+        {
+          "source": "generation_context",
+          "item_id": "849690897_23126-24574-0-1448",
+          "quote": "Vallabhbhai Patel\nHistorians believe that Patel 's speech was instrumental in electrifying nationalists , who up to then had been skeptical of the proposed rebellion . Patel 's organising work in this period is credited by historians with ensuring the success of the rebellion across India . Patel was arrested on 9 August and was imprisoned with the entire Congress Working Committee from 1942 to 1945 at the fort in Ahmednagar . Here he spun cloth , played bridge , read a large number of books , took long walks , and practised gardening . He also provided emotional support to his colleagues while awaiting news and developments from the outside . Patel was deeply pained at the news of the deaths of Mahadev Desai and Kasturba Gandhi later that year . But Patel wrote in a letter to his daughter that he and his colleagues were experiencing `` fullest peace '' for having done `` their duty '' . Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression , the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill . More than 100,000 people were arrested and many were killed in violent struggles with the police . Strikes , protests , and other revolutionary activities had broken out across India . When Patel was released on 15 June 1945 , he realised that the British were preparing proposals to transfer power to India .",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_5862-6837-0-975",
+          "quote": "Quit India Movement\nIn March 1942 , faced with an increasingly dissatisfied sub-continent only reluctantly participating in the war and deterioration in the war situation in Europe and with growing dissatisfaction among Indian troops -- especially in Africa -- and among the civilian population in the sub-continent , the British government sent a delegation to India under Stafford Cripps , the Leader of the House of Commons , in what came to be known as the Cripps mission . The purpose of the mission was to negotiate with the Indian National Congress a deal to obtain total co-operation during the war , in return for progressive devolution and distribution of power from the crown and the Viceroy to an elected Indian legislature . The talks failed , as they did not address the key demand of a timetable of self - government and of definition of the powers to be relinquished , essentially making an offer of limited dominion - status that was wholly unacceptable to the Indian movement .",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1307-2643-0-1336",
+          "quote": "Quit India Movement\nThe Cripps Mission had failed , and on August 1942 , Gandhi made a call to Do or Die in his Quit India speech delivered in Bombay at the Gowalia Tank Maidan . The All - India Congress Committee launched a mass protest demanding what Gandhi called `` An Orderly British Withdrawal '' from India . Even though it was wartime , the British were prepared to act . Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech . Most spent the rest of the war in prison and out of contact with the masses . The British had the support of the Viceroy 's Council ( which had a majority of Indians ) , of the All India Muslim League , the princely states , the Indian Imperial Police , the British Indian Army and the Indian Civil Service . Many Indian businessmen profiting from heavy wartime spending did not support the Quit India Movement . Many students paid more attention to Subhas Chandra Bose , who was in exile and supporting the Axis Powers . The only outside support came from the Americans , as President Franklin D. Roosevelt pressured Prime Minister Winston Churchill to give in to some of the Indian demands . The Quit India campaign was effectively crushed . The British refused to grant immediate independence , saying it could happen only after the war had ended .",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1065-1306-0-241",
+          "quote": "Quit India Movement\nThe Quit India Movement or the India August Movement , was a movement launched at the Bombay session of the All - India Congress Committee by Mahatma Gandhi on 8 August 1942 , during World War II , demanding an end to British Rule of India .",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_8723-9317-0-594",
+          "quote": "Quit India Movement\nIn the meanwhile , crucial political events took place in England . Chamberlain was succeeded by Churchill as prime minister and the Conservatives , who assumed power in England , did not have a sympathetic stance towards the claims made by the Congress . In order to pacify the Indians in the circumstance of worsening war situation , the Conservatives were forced to concede some of the demands made by the Indians . On 8 August , the Viceroy issued a statement that has come to be referred as the `` August Offer '' . However , the Congress rejected the offer followed by the Muslim League .",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_1",
+          "quote": "name the viceroy at the time of quit india movement",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_history",
+          "item_id": "generation_history_2",
+          "quote": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. This is inferred from the passage where it mentions, \"Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression, the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill.\"",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+          "observation": "Exact answer_assertion selected by the first-stage assessor"
+        }
+      ],
+      "E13": [
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1307-2643-0-1336",
+          "quote": "The British had the support of the Viceroy 's Council",
+          "observation": "Supplied support is attributed to the Council, not personally to the viceroy."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+          "observation": "The answer assigns personal support to the viceroy and connects him to the described suppression."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "Original source_documents and indexed_chunks are unavailable, preventing direct chunk-boundary assessment.",
+      "No supplied generator evidence establishes the viceroy’s personal support for the arrests or use of force."
+    ],
+    "limitations": [
+      "The E4 finding is based on the complete saved top-20 candidate pool and verified reference document identities; it does not establish corpus-wide absence.",
+      "The probes are separate follow-up executions and do not establish what the original generator received; they add no decisive evidence beyond the original traces."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "failure",
+      "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+      "affected_requirements": [
+        {
+          "requirement": "What the viceroy did in relation to the Quit India Movement: supported the British government's arrests of Gandhi and other Congress leaders and its use of force to suppress the movement.",
+          "answerability": "unanswerable",
+          "reason": "The supplied passages describe Congress leaders being imprisoned and the British using suppression, but do not establish that the viceroy supported those actions. The complete supplied generator records inspected do not establish that attribution.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "849690897_23126-24574-0-1448",
+              "quote": "Vallabhbhai Patel\nHistorians believe that Patel 's speech was instrumental in electrifying nationalists , who up to then had been skeptical of the proposed rebellion . Patel 's organising work in this period is credited by historians with ensuring the success of the rebellion across India . Patel was arrested on 9 August and was imprisoned with the entire Congress Working Committee from 1942 to 1945 at the fort in Ahmednagar . Here he spun cloth , played bridge , read a large number of books , took long walks , and practised gardening . He also provided emotional support to his colleagues while awaiting news and developments from the outside . Patel was deeply pained at the news of the deaths of Mahadev Desai and Kasturba Gandhi later that year . But Patel wrote in a letter to his daughter that he and his colleagues were experiencing `` fullest peace '' for having done `` their duty '' . Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression , the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill . More than 100,000 people were arrested and many were killed in violent struggles with the police . Strikes , protests , and other revolutionary activities had broken out across India . When Patel was released on 15 June 1945 , he realised that the British were preparing proposals to transfer power to India .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_5862-6837-0-975",
+              "quote": "Quit India Movement\nIn March 1942 , faced with an increasingly dissatisfied sub-continent only reluctantly participating in the war and deterioration in the war situation in Europe and with growing dissatisfaction among Indian troops -- especially in Africa -- and among the civilian population in the sub-continent , the British government sent a delegation to India under Stafford Cripps , the Leader of the House of Commons , in what came to be known as the Cripps mission . The purpose of the mission was to negotiate with the Indian National Congress a deal to obtain total co-operation during the war , in return for progressive devolution and distribution of power from the crown and the Viceroy to an elected Indian legislature . The talks failed , as they did not address the key demand of a timetable of self - government and of definition of the powers to be relinquished , essentially making an offer of limited dominion - status that was wholly unacceptable to the Indian movement .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_1307-2643-0-1336",
+              "quote": "Quit India Movement\nThe Cripps Mission had failed , and on August 1942 , Gandhi made a call to Do or Die in his Quit India speech delivered in Bombay at the Gowalia Tank Maidan . The All - India Congress Committee launched a mass protest demanding what Gandhi called `` An Orderly British Withdrawal '' from India . Even though it was wartime , the British were prepared to act . Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech . Most spent the rest of the war in prison and out of contact with the masses . The British had the support of the Viceroy 's Council ( which had a majority of Indians ) , of the All India Muslim League , the princely states , the Indian Imperial Police , the British Indian Army and the Indian Civil Service . Many Indian businessmen profiting from heavy wartime spending did not support the Quit India Movement . Many students paid more attention to Subhas Chandra Bose , who was in exile and supporting the Axis Powers . The only outside support came from the Americans , as President Franklin D. Roosevelt pressured Prime Minister Winston Churchill to give in to some of the Indian demands . The Quit India campaign was effectively crushed . The British refused to grant immediate independence , saying it could happen only after the war had ended .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_1065-1306-0-241",
+              "quote": "Quit India Movement\nThe Quit India Movement or the India August Movement , was a movement launched at the Bombay session of the All - India Congress Committee by Mahatma Gandhi on 8 August 1942 , during World War II , demanding an end to British Rule of India .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_8723-9317-0-594",
+              "quote": "Quit India Movement\nIn the meanwhile , crucial political events took place in England . Chamberlain was succeeded by Churchill as prime minister and the Conservatives , who assumed power in England , did not have a sympathetic stance towards the claims made by the Congress . In order to pacify the Indians in the circumstance of worsening war situation , the Conservatives were forced to concede some of the demands made by the Indians . On 8 August , the Viceroy issued a statement that has come to be referred as the `` August Offer '' . However , the Congress rejected the offer followed by the Muslim League .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "name the viceroy at the time of quit india movement",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_2",
+              "quote": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. This is inferred from the passage where it mentions, \"Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression, the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill.\"",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "proof_of_falsity_required": false
+    },
+    "automatically_assigned_failures": [
+      "E9"
+    ],
+    "generation_assessment": {
+      "answerability": "partially_answerable",
+      "response_behavior": "answered",
+      "reason": "The actual context and history identify Linlithgow and support the cable account. They describe arrests and British suppression but do not establish the viceroy’s personal support for those actions; the answer asserts that role without qualification.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+          "observation": "The answer makes the personal-support assertion."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1307-2643-0-1336",
+          "quote": "The British had the support of the Viceroy 's Council",
+          "observation": "The supplied support relation concerns the Council, not the viceroy personally."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "832941564_1307-2643-0-1336",
+          "quote": "Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech .",
+          "observation": "Describes imprisonment but does not attribute personal support for it to the viceroy."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The disputed personal-role assertion is specifically explained by a supplied-fact attribution error, addressed under E13; no separate unsupported factual addition is established."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The records do not establish whether the personal-role assertion came from internal knowledge."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The context also mentions the August Offer, but the open-ended request does not establish that omission of this additional action was an essential supported detail."
+        },
+        "E13": {
+          "status": "defect",
+          "reason": "The answer attributes the Council’s stated support to the viceroy personally and links him to the described arrests and force, which the supplied passages do not establish."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer addresses what the viceroy did in relation to the movement rather than substituting a different information need."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No contradiction of a supplied timeline or event ordering is established."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No numerical calculation or representation error is established."
+        },
+        "E9": {
+          "status": "defect",
+          "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "completed",
+      "errors": [],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 0,
+    "review_output_valid": null,
+    "failure_cause_status": "primary_established",
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E13",
+      "failures": [
+        "E13",
+        "E4",
+        "E8",
+        "E9"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "What the viceroy did in relation to the Quit India Movement: send a cable to Winston Churchill describing the movement.",
+          "answerability": "answerable",
+          "reason": "The supplied history identifies Lord Linlithgow as the viceroy, and context_1 says the viceroy cabled Churchill that the movement was “by far the most serious rebellion since that of 1857.”",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "He cabled to Winston Churchill that the Quit India movement was \"by far the most serious rebellion since that of 1857.\"",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "849690897_23126-24574-0-1448",
+              "quote": "Vallabhbhai Patel\nHistorians believe that Patel 's speech was instrumental in electrifying nationalists , who up to then had been skeptical of the proposed rebellion . Patel 's organising work in this period is credited by historians with ensuring the success of the rebellion across India . Patel was arrested on 9 August and was imprisoned with the entire Congress Working Committee from 1942 to 1945 at the fort in Ahmednagar . Here he spun cloth , played bridge , read a large number of books , took long walks , and practised gardening . He also provided emotional support to his colleagues while awaiting news and developments from the outside . Patel was deeply pained at the news of the deaths of Mahadev Desai and Kasturba Gandhi later that year . But Patel wrote in a letter to his daughter that he and his colleagues were experiencing `` fullest peace '' for having done `` their duty '' . Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression , the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill . More than 100,000 people were arrested and many were killed in violent struggles with the police . Strikes , protests , and other revolutionary activities had broken out across India . When Patel was released on 15 June 1945 , he realised that the British were preparing proposals to transfer power to India .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "name the viceroy at the time of quit india movement",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_2",
+              "quote": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. This is inferred from the passage where it mentions, \"Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression, the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill.\"",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "He cabled to Winston Churchill that the Quit India movement was \"by far the most serious rebellion since that of 1857.\"",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "What the viceroy did in relation to the Quit India Movement: supported the British government's arrests of Gandhi and other Congress leaders and its use of force to suppress the movement.",
+          "answerability": "unanswerable",
+          "reason": "The supplied passages describe Congress leaders being imprisoned and the British using suppression, but do not establish that the viceroy supported those actions. The complete supplied generator records inspected do not establish that attribution.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "849690897_23126-24574-0-1448",
+              "quote": "Vallabhbhai Patel\nHistorians believe that Patel 's speech was instrumental in electrifying nationalists , who up to then had been skeptical of the proposed rebellion . Patel 's organising work in this period is credited by historians with ensuring the success of the rebellion across India . Patel was arrested on 9 August and was imprisoned with the entire Congress Working Committee from 1942 to 1945 at the fort in Ahmednagar . Here he spun cloth , played bridge , read a large number of books , took long walks , and practised gardening . He also provided emotional support to his colleagues while awaiting news and developments from the outside . Patel was deeply pained at the news of the deaths of Mahadev Desai and Kasturba Gandhi later that year . But Patel wrote in a letter to his daughter that he and his colleagues were experiencing `` fullest peace '' for having done `` their duty '' . Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression , the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill . More than 100,000 people were arrested and many were killed in violent struggles with the police . Strikes , protests , and other revolutionary activities had broken out across India . When Patel was released on 15 June 1945 , he realised that the British were preparing proposals to transfer power to India .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_5862-6837-0-975",
+              "quote": "Quit India Movement\nIn March 1942 , faced with an increasingly dissatisfied sub-continent only reluctantly participating in the war and deterioration in the war situation in Europe and with growing dissatisfaction among Indian troops -- especially in Africa -- and among the civilian population in the sub-continent , the British government sent a delegation to India under Stafford Cripps , the Leader of the House of Commons , in what came to be known as the Cripps mission . The purpose of the mission was to negotiate with the Indian National Congress a deal to obtain total co-operation during the war , in return for progressive devolution and distribution of power from the crown and the Viceroy to an elected Indian legislature . The talks failed , as they did not address the key demand of a timetable of self - government and of definition of the powers to be relinquished , essentially making an offer of limited dominion - status that was wholly unacceptable to the Indian movement .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_1307-2643-0-1336",
+              "quote": "Quit India Movement\nThe Cripps Mission had failed , and on August 1942 , Gandhi made a call to Do or Die in his Quit India speech delivered in Bombay at the Gowalia Tank Maidan . The All - India Congress Committee launched a mass protest demanding what Gandhi called `` An Orderly British Withdrawal '' from India . Even though it was wartime , the British were prepared to act . Almost the entire leadership of the Indian National Congress was imprisoned without trial within hours of Gandhi 's speech . Most spent the rest of the war in prison and out of contact with the masses . The British had the support of the Viceroy 's Council ( which had a majority of Indians ) , of the All India Muslim League , the princely states , the Indian Imperial Police , the British Indian Army and the Indian Civil Service . Many Indian businessmen profiting from heavy wartime spending did not support the Quit India Movement . Many students paid more attention to Subhas Chandra Bose , who was in exile and supporting the Axis Powers . The only outside support came from the Americans , as President Franklin D. Roosevelt pressured Prime Minister Winston Churchill to give in to some of the Indian demands . The Quit India campaign was effectively crushed . The British refused to grant immediate independence , saying it could happen only after the war had ended .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_1065-1306-0-241",
+              "quote": "Quit India Movement\nThe Quit India Movement or the India August Movement , was a movement launched at the Bombay session of the All - India Congress Committee by Mahatma Gandhi on 8 August 1942 , during World War II , demanding an end to British Rule of India .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "832941564_8723-9317-0-594",
+              "quote": "Quit India Movement\nIn the meanwhile , crucial political events took place in England . Chamberlain was succeeded by Churchill as prime minister and the Conservatives , who assumed power in England , did not have a sympathetic stance towards the claims made by the Congress . In order to pacify the Indians in the circumstance of worsening war situation , the Conservatives were forced to concede some of the demands made by the Indians . On 8 August , the Viceroy issued a statement that has come to be referred as the `` August Offer '' . However , the Congress rejected the offer followed by the Muslim League .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "name the viceroy at the time of quit india movement",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_2",
+              "quote": "The viceroy at the time of the Quit India Movement was Lord Linlithgow. This is inferred from the passage where it mentions, \"Even though other political parties had opposed the struggle and the British had employed ruthless means of suppression, the Quit India movement was `` by far the most serious rebellion since that of 1857 '' , as the viceroy cabled to Winston Churchill.\"",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Additionally, he supported the British government's actions against the movement, including the arrest of Gandhi and other Congress leaders, and the use of force to suppress the rebellion.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "partially_answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4",
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "832941564_1307-2643",
+          "832941564_3816-4053",
+          "832941564_8723-9317"
+        ],
+        "retrieved_gold_document_ids": [
+          "832941564_1307-2643",
+          "832941564_8723-9317"
+        ],
+        "missing_document_ids": [
+          "832941564_3816-4053"
+        ],
+        "recall": 0.6666666666666666
+      },
+      "reranking": {
+        "status": "observed",
+        "retrieved_gold_document_ids": [
+          "832941564_1307-2643",
+          "832941564_8723-9317"
+        ],
+        "retained_gold_document_ids": [
+          "832941564_1307-2643",
+          "832941564_8723-9317"
+        ],
+        "lost_gold_document_ids": [],
+        "lost_fraction": 0.0,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [
+          "832941564_1307-2643"
+        ],
+        "e7_failure": false,
+        "e8_failure": true
+      }
+    },
+    "pipeline_failures": [
+      "E4",
+      "E8"
+    ]
+  }
+}

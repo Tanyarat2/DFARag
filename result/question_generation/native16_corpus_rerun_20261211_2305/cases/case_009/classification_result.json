@@ -1,0 +1,662 @@
+{
+  "input_sha256": "438f9f5b7aef94226357fea9b2c251c097f607584eac16bf9f8adb275aac6567",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Vector_N:81afaf82a0d9a5fad6eaa196f8d9641c#8",
+  "base_input_sha256": "005e2ad8acc2781780341b9f43ada421f55d7b593cd4c24146204c768b0959d4",
+  "classification_input_sha256": "dbe3829bdb839ad1e6f9c60caa2e58b1a48acfa780802db6e79953e6afb51bf7",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 93191,
+    "completion_tokens": 8518,
+    "total_tokens": 101709
+  },
+  "api_calls": 2,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer says the IBM Cloud CLI is the only way to recover data, although supplied context describes other Hyper Protect Crypto Services backup-restoration routes. It also changes the supplied “after 90 days” timing to “within 90 days.”"
+    },
+    "supported_failures": [
+      "E4",
+      "E8",
+      "E13",
+      "E15"
+    ],
+    "failures": [
+      "E13",
+      "E4",
+      "E8",
+      "E15"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E4": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "ibmcld_13986-0-1805",
+            "quote": "IBM Cloud® Backup for Classic is an automated agent-based backup system",
+            "observation": "Identifies a gold/reference document absent from the complete saved candidate membership."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "ibmcld_15051-7-1984",
+            "quote": "When you plan a strategy for backing up your Block Storage for VPC volumes",
+            "observation": "Identifies a second gold/reference document absent from the complete saved candidate membership."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved top-20 pool's document membership includes ibmcld_07578 and ibmcld_16727, but not ibmcld_13986 or ibmcld_15051."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold IDs: ibmcld_07578, ibmcld_13986, ibmcld_15051, ibmcld_16727.",
+          "Retrieved gold IDs: ibmcld_07578, ibmcld_16727.",
+          "Missing IDs: ibmcld_13986, ibmcld_15051; document recall 2/4 = 0.5."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "incomplete",
+          "gold_document_ids": [
+            "ibmcld_07578",
+            "ibmcld_13986",
+            "ibmcld_15051",
+            "ibmcld_16727"
+          ],
+          "retrieved_gold_document_ids": [
+            "ibmcld_07578",
+            "ibmcld_16727"
+          ],
+          "missing_document_ids": [
+            "ibmcld_13986",
+            "ibmcld_15051"
+          ],
+          "recall": 0.5
+        }
+      },
+      "E8": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "Gold-document membership in the complete candidate pool is ibmcld_07578 and ibmcld_16727."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06564-2541-3625",
+            "quote": "Key Protect provides for a [force delete]",
+            "observation": "First ordered context result; not one of the retrieved gold documents."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06381-2433-3517",
+            "quote": "Key Protect provides for a [force delete]",
+            "observation": "Second ordered context result; not one of the retrieved gold documents."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_09551-2545-3629",
+            "quote": "Key Protect provides for a [force delete]",
+            "observation": "Third ordered context result; not one of the retrieved gold documents."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Distinct gold documents initially retrieved: ibmcld_07578 and ibmcld_16727.",
+          "Gold documents in top three: none; 0/2 against the required 2.",
+          "E7 does not apply: both initially retrieved gold documents remain in the five-result context."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [
+            "ibmcld_07578",
+            "ibmcld_16727"
+          ],
+          "retained_gold_document_ids": [
+            "ibmcld_07578",
+            "ibmcld_16727"
+          ],
+          "lost_gold_document_ids": [],
+          "lost_fraction": 0.0,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": false,
+          "e8_failure": true
+        }
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+            "observation": "Misapplies the instance-reclamation route as the only data-recovery method."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_16727-1170818-1172766",
+            "quote": "For cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you.",
+            "observation": "Supplied evidence expressly identifies alternatives to the CLI."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The context limits the CLI instructions to soft-deleted instances.",
+          "The context separately gives failover crypto units and IBM support tickets for backup restoration."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E15": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Chronological Inconsistency",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "the data associated with it becomes inaccessible within 90 days.",
+            "observation": "Answer's temporal claim."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_16727-1170818-1172766",
+            "quote": "After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible.",
+            "observation": "Supplied timeline for data inaccessibility."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Answer: inaccessible within 90 days.",
+          "Context: inaccessible after 90 days."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E13",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E13",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The principal answer defect is the explicit CLI-only recovery assertion, which misapplies supplied soft-delete instructions despite context that names other backup-restoration methods.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+          "observation": "Exact affected answer claim."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "For cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you.",
+          "observation": "Supplied evidence showing alternative recovery routes."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "established",
+    "key_points": {
+      "E4": [
+        "Gold IDs: ibmcld_07578, ibmcld_13986, ibmcld_15051, ibmcld_16727.",
+        "Retrieved gold IDs: ibmcld_07578, ibmcld_16727.",
+        "Missing IDs: ibmcld_13986, ibmcld_15051; document recall 2/4 = 0.5."
+      ],
+      "E8": [
+        "Distinct gold documents initially retrieved: ibmcld_07578 and ibmcld_16727.",
+        "Gold documents in top three: none; 0/2 against the required 2.",
+        "E7 does not apply: both initially retrieved gold documents remain in the five-result context."
+      ],
+      "E13": [
+        "The context limits the CLI instructions to soft-deleted instances.",
+        "The context separately gives failover crypto units and IBM support tickets for backup restoration."
+      ],
+      "E15": [
+        "Answer: inaccessible within 90 days.",
+        "Context: inaccessible after 90 days."
+      ]
+    },
+    "label_evidence": {
+      "E4": [
+        {
+          "source": "reference_passages",
+          "item_id": "ibmcld_13986-0-1805",
+          "quote": "IBM Cloud® Backup for Classic is an automated agent-based backup system",
+          "observation": "Identifies a gold/reference document absent from the complete saved candidate membership."
+        },
+        {
+          "source": "reference_passages",
+          "item_id": "ibmcld_15051-7-1984",
+          "quote": "When you plan a strategy for backing up your Block Storage for VPC volumes",
+          "observation": "Identifies a second gold/reference document absent from the complete saved candidate membership."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": null,
+          "quote": null,
+          "observation": "The complete saved top-20 pool's document membership includes ibmcld_07578 and ibmcld_16727, but not ibmcld_13986 or ibmcld_15051."
+        }
+      ],
+      "E8": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": null,
+          "quote": null,
+          "observation": "Gold-document membership in the complete candidate pool is ibmcld_07578 and ibmcld_16727."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "Key Protect provides for a [force delete]",
+          "observation": "First ordered context result; not one of the retrieved gold documents."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06381-2433-3517",
+          "quote": "Key Protect provides for a [force delete]",
+          "observation": "Second ordered context result; not one of the retrieved gold documents."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_09551-2545-3629",
+          "quote": "Key Protect provides for a [force delete]",
+          "observation": "Third ordered context result; not one of the retrieved gold documents."
+        }
+      ],
+      "E13": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+          "observation": "Misapplies the instance-reclamation route as the only data-recovery method."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "For cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you.",
+          "observation": "Supplied evidence expressly identifies alternatives to the CLI."
+        }
+      ],
+      "E15": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "the data associated with it becomes inaccessible within 90 days.",
+          "observation": "Answer's temporal claim."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible.",
+          "observation": "Supplied timeline for data inaccessibility."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "Full original source_documents and indexed_chunks are unavailable, preventing a direct E1–E3 chunking assessment."
+    ],
+    "limitations": [
+      "The saved candidate pool is complete for the recorded original top-20 results, not for the corpus or index.",
+      "Gold/reference passages establish reference-document identity and support E4 membership comparison; they are not treated as generator input.",
+      "The original request is only “backups.” Its exact scope is ambiguous; the interpretation here is constrained by the preceding key-deletion and cryptoshredding conversation."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "no_failure",
+      "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+      "affected_requirements": []
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "reason": "The frozen assessment finds the requested aspects answerable and answered. The actual generator context includes both the soft-deleted-instance CLI instructions and the separate Hyper Protect Crypto Services restore methods; it also states that data becomes inaccessible after 90 days.",
+      "evidence": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "You can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:",
+          "observation": "The CLI procedure is specifically for an available soft-deleted instance."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "For cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you.",
+          "observation": "Supplied alternatives contradict the answer's CLI-only claim."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible.",
+          "observation": "Supplied text places the stated inaccessibility after 90 days."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+          "observation": "The answer shifts the stated 90-day timing and asserts that CLI soft-delete commands are the only recovery route."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The observed unsupported-looking recovery assertion is specifically contradicted by supplied alternative restore methods, so the evidenced mechanism is misuse of supplied information rather than a separate invented claim."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The records do not establish whether the answer came from internal knowledge; unsupported or conflicting content alone does not show its origin."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The answer addresses backup deletion and recovery; no omitted essential supplied detail is established independently of its erroneous CLI-only assertion."
+        },
+        "E13": {
+          "status": "defect",
+          "reason": "The answer treats instructions for restoring soft-deleted instances as the only way to recover data, despite supplied context explicitly giving other Hyper Protect Crypto Services backup-restoration methods.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+              "observation": "Conflicting answer assertion."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_16727-1170818-1172766",
+              "quote": "For cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you.",
+              "observation": "Supplied alternative methods disprove the exclusivity claim."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "You can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:",
+              "observation": "The CLI passage concerns soft-deleted instances, not an exclusive route for restoring backup data."
+            }
+          ]
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The short request “backups.” is ambiguous in context, but the answer discusses backups and key deletion; the evidence does not establish that it answered a different information need."
+        },
+        "E15": {
+          "status": "defect",
+          "reason": "The answer changes the supplied timing from data becoming inaccessible after 90 days to becoming inaccessible within 90 days.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "the data associated with it becomes inaccessible within 90 days.",
+              "observation": "Answer's timing claim."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_16727-1170818-1172766",
+              "quote": "After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible.",
+              "observation": "Supplied timeline places this event after 90 days."
+            }
+          ]
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No arithmetic, scaling, conversion, or copying error is established; the 90-day issue is a temporal statement."
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "completed",
+      "errors": [],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 0,
+    "review_output_valid": null,
+    "failure_cause_status": "primary_established",
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E13",
+      "failures": [
+        "E13",
+        "E4",
+        "E8",
+        "E15"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "How backups are deleted, including whether they can be manually deleted",
+          "answerability": "answerable",
+          "reason": "The supplied passages state that backups cannot be manually deleted and are deleted automatically when the deployment is deleted.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_06381-2433-3517",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_09551-2545-3629",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_16727-1170818-1172766",
+              "quote": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_07578-1168185-1170133",
+              "quote": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "How backup data can be restored, and whether the IBM Cloud CLI is the only recovery route",
+          "answerability": "answerable",
+          "reason": "The passages describe CLI reclamation commands for recovering soft-deleted instances, but also give other backup restoration routes for Hyper Protect Crypto Services: failover crypto units or an IBM support ticket for Standard Plan cross-region restores, and a support ticket for Unified Key Orchestrator. So the passages do not support the answer's claim that the CLI is the only way to recover data.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_06381-2433-3517",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_09551-2545-3629",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_16727-1170818-1172766",
+              "quote": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_07578-1168185-1170133",
+              "quote": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4",
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_07578",
+          "ibmcld_13986",
+          "ibmcld_15051",
+          "ibmcld_16727"
+        ],
+        "retrieved_gold_document_ids": [
+          "ibmcld_07578",
+          "ibmcld_16727"
+        ],
+        "missing_document_ids": [
+          "ibmcld_13986",
+          "ibmcld_15051"
+        ],
+        "recall": 0.5
+      },
+      "reranking": {
+        "status": "observed",
+        "retrieved_gold_document_ids": [
+          "ibmcld_07578",
+          "ibmcld_16727"
+        ],
+        "retained_gold_document_ids": [
+          "ibmcld_07578",
+          "ibmcld_16727"
+        ],
+        "lost_gold_document_ids": [],
+        "lost_fraction": 0.0,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": true
+      }
+    },
+    "pipeline_failures": [
+      "E4",
+      "E8"
+    ]
+  }
+}

@@ -295,6 +295,55 @@ def gold_tags(entry):
     return badges
 
 
+def run_metrics(folder):
+    """Show saved Gold scores without running a model or recomputing labels."""
+    path = folder / 'gold_metrics.json'
+    if not path.is_file():
+        return ''
+    report = read_json(path)
+    if 'aligned_available_pairs' in report:
+        scores = report['aligned_available_pairs']
+        count = report['primary_aligned_available']
+        coverage = f'{report["available_pairs"]}/{report["total_selected"]} turns classified'
+        scope = 'B0 and Gold unchanged. B2 uses fresh interviews and corpus document evidence.'
+        if report.get('status') != 'complete':
+            scope += ' Partial results: scores cover completed aligned pairs only.'
+    else:
+        scores = (report.get('results') or {}).get('aligned_15')
+        if not scores:
+            return ''
+        count = scores['b0']['cases']
+        coverage = 'Saved original run'
+        scope = 'Scores use the same human majority Gold for both methods.'
+    rows = []
+    for method in ('b0', 'b2'):
+        score = scores[method]
+        values = [score.get(name, score.get('micro_' + name, 0.0))
+                  for name in ('precision', 'recall', 'f1')]
+        rows.append('<tr><th scope="row">' + method.upper() + '</th>'
+                    + ''.join(f'<td>{value:.2%}</td>' for value in values) + '</tr>')
+    per_label = report.get('per_label_aligned') or {}
+    label_rows = []
+    for code in ('E4', 'E7', 'E8'):
+        item = per_label.get(code)
+        if not item:
+            continue
+        label_rows.append('<tr><th scope="row">' + h(code) + '</th><td>' + h(item['support']) + '</td>'
+                          + f'<td>{item["b0"]["f1"]:.2%}</td>'
+                          + ''.join(f'<td>{item["b2"][name]:.2%}</td>' for name in ('precision', 'recall', 'f1'))
+                          + '</tr>')
+    label_table = (details('E4 / E7 / E8 scores',
+        '<table><thead><tr><th>Failure</th><th>Gold support</th><th>B0 F1</th>'
+        '<th>B2 precision</th><th>B2 recall</th><th>B2 F1</th></tr></thead>'
+        '<tbody>' + ''.join(label_rows) + '</tbody></table>') if label_rows else '')
+    return ('<section class="run-metrics"><h2>Gold agreement · ' + h(count) + ' aligned turns</h2>'
+            + '<p class="note">' + h(coverage) + '. ' + h(scope) + '</p>'
+            + '<table><thead><tr><th>Method</th><th>Precision</th><th>Recall</th><th>F1</th></tr></thead>'
+            + '<tbody>' + ''.join(rows) + '</tbody></table>' + label_table
+            + '<p class="note">The SelfRAG C01 answer variant is excluded from these aligned scores. '
+              'Unresolved Gold-positive labels count as missed labels.</p></section>')
+
+
 def case_page(folder, number, runs=None, run_key=None):
     manifest = read_json(folder / 'selection.json')
     selection = manifest['selection']
@@ -380,8 +429,8 @@ def case_page(folder, number, runs=None, run_key=None):
             f'<title>{title} | B2 interviews</title><link rel="stylesheet" href="/style.css">'
             f'<aside><strong>B2 interviews</strong>{run_select}<nav aria-label="Choose an interview">{"".join(nav)}</nav></aside>'
             f'<main><header><h1>{title}</h1><a href="/?run={h(run_key or "default")}&case={number}">Reload results</a></header>'
-            f'<p class="note">{h(scope_note)}</p>'
-            f'<div class="jump">{links}</div>{"".join(blocks)}{end}</main></html>')
+            f'<p class="note">{h(scope_note)}</p>' + run_metrics(folder)
+            + f'<div class="jump">{links}</div>{"".join(blocks)}{end}</main></html>')
 
 
 class InterviewHandler(BaseHTTPRequestHandler):
@@ -400,7 +449,8 @@ class InterviewHandler(BaseHTTPRequestHandler):
             try:
                 runs = dict(self.runs)
                 if self.runs_dir is not None:
-                    runs.update(discover_runs(self.runs_dir))
+                    runs.update({key: value for key, value in discover_runs(self.runs_dir).items()
+                                 if value[1] != self.folder})
                 number = int(parse_qs(url.query).get('case', ['1'])[0])
                 query = parse_qs(url.query)
                 key = query.get('run', ['default'])[0]
@@ -426,8 +476,9 @@ class InterviewHandler(BaseHTTPRequestHandler):
 def discover_runs(folder):
     return {
         path.name: (path.name.replace('b2_followup_', '').replace('_', ' '), path.resolve())
-        for path in sorted(folder.glob('b2_followup_*'))
-        if path.is_dir() and (path / 'inputs.json').is_file() and (path / 'selection.json').is_file()
+        for path in sorted(folder.glob('*'))
+        if path.name.startswith(('b2_followup_', 'native16')) and path.is_dir()
+        and (path / 'inputs.json').is_file() and (path / 'selection.json').is_file()
     }
 
 
@@ -442,7 +493,8 @@ def main():
         if not (args.output_dir / name).is_file():
             parser.error(f'Missing {args.output_dir / name}')
     runs = {'default': (args.output_dir.name, args.output_dir.resolve())}
-    runs.update(discover_runs(args.runs_dir))
+    runs.update({key: value for key, value in discover_runs(args.runs_dir).items()
+                 if value[1] != args.output_dir.resolve()})
     handler = partial(InterviewHandler, folder=args.output_dir.resolve(), runs=runs,
                       runs_dir=args.runs_dir.resolve())
     with ThreadingHTTPServer(('127.0.0.1', args.port), handler) as server:

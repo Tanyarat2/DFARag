@@ -1,5 +1,6 @@
 """Export an allowlisted result snapshot; optionally commit and push this branch."""
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 import os
@@ -15,7 +16,22 @@ def command(*args):
     return subprocess.run(args, cwd=REPOSITORY, check=True)
 
 
+@contextmanager
+def publication_lock(experiment):
+    # Serialize the final runner publication and the incremental publisher.
+    import fcntl
+    with (experiment / '.publication.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        yield
+
+
 def publish(experiment, push=False):
+    experiment = experiment.resolve()
+    with publication_lock(experiment):
+        return export_snapshot(experiment, push)
+
+
+def export_snapshot(experiment, push=False):
     experiment = experiment.resolve()
     if push:
         branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPOSITORY, text=True).strip()

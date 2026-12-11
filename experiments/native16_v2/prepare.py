@@ -39,6 +39,13 @@ def prepare(source,output,corpus,raptor_source,execution_python=None):
     enriched=[enrich_case(base,meta,lookup,summaries) for base,meta in zip(bases,cases)]
     output.mkdir(parents=True)
     shutil.copytree(HERE/'runtime',output/'.runtime',ignore=shutil.ignore_patterns('__pycache__','*.pyc'))
+    # The static report joins conversation metadata from Failure_data. This
+    # mount is only read by reporting, never added to model inputs.
+    report_source = source/'.runtime/Failure_data'
+    if not report_source.is_dir():
+        report_source = source.parents[2]/'Failure_data'
+    if not report_source.is_dir():raise ValueError('Missing report conversation metadata')
+    (output/'.runtime/Failure_data').symlink_to(report_source.resolve(), target_is_directory=True)
     shutil.copytree(source/'frozen_gold',output/'frozen_gold')
     shutil.copyfile(HERE/'runner_template.py',output/'run_experiment.py')
     # NV-Embed's custom code loads its tokenizer by model name. Seed that

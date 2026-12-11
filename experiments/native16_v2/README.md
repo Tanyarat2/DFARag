@@ -37,6 +37,20 @@ python3 -B -m Question_generation.B2.interview_server \
 Reload the page to see newly saved checkpoints. Fetch and fast-forward this
 branch again after completion to get the final published snapshot.
 
+Completed B2 cases are also published incrementally by `watch_publish.py` in
+screen `native16_v2_publish`. This process makes no model requests: it verifies
+saved classification fingerprints, refreshes the report and Gold metrics, then
+pushes each newly completed batch. Publication is serialized with the runner's
+final push.
+
+The first live run exposed a missing `Failure_data` mount used by the static
+report. The mount has been restored without changing frozen inference code or
+inputs; preparation now includes it. The initial driver's report exception can
+surface when its worker pool finishes. The publisher verifies all saved outputs
+and records `reporting_recovered` and the original exit code when finalizing
+that outcome. It marks completion only if all 16 interviews and classifier
+fingerprints pass validation; it never regenerates Q&A or reclassifies a case.
+
 ## Changes
 
 - Every **completed** case must have at least one reviewer-accepted question and

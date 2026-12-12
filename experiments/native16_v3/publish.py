@@ -1,0 +1,95 @@
+"""Export only reviewable V3 artifacts and push new completed batches."""
+import argparse
+import fcntl
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+from common import ARMS, filehash, read, write
+
+REPOSITORY = Path(__file__).resolve().parents[2]
+RESULT_NAME = 'native16_v3_fair_20261212'
+BRANCH = 'experiment/native16-v3-fair-diagnostics'
+
+
+def publish(exp, push=False):
+    destination = REPOSITORY/'result/question_generation'/RESULT_NAME
+    with (exp/'.publication.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        paths = [exp/name for name in ('experiment_manifest.json', 'inputs.json', 'selection.json',
+            'semantic_taxonomy.json', 'completion.json', 'experiment_progress.json', 'offline_validation.json', 'job_order.json')]
+        paths += list((exp/'report').glob('*.json')) + [exp/'report/index.html']
+        for arm in ARMS:
+            for folder in (exp/'arms'/arm/'cases').glob('case_*'):
+                paths += [folder/name for name in ('intent.json', 'static_plan.json', 'diagnostic_results.json',
+                    'fairness_contract.json', 'controlled_replay.json', 'classification_input.json',
+                    'classification_result.json', 'model_usage.json')]
+        hashes = {}
+        for source in paths:
+            if not source.is_file() or source.is_symlink():
+                continue
+            relative = source.relative_to(exp/'report') if source.is_relative_to(exp/'report') else source.relative_to(exp)
+            data = source.read_bytes()
+            if source.suffix == '.json':
+                json.loads(data)
+            for name in ('OPENROUTER_API_KEY', 'OPENAI_API_KEY'):
+                secret = os.environ.get(name)
+                if secret and secret.encode() in data:
+                    raise ValueError('Credential in export: '+str(relative))
+            target = destination/relative
+            target.parent.mkdir(parents=True, exist_ok=True)
+            temporary = target.with_suffix(target.suffix+'.tmp')
+            temporary.write_bytes(data)
+            temporary.replace(target)
+            hashes[str(relative)] = filehash(target)
+        write(destination/'snapshot_sha256.json', hashes)
+        status = read(destination/'completion.json')['status']
+        (destination/'README.md').write_text('# Native16 V3: paired B1/B2 diagnostics\n\nStatus: '+status
+            +'\n\nB1 precommits all questions before probe answers; B2 adapts to verified previous observations. '
+            +'Both use six workers, at most six answered probes, shared native backends, semantic evidence rules and budget ceilings. '
+            +'E1/E3/E11 excluded. E8 is not assigned from reference-document counts. '
+            +'Scores compare the same completed aligned pairs. Historical B0 and all V2 results are preserved.\n\n'
+            +'Run `START_NATIVE16_V3.bat`, or from the repository root:\n\n```bash\n'
+            +'python -m http.server 8774 --bind 127.0.0.1 --directory result/question_generation/'+RESULT_NAME
+            +'\n```\n\nOpen http://127.0.0.1:8774/ .\n')
+        print('EXPORTED V3:', status, 'files=', len(hashes), flush=True)
+        if push:
+            branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPOSITORY, text=True).strip()
+            if branch != BRANCH:
+                raise ValueError('Refusing publication from another branch')
+            relative = str(destination.relative_to(REPOSITORY))
+            subprocess.run(['git', 'add', '--', relative], cwd=REPOSITORY, check=True)
+            changed = subprocess.run(['git', 'diff', '--cached', '--quiet', '--', relative], cwd=REPOSITORY).returncode
+            if changed == 1:
+                subprocess.run(['git', 'commit', '-m', f'Publish V3 {status} B1/B2 diagnostic results', '--', relative], cwd=REPOSITORY, check=True)
+            elif changed:
+                raise RuntimeError('Could not inspect staged results')
+            subprocess.run(['git', 'push', '-u', 'origin', f'HEAD:refs/heads/{BRANCH}'], cwd=REPOSITORY, check=True)
+    return destination
+
+
+def watch(exp, push):
+    previous = -1
+    while True:
+        count = len(list((exp/'arms').glob('*/cases/*/classification_result.json')))
+        exited = (exp/'screen_exit_code.txt').exists()
+        if count != previous or exited:
+            try:
+                publish(exp, push)
+                print(f'PUBLISHED {count}/32 V3 jobs; runner exited={exited}', flush=True)
+                previous = count
+                if exited:
+                    return
+            except Exception as error:
+                print('PUBLICATION RETRY:', type(error).__name__, str(error)[:200], flush=True)
+        time.sleep(30)
+
+
+if __name__ == '__main__':
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--experiment', type=Path, required=True)
+    parser.add_argument('--push', action='store_true')
+    parser.add_argument('--watch', action='store_true')
+    args = parser.parse_args()
+    watch(args.experiment.resolve(), args.push) if args.watch else publish(args.experiment.resolve(), args.push)

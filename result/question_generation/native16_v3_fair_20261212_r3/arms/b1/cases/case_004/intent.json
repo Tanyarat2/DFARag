@@ -1,0 +1,51 @@
+{
+  "query_role": "continuation",
+  "resolved_request": "Explain what could hurt the user's U.S. credit, in the context of their questions about getting a credit report in the U.S. as a French national.",
+  "ambiguities": [],
+  "anchors": [
+    {
+      "id": "A1",
+      "ref": "query",
+      "quote": "what would hurt my credit?",
+      "use": "user_intent"
+    },
+    {
+      "id": "A2",
+      "ref": "history_3",
+      "quote": "Do you mean I can get my credit report in US?",
+      "use": "referent_only"
+    },
+    {
+      "id": "A3",
+      "ref": "history_1",
+      "quote": "for French nationals?",
+      "use": "referent_only"
+    }
+  ],
+  "requirements": [
+    {
+      "id": "R1",
+      "description": "Identify common actions or events that can damage the user's U.S. credit.",
+      "importance": "core",
+      "anchor_ids": [
+        "A1",
+        "A2"
+      ],
+      "protected_terms": [
+        "credit report in US"
+      ]
+    },
+    {
+      "id": "R2",
+      "description": "Keep the answer relevant to the user's U.S. credit context and French-national background.",
+      "importance": "supporting",
+      "anchor_ids": [
+        "A2",
+        "A3"
+      ],
+      "protected_terms": [
+        "French nationals"
+      ]
+    }
+  ]
+}

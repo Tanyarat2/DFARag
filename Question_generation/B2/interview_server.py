@@ -362,36 +362,32 @@ def run_progress(folder):
             + '<p class="note">Reload results to see saved progress. Scores cover completed pairs only until the run finishes.</p></section>')
 
 
-def run_picker(number, runs, run_key):
+def run_picker(number, runs, run_key, arm=None):
     if not runs or len(runs) < 2:
         return ''
     options = ''.join(
         f'<option value="{h(key)}"{" selected" if key == run_key else ""}>{h(label)}</option>'
         for key, (label, _) in runs.items())
+    condition = f'&arm={arm}' if arm in ('b1', 'b2') else ''
     return (f'<label class="run-picker">Question run<select data-case="{number}" '
-            f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}\'">'
+            f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}{condition}\'">'
             f'{options}</select></label>')
 
 
-def paired_report(folder, number, runs, run_key):
-    """Serve the saved B1/B2 page without coercing its evidence into the B2 format."""
-    report = folder / 'report' / 'index.html'
-    if not report.is_file():
-        report = folder / 'index.html'  # Published snapshots flatten report/.
-    page = report.read_text(encoding='utf-8')
-    navigation = ('<div class="notice">' + run_picker(number, runs, run_key)
-                  + f' · <a href="#case-{number}">Go to selected case {number}</a></div>')
-    return page.replace('<h1>', navigation + '<h1>', 1)
+def paired_report(folder, number, runs, run_key, arm='b2'):
+    """Render one condition and case while retaining the complete saved evidence."""
+    from .paired_interview import paired_case_page
+    return paired_case_page(folder, number, runs, run_key, arm)
 
 
-def case_page(folder, number, runs=None, run_key=None):
+def case_page(folder, number, runs=None, run_key=None, arm='b2'):
     manifest = read_json(folder / 'selection.json')
     selection = manifest['selection']
     if not 1 <= number <= len(selection):
         raise IndexError
     protocol = folder / 'experiment_manifest.json'
     if protocol.is_file() and read_json(protocol).get('arms') == ['b1', 'b2']:
-        return paired_report(folder, number, runs, run_key)
+        return paired_report(folder, number, runs, run_key, arm)
     item = selection[number - 1]
     cases = {c['query_id']: c for c in read_json(folder / 'inputs.json')}
     case = cases[item['query_id']]
@@ -491,7 +487,8 @@ class InterviewHandler(BaseHTTPRequestHandler):
                 query = parse_qs(url.query)
                 key = query.get('run', ['default'])[0]
                 folder = runs.get(key, ('', self.folder))[1]
-                body = case_page(folder, number, runs, key).encode('utf-8')
+                arm = query.get('arm', ['b2'])[0]
+                body = case_page(folder, number, runs, key, arm).encode('utf-8')
             except (ValueError, IndexError) as exc:
                 if isinstance(exc, json.JSONDecodeError):
                     return self.send_error(503, 'Checkpoint is being updated. Please reload.')

@@ -1,0 +1,230 @@
+"""Read V3's separate B1/B2 artifacts in the case-by-case interview layout."""
+import json
+from urllib.parse import urlencode
+
+from . import interview_server as ui
+
+
+ARMS = ('b1', 'b2')
+ARM_NAMES = {'b1': 'B1 · Static questions', 'b2': 'B2 · Adaptive follow-ups'}
+STATUS_NAMES = {'supported': 'Supported', 'not_supported': 'Not supported',
+                'unknown': 'Unknown', 'found': 'Found', 'not_found': 'Not found',
+                'complete': 'Complete', 'incomplete': 'Incomplete'}
+
+
+def saved(path, default=None):
+    return ui.read_json(path) if path.is_file() else default
+
+
+def url(run_key, number, arm):
+    return '/?' + urlencode({'run': run_key or 'default', 'case': number, 'arm': arm})
+
+
+def badges(codes, style='classifier'):
+    return ''.join(f'<span class="mini-code {style}">{ui.h(code)}</span>' for code in codes)
+
+
+def supported(result):
+    checks = ((result or {}).get('prediction') or {}).get('checks', [])
+    return [check['code'] for check in checks if check.get('status') == 'supported']
+
+
+def raw_details(label, value):
+    return ui.details(label, '<pre>' + ui.h(json.dumps(value, ensure_ascii=False, indent=2)) + '</pre>')
+
+
+def citations(check, catalog):
+    verified = check.get('validated_citations')
+    items = verified if verified is not None else check.get('citations', [])
+    blocks = []
+    for citation in items:
+        ref = citation.get('ref', '')
+        source = catalog.get(ref, {})
+        identity = ' · '.join(str(value) for value in
+                              (ref, citation.get('source') or source.get('source'),
+                               citation.get('item_id') or source.get('item_id')) if value)
+        block = '<blockquote>' + ui.h(citation.get('quote')) + '<cite>' + ui.h(identity) + '</cite></blockquote>'
+        if source.get('text'):
+            block += ui.details('Read source passage · ' + ref, '<p>' + ui.h(source['text']) + '</p>')
+        blocks.append(block)
+    if not blocks:
+        return '<p class="note">No validated citation was saved for this check.</p>'
+    heading = 'Validated source excerpts' if verified is not None else 'Saved source excerpts · validation unavailable'
+    return '<h3>' + heading + '</h3>' + ''.join(blocks)
+
+
+def check_body(check, catalog):
+    body = '<p>' + ui.h(check.get('reason') or 'No reason saved.') + '</p>'
+    if check.get('answer'):
+        body += '<p>' + ui.h(check['answer']) + '</p>'
+    mechanism = check.get('mechanism') or {}
+    for key, label in (('requested_need', 'What the user needed'),
+                       ('answered_need', 'What the answer addressed'),
+                       ('misleading_relation', 'Misleading relation'),
+                       ('unanswerable_scope', 'Unanswerable scope')):
+        if mechanism.get(key):
+            body += '<h3>' + label + '</h3><p>' + ui.h(mechanism[key]) + '</p>'
+    if check.get('probe_ids'):
+        body += '<p class="note">Related probes: ' + ui.h(', '.join(check['probe_ids'])) + '</p>'
+    body += citations(check, catalog)
+    if check.get('validation_error'):
+        body += '<p class="note">Evidence validation: ' + ui.h(check['validation_error']) + '</p>'
+    return body + raw_details('Full saved check', check)
+
+
+def label_check(check, catalog, expanded=False):
+    code, status = check.get('code', ''), check.get('status', 'unknown')
+    name = ui.CODE_TO_NAME.get(code, code)
+    return (f'<details class="label-check"{" open" if expanded else ""}><summary>'
+            + ui.h(code + ' · ' + name) + f' <span class="tag verdict-{ui.h(status)}">'
+            + ui.h(STATUS_NAMES.get(status, status)) + '</span></summary>'
+            + check_body(check, catalog) + '</details>')
+
+
+def classification(result, catalog, arm):
+    if result is None:
+        return '<section id="classification"><h2>Failure classification · ' + arm.upper() + '</h2><p>Not classified yet.</p></section>'
+    checks = result.get('prediction', {}).get('checks', [])
+    positive = [check for check in checks if check.get('status') == 'supported']
+    other = [check for check in checks if check.get('status') != 'supported']
+    body = ''.join(label_check(check, catalog, expanded=True) for check in positive)
+    if not positive:
+        body = '<p>No failure label has saved support for this case.</p>'
+    if other:
+        body += ui.details(f'Other label checks ({len(other)}) · not supported / unknown',
+                           ''.join(label_check(check, catalog) for check in other))
+    return ('<section id="classification"><h2>Failure classification · ' + arm.upper() + '</h2>'
+            '<p class="note">These are checks of failure labels for the original answer. '
+            'They are separate from the follow-up questions above. Supported means the saved classifier '
+            'found evidence for that failure; unknown means the evidence did not establish a verdict.</p>'
+            + body + '</section>')
+
+
+def followup(number, turn, requirements, catalog):
+    candidate = turn.get('candidate') or {}
+    review = turn.get('question_review') or {}
+    target = turn.get('target_requirement_id')
+    body = (f'<section id="q{number}"><h2>Follow-up {number}</h2>'
+            + ui.qa(turn['question'], turn.get('response'))
+            + '<div class="origin"><h3>Why this question was asked</h3><p>'
+            + ui.h(candidate.get('dependency_reason') or review.get('reason') or 'No reason saved.') + '</p>')
+    if target in requirements:
+        body += '<h3>Original requirement · ' + ui.h(target) + '</h3><p>' + ui.h(requirements[target]) + '</p>'
+    if candidate.get('factual_target'):
+        body += '<h3>What the question checks</h3><p>' + ui.h(candidate['factual_target']) + '</p>'
+    body += '</div><h3>Evidence about the original answer</h3>'
+    scopes = {'context': 'Original selected passages', 'retrieved': 'Original retrieved candidates',
+              'answer': 'Original RAG answer'}
+    for scope, check in (turn.get('scope_checks') or {}).items():
+        status = STATUS_NAMES.get(check.get('status'), check.get('status', 'Unknown'))
+        body += ui.details(scopes.get(scope, scope) + ' · ' + status, check_body(check, catalog))
+    fresh = turn.get('fresh_answer_check')
+    if fresh:
+        body += '<h3>What the fresh passages support</h3><p class="note">This checks the follow-up answer. '
+        body += 'Fresh retrieval is separate from the original answer’s evidence.</p>'
+        body += ui.details('Follow-up answer check · ' + STATUS_NAMES.get(fresh.get('status'), fresh.get('status', 'Unknown')),
+                           check_body(fresh, catalog))
+    passages = (turn.get('rag_trace') or {}).get('generation_context') or []
+    if passages:
+        body += ui.details('Passages used for this follow-up', ''.join(
+            '<blockquote>' + ui.h(p.get('text', '')) + '<cite>'
+            + ui.h(p.get('chunk_id') or p.get('id') or '') + '</cite></blockquote>' for p in passages))
+    if not turn.get('scope_checks') and not fresh:
+        body += '<p class="note">No separate evidence checks were saved for this follow-up.</p>'
+    return body + '</section>'
+
+
+def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
+    selection = ui.read_json(folder / 'selection.json')['selection']
+    if arm not in ARMS:
+        raise ValueError('Unknown condition')
+    if not 1 <= number <= len(selection):
+        raise IndexError
+    inputs = {case['query_id']: case for case in ui.read_json(folder / 'inputs.json')}
+    item = selection[number - 1]
+    case = inputs[item['query_id']]
+    report_dir = folder / 'report' if (folder / 'report/gold_metrics.json').is_file() else folder
+    metrics = saved(report_dir / 'gold_metrics.json', {})
+    gold_by_case = {row['case']: row for row in metrics.get('cases', [])}
+    results = {condition: {i: saved(folder / 'arms' / condition / 'cases' / f'case_{i:03d}' / 'classification_result.json')
+                          for i in range(1, len(selection) + 1)} for condition in ARMS}
+
+    def gold(i, entry):
+        snapshot = gold_by_case.get(i)
+        if snapshot is None:
+            return ui.gold_tags(entry)
+        return (badges(snapshot.get('gold', []), 'gold')
+                + ('<span class="mini-code check">Alignment unverified</span>'
+                   if snapshot.get('alignment_verified') is False else ''))
+
+    nav = []
+    for i, entry in enumerate(selection, 1):
+        name = f'{entry["source_method"]} · {entry["conversation_number"]} · T{entry["original_turn"]}'
+        tags = ''
+        for condition in ARMS:
+            result = results[condition][i]
+            labels = badges(supported(result)) if result is not None else '<span class="tag-label">Not classified</span>'
+            if result is not None and not supported(result):
+                labels = '<span class="tag-label">No supported label</span>'
+            tags += '<span class="case-tags"><span class="tag-label">' + condition.upper() + '</span>' + labels + '</span>'
+        current = ' aria-current="page"' if i == number else ''
+        nav.append(f'<a href="{ui.h(url(run_key, i, arm))}"{current}><span class="case-heading">'
+                   + '<span class="case-name">' + ui.h(name) + '</span><span class="gold-tags">'
+                   + '<span class="tag-label">Gold</span>' + gold(i, entry) + '</span></span>' + tags + '</a>')
+
+    current_folder = folder / 'arms' / arm / 'cases' / f'case_{number:03d}'
+    records = saved(current_folder / 'diagnostic_results.json', [])
+    record = next((r for r in records if r.get('query_id') == item['query_id']), {})
+    turns = record.get('turns', [])
+    intent = saved(current_folder / 'intent.json', record.get('intent') or {})
+    requirements = {r['id']: r['description'] for r in intent.get('requirements', [])}
+    catalog = saved(current_folder / 'classification_input.json', {}).get('source_catalog', {})
+    title = f'{item["source_method"]} · {item["conversation_number"]} · Turn {item["original_turn"]}'
+    completion = saved(folder / 'completion.json', {})
+    counts = {condition: sum(result is not None for result in results[condition].values()) for condition in ARMS}
+    total = len(selection)
+    progress = ('<section class="paired-progress"><h2>Run status · ' + ui.h(completion.get('status', 'running')) + '</h2>'
+                + f'<p>{total} selected cases · B1 {counts["b1"]}/{total} classified · B2 {counts["b2"]}/{total} classified</p>'
+                + '<p class="note">Each case has its own interview. The case count is not the number of follow-up questions.</p></section>')
+    scores = metrics.get('aligned_paired_scores')
+    if scores:
+        rows = ''.join('<tr><th>' + condition.upper() + '</th>' + ''.join(
+            '<td>' + f'{scores[condition][key]:.1%}' + '</td>' for key in ('precision', 'recall', 'f1')) + '</tr>'
+                       for condition in ARMS)
+        progress += '<div class="paired-scores">' + ui.details('Run scores · ' + str(metrics.get('aligned_paired_cases', 0)) + ' aligned pairs',
+            '<table><tr><th>Condition</th><th>Precision</th><th>Recall</th><th>F1</th></tr>' + rows + '</table>') + '</div>'
+    tabs = ''.join('<a href="' + ui.h(url(run_key, number, condition)) + '"'
+                   + (' aria-current="page"' if condition == arm else '') + '>' + ARM_NAMES[condition] + '</a>'
+                   for condition in ARMS)
+    budget = record.get('max_questions', 6)
+    summary = (f'<p class="interview-count">Case {number} of {total} · {arm.upper()} · '
+               + f'<b>{len(turns)} follow-ups answered</b> · limit {ui.h(budget)} per case</p>')
+    original = '<section id="q0"><h2>Original exchange</h2>' + ui.qa(case['question'], case.get('original_rag_answer'))
+    if intent.get('resolved_request'):
+        original += '<div class="origin"><h3>Request resolved from the conversation</h3><p>' + ui.h(intent['resolved_request']) + '</p></div>'
+    history = case.get('conversation_history') or []
+    if history:
+        original += ui.details('Earlier conversation', ''.join('<h3>' + ui.h(turn.get('role', '')) + '</h3><p>'
+                                      + ui.h(turn.get('content', '')) + '</p>' for turn in history))
+    trace = case.get('pilot_trace') or {}
+    if all(key in trace for key in ('reranked_ids', 'selected_ids', 'retrieved_candidates')):
+        original += ui.original_trace(case)
+    original += '</section>'
+    links = '<a href="#q0">Original</a>' + ''.join(f'<a href="#q{i}">Follow-up {i}</a>' for i in range(1, len(turns) + 1))
+    links += '<a href="#classification">Failure labels &amp; evidence</a>'
+    body = original + ''.join(followup(i, turn, requirements, catalog) for i, turn in enumerate(turns, 1))
+    body += classification(results[arm][number], catalog, arm)
+    replay = saved(current_folder / 'controlled_replay.json')
+    if replay:
+        body += '<section>' + raw_details('Controlled replay · saved evidence', replay) + '</section>'
+    body += ('<footer><b>Interview ' + ui.h(record.get('status', 'waiting'))
+             + f' · {len(turns)} follow-ups answered</b><p>' + ui.h(record.get('termination_reason') or 'No stop reason saved.') + '</p></footer>')
+    return ('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
+            + '<title>' + ui.h(title) + ' | Native16 interviews</title><link rel="stylesheet" href="/style.css">'
+            + '<aside><strong>B1 / B2 interviews</strong>' + ui.run_picker(number, runs, run_key, arm)
+            + '<nav aria-label="Choose an interview">' + ''.join(nav) + '</nav></aside><main><header><h1>' + ui.h(title) + '</h1>'
+            + '<a href="' + ui.h(url(run_key, number, arm)) + '">Reload results</a></header>' + progress
+            + '<nav class="condition-picker" aria-label="Interview condition">' + tabs + '</nav>' + summary
+            + '<p class="note">B1 plans its questions before answers; B2 adapts to previous observations. '
+            'Follow-ups run fresh retrieval. Read each evidence check to distinguish original evidence from fresh passages.</p>'
+            + '<div class="jump">' + links + '</div>' + body + '</main></html>')

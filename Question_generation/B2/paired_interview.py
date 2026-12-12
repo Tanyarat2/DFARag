@@ -3,7 +3,7 @@ import json
 from urllib.parse import urlencode
 
 from . import interview_server as ui
-from .interview_baselines import comparison_scores, labels, load_b0
+from .interview_baselines import ACTIVE_CODES, attribution_state, comparison_scores, labels, load_b0
 
 
 ARMS = ('b1', 'b2')
@@ -70,6 +70,13 @@ def check_body(check, catalog):
     body += citations(check, catalog)
     if check.get('validation_error'):
         body += '<p class="note">Evidence validation: ' + ui.h(check['validation_error']) + '</p>'
+    if check.get('rejected_citations'):
+        body += '<div class="validation-issue"><h3>Quoted evidence did not pass validation</h3>'
+        for rejected in check['rejected_citations']:
+            citation = rejected.get('citation') or {}
+            body += '<blockquote>' + ui.h(citation.get('quote')) + '<cite>' + ui.h(citation.get('ref')) + '</cite></blockquote>'
+            body += '<p>' + ui.h(rejected.get('reason')) + '</p>'
+        body += '<p class="note">These are the rejected model quotes, not verified source excerpts.</p></div>'
     return body + raw_details('Full saved check', check)
 
 
@@ -82,17 +89,22 @@ def label_check(check, catalog, expanded=False):
             + check_body(check, catalog) + '</details>')
 
 
-def classification(result, catalog, arm):
+def classification(result, catalog, arm, gold_codes=()):
     if result is None:
         return '<section id="classification"><h2>Failure classification · ' + arm.upper() + '</h2><p>Not classified yet.</p></section>'
     if arm == 'b0':
         return baseline_classification(result)
     checks = result.get('prediction', {}).get('checks', [])
     positive = [check for check in checks if check.get('status') == 'supported']
-    other = [check for check in checks if check.get('status') != 'supported']
+    review = [check for check in checks if check.get('status') != 'supported'
+              and (check.get('model_proposed_status') == 'supported' or (not positive and check['code'] in gold_codes))]
+    other = [check for check in checks if check not in positive and check not in review]
     body = ''.join(label_check(check, catalog, expanded=True) for check in positive)
     if not positive:
-        body = '<p>No failure label has saved support for this case.</p>'
+        state, title, explanation = attribution_state(result)
+        body = '<div class="attribution-review"><h3>' + ui.h(title) + '</h3><p>' + ui.h(explanation) + '</p></div>'
+    if review:
+        body += '<h3>Label checks requiring review</h3>' + ''.join(label_check(check, catalog, expanded=True) for check in review)
     if other:
         body += ui.details(f'Other label checks ({len(other)}) · not supported / unknown',
                            ''.join(label_check(check, catalog) for check in other))
@@ -119,7 +131,8 @@ def baseline_classification(result):
                  'citations': excerpts, 'original_assessment': assessment}
         body += label_check(check, {}, expanded=True)
     if not body:
-        body = '<p>No supported failure label in the saved B0 result.</p>'
+        state, title, explanation = attribution_state(result)
+        body = '<div class="attribution-review"><h3>' + ui.h(title) + '</h3><p>' + ui.h(explanation) + '</p></div>'
     return ('<section id="classification"><h2>Failure classification · B0</h2>'
             '<p class="note">Historical baseline: original evidence only, without diagnostic follow-ups. '
             'These are the unchanged B0 predictions from the parent run. B0 uses the historical classifier policy.</p>'
@@ -211,7 +224,8 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
             result = results[condition][i]
             labels = badges(supported(result)) if result is not None else '<span class="tag-label">Not classified</span>'
             if result is not None and not supported(result):
-                labels = '<span class="tag-label">No supported label</span>'
+                state, state_label, explanation = attribution_state(result)
+                labels = '<span class="mini-code check" title="' + ui.h(explanation) + '">' + ui.h(state_label) + '</span>'
             tags += '<span class="case-tags"><span class="tag-label">' + condition.upper() + '</span>' + labels + '</span>'
         current = ' aria-current="page"' if i == number else ''
         nav.append(f'<a href="{ui.h(url(run_key, i, arm))}"{current}><span class="case-heading">'
@@ -244,6 +258,21 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
                + f'<b>{len(turns)} follow-ups answered</b> · limit {ui.h(budget)} per case</p>')
     if arm == 'b0':
         summary = f'<p class="interview-count">Case {number} of {total} · <b>B0: original evidence only · no follow-up questions</b></p>'
+    snapshot = gold_by_case.get(number)
+    gold_codes = snapshot.get('gold', []) if snapshot else []
+    current_result = results[arm][number]
+    predicted = supported(current_result)
+    state, state_label, explanation = attribution_state(current_result)
+    summary += ('<section class="case-attribution"><h2>Gold / ' + arm.upper() + ' prediction</h2><p><b>Gold · human:</b> '
+                + gold(number, item) + '</p><p><b>' + arm.upper() + ' · classifier:</b> '
+                + (badges(predicted) if predicted else '<span class="tag check">' + ui.h(state_label) + '</span>') + '</p>')
+    if not predicted:
+        summary += '<p class="note">' + ui.h(explanation) + '</p>'
+    missed = sorted((set(gold_codes) & ACTIVE_CODES) - set(predicted), key=lambda code: int(code[1:]))
+    if missed and current_result is not None:
+        summary += '<p><b>Gold labels not detected:</b> ' + badges(missed, 'check') + '</p>'
+        summary += '<p class="note">These are missed labels (false negatives) in scoring. Gold is shown for evaluation and is not inserted into classifier predictions.</p>'
+    summary += '</section>'
     original = '<section id="q0"><h2>Original exchange</h2>' + ui.qa(case['question'], case.get('original_rag_answer'))
     if intent.get('resolved_request'):
         original += '<div class="origin"><h3>Request resolved from the conversation</h3><p>' + ui.h(intent['resolved_request']) + '</p></div>'
@@ -258,7 +287,7 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
     links = '<a href="#run-scores">Scores</a><a href="#q0">Original</a>' + ''.join(f'<a href="#q{i}">Follow-up {i}</a>' for i in range(1, len(turns) + 1))
     links += '<a href="#classification">Failure labels &amp; evidence</a>'
     body = original + ''.join(followup(i, turn, requirements, catalog) for i, turn in enumerate(turns, 1))
-    body += classification(results[arm][number], catalog, arm)
+    body += classification(current_result, catalog, arm, gold_codes)
     replay = saved(current_folder / 'controlled_replay.json') if arm in ARMS else None
     if replay:
         body += '<section>' + raw_details('Controlled replay · saved evidence', replay) + '</section>'

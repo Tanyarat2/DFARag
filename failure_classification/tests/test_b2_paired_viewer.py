@@ -221,5 +221,34 @@ class PairedViewerTests(unittest.TestCase):
             self.assertIn('Full saved B0 classification and evidence', page)
             self.assertNotIn('<h2>Follow-up', page)
 
+    def test_empty_predictions_distinguish_pending_unresolved_and_invalid_citations(self):
+        from Question_generation.B2.interview_baselines import attribution_state, labels
+        self.assertEqual(attribution_state(None)[0], 'pending')
+        unresolved = {'prediction': {'checks': [{'code': 'E4', 'status': 'unknown'}]}}
+        self.assertEqual(attribution_state(unresolved)[0], 'unresolved')
+        bad_quote = {'prediction': {'checks': [{'code': 'E10', 'status': 'unknown',
+                     'rejected_citations': [{'citation': {'ref': 'answer', 'quote': 'Not exact.'},
+                                             'reason': 'Nonexact citation: answer'}]}]}}
+        self.assertEqual(attribution_state(bad_quote)[0], 'citation_error')
+        self.assertEqual(labels(bad_quote), set())
+        self.assertEqual(attribution_state({'prediction': {'attribution_status': 'needs_review'}})[0], 'unresolved')
+        self.assertEqual(attribution_state({'prediction': {'supported_failures': []}})[0], 'missed')
+
+    def test_real_empty_predictions_show_missed_gold_and_validation_reason(self):
+        folder = Path(__file__).resolve().parents[2]/'result/question_generation/native16_v3_fair_20261212_r3'
+        invalid = case_page(folder, 2, arm='b2')
+        self.assertIn('Citation validation failed', invalid)
+        self.assertIn('Quoted evidence did not pass validation', invalid)
+        self.assertIn('Nonexact citation: answer', invalid)
+        self.assertIn('Gold labels not detected:', invalid)
+        self.assertIn('missed labels (false negatives)', invalid)
+        self.assertNotIn('No supported label', invalid)
+        unresolved = case_page(folder, 7, arm='b1')
+        self.assertIn('Attribution unresolved', unresolved)
+        self.assertIn('Gold labels not detected:', unresolved)
+        self.assertIn('E12', unresolved)
+        self.assertIn('E13', unresolved)
+        self.assertNotIn('No supported label', unresolved)
+
 
 if __name__ == '__main__': unittest.main()

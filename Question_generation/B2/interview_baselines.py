@@ -50,6 +50,30 @@ def labels(result):
     return predicted_labels(prediction)
 
 
+def attribution_state(result):
+    """An empty prediction is not evidence that the known failed answer is correct."""
+    if result is None:
+        return 'pending', 'Not classified', 'No saved classification result is available yet.'
+    if labels(result):
+        return 'predicted', 'Labels predicted', 'See the saved evidence for each predicted label.'
+    prediction = result.get('prediction', {})
+    checks = prediction.get('checks') or []
+    if any(check.get('rejected_citations') for check in checks):
+        return ('citation_error', 'Citation validation failed',
+                'The classifier proposed a failure, but one or more quoted spans did not match the original source. '
+                'Attribution needs review; this does not establish that the original answer has no failure.')
+    if any(check.get('prerequisite_error') for check in checks):
+        return ('unresolved', 'Attribution unresolved',
+                'Proposed failure labels did not meet their evidence prerequisites. See the saved checks.')
+    status = prediction.get('attribution_status') or prediction.get('verification_status')
+    if any(check.get('status') == 'unknown' for check in checks) or status in {
+            'needs_review', 'insufficient_evidence', 'unresolved', 'unknown'}:
+        return ('unresolved', 'Attribution unresolved',
+                'No label was established from the available evidence. This does not mean that the answer is correct.')
+    return ('missed', 'No label predicted',
+            'The classifier returned no failure label. Compare this prediction with the human Gold below.')
+
+
 def comparison_scores(results, gold_by_case, excluded=()):
     """Micro scores use the same aligned, classified cases for every available condition."""
     available = [condition for condition, cases in results.items() if any(value is not None for value in cases.values())]

@@ -7,7 +7,7 @@ B1 precommits all questions before probe answers; B2 adapts to verified previous
 Run `START_NATIVE16.bat`, or from the repository root:
 
 ```bash
-python -B -m Question_generation.B2.interview_server --port 8773 --runs-dir result/question_generation --output-dir result/question_generation/native16_v3_fair_20261212_r3
+python -B -m Question_generation.B2.interview_server --output-dir result/question_generation/native16_v3_fair_20261212_r3 --runs-dir result/question_generation --port 8773 --open-browser
 ```
 
-Open http://127.0.0.1:8773/ .
+Open http://127.0.0.1:8773/ and select the experiment from Question run. All Native16 versions share this one viewer. Start only one server.

@@ -44,6 +44,8 @@ class Model:
                 max_completion_tokens=tokens, json_mode=True, temperature=None)
             entry.update(usage=result.get('usage', {}), cache_hit=result.get('cache_hit', False),
                          request_hash=result.get('request_hash'))
+            entry['billed_this_request'] = not result.get('cache_hit', False)
+            entry['new_request_usage'] = {} if result.get('cache_hit', False) else result.get('usage', {})
             raw = result.get('parsed')
             if raw is None:
                 raw = result.get('invalid_output')

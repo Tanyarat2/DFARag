@@ -9,7 +9,6 @@ import time
 from common import ARMS, filehash, read, write
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-RESULT_NAME = 'native16_v3_fair_20261212_r2'
 BRANCH = 'experiment/native16-v3-fair-diagnostics'
 
 
@@ -22,7 +21,8 @@ def publish(exp, push=False):
         remote = subprocess.check_output(['git', 'remote', 'get-url', 'origin'], cwd=REPOSITORY, text=True).strip()
         if authorized.get('remote') != remote or authorized.get('branch') != BRANCH:
             raise PermissionError('Git destination differs from explicit publication approval')
-    destination = REPOSITORY/'result/question_generation'/RESULT_NAME
+    result_name = exp.name
+    destination = REPOSITORY/'result/question_generation'/result_name
     with (exp/'.publication.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)
         paths = [exp/name for name in ('experiment_manifest.json', 'inputs.json', 'selection.json',
@@ -59,7 +59,7 @@ def publish(exp, push=False):
             +'E1/E3/E11 excluded. E8 is not assigned from reference-document counts. '
             +'Scores compare the same completed aligned pairs. Historical B0 and all V2 results are preserved.\n\n'
             +'Run `START_NATIVE16_V3.bat`, or from the repository root:\n\n```bash\n'
-            +'python -m http.server 8774 --bind 127.0.0.1 --directory result/question_generation/'+RESULT_NAME
+            +'python -m http.server 8774 --bind 127.0.0.1 --directory result/question_generation/'+result_name
             +'\n```\n\nOpen http://127.0.0.1:8774/ .\n')
         print('EXPORTED V3:', status, 'files=', len(hashes), flush=True)
         if push:

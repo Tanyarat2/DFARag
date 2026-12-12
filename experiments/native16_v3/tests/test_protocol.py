@@ -14,6 +14,9 @@ from interview import interview
 from classify import classifier_packet
 from replay import validate_plan
 from api import Model, ContractError
+from contracts import preserve_question_scope
+from native_cache import NativeStageCache, request_for
+from types import SimpleNamespace
 
 CASE = {'case_id': 'example', 'original_question': 'What does metric A count?',
     'original_rag_answer': 'Metric A counts hosts.', 'conversation_history': [],
@@ -71,6 +74,20 @@ class IntentFairnessTests(unittest.TestCase):
     def test_first_probe_cannot_be_incidental_claim_check(self):
         with self.assertRaisesRegex(ValueError, 'First test'):
             validate_question(question(kind='material_claim_check'), INTENT, CASE, [])
+
+    def test_scope_frame_preserves_original_wording_without_mutating_draft(self):
+        draft = question('What does this metric measure?')
+        repaired = preserve_question_scope(draft, INTENT)
+        self.assertIn('metric A', repaired['question'])
+        self.assertEqual(repaired['wording_repair']['terms'], ['metric A'])
+        self.assertEqual(draft['question'], 'What does this metric measure?')
+        validate_question(repaired, INTENT, CASE, [])
+        self.assertEqual(preserve_question_scope(repaired, INTENT), repaired)
+
+    def test_scope_frame_cannot_bypass_private_clarification_guard(self):
+        repaired = preserve_question_scope(question('Are you using another metric?'), INTENT)
+        with self.assertRaisesRegex(ValueError, 'private user intent'):
+            validate_question(repaired, INTENT, CASE, [])
 
     def test_private_user_clarification_cannot_be_sent_to_native_rag(self):
         with self.assertRaisesRegex(ValueError, 'private user intent'):
@@ -263,6 +280,39 @@ class InterviewTests(unittest.TestCase):
 
 
 class CacheTests(unittest.TestCase):
+    def test_exact_native_cache_reuses_stages_only_after_selected_request(self):
+        pilot = SimpleNamespace(answer_history=lambda meta, turns: meta['conversation_history'] + turns)
+        meta = dict(META, backend='vector', mtrag_fallback=False)
+        with tempfile.TemporaryDirectory() as directory:
+            folder, source = Path(directory)/'new', Path(directory)/'old'
+            write(folder/'diagnostic_results.json', [{'query_id': 'example', 'turns': []}])
+            stage = source/'probes/probe_001'
+            write(stage/'request.json', request_for(meta, {'turns': []}, 'Selected question?', pilot))
+            write(stage/'answer.json', {'answer': 'cached'})
+            write(stage/'worker_error.json', {'error': 'old'})
+            (stage/'linked.json').symlink_to(stage/'answer.json')
+            events = []
+            cache = NativeStageCache(lambda q: events.append(q), meta, folder, source, pilot)
+            self.assertFalse((folder/'probes').exists())
+            cache('Different question?')
+            self.assertFalse((folder/'probes').exists())
+            cache('Selected question?')
+            target = folder/'probes/probe_001'
+            self.assertEqual(read(target/'answer.json'), {'answer': 'cached'})
+            self.assertFalse((target/'worker_error.json').exists())
+            self.assertFalse((target/'linked.json').exists())
+            self.assertEqual(events, ['Different question?', 'Selected question?'])
+            self.assertTrue((target/'cache_reuse.json').is_file())
+
+    def test_cached_model_usage_is_not_counted_as_new_billing(self):
+        runner = SimpleNamespace(ask_json=lambda **kw: {'parsed': {'value': 7},
+            'usage': {'total_tokens': 100}, 'cache_hit': True})
+        with tempfile.TemporaryDirectory() as directory:
+            model = Model(runner, Path(directory))
+            model.ask('intent', 'cached', 'prompt', lambda v: v)
+            self.assertFalse(model.ledger[0]['billed_this_request'])
+            self.assertEqual(model.ledger[0]['new_request_usage'], {})
+
     def test_successful_logical_request_reuses_validated_checkpoint(self):
         class Runner:
             def __init__(self): self.calls = 0

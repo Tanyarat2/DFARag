@@ -122,6 +122,23 @@ def validate_question(value, intent, case, previous):
     return copy.deepcopy(value)
 
 
+def preserve_question_scope(value, intent):
+    """Add only user-supplied scope wording; reviewer still checks actual relevance."""
+    result = copy.deepcopy(value)
+    if not isinstance(result, dict) or result.get('stop') is True or not isinstance(result.get('question'), str):
+        return result
+    requirement = next((r for r in intent['requirements'] if r['id'] == result.get('target_requirement_id')), None)
+    if requirement is None:
+        return result
+    missing = [term for term in requirement['protected_terms'] if term.casefold() not in result['question'].casefold()]
+    if missing:
+        before = result['question']
+        result['question'] = 'Regarding '+', '.join('“'+term+'”' for term in missing)+': '+before
+        result['wording_repair'] = {'kind': 'original_user_scope_frame', 'before': before, 'terms': missing,
+            'limitation': 'Lexical preservation does not establish semantic relevance; candidate still requires review.'}
+    return result
+
+
 def validate_review(value, candidate):
     require(isinstance(value, dict) and isinstance(value.get('accepted'), bool), 'Review needs accepted boolean')
     require(isinstance(value.get('reason'), str) and value['reason'].strip(), 'Review needs reason')

@@ -11,7 +11,7 @@ HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parents[1]
 
 
-def prepare(parent, output, python):
+def prepare(parent, output, python, reuse_cache=None):
     parent, output = parent.resolve(), output.absolute()
     if output.exists() or output == parent or parent in output.parents:
         raise ValueError('Choose a new separate experiment directory')
@@ -87,6 +87,20 @@ def prepare(parent, output, python):
         'sha256': {str(p.relative_to(output)): filehash(p) for p in immutable},
         'parent_completion_sha256': filehash(parent/'completion.json'),
         'preparation_source_sha256': {p.name: filehash(p) for p in HERE.glob('*.py')}}
+    if reuse_cache is not None:
+        reuse_cache = reuse_cache.resolve()
+        prior = read(reuse_cache/'experiment_manifest.json')
+        if read(reuse_cache/'inputs.json') != cases or prior['model'] != manifest['model'] or prior['budget_per_condition_case'] != BUDGET:
+            raise ValueError('Reuse requires identical original inputs, model and budget')
+        if not (reuse_cache/'screen_exit_code.txt').is_file():
+            raise ValueError('Stop the smoke run before reusing its request caches')
+        native = {p: h for p, h in prior['sha256'].items() if p.startswith('.runtime/')}
+        if any(manifest['sha256'].get(p) != h for p, h in native.items()):
+            raise ValueError('Native stage implementation changed; do not reuse its outputs')
+        if (reuse_cache/'.request_cache').is_dir():
+            shutil.copytree(reuse_cache/'.request_cache', output/'.request_cache')
+        manifest.update(cache_identity_experiment=prior.get('cache_identity_experiment', prior['experiment_id']),
+            native_cache_parent=str(reuse_cache), cache_reuse_policy='Only exact request identities; all replies revalidated. No interview decisions or classifications imported.')
     write(output / 'experiment_manifest.json', manifest)
     write(output / 'completion.json', {'status': 'prepared_not_run', 'completed_jobs': 0, 'total_jobs': 32})
     print(f'Prepared {output}: B1+B2, 16 cases each, 6 workers; zero model calls.')
@@ -98,5 +112,6 @@ if __name__ == '__main__':
     parser.add_argument('--parent', type=Path, required=True)
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--python', type=Path, default=Path(sys.executable))
+    parser.add_argument('--reuse-cache', type=Path)
     args = parser.parse_args()
-    prepare(args.parent, args.output, args.python)
+    prepare(args.parent, args.output, args.python, args.reuse_cache)

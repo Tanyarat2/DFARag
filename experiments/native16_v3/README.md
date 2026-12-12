@@ -9,14 +9,23 @@ its full reviewed list before native probe execution; B2 selects the next questi
 from previous scoped observations. B1 is an Xie-inspired static diagnostic
 comparator, not an exact replication of the published open-ended coverage study.
 
-Protocol revision V3.1 (`native16_v3_fair_20261212_r2`) follows a stopped live smoke
-run. The smoke artifacts and paid caches remain in the separate r1 directory;
-they are excluded from the paired V3.1 scores. Revision fixes prevent native RAG
+Protocol revision V3.2 (`native16_v3_fair_20261212_r3`) follows stopped live smoke
+runs. The smoke artifacts and paid caches remain in separate r1/r2 directories;
+they are excluded from the paired V3.2 scores. Revision fixes prevent native RAG
 being asked private user-clarification questions, require an exact asserted claim
 for claim-verification category, and retain a valid nonempty static plan when
 later drafts are exhausted. Both arms record that bounded stop as incomplete
 coverage, not a claim that every uncertainty was resolved. Zero-question drafting
 still fails. All revised code is frozen in a new output directory.
+
+V3.2 frames paraphrased questions with any missing protected wording from the
+shared user intent, then reviews semantic relevance before acceptance. This
+avoids rejecting a valid paraphrase merely for its wording; it does not establish
+relevance by string matching. The same transformation applies to both arms.
+Only exact raw model requests and identical selected native requests may reuse
+the stopped r2 cache. All replies are revalidated; no prior question decisions,
+interviews or labels are imported. B1 selects its entire list before native
+cache results can be exposed. Cached usage is distinguished from new billing.
 
 E1, E3 and E11 are excluded. E2 stays available but requires original chunk/source
 evidence. Intent is extracted without the evaluated answer or retrieved text and
@@ -91,8 +100,9 @@ environment entry point instead of resolving its executable symlink:
 ```bash
 python3 -B experiments/native16_v3/prepare.py \
   --parent /home/sp2026rageval2/DFARag/outputs/question_generation/b2_native16_v2_min1_20261212 \
-  --output /home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212_r2 \
-  --python /disk/sp2026rageval/winny/github_jaist/mtrag_rag/.venv-selfrag/bin/python
+  --output /home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212_r3 \
+  --python /disk/sp2026rageval/winny/github_jaist/mtrag_rag/.venv-selfrag/bin/python \
+  --reuse-cache /home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212_r2
 ```
 
 The prepared `.engine/run.py --experiment <directory>` defaults to an offline
@@ -107,7 +117,7 @@ The local viewer is a self-contained paired B1/B2 page at port 8774:
 
 ```bash
 python -m http.server 8774 --bind 127.0.0.1 \
-  --directory result/question_generation/native16_v3_fair_20261212_r2
+  --directory result/question_generation/native16_v3_fair_20261212_r3
 ```
 
 Windows users can run `START_NATIVE16_V3.bat` after fetching the V3 branch.

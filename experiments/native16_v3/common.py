@@ -5,7 +5,7 @@ import os
 from pathlib import Path
 import tempfile
 
-VERSION = 'native16-v3.1-fair-diagnostics'
+VERSION = 'native16-v3.2-fair-diagnostics'
 ACTIVE_CODES = ('E2', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10', 'E12', 'E13', 'E14', 'E15', 'E16')
 ARMS = ('b1', 'b2')
 BUDGET = {'max_answered_probes': 6, 'min_answered_probes': 1,

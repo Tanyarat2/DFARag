@@ -77,6 +77,10 @@ def run(exp, execute=False):
     native_identity.update(pilot.runtime_manifest(SimpleNamespace(native_root=pilot.NATIVE,
         mpnet=pilot.MPNET, qwen=pilot.QWEN, bge=pilot.BGE)))
     write(exp/'native_runtime_identity.json', native_identity)
+    reuse_parent = Path(manifest['native_cache_parent']) if manifest.get('native_cache_parent') else None
+    if reuse_parent is not None and read(reuse_parent/'native_runtime_identity.json') != native_identity:
+        raise ValueError('Native external assets changed; cannot reuse smoke outputs')
+    cache_identity_experiment = manifest.get('cache_identity_experiment', manifest['experiment_id'])
     env = pilot.worker_environment(exp/'worker_cache')
     env.update(HF_HOME=str(exp/'worker_cache/huggingface'),
         HF_MODULES_CACHE=str(exp/'worker_cache/huggingface/modules'),
@@ -107,7 +111,7 @@ def run(exp, execute=False):
             if path.exists():
                 from contracts import validate_intent
                 return validate_intent(read(path), case)
-            model = model_for(folder/'.model', [manifest['experiment_id'], i, 'shared_intent'])
+            model = model_for(folder/'.model', [cache_identity_experiment, i, 'shared_intent'])
             try:
                 intent = get_intent(case, model)
                 write(path, intent)
@@ -126,7 +130,7 @@ def run(exp, execute=False):
                 return
             update(key, state='running', phase='shared_intent', attempt=attempt,
                 method=meta['source_method'], conversation=meta['conversation_number'], turn=meta['original_turn'])
-            model = model_for(folder/'.model', [manifest['experiment_id'], arm, i])
+            model = model_for(folder/'.model', [cache_identity_experiment, arm, i])
             def progress(**fields):
                 if stop.is_set():
                     raise CancelledError('Run stopped')
@@ -135,7 +139,13 @@ def run(exp, execute=False):
                 intent = shared_intent(i, case)
                 write(folder/'intent.json', intent)
                 progress(phase='static_precommit' if arm == 'b1' else 'adaptive_question_generation')
-                factory = lambda: pilot.NativeAnswerer(meta, folder, env, gpu, options)
+                def factory():
+                    native = pilot.NativeAnswerer(meta, folder, env, gpu, options)
+                    if reuse_parent is None:
+                        return native
+                    from native_cache import NativeStageCache
+                    return NativeStageCache(native, meta, folder,
+                        reuse_parent/'arms'/arm/'cases'/f'case_{i:03d}', pilot)
                 record = interview(case, meta, intent, arm, folder, model, factory, progress)
                 write(folder/'fairness_contract.json', record['fairness_contract'])
                 replay = run_replay(case, meta, record, folder, model, pilot, env, gpu, options, progress)

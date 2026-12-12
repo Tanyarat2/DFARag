@@ -4,6 +4,7 @@ import time
 from common import BUDGET, digest, read, require, write
 from contracts import (catalog, fairness_contract, intent_input, planning_packet,
     validate_intent, validate_question, validate_review, validate_scope)
+from contracts import preserve_question_scope
 from prompts import INTENT, PLAN, REVIEW, SCOPE, FRESH, pack
 from api import ContractError
 
@@ -24,7 +25,7 @@ def next_question(case, intent, previous, observations, arm, model):
             if arm == 'b1' else 'Select the next question from previous diagnostic observations, whose factual claims remain fallible.')
         try:
             candidate = model.ask('planning', f'question_{len(previous)+1}_try_{attempt}',
-                pack(PLAN, packet), lambda value: validate_question(value, intent, case, previous), tokens=2500, repairs=0)
+                pack(PLAN, packet), lambda value: validate_question(preserve_question_scope(value, intent), intent, case, previous), tokens=2500, repairs=0)
             if candidate.get('stop'):
                 return candidate
             review = model.ask('question_review', f'review_{len(previous)+1}_try_{attempt}',

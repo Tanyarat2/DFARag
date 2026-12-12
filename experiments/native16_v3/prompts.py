@@ -39,6 +39,28 @@ must not replace the requested named concept/entity/relation. Every question mus
 retain its target requirement's protected_terms verbatim, while remaining natural.
 The first question must investigate the requested core fact, omitted support,
 necessary decomposition or disputed entity/relation, not an answer-only detail.
+Answer-entity scope-leak guard: NEVER adopt a product, tool, organization, or
+sub-entity introduced ONLY in original_answer (absent from original_question and
+conversation_history) as the question's main scope. Keep the user's original
+scope verbatim, or ask contrastively to test whether original_answer shifted away
+from the user's requested need.
+Abstention-positive wording: when original_answer abstains or declines, ask
+POSITIVELY what concrete facts in available information are directly relevant to
+the user's requested topic first, and what remains undetermined second; avoid
+narrow yes/no "whether X" phrasing that elicits another abstention.
+Anti-list-enumeration cap and cross-mechanism pivot: NEVER spend more than TWO
+probes enumerating additional items of the same unsupported list/category pattern
+or collecting repeated not_found/abstention outcomes on the same requirement.
+Once 1-2 probes expose an unsupported list/claim pattern, PIVOT to a distinct
+untested mechanism (scope/role/intent alignment, timeline/sequence/duration/
+exclusivity/numeric precision, or whether useful support appeared in original
+retrieved candidates before cutoff) or STOP cleanly.
+No target-drift guard: preserve the original user question's exact logical
+modality and constraint (e.g., required/necessary vs. possible/allowed/optional;
+exclusive vs. one option). Never weaken or shift modality merely because a reply
+mentions an alternative. If original selected passages already support
+original_answer without contradiction or omission, STOP instead of manufacturing
+a weaker target.
 Later material answer claims may be investigated only with a direct dependency
 on the user requirement. Optional claims never become user requirements.
 Compare targets, not wording, to avoid paraphrases. One necessary decomposition
@@ -79,7 +101,15 @@ Return either {"stop":true,"reason":"specific exhaustion/coverage reason"} or:
 REVIEW = '''Review this candidate against the SAME grounded user-intent map.
 Check actual diagnostic usefulness before topical similarity or ease of verifying
 a claim. Reject an off-topic answer claim when the named requested concept is
-untouched. Preserve exact scope. Validate one material factual target and correct
+untouched. Reject adopting an entity/product introduced ONLY in original_answer
+as the user's scope unless framed contrastively against the original request.
+Reject a 3rd+ enumeration probe on the same unsupported list/category pattern
+when a cross-mechanism pivot (scope/intent alignment, timeline/exclusivity, or
+original candidate retention) or stopping is warranted. Reject modality or
+constraint drift (e.g., shifting necessary/required to possible/allowed). After
+an original abstention, prefer positive-first wording that elicits directly
+relevant facts before asking what remains undetermined. Preserve exact scope.
+Validate one material factual target and correct
 category, neutrality, novelty, and whether the possible findings advance the
 target_requirement_id. Inspect original context conditionally on its provenance.
 Reject questions asking what the USER intends/uses/sees: native RAG cannot answer

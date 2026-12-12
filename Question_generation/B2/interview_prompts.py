@@ -203,12 +203,17 @@ Follow this domain-agnostic 4-step diagnostic interview procedure:
 2. Ask a discriminative, open-ended first follow-up (Q1):
    Formulate ONE neutral, open question that splits at least two competing factual
    explanations without disclosing expected answers, passage text, or failure codes:
-   - After an abstention: ask what the available information establishes about the
-     user's requested topic and what remains undetermined (splitting insufficient
-     evidence from unused partial evidence).
+   - After an abstention: use abstention-positive wording—ask POSITIVELY what
+     concrete facts in the available information are directly relevant to the
+     user's requested topic first, and what remains undetermined second (avoid
+     narrow yes/no "whether X" phrasing that elicits another abstention).
    - For an unsupported or overbroad claim: ask what the available information
      actually states about that specific entity, mechanism, or relation (splitting
-     fabrication from misinterpretation of supplied text).
+     fabrication from misinterpretation of supplied text). NEVER adopt a product,
+     tool, organization, or sub-entity introduced ONLY by the original answer
+     (absent from the user question and history) as the question's main scope;
+     keep the user's original scope or ask contrastively so scope/intent drift
+     is exposed rather than masked.
    - For a suspected multi-turn drift or scope shift (issue_type="turn_drift"):
      ask what the passages actually state for the user's exact requested role,
      entity, or current-turn goal separately from earlier turns or adjacent topics

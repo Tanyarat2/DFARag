@@ -16,11 +16,13 @@ Gold-free check: a packet may not contain gold/reference/label fields.
   python -m error_classification.ESEC.multi_turn.run --condition B1 --condition-evidence <file or folder> \
       --input Failure_data/<RAG>.jsonl --history-evidence ... --output <new folder> [--execute]
 """
+from contextlib import contextmanager
 from copy import deepcopy
 import hashlib
 import json
 from pathlib import Path
 import sys
+import threading
 from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -32,10 +34,8 @@ FORBIDDEN_KEYS = {'gold_answer', 'gold_answers', 'reference_answer', 'reference_
 
 
 def _adapter():
-    path = str(ROOT / 'question_generation/b2_dynamic_method')
-    if path not in sys.path:
-        sys.path.insert(0, path)
-    from integration import condition_evidence, unified_classification
+    from Question_generation.B2 import condition_evidence
+    from Question_generation.B2 import condition_advisory as unified_classification
     return unified_classification, condition_evidence
 
 
@@ -131,6 +131,30 @@ class AdvisoryRunner:
 
 
 STATE = {'condition': 'B0', 'packages': {}, 'source': None}
+_LOCAL = threading.local()
+
+
+@contextmanager
+def scoped(condition, packages=None, source=None):
+    """Thread-local override so multi-worker runs never race on global STATE."""
+    if condition not in CONDITIONS:
+        raise ValueError(f'condition must be one of {CONDITIONS}')
+    previous = getattr(_LOCAL, 'state', None)
+    _LOCAL.state = {'condition': condition, 'packages': dict(packages or {}), 'source': source}
+    try:
+        yield _LOCAL.state
+    finally:
+        if previous is None:
+            try:
+                delattr(_LOCAL, 'state')
+            except AttributeError:
+                pass
+        else:
+            _LOCAL.state = previous
+
+
+def _active_state():
+    return getattr(_LOCAL, 'state', None) or STATE
 
 
 def configure(condition, evidence_path=None):
@@ -149,11 +173,13 @@ def configure(condition, evidence_path=None):
 
 def wrap_for_case(runner, case_id):
     """The runner a turn is classified with: unchanged for B0 or a turn without a packet."""
-    packet = STATE['packages'].get(case_id)
-    return runner if not packet else AdvisoryRunner(runner, packet, STATE['condition'])
+    state = _active_state()
+    packet = state['packages'].get(case_id)
+    return runner if not packet else AdvisoryRunner(runner, packet, state['condition'])
 
 
 def manifest():
-    packets = STATE['packages']
-    return dict(policy=POLICY, condition=STATE['condition'], evidence_source=STATE['source'],
+    state = _active_state()
+    packets = state['packages']
+    return dict(policy=POLICY, condition=state['condition'], evidence_source=state['source'],
                 turns_with_evidence=len(packets), evidence_sha256=digest(packets) if packets else None)

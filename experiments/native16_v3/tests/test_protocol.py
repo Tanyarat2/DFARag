@@ -76,6 +76,16 @@ class IntentFairnessTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'First test'):
             validate_question(question(kind='material_claim_check'), INTENT, CASE, [])
 
+    def test_material_claim_check_enumeration_capped_at_two(self):
+        first = question('What does metric A measure?', kind='core_fact')
+        c1 = question('Does metric A include host count?', kind='material_claim_check')
+        c2 = question('Does metric A include cluster count?', kind='material_claim_check')
+        c3 = question('Does metric A include node count?', kind='material_claim_check')
+        validate_question(c1, INTENT, CASE, [first])
+        validate_question(c2, INTENT, CASE, [first, c1])
+        with self.assertRaisesRegex(ValueError, 'more than two material claim checks'):
+            validate_question(c3, INTENT, CASE, [first, c1, c2])
+
     def test_scope_frame_preserves_original_wording_without_mutating_draft(self):
         draft = question('What does this metric measure?')
         repaired = preserve_question_scope(draft, INTENT)

@@ -28,11 +28,13 @@ def publish(exp, push=False):
         paths = [exp/name for name in ('experiment_manifest.json', 'inputs.json', 'selection.json',
             'semantic_taxonomy.json', 'completion.json', 'experiment_progress.json', 'offline_validation.json', 'job_order.json')]
         paths += list((exp/'report').glob('*.json')) + [exp/'report/index.html']
+        for folder in (exp/'cases').glob('case_*'):
+            paths.append(folder/'classification_result_b0.json')
         for arm in ARMS:
             for folder in (exp/'arms'/arm/'cases').glob('case_*'):
                 paths += [folder/name for name in ('intent.json', 'static_plan.json', 'diagnostic_results.json',
                     'fairness_contract.json', 'controlled_replay.json', 'classification_input.json',
-                    'classification_result.json', 'classification_input_b0.json',
+                    'condition_packet.json', 'classification_result.json', 'classification_input_b0.json',
                     'classification_result_b0.json', 'model_usage.json')]
         hashes = {}
         for source in paths:

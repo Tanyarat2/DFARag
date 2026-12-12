@@ -508,7 +508,8 @@ class InterviewHandler(BaseHTTPRequestHandler):
 
 def discover_runs(folder):
     return {
-        path.name: (path.name.replace('b2_followup_', '').replace('_', ' '), path.resolve())
+        path.name: (('MESEC · ' if path.name.startswith('native16_mesec_') else '')
+                    + path.name.replace('b2_followup_', '').replace('_', ' '), path.resolve())
         for path in sorted(folder.glob('*'))
         if path.name.startswith(('b2_followup_', 'native16')) and path.is_dir()
         and (path / 'inputs.json').is_file() and (path / 'selection.json').is_file()

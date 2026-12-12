@@ -142,4 +142,4 @@ if __name__ == '__main__':
     parser.add_argument('--cases', type=int, nargs='+')
     parser.add_argument('--execute', action='store_true')
     args = parser.parse_args()
-    reclassify(args.snapshot, args.output_dir, args.arms, args.cases, args.execute)
+    parser.error('This semantic-classifier runner is archived. Use python -m Question_generation.B2.run_mesec_matched [--execute] for matched MESEC B0/B1/B2.')

@@ -2,6 +2,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor, as_completed, CancelledError
 import fcntl
+import json
 from pathlib import Path
 import random
 import signal
@@ -17,7 +18,8 @@ def validate_frozen(exp):
     for relative, expected in manifest['sha256'].items():
         if filehash(exp/relative) != expected:
             raise ValueError('Frozen experiment file changed: '+relative)
-    if manifest['workers'] != 6 or manifest['budget_per_condition_case'] != BUDGET or manifest['active_codes'] != list(ACTIVE_CODES):
+    expected_codes = [f'E{i}' for i in range(4, 17)] if manifest.get('classifier_engine') == 'mesec' else list(ACTIVE_CODES)
+    if manifest['workers'] != 6 or manifest['budget_per_condition_case'] != BUDGET or manifest['active_codes'] != expected_codes:
         raise ValueError('Runtime protocol differs from manifest')
     return manifest
 
@@ -34,11 +36,42 @@ def run(exp, execute=False):
     from report import render
     import os
 
+    run_arms = tuple(manifest.get('run_arms') or ARMS)
+    use_mesec = manifest.get('classifier_engine') == 'mesec'
+    total_jobs = 16 * len(run_arms)
     cases = read(exp/'inputs.json')
+    selection = read(exp/'selection.json')['selection']
     definitions = read(exp/'semantic_taxonomy.json')
     states, mutex, stop = {}, threading.RLock(), threading.Event()
     intent_locks = {i: threading.Lock() for i in range(1,17)}
     started = time.time()
+    mesec_rows_cache, mesec_rows_lock = {}, threading.Lock()
+    mesec_guard = None
+    mesec_fingerprint = None
+    if use_mesec:
+        from Question_generation.B2 import run_mesec_matched as mesec_runner
+        mesec_fingerprint = mesec_runner.engine_identity()['canonical_source_fingerprint']
+
+    def load_mesec_row(meta, original_case):
+        method = meta['source_method'].removesuffix('_N')
+        with mesec_rows_lock:
+            if method not in mesec_rows_cache:
+                path = exp/'.runtime/Failure_data/RAG_N'/(method+'.jsonl')
+                rows = []
+                for line in path.read_text(encoding='utf-8').splitlines():
+                    if not line.strip():
+                        continue
+                    try:
+                        rows.append(json.loads(line))
+                    except json.JSONDecodeError:
+                        continue
+                mesec_rows_cache[method] = rows
+        matches = [r for r in mesec_rows_cache[method] if r.get('id') == meta['conversation_id'] and r.get('turn') == meta['original_turn']]
+        if len(matches) != 1:
+            raise ValueError(f'Original Failure_data record missing/ambiguous for {meta["query_id"]}')
+        row = dict(matches[0])
+        row['case_id'] = meta['query_id']
+        return row
 
     def update(key=None, **fields):
         with mutex:
@@ -50,8 +83,10 @@ def run(exp, execute=False):
             counts = {arm: sum((exp/'arms'/arm/'cases'/f'case_{i:03d}'/'classification_result.json').is_file()
                        for i in range(1,17)) for arm in ARMS}
             progress = {'version': VERSION, 'workers': 6, 'gpu_stage_concurrency': 1,
-                'total_cases': 16, 'total_jobs': 32, 'completed_by_condition': counts,
-                'completed_jobs': sum(counts.values()), 'elapsed_seconds': round(time.time()-started),
+                'classifier_engine': manifest.get('classifier_engine', 'semantic'),
+                'run_arms': list(run_arms), 'total_cases': 16, 'total_jobs': total_jobs,
+                'completed_by_condition': counts,
+                'completed_jobs': sum(counts[arm] for arm in run_arms), 'elapsed_seconds': round(time.time()-started),
                 'running_jobs': sum(s.get('state') == 'running' for s in states.values()),
                 'error_jobs': sum(s.get('state') == 'error' for s in states.values()), 'jobs': dict(states)}
             write(exp/'experiment_progress.json', progress)
@@ -148,15 +183,45 @@ def run(exp, execute=False):
                         reuse_parent/'arms'/arm/'cases'/f'case_{i:03d}', pilot)
                 record = interview(case, meta, intent, arm, folder, model, factory, progress)
                 write(folder/'fairness_contract.json', record['fairness_contract'])
-                replay = run_replay(case, meta, record, folder, model, pilot, env, gpu, options, progress)
-                progress(phase='failure_classification')
-                result = classify(case, intent, record, replay, model, definitions, folder/'classification_result.json')
+                if use_mesec:
+                    progress(phase='mesec_failure_classification')
+                    result_file = folder/'classification_result.json'
+                    if result_file.is_file() and read(result_file).get('engine') == 'mesec':
+                        result = read(result_file)
+                    else:
+                        from Question_generation.B2 import run_mesec_matched as mesec_runner
+                        from Question_generation.B2.main_baselines import compact_mesec_prediction
+                        row = load_mesec_row(selection[i-1], case)
+                        packet = mesec_runner.diagnostic_packet(record, arm, original_case=case)
+                        write(folder/'condition_packet.json', packet)
+                        raw_res = mesec_runner.classify_case_with_mesec(
+                            row, packet, arm,
+                            model=manifest.get('mesec_model') or manifest['model'],
+                            api_base_url=options['base_url'],
+                            key_env='OPENROUTER_API_KEY',
+                            cache_dir=exp/'.mesec_request_cache',
+                            checkpoint_dir=exp/'mesec_checkpoints',
+                            temperature_policy='send',
+                            spending_guard=mesec_guard,
+                            policy=f'native16_b2_mesec_{VERSION}',
+                            engine_fingerprint=mesec_fingerprint,
+                        )
+                        raw_res['prediction'] = compact_mesec_prediction(raw_res['prediction'])
+                        raw_res.pop('audit', None)
+                        write(result_file, raw_res)
+                        result = raw_res
+                    pred_labels = (result['prediction'].get('final_detection') or {}).get('failures') or result['prediction'].get('supported_failures') or []
+                else:
+                    replay = run_replay(case, meta, record, folder, model, pilot, env, gpu, options, progress)
+                    progress(phase='failure_classification')
+                    result = classify(case, intent, record, replay, model, definitions, folder/'classification_result.json')
+                    pred_labels = result['prediction']['supported_failures']
                 write(folder/'model_usage.json', {'requests_by_role': {role: sum(e['role'] == role for e in model.ledger)
                     for role in {e['role'] for e in model.ledger}}, 'api_calls_this_attempt': model.runner.api_calls,
                     'cache_hits_this_attempt': model.runner.cache_hits, 'token_usage_this_attempt': model.runner.usage})
                 update(key, state='complete', phase='complete', probes=len(record['turns']),
-                    labels=result['prediction']['supported_failures'])
-                print(f'CLASSIFIED {arm.upper()} case_{i:03d} {meta["source_method"]} {meta["conversation_number"]}: {result["prediction"]["supported_failures"]}', flush=True)
+                    labels=pred_labels)
+                print(f'CLASSIFIED {arm.upper()} case_{i:03d} {meta["source_method"]} {meta["conversation_number"]}: {pred_labels}', flush=True)
                 return
             except CancelledError:
                 update(key, state='stopped', phase='stopped')
@@ -179,12 +244,12 @@ def run(exp, execute=False):
 
     with (exp/'.run.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX|fcntl.LOCK_NB)
-        write(exp/'completion.json', {'status': 'running', 'completed_jobs': 0, 'total_jobs': 32, 'workers': 6})
+        write(exp/'completion.json', {'status': 'running', 'completed_jobs': 0, 'total_jobs': total_jobs, 'workers': 6})
         # Reproducible randomization balances arm order without selecting on outcomes.
-        jobs = [(arm, i) for i in range(1,17) for arm in ARMS]
+        jobs = [(arm, i) for i in range(1,17) for arm in run_arms]
         random.Random(20261212).shuffle(jobs)
         write(exp/'job_order.json', jobs)
-        print('RUN V3: 32 condition jobs, 6 workers, B1 static / B2 adaptive, exclusive GPU stages.', flush=True)
+        print(f'RUN V3: {len(jobs)} jobs (arms={list(run_arms)}, classifier={manifest.get("classifier_engine", "semantic")}), 6 workers, exclusive GPU stages.', flush=True)
         with ThreadPoolExecutor(max_workers=6, thread_name_prefix='v3-case') as pool:
             futures = [pool.submit(job, arm, i) for arm, i in jobs]
             for future in as_completed(futures):
@@ -195,14 +260,14 @@ def run(exp, execute=False):
                     print('UNHANDLED JOB ERROR:', type(error).__name__, flush=True)
         validate_frozen(exp)
         counts = update()['completed_by_condition']
-        complete = all(counts[arm] == 16 for arm in ARMS)
+        complete = all(counts[arm] == 16 for arm in run_arms)
         write(exp/'completion.json', {'status': 'complete' if complete else 'incomplete', 'complete': complete,
-            'completed_by_condition': counts, 'completed_jobs': sum(counts.values()), 'total_jobs': 32,
+            'completed_by_condition': counts, 'completed_jobs': sum(counts[arm] for arm in run_arms), 'total_jobs': total_jobs,
             'workers': 6, 'gold_changed': False, 'historical_b0_changed': False})
         update()
         if not complete:
             raise SystemExit('Incomplete V3: checkpoints retained; inspect per-job errors before resuming.')
-        print('ALL DONE: B1 16/16 and B2 16/16; original Gold/B0/V2 preserved.', flush=True)
+        print(f'ALL DONE: { {arm: counts[arm] for arm in run_arms} }; original Gold/B0/B1 preserved.', flush=True)
 
 
 if __name__ == '__main__':

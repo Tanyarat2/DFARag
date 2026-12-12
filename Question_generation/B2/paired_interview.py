@@ -92,6 +92,8 @@ def label_check(check, catalog, expanded=False):
 def classification(result, catalog, arm, gold_codes=()):
     if result is None:
         return '<section id="classification"><h2>Failure classification · ' + arm.upper() + '</h2><p>Not classified yet.</p></section>'
+    if result.get('engine') == 'mesec':
+        return baseline_classification(result, arm, matched=True)
     if arm == 'b0':
         return baseline_classification(result)
     checks = result.get('prediction', {}).get('checks', [])
@@ -115,7 +117,7 @@ def classification(result, catalog, arm, gold_codes=()):
             + body + '</section>')
 
 
-def baseline_classification(result):
+def baseline_classification(result, arm='b0', matched=False):
     prediction = result.get('prediction', {})
     assessments = prediction.get('label_assessments') or {}
     evidence_by_label = prediction.get('label_evidence') or {}
@@ -133,36 +135,57 @@ def baseline_classification(result):
     if not body:
         state, title, explanation = attribution_state(result)
         body = '<div class="attribution-review"><h3>' + ui.h(title) + '</h3><p>' + ui.h(explanation) + '</p></div>'
-    return ('<section id="classification"><h2>Failure classification · B0</h2>'
-            '<p class="note">Historical baseline: original evidence only, without diagnostic follow-ups. '
-            'These are the unchanged B0 predictions from the parent run. B0 uses the historical classifier policy.</p>'
-            + body + raw_details('Full saved B0 classification and evidence', prediction) + '</section>')
+    note = ('MESEC with original evidence only (imported from main Failure_output/B0).'
+            if result.get('source') == 'main_b0'
+            else 'MESEC with Xie et al. static sub-questions (imported from main Failure_output/B1).'
+            if result.get('source') == 'main_b1'
+            else 'MESEC with original evidence only; the same engine and adopted final rules are used for B0/B1/B2.'
+            if arm == 'b0'
+            else 'MESEC with the saved diagnostic observations; the same engine and adopted final rules are used for B0/B1/B2.')
+    if not matched:
+        note = ('Historical baseline: original evidence only, without diagnostic follow-ups. '
+                'These are the unchanged B0 predictions from the parent run. B0 uses the historical classifier policy.')
+    return ('<section id="classification"><h2>Failure classification · ' + arm.upper() + '</h2><p class="note">'
+            + note + '</p>' + body + raw_details('Full saved ' + arm.upper() + ' classification and evidence', prediction) + '</section>')
 
 
-def score_table(results, gold_by_case, excluded):
-    aligned, scores = comparison_scores(results, gold_by_case, excluded)
+def score_table(results, gold_by_case, excluded, manifest=None):
+    manifest = manifest or {}
+    aligned, scores = comparison_scores(results, gold_by_case, excluded, manifest.get('active_codes'))
     rows = []
     for condition in CONDITIONS:
         completed = sum(result is not None for result in results[condition].values())
         score = scores[condition]
-        values = ''.join(f'<td>{score[key]:.2%}</td>' for key in ('precision', 'recall', 'f1')) if score else '<td>—</td>' * 3
+        values = ''.join(f'<td>{score[key]:.2%}</td>' for key in ('precision', 'recall', 'f1', 'macro_f1')) if score else '<td>—</td>' * 4
         rows.append('<tr data-condition="' + condition + '"><th scope="row">' + condition.upper() + '</th>'
                     + f'<td>{completed}/{len(results[condition])}</td><td>{len(aligned) if score else 0}</td>' + values + '</tr>')
+    exclusion = ('Only E4–E16 are scored, following MESEC.' if manifest.get('classifier_engine') == 'mesec'
+                 else 'E1/E3/E11 are excluded.')
+    policy_note = ('B0, B1 and B2 all use the same MESEC engine, settings and finalization rules.'
+                   if manifest.get('matched_baseline') else
+                   'B0 is the unchanged historical baseline and uses an older classifier policy; B1 and B2 share the V3 policy.')
+    if manifest.get('b0_source') or manifest.get('b1_source'):
+        sources = ' · '.join(s for s in (
+            f'B0: {manifest["b0_source"]}' if manifest.get('b0_source') else '',
+            f'B1: {manifest["b1_source"]}' if manifest.get('b1_source') else '',
+        ) if s)
+        policy_note += ' ' + sources + '.'
     return ('<section class="run-metrics" id="run-scores"><h2>Precision / Recall / F1</h2>'
             '<div class="score-scroll"><table><thead><tr><th>Condition</th><th>Classified</th><th>Scored cases</th>'
-            '<th>Precision</th><th>Recall</th><th>F1</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
-            + f'<p class="note">Micro scores on the same {len(aligned)} aligned cases for all available conditions. '
+            '<th>Precision</th><th>Recall</th><th>Micro-F1</th><th>Macro-F1</th></tr></thead><tbody>' + ''.join(rows) + '</tbody></table></div>'
+            + f'<p class="note">Micro &amp; macro scores on the same {len(aligned)} aligned cases for all available conditions. '
             'Unclassified cases and cases with unverified answer alignment are excluded from every row. '
-            'Gold-positive labels without support remain false negatives. E1/E3/E11 are excluded.</p>'
-            '<p class="note">B0 is the unchanged historical baseline and uses an older classifier policy; '
-            'B1 and B2 share the V3 policy.</p></section>')
+            'Gold-positive labels without support remain false negatives. ' + exclusion + '</p>'
+            '<p class="note">' + policy_note + '</p></section>')
 
 
 def followup(number, turn, requirements, catalog):
     candidate = turn.get('candidate') or {}
     review = turn.get('question_review') or {}
     target = turn.get('target_requirement_id')
-    body = (f'<section id="q{number}"><h2>Follow-up {number}</h2>'
+    is_xie = (turn.get('rag_trace') or {}).get('source') == 'main_b1_xie'
+    heading = f'Sub-question {number}' if is_xie else f'Follow-up {number}'
+    body = (f'<section id="q{number}"><h2>{heading}</h2>'
             + ui.qa(turn['question'], turn.get('response'))
             + '<div class="origin"><h3>Why this question was asked</h3><p>'
             + ui.h(candidate.get('dependency_reason') or review.get('reason') or 'No reason saved.') + '</p>')
@@ -203,10 +226,29 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
     case = inputs[item['query_id']]
     report_dir = folder / 'report' if (folder / 'report/gold_metrics.json').is_file() else folder
     metrics = saved(report_dir / 'gold_metrics.json', {})
+    manifest = saved(folder / 'experiment_manifest.json', {})
+    active_codes = frozenset(manifest.get('active_codes', ACTIVE_CODES))
     gold_by_case = {row['case']: row for row in metrics.get('cases', [])}
     results = {condition: {i: saved(folder / 'arms' / condition / 'cases' / f'case_{i:03d}' / 'classification_result.json')
                           for i in range(1, len(selection) + 1)} for condition in ARMS}
     results['b0'] = load_b0(folder, selection, inputs)
+    main_b1_qs = {}
+    if manifest.get('matched_baseline'):
+        missing_b0 = any(v is None for v in results['b0'].values())
+        missing_b1 = any(v is None for v in results['b1'].values())
+        if missing_b0 or missing_b1 or manifest.get('b1_source'):
+            from .main_baselines import load_cached_main_baselines
+            cached = load_cached_main_baselines(selection, inputs)
+            for i in range(1, len(selection) + 1):
+                if results['b0'].get(i) is None and i in cached['b0']:
+                    results['b0'][i] = cached['b0'][i]
+                if results['b1'].get(i) is None and i in cached['b1_cls']:
+                    results['b1'][i] = cached['b1_cls'][i]
+            if missing_b1 or manifest.get('b1_source'):
+                main_b1_qs = cached['b1_qs']
+                manifest = dict(manifest)
+                manifest.setdefault('b0_source', 'main (Failure_output/B0/multi-turn, MESEC)')
+                manifest.setdefault('b1_source', 'main (B1_output/multi-turn Xie questions + Failure_output/B1/multi-turn MESEC)')
 
     def gold(i, entry):
         snapshot = gold_by_case.get(i)
@@ -235,12 +277,14 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
     current_folder = folder / 'arms' / (arm if arm in ARMS else 'b1') / 'cases' / f'case_{number:03d}'
     records = saved(current_folder / 'diagnostic_results.json', []) if arm in ARMS else []
     record = next((r for r in records if r.get('query_id') == item['query_id']), {})
+    if arm == 'b1' and number in main_b1_qs and record.get('source') != 'main_b1_xie':
+        record = main_b1_qs[number]
     turns = record.get('turns', [])
     intent = saved(current_folder / 'intent.json', record.get('intent') or {})
     if arm == 'b0':
         intent = {}
     requirements = {r['id']: r['description'] for r in intent.get('requirements', [])}
-    catalog = saved(current_folder / 'classification_input.json', {}).get('source_catalog', {})
+    catalog = saved(current_folder / ('diagnostic_input.json' if manifest.get('matched_baseline') else 'classification_input.json'), {}).get('source_catalog', {})
     title = f'{item["source_method"]} · {item["conversation_number"]} · Turn {item["original_turn"]}'
     completion = saved(folder / 'completion.json', {})
     counts = {condition: sum(result is not None for result in results[condition].values()) for condition in CONDITIONS}
@@ -248,16 +292,29 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
     progress = ('<section class="paired-progress"><h2>Run status · ' + ui.h(completion.get('status', 'running')) + '</h2>'
                 + f'<p>{total} selected cases · B0 {counts["b0"]}/{total} classified · B1 {counts["b1"]}/{total} classified · B2 {counts["b2"]}/{total} classified</p>'
                 + '<p class="note">Each case has its own interview. The case count is not the number of follow-up questions.</p></section>')
-    manifest = saved(folder / 'experiment_manifest.json', {})
-    progress += score_table(results, gold_by_case, manifest.get('primary_alignment_exclusion', []))
+    progress += score_table(results, gold_by_case, manifest.get('primary_alignment_exclusion', []), manifest)
+    if manifest.get('matched_baseline'):
+        blocked = completion.get('blocked_jobs', [])
+        if blocked:
+            progress += ui.details('Inputs still requiring attention', '<ul>' + ''.join(
+                '<li>' + ui.h(job['condition'].upper() + ' case ' + str(job['case']) + ': ' + job['reason']) + '</li>'
+                for job in blocked) + '</ul>')
+        progress = '<p class="note">Classifier: MESEC · matched B0/B1/B2 · saved legacy V3 predictions are not reused.</p>' + progress
+    else:
+        progress = '<p class="note">Archived semantic-classifier results · this run is not the matched MESEC experiment.</p>' + progress
     tabs = ''.join('<a href="' + ui.h(url(run_key, number, condition)) + '"'
                    + (' aria-current="page"' if condition == arm else '') + '>' + ARM_NAMES[condition] + '</a>'
                    for condition in CONDITIONS)
     budget = record.get('max_questions', 6)
-    summary = (f'<p class="interview-count">Case {number} of {total} · {arm.upper()} · '
-               + f'<b>{len(turns)} follow-ups answered</b> · limit {ui.h(budget)} per case</p>')
+    is_main_xie = record.get('source') == 'main_b1_xie'
     if arm == 'b0':
         summary = f'<p class="interview-count">Case {number} of {total} · <b>B0: original evidence only · no follow-up questions</b></p>'
+    elif is_main_xie:
+        summary = (f'<p class="interview-count">Case {number} of {total} · B1 (main Xie et al.) · '
+                   + f'<b>{len(turns)} static sub-questions imported from main</b></p>')
+    else:
+        summary = (f'<p class="interview-count">Case {number} of {total} · {arm.upper()} · '
+                   + f'<b>{len(turns)} follow-ups answered</b> · limit {ui.h(budget)} per case</p>')
     snapshot = gold_by_case.get(number)
     gold_codes = snapshot.get('gold', []) if snapshot else []
     current_result = results[arm][number]
@@ -268,7 +325,7 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
                 + (badges(predicted) if predicted else '<span class="tag check">' + ui.h(state_label) + '</span>') + '</p>')
     if not predicted:
         summary += '<p class="note">' + ui.h(explanation) + '</p>'
-    missed = sorted((set(gold_codes) & ACTIVE_CODES) - set(predicted), key=lambda code: int(code[1:]))
+    missed = sorted((set(gold_codes) & active_codes) - set(predicted), key=lambda code: int(code[1:]))
     if missed and current_result is not None:
         summary += '<p><b>Gold labels not detected:</b> ' + badges(missed, 'check') + '</p>'
         summary += '<p class="note">These are missed labels (false negatives) in scoring. Gold is shown for evaluation and is not inserted into classifier predictions.</p>'
@@ -303,6 +360,11 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
             + '<nav aria-label="Choose an interview">' + ''.join(nav) + '</nav></aside><main><header><h1>' + ui.h(title) + '</h1>'
             + '<a href="' + ui.h(url(run_key, number, arm)) + '">Reload results</a></header>' + progress
             + '<nav class="condition-picker" aria-label="Interview condition">' + tabs + '</nav>' + summary
-            + '<p class="note">B1 plans its questions before answers; B2 adapts to previous observations. '
-            'Follow-ups run fresh retrieval. Read each evidence check to distinguish original evidence from fresh passages.</p>'
+            + '<p class="note">' + (
+                'B1 shows friend\'s static Xie et al. sub-questions and MESEC classification imported from main; '
+                'B0 shows friend\'s MESEC baseline from main; B2 runs adaptive follow-ups classified by MESEC.'
+                if manifest.get('b1_source') else
+                'B1 plans its questions before answers; B2 adapts to previous observations. '
+                'Follow-ups run fresh retrieval. Read each evidence check to distinguish original evidence from fresh passages.'
+            ) + '</p>'
             + '<div class="jump">' + links + '</div>' + body + '</main></html>')

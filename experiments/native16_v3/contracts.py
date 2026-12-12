@@ -115,6 +115,13 @@ def validate_question(value, intent, case, previous):
     require(not untested or rid in untested, 'Investigate untouched core requirements before incidental refinements')
     if not previous:
         require(value['probe_kind'] != 'material_claim_check', 'First test must target the user need, not an answer-only detail')
+    same_claim_checks = sum(
+        1 for p in previous
+        if p.get('target_requirement_id') == rid and p.get('probe_kind') == 'material_claim_check'
+    )
+    if value['probe_kind'] == 'material_claim_check':
+        require(same_claim_checks < 2,
+                'Do not enumerate more than two material claim checks on the same requirement; pivot to a distinct mechanism or stop')
     require(isinstance(value.get('suspect_context_refs', []), list), 'Invalid suspect context list')
     sources = catalog(case)
     require(all(ref in sources and sources[ref]['source'] == 'generation_context'

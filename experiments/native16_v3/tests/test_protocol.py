@@ -11,7 +11,8 @@ from common import ACTIVE_CODES, BUDGET, digest, read, write
 from contracts import (catalog, citations, fairness_contract, intent_input,
     planning_packet, validate_intent, validate_question, validate_prediction, validate_scope)
 from interview import interview
-from classify import classifier_packet
+from classify import classifier_packet, validate_classifier_response
+from reclassify_saved import restore_case, reclassify
 from replay import validate_plan
 from api import Model, ContractError
 from contracts import preserve_question_scope
@@ -128,11 +129,82 @@ class IntentFairnessTests(unittest.TestCase):
 
 
 class EvidenceTests(unittest.TestCase):
+    def test_invalid_supported_quote_triggers_bounded_model_correction(self):
+        class Runner:
+            def __init__(self): self.prompts = []
+            def ask_json(self, **kwargs):
+                self.prompts.append(kwargs['prompt'])
+                quote = 'A statement absent from the original answer.' if len(self.prompts) == 1 else CASE['original_rag_answer']
+                return {'parsed': prediction('E10', [{'ref': 'answer', 'quote': quote}]),
+                        'usage': {}, 'cache_hit': False}
+        with tempfile.TemporaryDirectory() as directory:
+            runner = Runner()
+            model = Model(runner, Path(directory))
+            result = model.ask('classification', 'evidence_checked', 'Original records',
+                               lambda value: validate_classifier_response(value, CASE, INTENT, []), repairs=1)
+            self.assertEqual(result['supported_failures'], ['E10'])
+            self.assertEqual([entry['status'] for entry in model.ledger], ['contract_error', 'valid'])
+            self.assertIn('Nonexact citation: answer', runner.prompts[1])
+            self.assertIn('Do not invent quotes or force a failure label', runner.prompts[1])
+
+    def test_uncorrected_quotes_fail_instead_of_becoming_successful_unknown_output(self):
+        runner = SimpleNamespace(ask_json=lambda **kwargs: {
+            'parsed': prediction('E10', [{'ref': 'answer', 'quote': 'An invented quote.'}]),
+            'usage': {}, 'cache_hit': False})
+        with tempfile.TemporaryDirectory() as directory:
+            model = Model(runner, Path(directory))
+            with self.assertRaises(ContractError):
+                model.ask('classification', 'invalid', 'Original records',
+                          lambda value: validate_classifier_response(value, CASE, INTENT, []), repairs=1)
+            self.assertEqual(len(model.ledger), 2)
+            self.assertTrue(all(entry['status'] == 'contract_error' for entry in model.ledger))
+
+    def test_unknown_remains_allowed_without_forcing_a_label_or_using_gold(self):
+        value = validate_classifier_response(prediction(), CASE, INTENT, [])
+        self.assertEqual(value['supported_failures'], [])
+        with self.assertRaisesRegex(ValueError, 'original index'):
+            validate_classifier_response(prediction('E4', [{'ref': 'retrieved_1', 'quote': 'Metric A counts messages'}]),
+                                         CASE, INTENT, [])
+
     def test_wrong_snapshot_quote_is_rejected(self):
         sources = {'context_1': catalog(CASE)['context_1']}
         with self.assertRaises(ValueError):
             validate_scope({'status': 'supported', 'answer': 'hosts', 'reason': 'claim',
                 'citations': [{'ref': 'context_1', 'quote': 'Metric B counts hosts'}]}, sources)
+
+    def test_saved_packet_restores_identical_sources_without_gpu_or_gold(self):
+        packet = classifier_packet(CASE, INTENT, {'turns': []}, {})
+        restored = restore_case(packet, CASE['case_id'])
+        self.assertEqual(catalog(restored, references=True), packet['source_catalog'])
+        self.assertNotIn('gold_answer', restored)
+        packet['source_catalog']['fresh_1'] = {'source': 'fresh_generation_context', 'text': 'Fresh only',
+                                             'item_id': 'fresh', 'role': None}
+        with self.assertRaisesRegex(ValueError, 'exactly'):
+            restore_case(packet, CASE['case_id'])
+
+    def test_real_saved_packets_can_be_preflighted_locally_without_inference(self):
+        repository = Path(__file__).resolve().parents[3]
+        snapshot = repository/'result/question_generation/native16_v3_fair_20261212_r3'
+        with tempfile.TemporaryDirectory() as directory:
+            report = reclassify(snapshot, Path(directory))
+            self.assertEqual(report['eligible_jobs'], 31)
+            self.assertEqual(report['unavailable_jobs'][0]['case'], 6)
+            self.assertEqual(report['unavailable_jobs'][0]['arm'], 'b1')
+            self.assertFalse(report['gpu_required'])
+            self.assertFalse(report['human_gold_used'])
+            self.assertFalse((Path(directory)/'arms').exists())
+
+    def test_real_followup_claims_cannot_be_cited_as_original_answer_claims(self):
+        repository = Path(__file__).resolve().parents[3]
+        folder = repository/'result/question_generation/native16_v3_fair_20261212_r3/arms/b2/cases/case_002'
+        packet = read(folder/'classification_input.json')
+        original_result = read(folder/'classification_result.json')
+        for phrase in ('health insurance', 'paid time off', 'childcare'):
+            self.assertNotIn(phrase, packet['original_answer'].lower())
+            self.assertTrue(any(phrase in probe['response_excerpt'].lower() for probe in packet['probe_observations']))
+        case = restore_case(packet, original_result['case_id'])
+        with self.assertRaisesRegex(ValueError, 'Nonexact citation: answer'):
+            validate_classifier_response(original_result['prediction'], case, packet['intent'], packet['probe_observations'])
 
     def test_no_numeric_e8_is_automatically_assigned(self):
         value = validate_prediction(prediction(), CASE, INTENT, [])

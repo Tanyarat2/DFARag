@@ -1,5 +1,32 @@
 # Native16 V3: fair static versus adaptive diagnostic questions
 
+## Evidence correction for saved classifications
+
+`reclassify_saved.py` can rerun classification from published original evidence
+and saved probe observations on Windows without native models or a GPU. It uses
+the snapshot's configured model and the same four-request classification ceiling
+for both B1 and B2. Human Gold is not read by this runner. Invalid supported
+proposals trigger the existing bounded correction loop; repeated invalid quotes
+produce a recorded classification error instead of a successful empty result.
+Unknown remains valid when original evidence cannot establish a mechanism.
+
+Preflight makes no model requests:
+
+```bash
+python -B experiments/native16_v3/reclassify_saved.py \
+  --snapshot result/question_generation/native16_v3_fair_20261212_r3 \
+  --output-dir outputs/question_generation/native16_v3_evidence_review_20261212
+```
+
+After configuring `OPENROUTER_API_KEY`, add `--execute` to perform inference.
+Use `--cases 2 --arms b1 b2` to run only the same selected case in both arms.
+The output directory must be separate from the original snapshot. Results are
+kept separately until evaluated and incorporated into a reviewed viewer run.
+The incomplete B1 case 6 has no saved classifier input and still requires its
+native HippoRAG interview to finish first.
+
+The historical experiment description follows below.
+
 This version preserves V1/V2, historical B0 and human Gold. It evaluates 16 frozen
 original exchanges under **B1 and B2**, with **six whole-case workers** sharing an
 exclusive GPU queue. Each condition has one to six accepted answered probes and

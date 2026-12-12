@@ -166,6 +166,10 @@ units or calculation, not merely an unsupported number.
 Return checks for EVERY active code once, status supported|not_supported|unknown.
 Supported checks must cite short exact ORIGINAL spans, grounded requirement_ids,
 and the probe_ids that contributed (or [] when original evidence alone suffices).
+Read the original answer literally before diagnosing any claim. Do not attribute
+claims from a fresh probe response to the original answer. Copy source text with
+its actual Markdown punctuation. An invented quote or unmet prerequisite will
+trigger a bounded correction request, not a successful classification.
 The semantic meaning of quotes must establish the proposed mechanism; exact quote
 validity is not semantic verification. Keep unknown when evidence is unavailable.
 For a scoped absence, explain inspected collection completeness in reason rather

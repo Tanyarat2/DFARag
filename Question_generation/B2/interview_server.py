@@ -368,7 +368,7 @@ def run_picker(number, runs, run_key, arm=None):
     options = ''.join(
         f'<option value="{h(key)}"{" selected" if key == run_key else ""}>{h(label)}</option>'
         for key, (label, _) in runs.items())
-    condition = f'&arm={arm}' if arm in ('b1', 'b2') else ''
+    condition = f'&arm={arm}' if arm in ('b0', 'b1', 'b2') else ''
     return (f'<label class="run-picker">Question run<select data-case="{number}" '
             f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}{condition}\'">'
             f'{options}</select></label>')

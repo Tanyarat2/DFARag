@@ -32,7 +32,8 @@ def publish(exp, push=False):
             for folder in (exp/'arms'/arm/'cases').glob('case_*'):
                 paths += [folder/name for name in ('intent.json', 'static_plan.json', 'diagnostic_results.json',
                     'fairness_contract.json', 'controlled_replay.json', 'classification_input.json',
-                    'classification_result.json', 'model_usage.json')]
+                    'classification_result.json', 'classification_input_b0.json',
+                    'classification_result_b0.json', 'model_usage.json')]
         hashes = {}
         for source in paths:
             if not source.is_file() or source.is_symlink():

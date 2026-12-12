@@ -20,8 +20,10 @@ On Windows, open `START_NATIVE16.bat` to view all Native16 runs on port 8773.
 After pulling viewer code, stop the existing server with Ctrl+C and start it
 again so Python loads the updated code. V3 classification results live under
 `arms/b1/cases` and `arms/b2/cases`. Select a case from the sidebar, then switch
-between B1 and B2 to read its follow-ups and saved failure-label evidence.
+between B0, B1 and B2 to read the baseline or the follow-ups and saved failure-label evidence.
 The run's 16 cases are separate interviews; follow-up counts appear per case.
+The visible Precision / Recall / F1 table compares all available conditions on
+the same completed aligned cases. B0 retains the historical classifier policy.
 
 Run these commands from the repository root with Python 3. The tools use the
 standard library; no package installation is required. Review and offline checks

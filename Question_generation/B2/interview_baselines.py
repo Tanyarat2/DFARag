@@ -1,0 +1,75 @@
+"""Load unchanged historical B0 and compare conditions on identical saved Gold cases."""
+import json
+from pathlib import Path
+
+from .mesec_adapter import predicted_labels
+
+
+ACTIVE_CODES = frozenset(('E2', 'E4', 'E5', 'E6', 'E7', 'E8', 'E9', 'E10',
+                          'E12', 'E13', 'E14', 'E15', 'E16'))
+
+
+def read(path, default=None):
+    return json.loads(path.read_text(encoding='utf-8')) if path.is_file() else default
+
+
+def load_b0(folder, selection, inputs):
+    """Use a run's frozen B0 first, or its exact parent exchange from a V2 snapshot."""
+    manifest = read(folder / 'experiment_manifest.json', {})
+    parent_name = Path(manifest.get('parent_experiment') or '').name
+    parent = folder.parent / parent_name.removeprefix('b2_') if parent_name else None
+    parent_selection = read(parent / 'selection.json', {}).get('selection', []) if parent else []
+    parent_indices = {entry['query_id']: i for i, entry in enumerate(parent_selection, 1)}
+    parent_inputs = {entry['query_id']: entry for entry in read(parent / 'inputs.json', [])} if parent else {}
+    results = {}
+    for i, entry in enumerate(selection, 1):
+        query_id = entry['query_id']
+        candidates = [folder / 'cases' / f'case_{i:03d}' / 'classification_result_b0.json']
+        candidates += [folder / 'arms' / arm / 'cases' / f'case_{i:03d}' / 'classification_result_b0.json'
+                       for arm in ('b1', 'b2')]
+        parent_case = parent_inputs.get(query_id)
+        original = inputs[query_id]
+        if parent_case and query_id in parent_indices and all(
+                parent_case.get(key) == original.get(key) for key in ('question', 'original_rag_answer')):
+            candidates.append(parent / 'cases' / f'case_{parent_indices[query_id]:03d}' / 'classification_result_b0.json')
+        results[i] = None
+        for path in candidates:
+            result = read(path)
+            if result is not None and result.get('case_id') == query_id:
+                results[i] = result
+                break
+    return results
+
+
+def labels(result):
+    if result is None:
+        return set()
+    prediction = result.get('prediction', {})
+    if 'checks' in prediction:
+        return {check['code'] for check in prediction['checks'] if check.get('status') == 'supported'}
+    return predicted_labels(prediction)
+
+
+def comparison_scores(results, gold_by_case, excluded=()):
+    """Micro scores use the same aligned, classified cases for every available condition."""
+    available = [condition for condition, cases in results.items() if any(value is not None for value in cases.values())]
+    aligned = [i for i, row in gold_by_case.items()
+               if row.get('alignment_verified') is not False and i not in excluded
+               and available and all(results[condition].get(i) is not None for condition in available)]
+    scores = {}
+    for condition, cases in results.items():
+        if condition not in available or not aligned:
+            scores[condition] = None
+            continue
+        tp = fp = fn = 0
+        for i in aligned:
+            gold = set(gold_by_case[i]['gold']) & ACTIVE_CODES
+            predicted = labels(cases[i]) & ACTIVE_CODES
+            tp += len(gold & predicted)
+            fp += len(predicted - gold)
+            fn += len(gold - predicted)
+        scores[condition] = {'cases': len(aligned), 'tp': tp, 'fp': fp, 'fn': fn,
+                             'precision': tp / (tp + fp) if tp + fp else 0,
+                             'recall': tp / (tp + fn) if tp + fn else 0,
+                             'f1': 2 * tp / (2 * tp + fp + fn) if 2 * tp + fp + fn else 0}
+    return aligned, scores

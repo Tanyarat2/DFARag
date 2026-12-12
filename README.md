@@ -11,9 +11,10 @@ attribution experiment; live probing and the final comparison are not implemente
 
 ## Quick start
 
-Use `main` for ongoing work, classifiers, and published experiment results. V2
-and V3 results are separate directories under `result/question_generation` and
-do not need separate branches. Pull updates with `git pull --ff-only origin main`.
+Use `Questin_generation_ps` for Question Generation work and published experiment
+results. V2 and V3 results are separate directories under
+`result/question_generation` and do not need separate branches. Pull updates
+with `git pull --ff-only origin Questin_generation_ps`.
 
 On Windows, open `START_NATIVE16.bat` to view all Native16 runs on port 8773.
 After pulling viewer code, stop the existing server with Ctrl+C and start it

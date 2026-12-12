@@ -10,7 +10,7 @@ import subprocess
 HERE = Path(__file__).resolve().parent
 REPOSITORY = HERE.parents[1]
 RESULT_NAME = 'native16_v2_min1_20261212'
-BRANCH = 'main'
+BRANCH = 'Questin_generation_ps'
 
 
 def command(*args):

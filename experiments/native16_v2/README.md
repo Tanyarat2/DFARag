@@ -20,12 +20,12 @@ The local viewer runs in screen `native16_v2_local` at http://127.0.0.1:8773/ an
 reads live checkpoints. Attach to the runner with `screen -r b2_native16_v2_run`.
 
 `run_screen.sh` starts the single driver, retains its exit code, then exports,
-commits and pushes the result to `main`. Incomplete
+commits and pushes the result to `Questin_generation_ps`. Incomplete
 outcomes are published with their actual status. `publish_results.py` exports
 only named result files; caches, credentials, model assets and logs stay private.
 The final publication exit code is saved as `publish_exit_code.txt`.
 
-After pulling `main` on another computer, run `START_NATIVE16_V2.bat` on
+After pulling `Questin_generation_ps` on another computer, run `START_NATIVE16_V2.bat` on
 Windows, or:
 
 ```bash

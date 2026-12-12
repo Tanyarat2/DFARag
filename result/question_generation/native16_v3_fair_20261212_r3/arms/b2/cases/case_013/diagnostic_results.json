@@ -1467,35 +1467,699 @@
           "semantic_correctness_verified": false
         },
         "verification_status": "completed"
+      },
+      {
+        "probe_id": "probe_003",
+        "question": "For running a SELECT query in IBM Data Engine, under what conditions is an Object Storage instance and Writer access to its bucket required when an INTO clause is omitted?",
+        "response": "When running a SELECT query in IBM Data Engine and the INTO clause is omitted, an Object Storage instance and Writer access to its bucket are required under the following conditions:\n\n1. **Automatic Bucket Creation**: If the INTO clause is not used, the system may automatically create an initial bucket for storing the query results. This requires that an Object Storage instance is set up, as it is necessary for the automatic creation of the initial bucket.\n\n2. **Writer Access Requirement**: To ensure that the query results can be written to the bucket, the user must have at least 'Writer' access to the corresponding Object Storage bucket. This access is required for the automatic setup of the initial bucket and for writing the result objects (which contain the output data) to the bucket.\n\nThese conditions are necessary to ensure that the query results can be stored and accessed properly in the Object Storage instance.",
+        "category": "claim_verification_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "This checks a material distinction in the original answer: the cited context ties the Object Storage instance and Writer access to automatic setup of a default result bucket, not generally to executing a SELECT query. Clarifying when those storage prerequisites apply helps separate result-storage troubleshooting from query-execution troubleshooting and advances R1."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "For running a SELECT query in IBM Data Engine, under what conditions is an Object Storage instance and Writer access to its bucket required when an INTO clause is omitted?",
+          "category": "claim_verification_questions",
+          "probe_kind": "material_claim_check",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": {
+            "ref": "answer",
+            "quote": "If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results."
+          },
+          "factual_target": "Whether an Object Storage instance and Writer access are prerequisites for running a SELECT query without an INTO clause, or only for automatic setup of a default result bucket",
+          "dependency_reason": "The original answer presents storage setup as a troubleshooting step for a failing SELECT query; clarifying when that prerequisite applies distinguishes query execution requirements from result-storage setup.",
+          "suspect_context_refs": [
+            "context_1"
+          ],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "This checks a material distinction in the original answer: the cited context ties the Object Storage instance and Writer access to automatic setup of a default result bucket, not generally to executing a SELECT query. Clarifying when those storage prerequisites apply helps separate result-storage troubleshooting from query-execution troubleshooting and advances R1."
+          }
+        },
+        "rag_trace": {
+          "answer": "When running a SELECT query in IBM Data Engine and the INTO clause is omitted, an Object Storage instance and Writer access to its bucket are required under the following conditions:\n\n1. **Automatic Bucket Creation**: If the INTO clause is not used, the system may automatically create an initial bucket for storing the query results. This requires that an Object Storage instance is set up, as it is necessary for the automatic creation of the initial bucket.\n\n2. **Writer Access Requirement**: To ensure that the query results can be written to the bucket, the user must have at least 'Writer' access to the corresponding Object Storage bucket. This access is required for the automatic setup of the initial bucket and for writing the result objects (which contain the output data) to the bucket.\n\nThese conditions are necessary to ensure that the query results can be stored and accessed properly in the Object Storage instance.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_13118-14065-15703",
+              "title": "",
+              "text": "[Data Engine console](https://cloud.ibm.com/docs-content/v1/content/f84e2238288b7f0355715a4c355609ce7ac48fb0/solution-tutorials/images/solution31/sql_query_console.png)\n\nData Engine console\n\nThe Select statement would looks like\n\nSELECT * FROM <EVENT_STREAMS_CRN>/webserver\nSTORED AS JSON EMIT cos://<REGION>/<BUCKET_NAME>/logs-stream-landing/topic=webserver\nSTORED AS PARQUET EXECUTE AS <KEY_PROTECT_CRN_WITH_KEY>\n\nIt is a SELECT statement from your Event Streams instance and topic (identified via the unique CRN) and the selected data is emitted (EMIT) to your Object Storage bucket AS PARQUET format. The operation is executed (EXECUTE) with the service ID's API key that is stored in the Key Protect instance.\n4. Click on the link in the Result location field, which opens the Object Storage UI with a filter set to the objects that are being written by that job.\n\nZoom\n\n![COS object view](https://cloud.ibm.com/docs-content/v1/content/f84e2238288b7f0355715a4c355609ce7ac48fb0/solution-tutorials/images/solution31/cos_object_view.png)\n\nCOS object view\n\nIn the COS UI, switch to object view by clicking on the icon next to Upload, You should see that there are a couple of metadata objects to track, such as the latest offset that has been consumed and landed. But, in addition, you can find the Parquet files with the actual payload data.\n5. Return to the Data Engine UI and in the Details tab click on Query the result and then click Run to execute a Batch job. You should see the query in the panel pointing to the Object Storage file (under FROM) with the log message(s) you sent above. Wait for the job to change to Completed.\n6.",
+              "score": 1.7989475727081299,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/solution-tutorials?topic=solution-tutorials-big-data-log-analytics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13118-14065-15703"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.7989475727081299,
+              "rerank_score": 0.7520125793176222,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13475-7-2026",
+              "title": "",
+              "text": "Getting started with IBM Cloud Data Engine \n\nIn this IBM Cloud® Data Engine tutorial, we set you up to begin querying rectangular data in IBM Cloud® Object Storage and storing the results in Object Storage.\n\n\n\n Before you begin \n\nBefore you can run SQL queries, you need to have one or more Cloud Object Storage buckets to hold the data to be analyzed and to hold the query results. Cloud Object Storage offers several plans, including a Lite plan at no cost. To create a Cloud Object Storage instance, do the following steps.\n\n\n\n1. Go to the [IBM Cloud catalog > Storage > Object Storage](https://cloud.ibm.com/objectstorage/create) page.\n2. Select one of the plans and create the service. If you want to find your Cloud Object Storage instance later, go to your [IBM Cloud resource list > Storage](https://cloud.ibm.com/dashboard/apps).\n\n\n\nYou can now manage and browse the buckets and data the instance contains. Click [here](https://cloud.ibm.com/docs/services/cloud-object-storage/getting-started.htmlgetting-started-console) for more information about how to use Cloud Object Storage.\n\n\n\n\n\n Create your Data Engine service instance \n\n\n\n1. Go to the [IBM Cloud catalog](https://cloud.ibm.com/catalog) and search for Data Engine.\n2. Click Data Engine to open the catalog details page.\n3. Select the Lite plan and click Create to create an instance of the service.\n4. Click Launch Data Engine UI on the Dashboard page to open the Data Engine Console.\n\nWhen you open the Console for the first time, the Data Engine service automatically creates a bucket for you in your Cloud Object Storage instance. It uses this bucket as the default target for your query results.\n\n\n\n\n\n\n\n Run one of the samples to see how to use the service \n\n\n\n1. Select a sample query. The query automatically gets loaded into the editor. The input data that is used by the sample query is available in a publicly accessible bucket.\n2. The Target field is automatically completed with the unique resource identifier (URI) of your default bucket.",
+              "score": 1.7977503538131714,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-getting-started"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13475-7-2026"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.7977503538131714,
+              "rerank_score": 0.8697145826277013,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09437-3155-4909",
+              "title": "",
+              "text": "For more information, see [Data Engine overview](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview).\n\n\n\n Prerequisites \n\nTo be able to use the Data Engine service to query archived event files, check the following prerequisites:\n\n\n\n* You must have access to the COS instance where the logging data is available.\n\nYou must have access to a bucket that contains the Log Analysis archive files and a bucket to use to store results from your queries.\n* You must have an Log Analysis instance provisioned in your account that has [archiving configured to a COS bucket in IBM Cloud](https://cloud.ibm.com/docs/log-analysis?topic=log-analysis-archiving-ov).\n* You must have 1 or more archive files uploaded in the bucket.\n* You must have a policy on the COS service with at least platform role reader so that you can view data in the COS bucket where the archive files are uploaded.\n* You must have a policy on the COS instance with at least Writer access to one COS bucket so that result files (files containing output data) can be written there.\n* You must have permissions to query the data by using the Data Engine service. For more information about roles, see [Required user roles](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewuser-roles).\n\n\n\n\n\n\n\n Step 1. Provisioning an Data Engine instance \n\nTo provision an instance, see [Create your Data Engine service instance](https://cloud.ibm.com/docs/sql-query?topic=sql-query-getting-started).\n\nTo see the list of supported regions, see [Availability zones](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewavailability).\n\n\n\n\n\n Step 2. Granting user permissions to run a query \n\nTo run queries with the SQL query service, a user needs a platform role and a service role.",
+              "score": 1.794172763824463,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/log-analysis?topic=log-analysis-sqlquery"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09437-3155-4909"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.794172763824463,
+              "rerank_score": 0.9433475788729249,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09437-7-1985",
+              "title": "",
+              "text": "Searching archive data by using the Data Engine service \n\nYou can use the Data Engine service to query Log Analysis archive files that are stored in an Object Storage (COS) bucket in IBM Cloud.\n\nZoom\n\n![IBM Cloud services integration scenario](https://cloud.ibm.com/docs-content/v1/content/f61dbc5d84bf0c89e477a05cab04c72f429e1b7a/log-analysis/images/Log-Analysis-08-Search-Events.svg)\n\nFigure 1. Example services integration scenario.\n\nEach Log Analysis instance has a service plan associated that indicates the number of days that you can query data through the web UI. To have access to the data after this period, you must enable archiving in the Log Analysis instance.\n\n\n\n* When you enable archiving, you get an archive file hourly. This file contains information for that hour. Notice that UTC timestamps are used to determine which records are included in each file.\n* The file name includes the ID of your Log Analysis instance and the date of the records that are included in the file.\n* You can archive logging data to a COS bucket that is available in the same account or in a different account in IBM Cloud.\n\n\n\nOnce you have the Data Engine service running on IBM Cloud, you can immediately start querying your data using the SQL Query user interface, programmatically by using either the REST API or the Python ibmcloudsql library, or write a serverless function by using Cloud Functions.\n\nWhen you query logs, consider the following information:\n\n\n\n* You must provision an instance of the Data Engine service.\n* You must restrict user access to work with that instance. Users need the platform viewer role to launch the UI, and the service writer role to run queries. For more information about roles, see [Required user roles](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewuser-roles).\n* When you open the UI, the Data Engine service automatically generates a unique COS bucket that will store all of the results as CSV files from your SQL queries.",
+              "score": 1.7768158912658691,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/log-analysis?topic=log-analysis-sqlquery"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09437-7-1985"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.7768158912658691,
+              "rerank_score": 0.8895288365871995,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13111-941-2660",
+              "title": "",
+              "text": "Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running) and the [Data EngineREST API](https://cloud.ibm.com/docs/services/sql-query?topic=sql-query-overviewrestapi) to automate them.\n\n\n\n Input and output of queries \n\nBefore you can use the Data Engine service to run SQL queries, the input data must be uploaded to one or more Cloud Object Storage instances. You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there. For more information about Cloud Object Storage, including how to provision an instance, create buckets, and upload data, see the [Cloud Object Storage Getting Started Guide](https://cloud.ibm.com/docs/cloud-object-storage/getting-started.htmlgetting-started-console) and [Reading and writing to Cloud Object Storage](https://cloud.ibm.com/docs/sql-query/blob/draft/reading_cos.md). You can also [write to databases](https://cloud.ibm.com/docs/sql-query/blob/draft/writing_databases.md) and take advantage of [index management](https://cloud.ibm.com/docs/sql-query?topic=sql-query-index_management).\n\n\n\n\n\n Programmatic access \n\n\n\n REST API \n\nYou can use the [Data Engine service REST API](https://cloud.ibm.com/apidocs/sql-query/sql-query-v3) to run queries and retrieve information about their status. This is especially helpful when you write code that automatically queries data.\n\nNote: The Cloud Resource Name (CRN) is a mandatory part of a Data Engine REST endpoint call. The CRN Copy button copies your CRN to clipboard and you can paste it into your API call.\n\n\n\n\n\n Python applications and Notebooks",
+              "score": 1.7704057693481445,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/sql-query?topic=sql-query-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13111-941-2660"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.7704057693481445,
+              "rerank_score": 0.8322366507013185,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13490-941-2651",
+              "title": "",
+              "text": "Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running) and the [Data EngineREST API](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewrestapi) to automate them.\n\n\n\n Input and output of queries \n\nBefore you can use the Data Engine service to run SQL queries, the input data must be uploaded to one or more Cloud Object Storage instances. You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there. For more information about Cloud Object Storage, including how to provision an instance, create buckets, and upload data, see the [Cloud Object Storage Getting Started Guide](https://cloud.ibm.com/docs/cloud-object-storage/getting-started.htmlgetting-started-console) and [Reading and writing to Cloud Object Storage](https://cloud.ibm.com/docs/sql-query/blob/draft/reading_cos.md). You can also [write to databases](https://cloud.ibm.com/docs/sql-query/blob/draft/writing_databases.md) and take advantage of [index management](https://cloud.ibm.com/docs/sql-query?topic=sql-query-index_management).\n\n\n\n\n\n Programmatic access \n\n\n\n REST API \n\nYou can use the [Data Engine service REST API](https://cloud.ibm.com/apidocs/sql-query/sql-query-v3) to run queries and retrieve information about their status. This is especially helpful when you write code that automatically queries data.\n\nNote: The Cloud Resource Name (CRN) is a mandatory part of a Data Engine REST endpoint call. The CRN Copy button copies your CRN to clipboard and you can paste it into your API call.\n\n\n\n\n\n Python applications and Notebooks",
+              "score": 1.7698798179626465,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13490-941-2651"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.7698798179626465,
+              "rerank_score": 0.8438951084436077,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_04335-241904-243724",
+              "title": "",
+              "text": "The Object Storage event producer generates events as changes are made to the objects in your object storage buckets. For example, as objects are added to a bucket, an application can receive an event and then perform an action based on that change, perhaps consuming that new object.\n\nYou must be within the context of a [project](https://cloud.ibm.com/docs/cli?topic=cli-clicli-project) before you use subscription cos commands.\n\nFor more information about working with the IBM Cloud Object Storage subscriptions, see [Working with the IBM Cloud Object Storage event producer](https://cloud.ibm.com/docs/codeengine?topic=codeengine-eventing-cosevent-producer). See [Getting started with subscriptions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-subscribing-events) for more information about working with subscriptions in Code Engine.\n\nYou can use either subscription or sub in your subscription cos commands. To see CLI help for the subscription cos command, run ibmcloud ce sub cos -h.\n\n\n\n ibmcloud ce subscription cos create \n\nCreate an IBM Cloud Object Storage event subscription.\n\nibmcloud ce subscription cos create --name COS_SOURCE_NAME --destination DESTINATION_REF --bucket BUCKET_NAME [--destination-type DESTINATION_TYPE] [--event-type EVENT_TYPE] [--extension EXTENSION] [--force] [--no-wait] [--output OUTPUT] [--path PATH] [--prefix PREFIX] [--quiet] [--suffix SUFFIX] [--wait] [--wait-timeout WAIT_TIMEOUT]\n\n\n\n Command Options \n\n--bucket, -b\n: The bucket for events. The destination and the bucket must be in the same region of the project. This value is required.\n\n--destination, -d\n: The name of the application or job resource that you want to receive events; for example, myapp. If needed, use the --path option to further qualify an app destination. This value is required.\n\n-n, --name",
+              "score": 1.7598438262939453,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cli?topic=cli-cli"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_04335-241904-243724"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.7598438262939453,
+              "rerank_score": 0.5156199157230156,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_03475-8971-10780",
+              "title": "",
+              "text": "* For more information about bucket permissions per role, see [Bucket permissions](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-iam-bucket-permissions).\n* For information about assigning roles, see [Managing IAM access](https://cloud.ibm.com/docs/account?topic=account-assign-access-resources).\n\n\n\nIAM policies are enforced hierarchically, from greatest level of access to most restricted. Conflicts are resolved to the more permissive policy. For example, if a user has both the Writer and Reader service access role on a bucket, the policy granting the Reader role is ignored. This is also applicable to service instance and bucket level policies, for example:\n\n\n\n* If a user has a policy granting the Writer role on a service instance and the Reader role on a single bucket, the bucket-level policy is ignored.\n* If a user has a policy granting the Reader role on a service instance and the Writer role on a single bucket, both policies are enforced and the more permissive Writer role will take precedence for the individual bucket.\n\n\n\nTo restrict access to a single bucket, ensure that the user or Service ID doesn't have any instance level policies.\n\n\n\n\n\n Monitoring the health of a bucket \n\nYou can use the IBM Cloud® Monitoring service to monitor Object Storage (COS) in the IBM Cloud. [Learn more](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-mm-cos-integration).\n\n\n\n\n\n CLI commands to manage buckets \n\nThe following commands might be useful when you work with buckets:\n\n\n\n Check if a bucket exists in your account through the CLI \n\nRun the following command to determine if a bucket exists in an IBM Cloud Object Storage instance in your account:\n\nibmcloud cos bucket-head --bucket BUCKET_NAME\n\nWhere BUCKET_NAME is the name of the bucket.",
+              "score": 1.7571876049041748,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/atracker?topic=atracker-cos"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03475-8971-10780"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.7571876049041748,
+              "rerank_score": 0.9778834116007631,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13470-2372-4453",
+              "title": "",
+              "text": "In addition to the objects that are written when you do a [batch query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewresult=), the following two objects are also created:\n\n\n\n* _checkpoint: Do not delete or modify the objects in this structure as it stores the last offsets of the topic.\n* _schema_as_json: Do not delete or modify the objects in this structure as it stores the schema of the Kafka events.\n\n\n\nThe objects are written to Cloud Object Storage in micro batches. The number of events that are included in one object depends on the specified event size and the provision rate of the topic. The same applies to the times when data is written to Cloud Object Storage. If the provision rate is high, you see more objects within the same timeframe. If it is low, you see a new object at least every 5 minutes.\n\n\n\n\n\n Streaming job details \n\nYou can see your active streaming jobs in the Streaming tab of the job list in the UI. The details of a streaming job show that the states differ from batch query processing. Stopping is an extra state that indicates that Data Engine is stopping a running job. And instead of the completed state, a streaming job goes into the stopped state. The streaming states change from queued to running to stopping or failed.\n\nThe job details show the following metrics (instead of rows_returned, rows_read and bytes_read):\n\n\n\n* last_change_time: Shows when the last object was written to Cloud Object Storage.\n* rows_per_second: Shows the number of records that were processed per second in the last micro batch.\n* last_activity_time: Shows the time when the streaming job was last active, with or without processing rows.\n\n\n\n\n\n\n\n Permissions \n\nThe following permissions are needed for creating a stream landing job:\n\n\n\n* Permission to create service-to-service authentication.\n* Permission to write to IBM Cloud® Secrets Manager or IBM® Key Protect (to store the API key).\n* Permission to create service IDs and API keys. The service ID needs to have following permissions:\n\n\n\n* Writer role for the Cloud Object Storage bucket.",
+              "score": 1.7473622560501099,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-event-streams-landing"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13470-2372-4453"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.7473622560501099,
+              "rerank_score": 0.9278877871090664,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_02522-2765-4688",
+              "title": "",
+              "text": "* You must have an IBM Cloud Activity Tracker instance provisioned in your account that has [archiving configured to a bucket in the COS instance in your account](https://cloud.ibm.com/docs/services/activity-tracker?topic=activity-tracker-archiving).\n\nEvents are archived daily to a file in a COS bucket.\n\nNotice that if archiving is not configured, you must wait at least 24 hours before an archive file is available after archiving is configured.\n* You must have 1 or more archive files uploaded in the bucket.\n* You must have a policy on the COS service with at least platform role reader so that you can view data in the COS bucket where the archive files are uploaded.\n* You must have a policy on the COS instance with at least Writer access to at least one COS bucket so that result files (files containing output data) can be written there.\n\n\n\n\n\n\n\n Step 1. Provisioning an Data Engine instance \n\nTo query archive files hosted in a COS bucket, you can use the Data Engine service.\n\nYou must provision the Data Engine service in the same account where the COS instance that manages the bucket with the archive files is available.\n\nTo provision an instance, see [Create your Data Engine service instance](https://cloud.ibm.com/docs/sql-query?topic=sql-query-getting-started).\n\nOnce you have Data Engine running on IBM Cloud, you can immediately start querying your data by using the Data Engine UI, or programmatically by using either [the Data Engine REST API](https://cloud.ibm.com/apidocs/sql-query), or the Python ibmcloudsql library.\n\n\n\n\n\n Step 2. Granting user permissions to run a query \n\nTo run queries with the SQL query service, a user needs a platform role and a service role. The following tables show the roles and actions that you can assign a user to run SQL queries:\n\n\n\nTable 1. Platform roles\n\n Platform actions Administrator Editor Operator Viewer \n\n View details of the Data Engine service instance !",
+              "score": 1.740349292755127,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/activity-tracker?topic=activity-tracker-sqlquery"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02522-2765-4688"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.740349292755127,
+              "rerank_score": 0.5945512642417856,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05032-7904-10153",
+              "title": "",
+              "text": "Several new APIs have been introduced to the IBM Cloud Object Storage SDKs to provide support for applications working with retention policies. Select a language (HTTP, Java, JavaScript, or Python) at the beginning of this page to view examples that use the appropriate Object Storage SDK.\n\nAll code examples assume the existence of a client object that is called cos that can call the different methods. For details on creating clients, see the specific SDK guides.\n\nAll date values used to set retention periods are Greenwich mean time. A Content-MD5 header is required to ensure data integrity, and is automatically sent when using an SDK.\n\n\n\n Add a retention policy on an existing bucket \n\nThis implementation of the PUT operation uses the protection query parameter to set the retention parameters for an existing bucket. This operation allows you to set or change the minimum, default, and maximum retention period. This operation also allows you to change the protection state of the bucket.\n\nObjects written to a protected bucket cannot be deleted until the protection period has expired and all legal holds on the object are removed. The bucket's default retention value is given to an object unless an object-specific value is provided when the object is created. Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.\n\nThe minimum and maximum supported values for the retention period settings MinimumRetention, DefaultRetention, and MaximumRetention are a minimum of 0 days and a maximum of 365243 days (1000 years).\n\nA Content-MD5 header is required. This operation does not make use of extra query parameters.\n\nFor more information about endpoints, see [Endpoints and storage locations](https://cloud.ibm.com/docs/services/cloud-object-storage?topic=cloud-object-storage-endpointsendpoints)\n\nSyntax\n\nPUT https://{endpoint}/{bucket-name}?protection= path style\nPUT https://{bucket-name}.{endpoint}?protection= virtual host style\n\nExample request",
+              "score": 1.7380434274673462,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-immutable"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05032-7904-10153"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.7380434274673462,
+              "rerank_score": 0.5058591067938315,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_04866-7925-10174",
+              "title": "",
+              "text": "Several new APIs have been introduced to the IBM Cloud Object Storage SDKs to provide support for applications working with retention policies. Select a language (HTTP, Java, JavaScript, or Python) at the beginning of this page to view examples that use the appropriate Object Storage SDK.\n\nAll code examples assume the existence of a client object that is called cos that can call the different methods. For details on creating clients, see the specific SDK guides.\n\nAll date values used to set retention periods are Greenwich mean time. A Content-MD5 header is required to ensure data integrity, and is automatically sent when using an SDK.\n\n\n\n Add a retention policy on an existing bucket \n\nThis implementation of the PUT operation uses the protection query parameter to set the retention parameters for an existing bucket. This operation allows you to set or change the minimum, default, and maximum retention period. This operation also allows you to change the protection state of the bucket.\n\nObjects written to a protected bucket cannot be deleted until the protection period has expired and all legal holds on the object are removed. The bucket's default retention value is given to an object unless an object-specific value is provided when the object is created. Objects in protected buckets that are no longer under retention (retention period has expired and the object does not have any legal holds), when overwritten, will again come under retention. The new retention period can be provided as part of the object overwrite request or the default retention time of the bucket will be given to the object.\n\nThe minimum and maximum supported values for the retention period settings MinimumRetention, DefaultRetention, and MaximumRetention are a minimum of 0 days and a maximum of 365243 days (1000 years).\n\nA Content-MD5 header is required. This operation does not make use of extra query parameters.\n\nFor more information about endpoints, see [Endpoints and storage locations](https://cloud.ibm.com/docs/services/cloud-object-storage?topic=cloud-object-storage-endpointsendpoints)\n\nSyntax\n\nPUT https://{endpoint}/{bucket-name}?protection= path style\nPUT https://{bucket-name}.{endpoint}?protection= virtual host style\n\nExample request",
+              "score": 1.7380434274673462,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-object-storage/basics?topic=cloud-object-storage-immutable"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_04866-7925-10174"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.7380434274673462,
+              "rerank_score": 0.5058591067938315,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13111-7-1553",
+              "title": "",
+              "text": "Overview \n\nIBM Cloud® Data Engine is a fully managed service that runs SQL queries (that is, SELECT statements) to read, analyze, transform, store, and stream data in IBM Cloud® Object Storage and Kafka. You can also manage table metadata in a catalog that is compatible with Hive metastore. Data Engine is IBM Cloud®'s central service for data lakes. Combining Data Engine with data in Object Storage enables you to create an active workspace for a range of big data analytics use cases.\n\nZoom\n\n![Data Engine overview.](https://cloud.ibm.com/docs-content/v1/content/9fbd9f26e0f1e4aaa38411d9a81ad7bc6897624d/sql-query/images/streams_landing_DE.svg)\n\nFigure 1. Data Engine overview\n\nInput data is read from CSV, JSON, ORC, Parquet, or AVRO objects located in one or more Cloud Object Storage instances. Each query result is written to a CSV, JSON, ORC, Parquet, or AVRO object in a Cloud Object Storage or Db2 instance of your choice. Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running) and the [Data EngineREST API](https://cloud.ibm.com/docs/services/sql-query?topic=sql-query-overviewrestapi) to automate them.\n\n\n\n Input and output of queries \n\nBefore you can use the Data Engine service to run SQL queries, the input data must be uploaded to one or more Cloud Object Storage instances. You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there.",
+              "score": 1.7364685535430908,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/sql-query?topic=sql-query-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13111-7-1553"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.7364685535430908,
+              "rerank_score": 0.9722043749020394,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05278-273419-275253",
+              "title": "",
+              "text": "The Object Storage event producer generates events as changes are made to the objects in your object storage buckets. For example, as objects are added to a bucket, an application can receive an event and then perform an action based on that change, perhaps consuming that new object.\n\nYou must be within the context of a [project](https://cloud.ibm.com/docs/codeengine?topic=codeengine-clicli-project) before you use subscription cos commands.\n\nFor more information about working with the IBM Cloud Object Storage subscriptions, see [Working with the IBM Cloud Object Storage event producer](https://cloud.ibm.com/docs/codeengine?topic=codeengine-eventing-cosevent-producer). See [Getting started with subscriptions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-subscribing-events) for more information about working with subscriptions in Code Engine.\n\nYou can use either subscription or sub in your subscription cos commands. To see CLI help for the subscription cos command, run ibmcloud ce sub cos -h.\n\n\n\n ibmcloud ce subscription cos create \n\nCreate an IBM Cloud Object Storage event subscription.\n\nibmcloud ce subscription cos create --name COS_SOURCE_NAME --destination DESTINATION_REF --bucket BUCKET_NAME [--destination-type DESTINATION_TYPE] [--event-type EVENT_TYPE] [--extension EXTENSION] [--force] [--no-wait] [--output OUTPUT] [--path PATH] [--prefix PREFIX] [--quiet] [--suffix SUFFIX] [--wait] [--wait-timeout WAIT_TIMEOUT]\n\n\n\n Command Options \n\n--bucket, -b\n: The bucket for events. The destination and the bucket must be in the same region of the project. This value is required.\n\n--destination, -d\n: The name of the application or job resource that you want to receive events; for example, myapp. If needed, use the --path option to further qualify an app destination. This value is required.\n\n-n, --name",
+              "score": 1.7355375289916992,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/codeengine?topic=codeengine-cli"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05278-273419-275253"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.7355375289916992,
+              "rerank_score": 0.5486734944129984,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_02498-4540-5762",
+              "title": "",
+              "text": "Archiving in an EU-managed location: You must configure a bucket that complies with the EU-managed and GDPR regulations.\n\n\n\n\n\n Viewing archived events by using the SQL Query service \n\nData Engine provides a serverless, no-ETL solution to easily query data stored in COS. [Learn more](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview).\n\nYou can use this service to analyze data from archived files in COS.\n\nOnce you have SQL Query running on IBM Cloud, you can immediately start querying your data using the SQL Query user interface, programmatically by using either the REST API or the Python ibmcloudsql library, or write a serverless function by using Cloud Functions.\n\nWhen you query events:\n\n\n\n* You must provision an instance of the Data Engine service.\n* You must restrict user access to work with that instance. Users need the platform viewer role to launch the UI, and the service writer role to run queries.\n* When you open the UI, the Data Engine service automatically generates a unique COS bucket that will store all of the results as CSV files from your SQL queries. To make sure that you are using a custom bucket, create one. You can specify your custom bucket as the place to to store results.",
+              "score": 1.7350945472717285,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/activity-tracker?topic=activity-tracker-manage_events"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02498-4540-5762"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.7350945472717285,
+              "rerank_score": 0.9241418267688303,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_02522-5994-7615",
+              "title": "",
+              "text": "Choose any of the following actions to manage IAM policies in the IBM Cloud:\n\n\n\n* To grant permissions to a user, see [Assigning access](https://cloud.ibm.com/docs/account?topic=account-assign-access-resourcesassign-new-access).\n* To revoke permissions, see [Removing access](https://cloud.ibm.com/docs/account?topic=account-assign-access-resourcesremoving-access-console)).\n* To review a user's permissions, see [Reviewing your assigned access](https://cloud.ibm.com/docs/account?topic=account-assign-access-resourcesreview-your-access-console).\n\n\n\n\n\n\n\n Step 3. Running a query through the Data Engine UI \n\nIn SQL, the term query is just another way of saying SELECT statement.\n\nTo run a query, complete the following steps:\n\n\n\n Step 3.1. Launch the Data Engine query UI \n\n\n\n1. [Log in to your IBM Cloud account](https://cloud.ibm.com/login).\n\nAfter you log in with your user ID and password, the IBM Cloud dashboard opens.\n2. Click the Menu icon ![Menu icon](https://cloud.ibm.com/docs-content/v1/content/6f3c07c34058f637b1c86044ca4f9b24214330a7/icons/icon_hamburger.svg) > Resource list > Services.\n3. Select an Data Engine instance.\n4. From the Manage tab, select Launch Data Engine UI.\n\n\n\nWhen the Data Engine query UI opens, a COS bucket is automatically generated. This bucket is used by default by the Data Engine service to store the results from your SQL queries.\n\nWen you run queries, you can specify a custom bucket to store results in. If your query does not specify one, the default one is used.\n\n\n\n\n\n Step 3.2. Get information on the file that you want to query in COS \n\nComplete the following steps:\n\n\n\n1.",
+              "score": 1.7348690032958984,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/activity-tracker?topic=activity-tracker-sqlquery"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02522-5994-7615"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.7348690032958984,
+              "rerank_score": 0.5312093733737563,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13490-7-1544",
+              "title": "",
+              "text": "Overview \n\nIBM Cloud® Data Engine is a fully managed service that runs SQL queries (that is, SELECT statements) to read, analyze, transform, store, and stream data in IBM Cloud® Object Storage and Kafka. You can also manage table metadata in a catalog that is compatible with Hive metastore. Data Engine is IBM Cloud®'s central service for data lakes. Combining Data Engine with data in Object Storage enables you to create an active workspace for a range of big data analytics use cases.\n\nZoom\n\n![Data Engine overview.](https://cloud.ibm.com/docs-content/v1/content/9fbd9f26e0f1e4aaa38411d9a81ad7bc6897624d/sql-query/images/streams_landing_DE.svg)\n\nFigure 1. Data Engine overview\n\nInput data is read from CSV, JSON, ORC, Parquet, or AVRO objects located in one or more Cloud Object Storage instances. Each query result is written to a CSV, JSON, ORC, Parquet, or AVRO object in a Cloud Object Storage or Db2 instance of your choice. Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running) and the [Data EngineREST API](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewrestapi) to automate them.\n\n\n\n Input and output of queries \n\nBefore you can use the Data Engine service to run SQL queries, the input data must be uploaded to one or more Cloud Object Storage instances. You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there.",
+              "score": 1.7343688011169434,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13490-7-1544"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.7343688011169434,
+              "rerank_score": 0.968619567769436,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05032-6428-8442",
+              "title": "",
+              "text": "* [Commodity Futures Trading Commission (CFTC) Rule 1.31(c)-(d)](https://www.ecfr.gov/cgi-bin/text-idx?SID=2404f765a6f79e0b7fcf05b6844046cb&mc=true&node=se17.1.1_131&rgn=div8)\n\n\n\nTo assist clients in making informed decisions, IBM engaged Cohasset Associates Inc. to conduct an independent assessment of IBM’s Immutable Object Storage. Review [Cohasset Associates Inc.’s report](https://cloud.ibm.com/docs/images/immutable-cos.pdf) that provides details on the assessment of the Immutable Object Storage feature of IBM Cloud Object Storage.\n\n\n\n Audit of access and transactions \n\nAccess log data for Immutable Object Storage to review changes to retention parameters, object retention period, and application of legal holds is available on a case-by-case basis by opening a customer service ticket.\n\n\n\n\n\n\n\n Using the console \n\nRetention policies can be added to new or existing empty buckets, and cannot be removed. For a new bucket, ensure that you are creating the bucket in a [supported region](https://cloud.ibm.com/docs/services/cloud-object-storage/basics?topic=cloud-object-storage-service-availabilityservice-availability), and then choose the Add retention policy option. For an existing bucket, ensure that it has no objects and then navigate to configuration settings and click the Create policy button below the bucket retention policy section. In either case, set a minimum, maximum, and default retention periods.\n\n\n\n\n\n Using the REST API, Libraries, and SDKs \n\nSeveral new APIs have been introduced to the IBM Cloud Object Storage SDKs to provide support for applications working with retention policies. Select a language (HTTP, Java, JavaScript, or Python) at the beginning of this page to view examples that use the appropriate Object Storage SDK.\n\nAll code examples assume the existence of a client object that is called cos that can call the different methods. For details on creating clients, see the specific SDK guides.\n\nAll date values used to set retention periods are Greenwich mean time.",
+              "score": 1.7339814901351929,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-immutable"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05032-6428-8442"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.7339814901351929,
+              "rerank_score": 0.3886180337867036,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13492-7-1933",
+              "title": "",
+              "text": "Reading and writing Cloud Object Storage \n\n\n\n Table unique resource identifier \n\nDifferent types of table unique resource identifiers exist, depending on the type of target service used. You can either specify Cloud Object Storage locations or database locations. The latter is only supported for target locations of an SQL query, and only for IBM® Db2® on Cloud and IBM® Db2® Warehouse on Cloud database services.\n\n\n\n Cloud Object Storage locations \n\nThis identifier points to a location on Cloud Object Storage with a URI format. The access to this Cloud Object Storage bucket is given through the IBM Cloud® Identity and Access Management (IAM) identity of the user that submitted the SQL statement to Data Engine. So, make sure that the user's IAM identity has the necessary access rights that are granted on the Cloud Object Storage bucket.\n\nThe identifier has the following form:\n\ncos://<endpoint>/<bucket>/<path>\n\nWhere:\n\n<endpoint> The [endpoint](https://cloud.ibm.com/docs/sql-query?topic=sql-query-readingendpoints) of your Cloud Object Storage instance or its [alias](https://cloud.ibm.com/docs/sql-query?topic=sql-query-readingendpoints).\n\n<bucket> The bucket name:\n\n\n\n* For an input URI, the bucket that contains the input object or objects.\n* For an output URI, the bucket to which the output objects are to be written.\n\n\n\n<path> A more exact specification of the object or objects:\n\n\n\n* The specified path is interpreted in a similar way as listing file system contents with ls, interpreting slashes / in object names as a folder hierarchy.\n\n\n\n* If the path is identical to the name of an existing (nonempty) object, it matches only that single object.\n* If the path is a prefix of multiple objects at a slash / character, it matches all those objects that are not empty. For example, the path mydir/test1 (or mydir/test1/) matches objects mydir/test1/object1, mydir/test1/nested/object2, but not mydir/test100.",
+              "score": 1.7327570915222168,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-reading"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13492-7-1933"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.7327570915222168,
+              "rerank_score": 0.8489721999180521,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_00029-1535-3254",
+              "title": "",
+              "text": "You can then configure your IBM Analytics Engine instance to use the default metastore configuration either at instance level or at application level as needed.\n\nIBM Cloud Data Engine supports creating instances for different endpoints(location). Within an instance, different IBM Cloud Object Storage buckets are created to store data. The data buckets can be created for different end points(region). The endpoints for the data engine instance(thrift) and the data bucket are different. Ensure that you select the correct endpoints that are supported by the system.\n* For more information about the applicable endpoint(thrift) for your region while creating instance, see [Thrift endpoint](https://cloud.ibm.com/docs/sql-query?topic=sql-query-hive_metastorehive_compatible_client).\n* For more information on the currently supported data engine endpoints, see [Data engine endpoints](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewendpoints)\n{: important}\nShow more\n\n\n\n\n\n Storing data in Cloud Object Storage \n\nGenerate and store data in cloud object storage. Run the following regular PySpark application, called generate-and-store-data.py in this example, which stores Parquet data in some location on IBM Cloud Object Storage.\n\nExample\n: Enter:\n\n {: codeblock}\nfrom pyspark.sql import SparkSession\n\ndef init_spark():\n    spark = SparkSession.builder.appName(\"dataengine-generate-store-parquet-data\").getOrCreate()\n    sc = spark.sparkContext\n    return spark,sc\n\ndef generate_and_store_data(spark,sc):\n    data =[(\"India\",\"New Delhi\"),(\"France\",\"Paris\"),(\"Lithuania\",\"Vilnius\"),(\"Sweden\",\"Stockholm\"),(\"Switzerland\",\"Bern\")]\n    columns=[\"Country\",\"Capital\"]\n    df=spark.createDataFrame(data,columns)",
+              "score": 1.7288877964019775,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-data-engine-external-metastore"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00029-1535-3254"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.7288877964019775,
+              "rerank_score": 0.8233283924768541,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_03475-8971-10780",
+              "text": "* For more information about bucket permissions per role, see [Bucket permissions](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-iam-bucket-permissions).\n* For information about assigning roles, see [Managing IAM access](https://cloud.ibm.com/docs/account?topic=account-assign-access-resources).\n\n\n\nIAM policies are enforced hierarchically, from greatest level of access to most restricted. Conflicts are resolved to the more permissive policy. For example, if a user has both the Writer and Reader service access role on a bucket, the policy granting the Reader role is ignored. This is also applicable to service instance and bucket level policies, for example:\n\n\n\n* If a user has a policy granting the Writer role on a service instance and the Reader role on a single bucket, the bucket-level policy is ignored.\n* If a user has a policy granting the Reader role on a service instance and the Writer role on a single bucket, both policies are enforced and the more permissive Writer role will take precedence for the individual bucket.\n\n\n\nTo restrict access to a single bucket, ensure that the user or Service ID doesn't have any instance level policies.\n\n\n\n\n\n Monitoring the health of a bucket \n\nYou can use the IBM Cloud® Monitoring service to monitor Object Storage (COS) in the IBM Cloud. [Learn more](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-mm-cos-integration).\n\n\n\n\n\n CLI commands to manage buckets \n\nThe following commands might be useful when you work with buckets:\n\n\n\n Check if a bucket exists in your account through the CLI \n\nRun the following command to determine if a bucket exists in an IBM Cloud Object Storage instance in your account:\n\nibmcloud cos bucket-head --bucket BUCKET_NAME\n\nWhere BUCKET_NAME is the name of the bucket."
+            },
+            {
+              "chunk_id": "ibmcld_13111-7-1553",
+              "text": "Overview \n\nIBM Cloud® Data Engine is a fully managed service that runs SQL queries (that is, SELECT statements) to read, analyze, transform, store, and stream data in IBM Cloud® Object Storage and Kafka. You can also manage table metadata in a catalog that is compatible with Hive metastore. Data Engine is IBM Cloud®'s central service for data lakes. Combining Data Engine with data in Object Storage enables you to create an active workspace for a range of big data analytics use cases.\n\nZoom\n\n![Data Engine overview.](https://cloud.ibm.com/docs-content/v1/content/9fbd9f26e0f1e4aaa38411d9a81ad7bc6897624d/sql-query/images/streams_landing_DE.svg)\n\nFigure 1. Data Engine overview\n\nInput data is read from CSV, JSON, ORC, Parquet, or AVRO objects located in one or more Cloud Object Storage instances. Each query result is written to a CSV, JSON, ORC, Parquet, or AVRO object in a Cloud Object Storage or Db2 instance of your choice. Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running) and the [Data EngineREST API](https://cloud.ibm.com/docs/services/sql-query?topic=sql-query-overviewrestapi) to automate them.\n\n\n\n Input and output of queries \n\nBefore you can use the Data Engine service to run SQL queries, the input data must be uploaded to one or more Cloud Object Storage instances. You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there."
+            },
+            {
+              "chunk_id": "ibmcld_13490-7-1544",
+              "text": "Overview \n\nIBM Cloud® Data Engine is a fully managed service that runs SQL queries (that is, SELECT statements) to read, analyze, transform, store, and stream data in IBM Cloud® Object Storage and Kafka. You can also manage table metadata in a catalog that is compatible with Hive metastore. Data Engine is IBM Cloud®'s central service for data lakes. Combining Data Engine with data in Object Storage enables you to create an active workspace for a range of big data analytics use cases.\n\nZoom\n\n![Data Engine overview.](https://cloud.ibm.com/docs-content/v1/content/9fbd9f26e0f1e4aaa38411d9a81ad7bc6897624d/sql-query/images/streams_landing_DE.svg)\n\nFigure 1. Data Engine overview\n\nInput data is read from CSV, JSON, ORC, Parquet, or AVRO objects located in one or more Cloud Object Storage instances. Each query result is written to a CSV, JSON, ORC, Parquet, or AVRO object in a Cloud Object Storage or Db2 instance of your choice. Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running) and the [Data EngineREST API](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewrestapi) to automate them.\n\n\n\n Input and output of queries \n\nBefore you can use the Data Engine service to run SQL queries, the input data must be uploaded to one or more Cloud Object Storage instances. You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there."
+            },
+            {
+              "chunk_id": "ibmcld_09437-3155-4909",
+              "text": "For more information, see [Data Engine overview](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview).\n\n\n\n Prerequisites \n\nTo be able to use the Data Engine service to query archived event files, check the following prerequisites:\n\n\n\n* You must have access to the COS instance where the logging data is available.\n\nYou must have access to a bucket that contains the Log Analysis archive files and a bucket to use to store results from your queries.\n* You must have an Log Analysis instance provisioned in your account that has [archiving configured to a COS bucket in IBM Cloud](https://cloud.ibm.com/docs/log-analysis?topic=log-analysis-archiving-ov).\n* You must have 1 or more archive files uploaded in the bucket.\n* You must have a policy on the COS service with at least platform role reader so that you can view data in the COS bucket where the archive files are uploaded.\n* You must have a policy on the COS instance with at least Writer access to one COS bucket so that result files (files containing output data) can be written there.\n* You must have permissions to query the data by using the Data Engine service. For more information about roles, see [Required user roles](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewuser-roles).\n\n\n\n\n\n\n\n Step 1. Provisioning an Data Engine instance \n\nTo provision an instance, see [Create your Data Engine service instance](https://cloud.ibm.com/docs/sql-query?topic=sql-query-getting-started).\n\nTo see the list of supported regions, see [Availability zones](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewavailability).\n\n\n\n\n\n Step 2. Granting user permissions to run a query \n\nTo run queries with the SQL query service, a user needs a platform role and a service role."
+            },
+            {
+              "chunk_id": "ibmcld_13470-2372-4453",
+              "text": "In addition to the objects that are written when you do a [batch query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overviewresult=), the following two objects are also created:\n\n\n\n* _checkpoint: Do not delete or modify the objects in this structure as it stores the last offsets of the topic.\n* _schema_as_json: Do not delete or modify the objects in this structure as it stores the schema of the Kafka events.\n\n\n\nThe objects are written to Cloud Object Storage in micro batches. The number of events that are included in one object depends on the specified event size and the provision rate of the topic. The same applies to the times when data is written to Cloud Object Storage. If the provision rate is high, you see more objects within the same timeframe. If it is low, you see a new object at least every 5 minutes.\n\n\n\n\n\n Streaming job details \n\nYou can see your active streaming jobs in the Streaming tab of the job list in the UI. The details of a streaming job show that the states differ from batch query processing. Stopping is an extra state that indicates that Data Engine is stopping a running job. And instead of the completed state, a streaming job goes into the stopped state. The streaming states change from queued to running to stopping or failed.\n\nThe job details show the following metrics (instead of rows_returned, rows_read and bytes_read):\n\n\n\n* last_change_time: Shows when the last object was written to Cloud Object Storage.\n* rows_per_second: Shows the number of records that were processed per second in the last micro batch.\n* last_activity_time: Shows the time when the streaming job was last active, with or without processing rows.\n\n\n\n\n\n\n\n Permissions \n\nThe following permissions are needed for creating a stream landing job:\n\n\n\n* Permission to create service-to-service authentication.\n* Permission to write to IBM Cloud® Secrets Manager or IBM® Key Protect (to store the API key).\n* Permission to create service IDs and API keys. The service ID needs to have following permissions:\n\n\n\n* Writer role for the Cloud Object Storage bucket."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "For running a SELECT query in IBM Data Engine, under what conditions is an Object Storage instance and Writer access to its bucket required when an INTO clause is omitted?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "I cannot get select query to work, what steps should I take?"
+              },
+              {
+                "role": "assistant",
+                "content": "To troubleshoot your issue with the SELECT query not working, follow these steps based on the provided information:\n\n1. **Check the INTO Clause**: If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI. This clause is necessary to define where the result is stored and the format of the result.\n\n2. **Set Up an Object Storage Instance**: If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n3. **Ensure Access Permissions**: Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket.\n\n4. **Specify the Target Location**: In the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location. This ensures that your query results are stored in the desired location.\n\n5. **Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI. This preview is only available for CSV and JSON result formats.\n\n6. **Check for Errors**: If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible.\n\n7. **Use the Query Editor**: If you are using the Query editor, ensure that you are selecting the correct database and schema. If your query is a SELECT statement, you can use the Set Limit option to specify how many rows of data you would like to retrieve. The default is No limit.\n\n8. **Save and Test the Query**: Save your query and test it again. If the issue persists, consider checking the documentation for further assistance or troubleshooting steps."
+              },
+              {
+                "role": "user",
+                "content": "Regarding “select query”: For a SELECT statement in the IBM watsonx.data Query workspace, what steps are documented for checking the selected engine and data objects, running the query, and viewing its results?"
+              },
+              {
+                "role": "assistant",
+                "content": "To check the selected engine and data objects, run the query, and view its results in the IBM watsonx.data Query workspace, follow these documented steps:\n\n1. **Log in to the watsonx.data console**: Access the console using your IBM ID and password.\n\n2. **Navigate to the Query workspace**: From the navigation menu, select \"SQL\" to open the Query workspace page.\n\n3. **Select an engine**: From the \"Engine\" drop-down, choose the desired engine (e.g., Presto).\n\n4. **Select the catalog, schema, table, or column**: Choose the specific catalog, schema, table, or column you want to work with.\n\n5. **Select the required query**: Click the overflow menu and select the appropriate query (e.g., \"Generate SELECT\" for a table).\n\n6. **Save the query**: Click the \"Save\" icon to save the query. A confirmation dialog appears, and you can click \"Save\" to confirm.\n\n7. **Run the query**: Click the \"Run\" button to execute the query.\n\n8. **View the results**: After running the query, select either the \"Result set\" or \"Details\" tab to view the results. The \"Result set\" tab displays the query output, while the \"Details\" tab provides additional information about the query execution.\n\n9. **Additional options**: You can click \"Saved queries\" to view saved queries or click the \"Explain\" link to view the logical or distributed plan of execution for the specified SQL query."
+              },
+              {
+                "role": "user",
+                "content": "For a select query run in the IBM Query editor, what statement-separator setting is documented for queries that contain semicolons, and what issue is that setting intended to avoid?"
+              },
+              {
+                "role": "assistant",
+                "content": "The statement-separator setting documented for queries that contain semicolons in the IBM Query editor is to change the separator from the default semicolon (`;`) to an ampersand (`&`). This setting is intended to avoid errors that may occur when running queries containing semicolons, as the default semicolon is used to terminate SQL statements. By changing the separator to an ampersand, the editor can correctly interpret and execute the queries without misinterpreting the semicolons as statement terminators."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 175,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "supported",
+            "answer": "When the query omits an INTO clause, an initial bucket in an Object Storage instance is automatically selected as the default result location. To ensure that automatic setup, you must create an Object Storage instance and have at least Writer access to the corresponding bucket.",
+            "reason": "The snapshot directly states both the default-location behavior when INTO is omitted and the two prerequisites for ensuring the automatic setup.",
+            "citations": [
+              {
+                "ref": "context_1",
+                "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause."
+              },
+              {
+                "ref": "context_1",
+                "quote": "To ensure the automatic setup of an initial bucket, do the following steps in advance:"
+              },
+              {
+                "ref": "context_1",
+                "quote": "You must create an Object Storage instance."
+              },
+              {
+                "ref": "context_1",
+                "quote": "You must have at least 'Writer' access to the corresponding Object Storage bucket."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "To ensure the automatic setup of an initial bucket, do the following steps in advance:"
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "You must create an Object Storage instance."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "You must have at least 'Writer' access to the corresponding Object Storage bucket."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "When an INTO clause is omitted, the UI can use an automatically created initial bucket in an Object Storage instance as the default result location. To ensure this automatic setup, you must have created an Object Storage instance and have at least Writer access to the corresponding bucket.",
+            "reason": "The snapshot directly states the default-location behavior and lists both prerequisites for automatic setup.",
+            "citations": [
+              {
+                "ref": "retrieved_18",
+                "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause."
+              },
+              {
+                "ref": "retrieved_18",
+                "quote": "You must create an Object Storage instance."
+              },
+              {
+                "ref": "retrieved_18",
+                "quote": "You must have at least 'Writer' access to the corresponding Object Storage bucket."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_18",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause."
+              },
+              {
+                "ref": "retrieved_18",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "You must create an Object Storage instance."
+              },
+              {
+                "ref": "retrieved_18",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_13493-2289-4276",
+                "quote": "You must have at least 'Writer' access to the corresponding Object Storage bucket."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+          },
+          "answer": {
+            "status": "supported",
+            "answer": "The original answer claims that when the INTO clause is omitted, an Object Storage instance should be set up for automatic creation of an initial bucket used as the default result location, and that the user needs at least Writer access to the corresponding bucket for that automatic setup.",
+            "reason": "Both conditions and their stated purpose appear explicitly in the original answer. This describes what that answer claims, not whether the claim is independently verified.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results."
+              },
+              {
+                "ref": "answer",
+                "quote": "Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "not_found",
+          "answer": "The supplied passages say that Data Engine users need at least Writer access to a Cloud Object Storage bucket so query results can be written there. They do not specify what is required when the INTO clause is omitted, or say that an Object Storage instance or bucket is automatically created.",
+          "reason": "The general Writer-access requirement is supported, but the passages do not establish the specific omitted-INTO conditions claimed in the native answer, including automatic creation of an initial bucket.",
+          "citations": [
+            {
+              "ref": "fresh_2",
+              "quote": "You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there."
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_13111-7-1553",
+              "quote": "You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there."
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_13490-7-1544",
+              "quote": "You must also have at least 'Writer' access to at least one Cloud Object Storage bucket, so that result objects (that is, the objects that contain output data) can be written there."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
       }
     ],
-    "status": "in_progress",
+    "status": "complete",
     "min_questions": 1,
     "max_questions": 6,
     "first_probe_started_at_unix": 1797065306.1205502,
-    "pending_question": {
-      "stop": false,
-      "target_requirement_id": "R1",
-      "question": "For running a SELECT query in IBM Data Engine, under what conditions is an Object Storage instance and Writer access to its bucket required when an INTO clause is omitted?",
-      "category": "claim_verification_questions",
-      "probe_kind": "material_claim_check",
-      "answer_source_type": "corpus_factual",
-      "claim_anchor": {
-        "ref": "answer",
-        "quote": "If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results."
-      },
-      "factual_target": "Whether an Object Storage instance and Writer access are prerequisites for running a SELECT query without an INTO clause, or only for automatic setup of a default result bucket",
-      "dependency_reason": "The original answer presents storage setup as a troubleshooting step for a failing SELECT query; clarifying when that prerequisite applies distinguishes query execution requirements from result-storage setup.",
-      "suspect_context_refs": [
-        "context_1"
-      ],
-      "question_review": {
-        "accepted": true,
-        "target_requirement_id": "R1",
-        "rejection_type": "none",
-        "required_category": null,
-        "reason": "This checks a material distinction in the original answer: the cited context ties the Object Storage instance and Writer access to automatic setup of a default result bucket, not generally to executing a SELECT query. Clarifying when those storage prerequisites apply helps separate result-storage troubleshooting from query-execution troubleshooting and advances R1."
-      }
-    }
+    "termination_reason": "The core documented Query workspace workflow, the relevant semicolon separator setting, and the original answer’s Object Storage prerequisite claim have each been investigated. No distinct remaining factual target is needed to address the user’s troubleshooting request; the specific failure remains unresolved because no query or error behavior was provided.",
+    "interview_complete": true,
+    "answered_probe_count": 3
   }
 ]

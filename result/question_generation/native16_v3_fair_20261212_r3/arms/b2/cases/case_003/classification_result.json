@@ -1,0 +1,1564 @@
+{
+  "engine": "failure_classification",
+  "case_id": "Raptor:dc1aaac0b33553d8c897d4150955d803#2",
+  "classification_input_sha256": "73192de4fea9856c0621482c4686042bcfcbb9ee7f5089d9395651b279feaa6e",
+  "model": "openai/gpt-6-luna",
+  "policy": "semantic_requirement_attribution_v3",
+  "prediction": {
+    "checks": [
+      {
+        "code": "E2",
+        "status": "unknown",
+        "reason": "Original chunk boundaries are unavailable. The selected passages cannot establish whether a large chunk mixed topics or hid needed facts.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Explain Real Estate as the last listed option.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E4",
+        "status": "unknown",
+        "reason": "The saved original top-20 retrieval pool is complete for that pool, but not for the original index. The full index is unavailable, so it is unknown whether needed Real Estate content was indexed and absent from complete original retrieval.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Explain Real Estate as the last listed option.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E5",
+        "status": "not_supported",
+        "reason": "The original retrieved pool includes directly relevant Real Estate material, not merely loosely related content; for example, it describes rental-property use. The record does not establish weak substantive relevance of the pool as a whole.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "retrieved_9",
+            "quote": "You can use them as rental properties to supplement your income."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "More information about Real Estate.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_9",
+            "source": "retrieved_candidates",
+            "item_id": "38473-0-302",
+            "quote": "You can use them as rental properties to supplement your income."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E6",
+        "status": "supported",
+        "reason": "Original retrieval includes a Forex answer, while the dialogue history identifies Real Estate as the final Business Ventures option. Retrieval thus supplied a matching but wrong referent for “last option,” and the answer adopted it.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "history_2",
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          },
+          {
+            "ref": "retrieved_1",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "answer",
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "retrieved_1"
+          ],
+          "misleading_relation": "Forex was treated as the referent of “last option,” although the history's final Business Ventures option is Real Estate.",
+          "requested_need": "Explain Real Estate as the last listed option.",
+          "answered_need": "Explain Forex trading as the last option.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "history_2",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          },
+          {
+            "ref": "retrieved_1",
+            "source": "retrieved_candidates",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E7",
+        "status": "supported",
+        "reason": "The original retrieval and reranking trace show useful Real Estate support below the selected cutoff: retrieved_9 is ranked 13 and retrieved_10, with rental-property investment detail, is ranked 9. Only the top five were selected; no equivalent Real Estate support appears in that selected set.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "retrieved_9",
+            "quote": "You can use them as rental properties to supplement your income."
+          },
+          {
+            "ref": "retrieved_10",
+            "quote": "The first is real-estate investing."
+          },
+          {
+            "ref": "context_4",
+            "quote": "The answer to your question is Forex trading."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Explain the Real Estate option, including usable real-estate information available in retrieval.",
+          "answered_need": "The selected context omitted retrieved Real Estate support; the answer explained Forex instead.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_9",
+            "source": "retrieved_candidates",
+            "item_id": "38473-0-302",
+            "quote": "You can use them as rental properties to supplement your income."
+          },
+          {
+            "ref": "retrieved_10",
+            "source": "retrieved_candidates",
+            "item_id": "129364-0-2005",
+            "quote": "The first is real-estate investing."
+          },
+          {
+            "ref": "context_4",
+            "source": "generation_context",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E8",
+        "status": "unknown",
+        "reason": "The actual reranking selected the Forex passage at rank 4 despite more useful Real Estate passages being available below the five-item cutoff. The answer explicitly used the selected Forex passage to identify the referent, demonstrating a link to misleading the answer. [Unmet evidence prerequisite: Reranking needs selected-context evidence]",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "retrieved_1",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "answer",
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          },
+          {
+            "ref": "retrieved_10",
+            "quote": "The first is real-estate investing."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "retrieved_1"
+          ],
+          "misleading_relation": "The selected Forex passage was treated as identifying the requested option, although history identifies Real Estate as the last Business Ventures option and relevant Real Estate passages were retrieved.",
+          "requested_need": "Explain Real Estate as the last listed option.",
+          "answered_need": "Explain Forex trading as the supposed last option.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_1",
+            "source": "retrieved_candidates",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          },
+          {
+            "ref": "retrieved_10",
+            "source": "retrieved_candidates",
+            "item_id": "129364-0-2005",
+            "quote": "The first is real-estate investing."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false,
+        "model_proposed_status": "supported",
+        "prerequisite_error": "Reranking needs selected-context evidence"
+      },
+      {
+        "code": "E9",
+        "status": "not_supported",
+        "reason": "The history resolves the referent to Real Estate, and the original context contains some Real Estate-related material. No verified corpus-wide absence or essential ambiguity is established; the wrong-referent answer does not prove unanswerability.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "history_2",
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Information about Real Estate, resolved by the dialogue history.",
+          "answered_need": "Information about Forex trading.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "history_2",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E10",
+        "status": "supported",
+        "reason": "The answer adds Forex details not supported by the complete original generator context, which only identifies Forex and claims it could reach 250K quicker with at least 500K. Examples of unsupported additions include market liquidity and 24/5 trading.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_4",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "answer",
+            "quote": "The Forex market is the largest and most liquid financial market in the world"
+          },
+          {
+            "ref": "answer",
+            "quote": "the Forex market operates 24 hours a day, five days a week"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "More information about Real Estate.",
+          "answered_need": "A detailed Forex explanation with unsupported market claims.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_4",
+            "source": "generation_context",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The Forex market is the largest and most liquid financial market in the world"
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "the Forex market operates 24 hours a day, five days a week"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E12",
+        "status": "not_supported",
+        "reason": "The answer is about the wrong option rather than an otherwise supported partial answer that omits an essential aspect. The selected original context also lacks usable Real Estate support; omission from a supported partial answer is not established.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Information about Real Estate, with relevant consideration of the five-year $250,000 goal.",
+          "answered_need": "Information about Forex trading.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E13",
+        "status": "supported",
+        "reason": "The answer binds the retrieved Forex passage to the dialogue's “last option” referent, although the prior Business Ventures list ends with Real Estate. This is a concrete evidence-binding error, distinct from the resulting wrong-need response.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_4",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "history_2",
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          },
+          {
+            "ref": "answer",
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "retrieved_1"
+          ],
+          "misleading_relation": "The Forex passage is treated as the history's final listed option, but the final Business Ventures option is Real Estate.",
+          "requested_need": "Explain the last option in the prior response's Business Ventures list.",
+          "answered_need": "Identify Forex as the last option and explain Forex trading.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_4",
+            "source": "generation_context",
+            "item_id": "527522-0-161",
+            "quote": "The answer to your question is Forex trading."
+          },
+          {
+            "ref": "history_2",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E14",
+        "status": "supported",
+        "reason": "The grounded request is for more information about Real Estate, resolved by the conversation history. The answer instead explains Forex trading, materially answering a different need.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "history_2",
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          },
+          {
+            "ref": "answer",
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Explain Real Estate as the last listed option in the context of the user's $250,000-in-five-years goal.",
+          "answered_need": "Explain Forex trading as the supposed last option and a faster route to $250,000.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "history_2",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The \"last option\" you're referring to is **Forex trading**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E15",
+        "status": "not_supported",
+        "reason": "The mismatch concerns which option is being discussed, not a date, timeline, or event order error.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Information about Real Estate.",
+          "answered_need": "Information about Forex trading.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E16",
+        "status": "not_supported",
+        "reason": "No supplied operands or calculation are shown to be misread or calculated incorrectly. Unsupported financial assertions alone do not establish a numerical error.",
+        "requirement_ids": [
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "a leverage ratio of 100:1 means you can control $100,000 with just $1,000."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Relate Real Estate to the $250,000 goal within 5 years.",
+          "answered_need": "Discuss Forex trading and give leverage examples.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "a leverage ratio of 100:1 means you can control $100,000 with just $1,000."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      }
+    ],
+    "primary_failure": "E14",
+    "limitations": [
+      "The complete original index and source-document collection are unavailable, so E4 cannot be determined.",
+      "The original selected context and reranking trace are available. E6/E13 describe the referent and evidence-binding error; E14 describes the resulting mismatch in answered need.",
+      "Probe outputs are separate runs and were not used as evidence of original retrieval, generator access, or corpus-wide absence."
+    ],
+    "supported_failures": [
+      "E6",
+      "E7",
+      "E10",
+      "E13",
+      "E14"
+    ],
+    "automatically_assigned_failures": [],
+    "policy": "semantic_requirement_attribution_v3"
+  },
+  "audit": {
+    "initial": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "Original chunk boundaries are unavailable, so the selected passages cannot establish whether chunking mixed topics or hid needed facts.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate, the last listed option.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The saved top-20 retrieval pool is complete only for that pool, not the original index. The full original index is unavailable, so it cannot be established that needed Real Estate evidence was indexed and missed.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate, the last listed option.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "Although much of the retrieved pool is only broadly related, it also contains directly relevant real-estate passages, including a passage about rental properties. The record does not establish that the pool as a whole had weak substantive relevance.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_9",
+              "quote": "You can use them as rental properties to supplement your income."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate, the last listed option.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "38473-0-302",
+              "quote": "You can use them as rental properties to supplement your income."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "unknown",
+          "reason": "The response resolves “last option” to Forex trading, but the prior response’s Business Ventures list ends with Real Estate. This is a concrete referent mismatch, not merely topical overlap. [Unmet evidence prerequisite: Upstream diagnosis needs original retrieval evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "The answer treats a Forex passage elsewhere in the prior response as the referent of “last option,” instead of the final option in the Business Ventures list.",
+            "requested_need": "Explain the Real Estate option as a possible way to pursue the $250,000 goal within 5 years.",
+            "answered_need": "Explain Forex trading as a quick way to pursue the $250,000 goal.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Upstream diagnosis needs original retrieval evidence"
+        },
+        {
+          "code": "E7",
+          "status": "unknown",
+          "reason": "Useful Real Estate support was retrieved but ranked below the five selected passages. For example, retrieved_9 describes rental-property use, while the reranking trace puts it at rank 13; the selected context instead includes Forex material. This documents loss of relevant support after reranking. [Unmet evidence prerequisite: Reranking needs selected-context evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "retrieved_9",
+              "quote": "You can use them as rental properties to supplement your income."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate, the last listed option.",
+            "answered_need": "The selected context omitted retrieved Real Estate support and the answer explained Forex instead.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "38473-0-302",
+              "quote": "You can use them as rental properties to supplement your income."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Reranking needs selected-context evidence"
+        },
+        {
+          "code": "E8",
+          "status": "unknown",
+          "reason": "Reranking selected the Forex passage at rank 4 despite retrieved Real Estate passages being available and ranked below the five-item selected cutoff. The answer then explicitly used that Forex passage to identify the requested last option, demonstrating how the selected distractor misled the answer. [Unmet evidence prerequisite: Reranking needs selected-context evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "retrieved_1",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            },
+            {
+              "ref": "retrieved_9",
+              "quote": "Real Estate is cheap now and if you hold a few properties for the long term the price should rise."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_1"
+            ],
+            "misleading_relation": "The selected Forex passage was treated as identifying the referent of “last option,” although the prior response’s final Business Ventures option was Real Estate and relevant Real Estate passages were available in retrieval.",
+            "requested_need": "More information about Real Estate, the last listed option.",
+            "answered_need": "More information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_1",
+              "source": "retrieved_candidates",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            },
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "38473-0-302",
+              "quote": "Real Estate is cheap now and if you hold a few properties for the long term the price should rise."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Reranking needs selected-context evidence"
+        },
+        {
+          "code": "E9",
+          "status": "not_supported",
+          "reason": "The supplied history resolves the referent to Real Estate, and original context contains a Forex passage and general financial material. No corpus-wide absence or essential ambiguity is established; answering the wrong referent is not corpus unanswerability.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** real estate can be a good long-term investment, but it requires capital and patience."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Information about Real Estate, identified by the dialogue history.",
+            "answered_need": "Information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [
+            {
+              "citation": {
+                "ref": "history_2",
+                "quote": "- **Real Estate:** real estate can be a good long-term investment, but it requires capital and patience."
+              },
+              "reason": "Nonexact citation: history_2"
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer adds specific Forex explanations and claims—such as market liquidity, 24/5 operation, leverage, and volatility—that are not supported by the frozen original generator passages. The available Forex passage only identifies Forex and says it could reach 250K quicker with at least 500K. These additions are unsupported details beyond the referent error.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "quote": "The Forex market is the largest and most liquid financial market in the world"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate.",
+            "answered_need": "A detailed explanation of Forex trading, including unsupported market characteristics and risks.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The Forex market is the largest and most liquid financial market in the world"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The answer does not give an otherwise supported partial response to the essential Real Estate request: it answers about Forex instead. The original selected context also lacks usable Real Estate support, so omission from a supported partial answer is not established.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_002"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Information about Real Estate, with relevant consideration of the five-year $250,000 goal.",
+            "answered_need": "Information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "supported",
+          "reason": "The answer binds the retrieved Forex passage to the dialogue’s “last option” referent. The history’s Business Ventures list instead names Real Estate last. This is a mistaken use of the evidence’s relation to the dialogue, independently of the answer’s broader failure to address the requested need.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_1"
+            ],
+            "misleading_relation": "The Forex passage is treated as the history’s final listed option, but the final Business Ventures option is Real Estate.",
+            "requested_need": "Identify and explain the last option in the prior response’s Business Ventures list.",
+            "answered_need": "Identify Forex as the last option and explain Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "supported",
+          "reason": "The grounded request is for more information about Real Estate, as resolved by the conversation history. The answer instead devotes itself to Forex, so its answered need is materially different, not merely a different wording of the same topic.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain Real Estate as the last listed option, in the context of the user’s $250,000-in-five-years goal.",
+            "answered_need": "Explain Forex trading as the supposed last option and a way to reach $250,000 more quickly.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "No supported timeline or event-order error is shown. The answer’s mismatch concerns which option is being discussed, not chronology.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Information about Real Estate.",
+            "answered_need": "Information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The answer’s numerical examples are not shown to miscalculate supplied operands or units. The record does not establish an arithmetic error; unsupported numerical or financial assertions are not, by themselves, E16.",
+          "requirement_ids": [
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "You'll just need to start with at least 500K."
+            },
+            {
+              "ref": "answer",
+              "quote": "a leverage ratio of 100:1 means you can control $100,000 with just $1,000."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Relate Real Estate to the $250,000 goal within 5 years.",
+            "answered_need": "Discuss Forex trading and give leverage examples.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "You'll just need to start with at least 500K."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "a leverage ratio of 100:1 means you can control $100,000 with just $1,000."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E14",
+      "limitations": [
+        "The original full index and source-document collection are unavailable; E4 cannot be determined from the complete top-20 pool or corpus-reference excerpts.",
+        "Original selected generator context is available, but the user-facing failure mechanisms overlap: E6/E13 identify the referent/evidence-binding error, while E14 captures the resulting mismatch in answered need.",
+        "Probe outputs are separate runs and were used only as scoped corroboration; they do not establish original generator access or original index membership."
+      ],
+      "supported_failures": [
+        "E10",
+        "E13",
+        "E14"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "reviewed": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "Original chunk boundaries are unavailable. The selected passages cannot establish whether a large chunk mixed topics or hid needed facts.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain Real Estate as the last listed option.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The saved original top-20 retrieval pool is complete for that pool, but not for the original index. The full index is unavailable, so it is unknown whether needed Real Estate content was indexed and absent from complete original retrieval.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain Real Estate as the last listed option.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "The original retrieved pool includes directly relevant Real Estate material, not merely loosely related content; for example, it describes rental-property use. The record does not establish weak substantive relevance of the pool as a whole.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_9",
+              "quote": "You can use them as rental properties to supplement your income."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "38473-0-302",
+              "quote": "You can use them as rental properties to supplement your income."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "supported",
+          "reason": "Original retrieval includes a Forex answer, while the dialogue history identifies Real Estate as the final Business Ventures option. Retrieval thus supplied a matching but wrong referent for “last option,” and the answer adopted it.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "retrieved_1",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_1"
+            ],
+            "misleading_relation": "Forex was treated as the referent of “last option,” although the history's final Business Ventures option is Real Estate.",
+            "requested_need": "Explain Real Estate as the last listed option.",
+            "answered_need": "Explain Forex trading as the last option.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "retrieved_1",
+              "source": "retrieved_candidates",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E7",
+          "status": "supported",
+          "reason": "The original retrieval and reranking trace show useful Real Estate support below the selected cutoff: retrieved_9 is ranked 13 and retrieved_10, with rental-property investment detail, is ranked 9. Only the top five were selected; no equivalent Real Estate support appears in that selected set.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_9",
+              "quote": "You can use them as rental properties to supplement your income."
+            },
+            {
+              "ref": "retrieved_10",
+              "quote": "The first is real-estate investing."
+            },
+            {
+              "ref": "context_4",
+              "quote": "The answer to your question is Forex trading."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain the Real Estate option, including usable real-estate information available in retrieval.",
+            "answered_need": "The selected context omitted retrieved Real Estate support; the answer explained Forex instead.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "38473-0-302",
+              "quote": "You can use them as rental properties to supplement your income."
+            },
+            {
+              "ref": "retrieved_10",
+              "source": "retrieved_candidates",
+              "item_id": "129364-0-2005",
+              "quote": "The first is real-estate investing."
+            },
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "unknown",
+          "reason": "The actual reranking selected the Forex passage at rank 4 despite more useful Real Estate passages being available below the five-item cutoff. The answer explicitly used the selected Forex passage to identify the referent, demonstrating a link to misleading the answer. [Unmet evidence prerequisite: Reranking needs selected-context evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_1",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            },
+            {
+              "ref": "retrieved_10",
+              "quote": "The first is real-estate investing."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_1"
+            ],
+            "misleading_relation": "The selected Forex passage was treated as identifying the requested option, although history identifies Real Estate as the last Business Ventures option and relevant Real Estate passages were retrieved.",
+            "requested_need": "Explain Real Estate as the last listed option.",
+            "answered_need": "Explain Forex trading as the supposed last option.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_1",
+              "source": "retrieved_candidates",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            },
+            {
+              "ref": "retrieved_10",
+              "source": "retrieved_candidates",
+              "item_id": "129364-0-2005",
+              "quote": "The first is real-estate investing."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Reranking needs selected-context evidence"
+        },
+        {
+          "code": "E9",
+          "status": "not_supported",
+          "reason": "The history resolves the referent to Real Estate, and the original context contains some Real Estate-related material. No verified corpus-wide absence or essential ambiguity is established; the wrong-referent answer does not prove unanswerability.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Information about Real Estate, resolved by the dialogue history.",
+            "answered_need": "Information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer adds Forex details not supported by the complete original generator context, which only identifies Forex and claims it could reach 250K quicker with at least 500K. Examples of unsupported additions include market liquidity and 24/5 trading.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "quote": "The Forex market is the largest and most liquid financial market in the world"
+            },
+            {
+              "ref": "answer",
+              "quote": "the Forex market operates 24 hours a day, five days a week"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "More information about Real Estate.",
+            "answered_need": "A detailed Forex explanation with unsupported market claims.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The Forex market is the largest and most liquid financial market in the world"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "the Forex market operates 24 hours a day, five days a week"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The answer is about the wrong option rather than an otherwise supported partial answer that omits an essential aspect. The selected original context also lacks usable Real Estate support; omission from a supported partial answer is not established.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Information about Real Estate, with relevant consideration of the five-year $250,000 goal.",
+            "answered_need": "Information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "supported",
+          "reason": "The answer binds the retrieved Forex passage to the dialogue's “last option” referent, although the prior Business Ventures list ends with Real Estate. This is a concrete evidence-binding error, distinct from the resulting wrong-need response.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_1"
+            ],
+            "misleading_relation": "The Forex passage is treated as the history's final listed option, but the final Business Ventures option is Real Estate.",
+            "requested_need": "Explain the last option in the prior response's Business Ventures list.",
+            "answered_need": "Identify Forex as the last option and explain Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "527522-0-161",
+              "quote": "The answer to your question is Forex trading."
+            },
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "supported",
+          "reason": "The grounded request is for more information about Real Estate, resolved by the conversation history. The answer instead explains Forex trading, materially answering a different need.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "history_2",
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain Real Estate as the last listed option in the context of the user's $250,000-in-five-years goal.",
+            "answered_need": "Explain Forex trading as the supposed last option and a faster route to $250,000.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_2",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "- **Real Estate:** Real estate can be a good long-term investment, but it requires capital and patience."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The \"last option\" you're referring to is **Forex trading**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "The mismatch concerns which option is being discussed, not a date, timeline, or event order error.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Information about Real Estate.",
+            "answered_need": "Information about Forex trading.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "No supplied operands or calculation are shown to be misread or calculated incorrectly. Unsupported financial assertions alone do not establish a numerical error.",
+          "requirement_ids": [
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "a leverage ratio of 100:1 means you can control $100,000 with just $1,000."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Relate Real Estate to the $250,000 goal within 5 years.",
+            "answered_need": "Discuss Forex trading and give leverage examples.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "a leverage ratio of 100:1 means you can control $100,000 with just $1,000."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E14",
+      "limitations": [
+        "The complete original index and source-document collection are unavailable, so E4 cannot be determined.",
+        "The original selected context and reranking trace are available. E6/E13 describe the referent and evidence-binding error; E14 describes the resulting mismatch in answered need.",
+        "Probe outputs are separate runs and were not used as evidence of original retrieval, generator access, or corpus-wide absence."
+      ],
+      "supported_failures": [
+        "E6",
+        "E7",
+        "E10",
+        "E13",
+        "E14"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "condition_blind": true
+  },
+  "api_calls": 20,
+  "cache_hits": 0,
+  "usage": {
+    "prompt_tokens": 231609,
+    "completion_tokens": 12919,
+    "total_tokens": 244528
+  }
+}

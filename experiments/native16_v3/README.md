@@ -120,4 +120,8 @@ python -m http.server 8774 --bind 127.0.0.1 \
   --directory result/question_generation/native16_v3_fair_20261212_r3
 ```
 
-Windows users can run `START_NATIVE16_V3.bat` after fetching the V3 branch.
+The existing interview server on port **8773** also discovers V3 alongside V1/V2
+and displays its saved paired report when selected. Restart the server after
+pulling the viewer update. Windows users can run `START_NATIVE16_V3.bat`, which
+starts this shared viewer with V3 selected; stop the previous port 8773 server
+first. The standalone port 8774 command above remains available.

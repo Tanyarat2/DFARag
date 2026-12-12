@@ -362,11 +362,36 @@ def run_progress(folder):
             + '<p class="note">Reload results to see saved progress. Scores cover completed pairs only until the run finishes.</p></section>')
 
 
+def run_picker(number, runs, run_key):
+    if not runs or len(runs) < 2:
+        return ''
+    options = ''.join(
+        f'<option value="{h(key)}"{" selected" if key == run_key else ""}>{h(label)}</option>'
+        for key, (label, _) in runs.items())
+    return (f'<label class="run-picker">Question run<select data-case="{number}" '
+            f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}\'">'
+            f'{options}</select></label>')
+
+
+def paired_report(folder, number, runs, run_key):
+    """Serve the saved B1/B2 page without coercing its evidence into the B2 format."""
+    report = folder / 'report' / 'index.html'
+    if not report.is_file():
+        report = folder / 'index.html'  # Published snapshots flatten report/.
+    page = report.read_text(encoding='utf-8')
+    navigation = ('<div class="notice">' + run_picker(number, runs, run_key)
+                  + f' · <a href="#case-{number}">Go to selected case {number}</a></div>')
+    return page.replace('<h1>', navigation + '<h1>', 1)
+
+
 def case_page(folder, number, runs=None, run_key=None):
     manifest = read_json(folder / 'selection.json')
     selection = manifest['selection']
     if not 1 <= number <= len(selection):
         raise IndexError
+    protocol = folder / 'experiment_manifest.json'
+    if protocol.is_file() and read_json(protocol).get('arms') == ['b1', 'b2']:
+        return paired_report(folder, number, runs, run_key)
     item = selection[number - 1]
     cases = {c['query_id']: c for c in read_json(folder / 'inputs.json')}
     case = cases[item['query_id']]
@@ -435,16 +460,7 @@ def case_page(folder, number, runs=None, run_key=None):
         links += ' <a href="#ledger">3-Stage Ledger</a>'
     if comparison:
         links = '<a href="#classification">Gold / B0 / B2</a> ' + links
-    run_select = ''
-    if runs and len(runs) > 1:
-        options = ''.join(
-            f'<option value="{h(key)}"{" selected" if key == run_key else ""}>{h(label)}</option>'
-            for key, (label, _) in runs.items()
-        )
-        run_select = (
-            f'<label class="run-picker">Question run<select data-case="{number}" '
-            f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}\'">'
-            f'{options}</select></label>')
+    run_select = run_picker(number, runs, run_key)
     return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{title} | B2 interviews</title><link rel="stylesheet" href="/style.css">'
             f'<aside><strong>B2 interviews</strong>{run_select}<nav aria-label="Choose an interview">{"".join(nav)}</nav></aside>'

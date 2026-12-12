@@ -948,6 +948,752 @@
           "validation_passed": false
         },
         "verification_status": "needs_review"
+      },
+      {
+        "probe_id": "probe_002",
+        "question": "How does creating a secondary index affect the performance of an IBM Cloudant Query, and how is the index defined for fields used in a query?",
+        "response": "Creating a secondary index improves the performance of an IBM Cloudant Query by enabling quick lookup of documents without scanning the entire dataset. The index is defined by specifying the fields to be indexed in the index object, typically those used in the query's selector. The index is created by sending a POST request to the database's _index endpoint with the JSON definition of the index, including the fields array and optionally a partial filter.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "The question targets a distinct, useful part of explaining IBM Cloudant Query: how a secondary index affects query performance and how its field definition relates to the query. The provided Cloudant context directly supports both points, so possible findings can advance R1 beyond the previously covered submission method."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "How does creating a secondary index affect the performance of an IBM Cloudant Query, and how is the index defined for fields used in a query?",
+          "category": "missing_information_questions",
+          "probe_kind": "necessary_decomposition",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "The relationship between secondary indexes and query performance, including how an index definition specifies fields used by a query.",
+          "dependency_reason": "Indexing is a practical part of using IBM Cloudant Query effectively, complementing the already investigated method for submitting a query.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "The question targets a distinct, useful part of explaining IBM Cloudant Query: how a secondary index affects query performance and how its field definition relates to the query. The provided Cloudant context directly supports both points, so possible findings can advance R1 beyond the previously covered submission method."
+          }
+        },
+        "rag_trace": {
+          "answer": "Creating a secondary index improves the performance of an IBM Cloudant Query by enabling quick lookup of documents without scanning the entire dataset. The index is defined by specifying the fields to be indexed in the index object, typically those used in the query's selector. The index is created by sending a POST request to the database's _index endpoint with the JSON definition of the index, including the fields array and optionally a partial filter.",
+          "answer_mode": "live_native_rag",
+          "backend": "hipporag2",
+          "source_method": "HippoRag_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-7-1755",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-7-1755",
+              "text": "Using IBM Cloudant Query FAQ \n\n[IBM® Cloudant® for IBM Cloud® Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.\n\n\n\n How do I use IBM Cloudant Query? \n\nIBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body. For example, this query finds up to 10 documents where the firstname is \"Charles\" and the surname is \"Dickens\":\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"limit\": 10\n}\n\nFor more information, see [Selector Syntax](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n How do I create an index to support an IBM Cloudant Query? \n\nWithout a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time. For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index. A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents. For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-7-1755"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 6.873900295599212e-05,
+              "rerank_score": 5.769419193267822,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 500,
+                  "document_tokens": 500,
+                  "logit": 5.769419193267822
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant-basics",
+              "id": "ibmcld_00576-10323-12287",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00576-10323-12287",
+              "text": "* If you're storing time-series data, encoding time at the start of your _id sorts the primary index by time, for example, 001j40Ox1b2c1B2ubbtm4CsuLB4L35wQ.\n* Partitioned databases group documents that share a partition key together. A partition key must have many values and must not include hot spots to avoid directing a large proportion of your application's traffic to a few partitions.\n\n\n\nFor more information, see the following blog posts:\n\n\n\n* [Time-sortable _ids](https://blog.cloudant.com/2018/08/24/Time-sortable-document-ids.html)\n* [Introduction to partitioned databases](https://blog.cloudant.com/2019/03/05/Partition-Databases-Introduction.html)\n\n\n\n\n\n\n\n Querying and secondary indexes \n\nIBM Cloudant allows queries to run against a single database that returns an array of matching documents and a bookmark, which allows access to the next block of search results. Achieving better query performance depends on having your queries that are supported by suitable secondary indexes. An index allows the database to answer a query without having to trawl through every document in the database, yielding much faster performance.\n\nSee the following tips:\n\n\n\n* It's sometimes difficult to measure the performance of your queries until your data set is large enough to expose slow operations. Generate enough realistic data so that you can test your indexing and query performance before you get to production.\n* IBM Cloudant might return data to you without an index, but you must never rely on this data for production workloads. If your result set includes the warning, No matching index found. Create an index to optimize query time, then you need to revisit your indexing strategy. Use the [explain](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryexplain-plans) feature to see which index is being selected for each query.\n* With several object types in the same database, many use cases can be serviced by a few indexes on fixed attributes.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00576-10323-12287"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 3.121290270384529e-05,
+              "rerank_score": 3.3131518363952637,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 488,
+                  "document_tokens": 488,
+                  "logit": 3.3131518363952637
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-42802-44973",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-42802-44973",
+              "text": "This practice saves IBM Cloudant from having to choose which index to use from the available ones, and it makes it easy for you to remember which index is which.\n\nLet's create an index on our books database from the dashboard. Select the database, then choose the Design Documents tab and Query Indexes from the menu.\n\nAny existing indexes are listed on the side: A special index must exist that represents the primary index, based on the document's _id.\n\nComplete the index definition with the JSON:\n\nClick Create Index when you're done.\n\nClicking the button sends a POST request to the _index endpoint (other API calls are available to update and delete existing indexes).\n\nIndexes are built asynchronously by IBM Cloudant in the background. For large databases, it can take IBM Cloudant some time to construct the index for the first time. The index cannot use the database until that initial build is ready.\n\nWe can repeat our query for books in the 20th century. This time we specify the index name with the use_index field. The answer returns - this time powered by our index. You might not notice a speed improvement for a small database, but the benefit is definitely felt as your data size and query volume grows. Indexing helps your queries remain performant as your application scales.\n\nWhen you tell IBM Cloudant to create a secondary index, it starts a background task that looks at all the documents in turn and creates a new data structure on disk: the index. The index is a balanced tree which pairs the keys (the attribute or attributes that you need indexed) with the document _id they came from.\n\nThe index can be used to efficiently lookup known keys and ranges of keys without having to rescan the entire database.\n\nAnother trick that you can employ at index time is the partial filter. You can optionally supply a partial filter in your index definition. This IBM Cloudant Query selector is executed at index time to decide which documents' data makes it to the index and which are ignored.\n\nIn this example, a selector is employed that allows only dates that fall on a weekend to make it to the index. Smaller indexes are faster and more efficient.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-42802-44973"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 3.067427779501697e-05,
+              "rerank_score": 5.041728496551514,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 483,
+                  "document_tokens": 483,
+                  "logit": 5.041728496551514
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-indexing-and-querying",
+              "id": "ibmcld_00579-1483-3406",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00579-1483-3406",
+              "text": "Since the index does not store the document, you can access any field without thinking ahead about what to store in the index.\n* The disadvantage is that getting the document back is more costly than the alternative of emitting data into the index itself. First, the database has to look up the requested key in the index and then read the associated document. Also, if you’re reading the whole document, but need only a single field, you’re making the database read and transmit data that you don’t need.\n\n\n\nThis example also means that a potential race condition exists here. The document might change, or be deleted, between the index and document read (although unlikely in practice).\n\nEmitting data into the index (a so-called “projection” in relational algebra terms) means that you can fine-tune the exact subset of the document that you need. In other words, you don’t need to emit the whole document. Emit a value that represents only the data you need in the app that is a cut-down object with minimal details, for example:\n\nemit(doc.indexed_field, {name: doc.name, dob: doc.dob});\n\nIf you change your mind on what fields you want to emit, the index needs rebuilding.\n\nIBM Cloudant Query’s JSON indexes use views this way under the hood. IBM Cloudant Query can be a convenient replacement for some types of view queries, but not all. Do take the time to understand when to use one or the other.\n\n\n\n* IBM Cloudant Query [docs](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query)\n* IBM Cloudant guide to using [views](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-viewsusing-views)\n* Performance implications of using [include_docs](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-viewsmulti-document-fetching)\n\n\n\n\n\n\n\n Never rely on the default behavior of IBM Cloudant Query’s no-indexing \n\nIt’s tempting to rely on IBM Cloudant Query's ability to query without creating explicit indexes.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00579-1483-3406"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 3.057497832679166e-05,
+              "rerank_score": 0.9485435485839844,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 501,
+                  "document_tokens": 501,
+                  "logit": 0.9485435485839844
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-classic-release-notes",
+              "id": "ibmcld_00460-34449-36370",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00460-34449-36370",
+              "text": "Query (_find endpoint) improved\n: IBM Cloudant Query now uses a new method to select an index. Learn more about [IBM Cloudant Query index selection](https://www.ibm.com/support/pages/improving-cloudant-query-index-selection).\n\nIndex validation\n: The logic for determining whether a specific index is valid for a query that changed, addressing a bug that might lead to incorrect results.\n\nText indexes\n: Queries that use text indexes no longer fail when $exists: false is used.\n\nPartial indexes\n: Partial indexes are now supported for both JSON and text indexes. For more information, see [Creating a partial index](https://cloud.ibm.com/apidocs/cloudantpostindex) to learn about the partial_filter_selector parameter.\n\nExecution statistics\n: Execution statistics about a query can now be generated. These statistics are enabled by using the execution_stats=true parameter. For more information, see [querying an index by using selector syntax](https://cloud.ibm.com/apidocs/cloudantpostfind) to learn more about execution_stats=true parameter.\n\nPagination\n: [Pagination](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-pagination-and-bookmarks) is supported by using the bookmark field. Bookmarks are enabled for all index types.\n\nuse_index field invalid\n: _find now falls back to any valid index if the value specified in the use_index field is invalid for the current query. When find falls back, the warning field is populated in the query response.\n\n\n\n\n\n 9 October 2017 \n\nError handling\n: If you rely on 500 replies for your application, you might have issues. To fix the problem, update your application to rely on 400 responses.\n: If you don't take care of reduce overflow errors as part of a row in the response body, issues occur. To fix this problem, change the application to handle the errors from view requests.\n\n\n\n\n\n\n\n August 2017 \n\n\n\n 17 August 2017 \n\nThe following changes were made in build 6365:\n\nNew!",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00460-34449-36370"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 3.046850861160517e-05,
+              "rerank_score": 0.5123995542526245,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 490,
+                  "document_tokens": 490,
+                  "logit": 0.5123995542526245
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-44418-46505",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-44418-46505",
+              "text": "The index can be used to efficiently lookup known keys and ranges of keys without having to rescan the entire database.\n\nAnother trick that you can employ at index time is the partial filter. You can optionally supply a partial filter in your index definition. This IBM Cloudant Query selector is executed at index time to decide which documents' data makes it to the index and which are ignored.\n\nIn this example, a selector is employed that allows only dates that fall on a weekend to make it to the index. Smaller indexes are faster and more efficient. If you have a use-case that needs only a subset of the data to be indexed, then a partial filter selector at index-time can help to make the index smaller and more efficient. For example, you might want to index only completed orders, or only expired accounts, or only published blog posts.\n\nTo summarize, the _index endpoint is used to define the index, and an optional partial filter can be applied at query time to make smaller, sparse indexes.\n\nThat's the end of this part. The next part is called MapReduce.\n\n\n\n\n\n\n\n MapReduce video \n\nLearn about MapReduce, which is another way to configure secondary indexes.\n\n\n\n* MapReduce video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 12 - MapReduce.\n\nWe saw how a combination of the _find and _index endpoints allows queries to be performed on the contents of JSON documents. They are backed by secondary indexes to make queries scale as your application grows.\n\nIn this part, we introduce another way of configuring secondary indexes that are called MapReduce.\n\nMapReduce used to be the only way to configure secondary indexes in CouchDB and is still a popular way of querying data from within the document body.\n\nTo create a MapReduce index, you need to supply a JavaScript function that is wrapped in a special document that is called a design document to IBM Cloudant. Design documents' _id fields begin with _design/ for example, _design/mydesigndoc.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-44418-46505"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 3.0403022159286586e-05,
+              "rerank_score": 3.695970058441162,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 491,
+                  "document_tokens": 491,
+                  "logit": 3.695970058441162
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-4998-6652",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-4998-6652",
+              "text": "When you execute a query, passing execution_stats: true as an extra parameter forces IBM Cloudant to enumerate the number of documents it scanned in performing the query, for example:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10,\n\"execution_stats\": true\n}\n\nThe returned data now includes an extra JSON object:\n\n{\n...\n\"execution_stats\": {\n\"total_keys_examined\": 0,\n\"total_docs_examined\": 1000000,\n\"total_quorum_docs_examined\": 0,\n\"results_returned\": 2,\n\"execution_time_ms\": 4400.699\n}\n}\n\nThe ratio between total_docs_examined and results_returned is key here: a high value indicates that too many documents are being scanned per document that is returned.\n\nFor more information, see [Blog post on Optimizing IBM Cloudant Queries](https://blog.cloudant.com/2020/04/24/Optimising-Cloudant-Queries.html).\n\n\n\n\n\n Which IBM Cloudant Query operators defeat the use of an index? \n\nAny of the [combination operators](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryoperators) other than $and can make a query do a full database scan without the help of a secondary index. For example, if an $or operator is used, then no secondary index can be used to assist the query. If in doubt, use the [POST /{db}/_explain](https://cloud.ibm.com/apidocs/cloudant?code=javapostexplain) endpoint to check that an index is used, and the execution_stats: true parameter to measure the efficiency of each query.\n\nFor a type=json index to be used to support a query, it must match the fields that are used in the selector and sort parameters. Comparison operators might be used on the last element to perform range queries.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-4998-6652"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 2.9146048989791158e-05,
+              "rerank_score": 2.1316332817077637,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 500,
+                  "document_tokens": 500,
+                  "logit": 2.1316332817077637
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-41116-43256",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-41116-43256",
+              "text": "The queries that we executed in the previous part were not optimal: to get the answer, IBM Cloudant had to spool through every document in the database in turn to see whether it met with the search criteria.\n\nTo make queries that are run in a performant and scalable way, we need Indexing.\n\nWith IBM Cloudant, you can specify any number of Indexes (or indices).\n\nAn index is a secondary data structure that is built from the document list. It contains data that is sorted by the fields you specify, for example, books that are sorted by date and title. If you perform a query that asks for data that matches a document's date and title, the indexed data structure can be used to speed up the query process. Instead of scanning through every document in turn, IBM Cloudant can jump to the relevant part of the index (say, the section on 20th century books) and retrieve the data much more quickly.\n\nIBM Cloudant Query indexes include two types of indexes: type=json and type=text. These indexes are backed by two underlying indexing technologies that we meet in subsequent parts of this course.\n\nAn index is defined when you POST some JSON to a database's _index endpoint.\n\nThe index object contains a fields array, which specifies which document attributes to index. Usually, the fields that need indexing are equivalent to the attributes used in the selector of a query you're going to use to retrieve the data. That is, if you need to query by the date field, we need to index the date field.\n\nAlthough the name of an index is optional, it's good practice and we follow this convention. It's good to ask IBM Cloudant a question and specify the name of the index you intend it to use. This practice saves IBM Cloudant from having to choose which index to use from the available ones, and it makes it easy for you to remember which index is which.\n\nLet's create an index on our books database from the dashboard. Select the database, then choose the Design Documents tab and Query Indexes from the menu.\n\nAny existing indexes are listed on the side: A special index must exist that represents the primary index, based on the document's _id.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-41116-43256"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 2.9115774766219674e-05,
+              "rerank_score": 5.191003799438477,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 505,
+                  "document_tokens": 505,
+                  "logit": 5.191003799438477
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-indexing-and-querying",
+              "id": "ibmcld_00579-2977-4822",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00579-2977-4822",
+              "text": "* IBM Cloudant guide to using [views](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-viewsusing-views)\n* Performance implications of using [include_docs](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-viewsmulti-document-fetching)\n\n\n\n\n\n\n\n Never rely on the default behavior of IBM Cloudant Query’s no-indexing \n\nIt’s tempting to rely on IBM Cloudant Query's ability to query without creating explicit indexes. This practice is costly in terms of performance, as every lookup is a full scan of the database rather than an indexed lookup. If your data is small, this full-scan lookup doesn’t matter, but as the data set grows, performance becomes a problem for you, and for the cluster as a whole. It is likely that we will limit this facility soon. The IBM Cloudant Dashboard provides a method for creating indexes in an easy way.\n\nCreating indexes and crafting IBM Cloudant Queries that take advantage of them requires some flair. To identify which index is being used by a particular query, send a POST to the _explain endpoint for the database, with the query as data.\n\nFor more information, see [IBM Cloudant Query docs](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query).\n\n\n\n\n\n In IBM Cloudant Search (or IBM Cloudant Query indexes of type text), limit the number of fields \n\nIBM Cloudant Search and IBM Cloudant Query indexes of type text (both of which are Apache Lucene under the hood) provide you with a way to index any number of fields into the index. Some examples exist where this type of indexing is abused either deliberately, or mostly by mistake. Plan your indexing to comprise only the fields required by your actual queries. Indexes take up space and can be costly to rebuild if the number of indexed fields are large.\n\nWe also have the issue of which fields that you store in an IBM Cloudant Search.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00579-2977-4822"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 2.874343602901056e-05,
+              "rerank_score": 2.089228391647339,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 481,
+                  "document_tokens": 481,
+                  "logit": 2.089228391647339
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-6216-7731",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-6216-7731",
+              "text": "If in doubt, use the [POST /{db}/_explain](https://cloud.ibm.com/apidocs/cloudant?code=javapostexplain) endpoint to check that an index is used, and the execution_stats: true parameter to measure the efficiency of each query.\n\nFor a type=json index to be used to support a query, it must match the fields that are used in the selector and sort parameters. Comparison operators might be used on the last element to perform range queries.\n\nFor more information, see [Explain plans](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryexplain-plans).\n\n\n\n\n\n Can I use IBM Cloudant Query with a Lucene index? \n\nYes! IBM Cloudant Query supports two types of indexes:\n\n\n\n* \"type\": \"json\" - a fixed-order index powered by IBM Cloudant's MapReduce API. Good for fixed, boilerplate queries that match every term in the index.\n* \"type\": \"text\" - a Lucene index powered by IBM Cloudant's Search API. Good for general-purpose queries across one, some, or all indexed fields.\n\n\n\nA type=text index is created with an index definition like this:\n\n{\n\"index\": {\n\"fields\": [\n{ \"name\": \"firstname\", \"type\": \"string\"},\n{ \"name\": \"surname\", \"type\": \"string\"},\n{ \"name\": \"date\", \"type\": \"string\"}\n]\n},\n\"ddoc\": \"textindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"text\"\n}\n\nNotice that the fields array requires each attribute to be named and typed (unlike type=json indexes).\n\nThe resultant index can be used by queries that contain one or more of the indexed fields:\n\n{\n\"selector\": {\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10,",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-6216-7731"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 2.854662416046355e-05,
+              "rerank_score": 1.9144580364227295,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 476,
+                  "document_tokens": 476,
+                  "logit": 1.9144580364227295
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-7447-9115",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-7447-9115",
+              "text": "\"type\": \"text\"\n}\n\nNotice that the fields array requires each attribute to be named and typed (unlike type=json indexes).\n\nThe resultant index can be used by queries that contain one or more of the indexed fields:\n\n{\n\"selector\": {\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10,\n\"execution_stats\": true\n}\n\nThe Lucene-backed indexes allow some extra flexibility over type=json indexes. You can use one, some, or all of your indexed fields in any order, and the index supports the query. With type=json indexes, the query must match all of the indexed fields to be useful.\n\nFor more information, see [Creating a type=text index](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querycreating-a-type-text-index).\n\n\n\n\n\n Can I create an IBM Cloudant Query index for a subset of a database? \n\nYes! If your use case requires that queries are performed within the confines of a subset of the database (for example, completed orders, or confirmed users, or in-stock products), then a partial index is best. A partial index allows an IBM Cloudant Query selector to be used at index-build time to winnow the data set that makes it into the index, keeping the index small and performant. Then, at query-time, a standard IBM Cloudant Query selector is used to further filter the partial index to get your result set.\n\nA partial index is created by passing a partial_filter_selector to the POST /{db}/_index method. In this example, only hardback books that have a status of \"published\" or \"reprint\" make it to the index. See the following example:\n\n{\n\"index\": {\n\"partial_filter_selector\": {\n\"$or\": [\n{ \"status\": \"published\" },\n{ \"status\": \"reprint\" }\n],\n\"hardback\": true\n},",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-7447-9115"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 2.837142828698378e-05,
+              "rerank_score": 1.7766846418380737,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 484,
+                  "document_tokens": 484,
+                  "logit": 1.7766846418380737
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-indexes",
+              "id": "ibmcld_00659-7-1787",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00659-7-1787",
+              "text": "Working with indexes \n\nIBM® Cloudant® for IBM Cloud® endpoints can be used to create, list, update, and delete indexes in a database, and to query data by using these indexes.\n\n\n\nTable 1. Available methods and endpoints\n\n Methods Path Description \n\n DELETE /$DATABASE/_index Delete an index. \n GET /$DATABASE/_index List all IBM Cloudant Query indexes. \n POST /$DATABASE/_find Find documents by using a global index. \n POST /$DATABASE/_partition/$PARTITION_KEY/_find Find documents by using a partitioned index. \n POST /$DATABASE/_index Create an index. \n\n\n\n\n\n Creating a partial index \n\nIBM Cloudant Query supports partial indexes by using the partial_filter_selector field. For more information, see the [CouchDB documentation](https://docs.couchdb.org/en/stable/api/database/find.html?highlight=partialpartial-indexes) and the original example.\n\nThe partial_filter_selector field replaces the selector field, previously only valid in text indexes. The selector field is still compatible with an earlier version for text indexes only.\n\nSee the following example query:\n\n{\n\"selector\": {\n\"status\": {\n\"$ne\": \"archived\"\n},\n\"type\": \"user\"\n}\n}\n\nWithout a partial index, this query requires a full index scan to find all the documents of type:user that don't have a status of archived. This situation occurs because a normal index can be used to match contiguous rows, and the $ne operator can't guarantee that.\n\nTo improve response time, you can create an index that excludes documents with status: { $ne: archived } at index time by using the partial_filter_selector field that is shown in the following example:\n\nPOST /db/_index HTTP/1.1\nContent-Type: application/json\nContent-Length: 144\nHost: localhost:5984\n\n{\n\"index\": {\n\"partial_filter_selector\": {\n\"status\": {\n\"$ne\": \"archived\"",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00659-7-1787"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 2.8159711498872002e-05,
+              "rerank_score": 2.05191707611084,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 488,
+                  "document_tokens": 488,
+                  "logit": 2.05191707611084
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-3574-5364",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-3574-5364",
+              "text": "The [POST /{db}/_explain](https://cloud.ibm.com/apidocs/cloudant?code=javapostexplain) API endpoint when passed a JSON object that is usually sent to the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) endpoint, explains how such a query is handled and which indexes, if any, might be used.\n\nIf the index object in the response indicates that \"all_docs\" is being used, a full database scan is required to service the query. We recommend that you use the _explain mechanism to check each IBM Cloudant query to ensure it is using an index before you deploy to production.\n\nFor example, a type=json index on firstname, surname and date is suitable for finding documents for:\n\n\n\n* A known firstname, lastname, and date.\n* A known firstname, lastname, and a range of date values (that use $lt, $lte, $gt, $gte operators).\n* A known firstname and lastname sorted by date.\n\n\n\nIt can also be used to assist queries on firstname, surname, date, and other attributes. In other words, it might be able to answer only part of the query but it can help reduce the number of documents that are scanned to find the answer.\n\n\n\n\n\n How can I ensure that my query is efficent? \n\nIdeally, an IBM Cloudant Query execution would need to scan only one document for each document returned. If a query has to scan a million documents for each one returned, it is clearly not optimal, and is in need of a secondary index to help.\n\nWhen you execute a query, passing execution_stats: true as an extra parameter forces IBM Cloudant to enumerate the number of documents it scanned in performing the query, for example:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10,\n\"execution_stats\": true\n}\n\nThe returned data now includes an extra JSON object:\n\n{\n...",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-3574-5364"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 2.8030440411992144e-05,
+              "rerank_score": 1.8080414533615112,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 493,
+                  "document_tokens": 493,
+                  "logit": 1.8080414533615112
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-indexing-and-querying",
+              "id": "ibmcld_00579-7-1988",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00579-7-1988",
+              "text": "Indexing and querying \n\nThe Index and querying document is the second best practice document in the series. It shows you the following best practices:\n\n\n\n* How to understand the different results between emitting data into a view or not.\n* Why you must never rely on IBM Cloudant Query's ability to query without creating explicit indexes.\n* Why you must limit the number of fields with IBM Cloudant Search (or IBM Cloudant Query indexes of type text).\n* How to manage design documents.\n* Why partitioned queries are faster and cheaper.\n* How to use the primary index as a free search index.\n\n\n\nFor more information, see [Data modeling](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-data-modeling) or [IBM Cloudant in practice](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-cloudant-in-practice).\n\nThe content in this document was originally written by Stefan Kruger as a [Best and worst practice](https://blog.cloudant.com/2019/11/21/Best-and-Worst-Practices.html) blog post on 21 November 2019.\n\n\n\n Understand the tradeoffs in emitting data or not into a view \n\nAs the document that is referenced by a view is always available by using include_docs=true, it is possible to do something like the following example to allow lookups on indexed_field:\n\nemit(doc.indexed_field, null);\n\nThis example has the following advantages and disadvantages:\n\n\n\n* The index is compact. This index size is good, since index size contributes to storage costs.\n* The index is robust. Since the index does not store the document, you can access any field without thinking ahead about what to store in the index.\n* The disadvantage is that getting the document back is more costly than the alternative of emitting data into the index itself. First, the database has to look up the requested key in the index and then read the associated document. Also, if you’re reading the whole document, but need only a single field, you’re making the database read and transmit data that you don’t need.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00579-7-1988"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 2.7553854090620516e-05,
+              "rerank_score": -0.08746828138828278,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 483,
+                  "document_tokens": 483,
+                  "logit": -0.08746828138828278
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-dig-deeper-dashboard",
+              "id": "ibmcld_00522-2652-4218",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00522-2652-4218",
+              "text": "Open the service instance that you created in the prerequisite section.\n3. Open the database that you created.\n4. Go to the Query tab.\n5. Paste the query JSON from the previous section into the Cloudant Query window.\n6. Click Run Query. See the results in the following screen capture:\n\nZoom\n\n![Run the query, and the results show the _id, author, pages, publisher, and year.](https://cloud.ibm.com/docs-content/v1/content/522c6f62358b063f921283400a601c3f9bc66f08/Cloudant/images/indexingdashboard1.png)\n\nFigure 1. Window for running queries\n\n\n\nIBM Cloudant matches the documents that meet your criteria and it seems to do it quickly, but there's a catch. IBM Cloudant isn't using an index to service this query, meaning that the database has to scan every document in the database to get your answer. This scan is fine for small data sets. But if you're running a production application where the data set is expanding all the time, you definitely don't want to rely on unindexed queries.\n\n\n\n\n\n Creating an index \n\nTo create an index, we can tell IBM Cloudant to create an index on the publisher and year fields that we are using in our query.\n\n\n\n1. From the IBM Cloudant Dashboard, select the books database.\n2. Select the Design Documents tab.\n3. Select New Indexes from the Design Documents menu.\n4. Copy and paste the following index definition:\n\n{\n\"index\": {\n\"fields\": [\n\"publisher\", \"year\"\n]\n},\n\"name\": \"publisher-year-index\",indexingdashboard5\n\"type\": \"json\"\n}\n\nSee an example in the following screen capture:\n\nZoom\n\n![Click Create index to create an index.]",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00522-2652-4218"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 2.7299935263058833e-05,
+              "rerank_score": 2.1231529712677,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 413,
+                  "document_tokens": 413,
+                  "logit": 2.1231529712677
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query",
+              "id": "ibmcld_00623-7-1781",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00623-7-1781",
+              "text": "Working with IBM Cloudant Query \n\nIBM® Cloudant® for IBM Cloud® Query is a declarative JSON querying syntax for IBM Cloudant databases. You can use a json or text type of index with IBM Cloudant.\n\nIn the following cases, you can specify how the index is created by making it of type json:\n\n\n\n* You know exactly what data you want to look for.\n* You want to keep storage and processing requirements to a minimum.\n\n\n\nBut for maximum flexibility when you search for data, you typically create an index of type text. Indexes of type text have a simple mechanism for automatically indexing all the fields in the documents.\n\nWhile more flexible, text indexes might take longer to create and require more storage resources than json indexes.\n\n\n\n Creating an index \n\nYou can create an index with one of the following types:\n\n\n\n* \"type\": \"json\"\n* \"type\": \"text\"\n\n\n\n\n\n Creating a type=json index \n\nTo create a JSON index in the database $DATABASE, make a POST request to /$DATABASE/_index with a JSON object that describes the index in the request body. The type field of the JSON object must be set to json. A JSON index can be partitioned or global; this option is set by using the partitioned field.\n\nSee the following example that uses HTTP to request an index of type JSON:\n\nPOST /$DATABASE/_index HTTP/1.1\nContent-Type: application/json\n\nSee the following example of a JSON object that creates a partitioned index that is called foo-partitioned-index for the field called foo:\n\n{\n\"index\": {\n\"fields\": [\"foo\"]\n},\n\"name\" : \"foo-partitioned-index\",\n\"type\" : \"json\",\n\"partitioned\": true\n}\n\nSee the following example of a JSON object that creates a global index that is called bar-global-index for the field called bar:\n\n{\n\"index\": {\n\"fields\": [\"bar\"]\n},\n\"name\" : \"bar-global-index\",",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00623-7-1781"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 2.729910646801445e-05,
+              "rerank_score": 1.9406377077102661,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 466,
+                  "document_tokens": 466,
+                  "logit": 1.9406377077102661
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-9878-11388",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-9878-11388",
+              "text": "By default, an IBM Cloudant Query index is global (for example, not partitioned) but on a partitioned database, a partitioned index can be created by adding partitioned: true when the index is created: e To create a partitioned index on firstname and surname, the POST /<dbname>/_index is used:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byName\",\n\"type\": \"json\",\n\"partitioned\": true\n}\n\nPartitioned indexes can be used when you run only a partitioned query, for example, by using the [GET /<dbname>/_partition/<partition key>/_find](https://cloud.ibm.com/apidocs/cloudant?code=javapostpartitionfind-partitioned-databases) API endpoint.\n\nFor more information, see [Creating a partitioned index](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n Can I use regular expressions in my queries? \n\nYes! IBM Cloudant Query has a [$regex operator](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querythe-regex-operator) that allows regular expression terms within a query.\n\nProceed with caution: if a query contains only a $regex operator, then a secondary index cannot help you - the query results in a document-by-document scan of the database.\n\nA $regex operator can be tagged onto the end of an already performant query. For example, if we already have a type=json index on firstname and surname, we can use the following example:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\",\n\"title\": {\n\"$regex\": \"^Oliv\"\n}\n},\n\"limit\": 10\n}",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-9878-11388"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 2.7196738099653996e-05,
+              "rerank_score": 2.145080089569092,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 470,
+                  "document_tokens": 470,
+                  "logit": 2.145080089569092
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-46013-48065",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-46013-48065",
+              "text": "In this part, we introduce another way of configuring secondary indexes that are called MapReduce.\n\nMapReduce used to be the only way to configure secondary indexes in CouchDB and is still a popular way of querying data from within the document body.\n\nTo create a MapReduce index, you need to supply a JavaScript function that is wrapped in a special document that is called a design document to IBM Cloudant. Design documents' _id fields begin with _design/ for example, _design/mydesigndoc.\n\nWhen IBM Cloudant receives the design document, it sets up a background indexing task, passing each document from the database to your JavaScript function in turn. The key-values that are emitted by your JavaScript function form the basis of the index that is persisted.\n\nLet's look at some example JavaScript functions.\n\nThe function accepts one parameter - the document that is passed to it by the IBM Cloudant indexer. Every time your function calls emit the parameters that you pass from the key-value of the index.\n\nThe first example emits a key of doc.name, so in this case, it is an index for lookups by the name field. There is nothing (null) for the value.\n\nThe second example pre-processes the data before emitting. This pre-processing is a useful way of tidying up strings, trimming whitespace, lower and uppercasing text, applying default values to missing data, or constraining values to certain ranges, and so on.\n\nThe third example adds logic: only documents that are published make it to the index. This logic is equivalent to the partial filter selector that we saw with IBM Cloudant Query.\n\nIndexes build asynchronously and cannot be used until they build completely. Once built, they can be used for selection by key, lists of keys, ranges of keys, and aggregation of data. For example, Find orders between two dates, and calculate the total value of the orders, which are grouped by month.\n\nIBM Cloudant includes the four built-in reducers (or five if you count none).\n\n_count\n: For counting things.\n\n_sum\n: For totalizing values.\n\n_stats",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-46013-48065"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 2.719135852416211e-05,
+              "rerank_score": 2.33087420463562,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 485,
+                  "document_tokens": 485,
+                  "logit": 2.33087420463562
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-39512-41555",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-39512-41555",
+              "text": "The Query is a standard JavaScript object, which is passed to the db.find function which it POSTs to the _find endpoint on your behalf.\n\nNow, time for a practical exercise. Devise your own IBM Cloudant Query that finds the titles of books that are written in the 20th Century. The IBM Cloudant Query documentation is at the on-screen URL if you need it.\n\nPause the presentation here if you don't want to know the answer...\n\nSee one solution:\n\nI use the $and operator to combine two clauses on the date attribute. One clause to locate documents whose date >= 1900, the other to find documents whose date is < the year 2000. Both clauses have to be true to select a document. As we need only the title of the matching books, we can supply a fields attribute instead of being returned the entire document.\n\nTo summarize, IBM Cloudant Query is a query language that is inspired by MongoDB where the syntax is expressed in JSON form.\n\nQueries select subsets of documents from the database by using clauses that operate on data inside the document - not just the document's _id.\n\nQueries are sent to the database's _find endpoint, either programmatically, by using curl, or by using the Dashboard.\n\nThe query's selector decides which cut of data is required,\n\nThat's the end of this part. The next part is called Indexing.\n\n\n\n\n\n\n\n Indexing video \n\nLearn how indexing can speed up your query process.\n\n\n\n* Indexing video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 11 - Indexing.\n\nThe queries that we executed in the previous part were not optimal: to get the answer, IBM Cloudant had to spool through every document in the database in turn to see whether it met with the search criteria.\n\nTo make queries that are run in a performant and scalable way, we need Indexing.\n\nWith IBM Cloudant, you can specify any number of Indexes (or indices).\n\nAn index is a secondary data structure that is built from the document list.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-39512-41555"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 2.7058480407729745e-05,
+              "rerank_score": 2.1575286388397217,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 482,
+                  "document_tokens": 482,
+                  "logit": 2.1575286388397217
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-8857-10224",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-8857-10224",
+              "text": "In this example, only hardback books that have a status of \"published\" or \"reprint\" make it to the index. See the following example:\n\n{\n\"index\": {\n\"partial_filter_selector\": {\n\"$or\": [\n{ \"status\": \"published\" },\n{ \"status\": \"reprint\" }\n],\n\"hardback\": true\n},\n\"fields\": [\"firstname\",\"surname\",\"date\"]\n},\n\"ddoc\" : \"partialindexes\",\n\"name\": \"byNameAndDate\"\n\"type\" : \"json\"\n}\n\nAt query time, the use_index field must be supplied to tell IBM Cloudant that you want it to use the specified index:\n\n{\n\"selector\": {\n\"$or\": [\n{ \"status\": \"published\" },\n{ \"status\": \"reprint\" }\n],\n\"hardback\": true,\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10,\n\"execution_stats\": true,\n\"use_index\": \"partialindexes/byNameAndDate\"\n}\n\nThe partial_filter_selector fields are repeated in the query-time selector.\n\nFor more information, see [Creating a partial index](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querycreating-a-partial-index).\n\n\n\n\n\n Can I use IBM Cloudant Query on partitioned databases? \n\nYes! By default, an IBM Cloudant Query index is global (for example, not partitioned) but on a partitioned database, a partitioned index can be created by adding partitioned: true when the index is created: e To create a partitioned index on firstname and surname, the POST /<dbname>/_index is used:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-8857-10224"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 2.6707613333144333e-05,
+              "rerank_score": 0.09052402526140213,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 465,
+                  "document_tokens": 465,
+                  "logit": 0.09052402526140213
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_00539-7-1755",
+              "text": "Using IBM Cloudant Query FAQ \n\n[IBM® Cloudant® for IBM Cloud® Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.\n\n\n\n How do I use IBM Cloudant Query? \n\nIBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body. For example, this query finds up to 10 documents where the firstname is \"Charles\" and the surname is \"Dickens\":\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"limit\": 10\n}\n\nFor more information, see [Selector Syntax](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n How do I create an index to support an IBM Cloudant Query? \n\nWithout a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time. For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index. A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents. For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\","
+            },
+            {
+              "chunk_id": "ibmcld_00580-41116-43256",
+              "text": "The queries that we executed in the previous part were not optimal: to get the answer, IBM Cloudant had to spool through every document in the database in turn to see whether it met with the search criteria.\n\nTo make queries that are run in a performant and scalable way, we need Indexing.\n\nWith IBM Cloudant, you can specify any number of Indexes (or indices).\n\nAn index is a secondary data structure that is built from the document list. It contains data that is sorted by the fields you specify, for example, books that are sorted by date and title. If you perform a query that asks for data that matches a document's date and title, the indexed data structure can be used to speed up the query process. Instead of scanning through every document in turn, IBM Cloudant can jump to the relevant part of the index (say, the section on 20th century books) and retrieve the data much more quickly.\n\nIBM Cloudant Query indexes include two types of indexes: type=json and type=text. These indexes are backed by two underlying indexing technologies that we meet in subsequent parts of this course.\n\nAn index is defined when you POST some JSON to a database's _index endpoint.\n\nThe index object contains a fields array, which specifies which document attributes to index. Usually, the fields that need indexing are equivalent to the attributes used in the selector of a query you're going to use to retrieve the data. That is, if you need to query by the date field, we need to index the date field.\n\nAlthough the name of an index is optional, it's good practice and we follow this convention. It's good to ask IBM Cloudant a question and specify the name of the index you intend it to use. This practice saves IBM Cloudant from having to choose which index to use from the available ones, and it makes it easy for you to remember which index is which.\n\nLet's create an index on our books database from the dashboard. Select the database, then choose the Design Documents tab and Query Indexes from the menu.\n\nAny existing indexes are listed on the side: A special index must exist that represents the primary index, based on the document's _id."
+            },
+            {
+              "chunk_id": "ibmcld_00580-42802-44973",
+              "text": "This practice saves IBM Cloudant from having to choose which index to use from the available ones, and it makes it easy for you to remember which index is which.\n\nLet's create an index on our books database from the dashboard. Select the database, then choose the Design Documents tab and Query Indexes from the menu.\n\nAny existing indexes are listed on the side: A special index must exist that represents the primary index, based on the document's _id.\n\nComplete the index definition with the JSON:\n\nClick Create Index when you're done.\n\nClicking the button sends a POST request to the _index endpoint (other API calls are available to update and delete existing indexes).\n\nIndexes are built asynchronously by IBM Cloudant in the background. For large databases, it can take IBM Cloudant some time to construct the index for the first time. The index cannot use the database until that initial build is ready.\n\nWe can repeat our query for books in the 20th century. This time we specify the index name with the use_index field. The answer returns - this time powered by our index. You might not notice a speed improvement for a small database, but the benefit is definitely felt as your data size and query volume grows. Indexing helps your queries remain performant as your application scales.\n\nWhen you tell IBM Cloudant to create a secondary index, it starts a background task that looks at all the documents in turn and creates a new data structure on disk: the index. The index is a balanced tree which pairs the keys (the attribute or attributes that you need indexed) with the document _id they came from.\n\nThe index can be used to efficiently lookup known keys and ranges of keys without having to rescan the entire database.\n\nAnother trick that you can employ at index time is the partial filter. You can optionally supply a partial filter in your index definition. This IBM Cloudant Query selector is executed at index time to decide which documents' data makes it to the index and which are ignored.\n\nIn this example, a selector is employed that allows only dates that fall on a weekend to make it to the index. Smaller indexes are faster and more efficient."
+            },
+            {
+              "chunk_id": "ibmcld_00580-44418-46505",
+              "text": "The index can be used to efficiently lookup known keys and ranges of keys without having to rescan the entire database.\n\nAnother trick that you can employ at index time is the partial filter. You can optionally supply a partial filter in your index definition. This IBM Cloudant Query selector is executed at index time to decide which documents' data makes it to the index and which are ignored.\n\nIn this example, a selector is employed that allows only dates that fall on a weekend to make it to the index. Smaller indexes are faster and more efficient. If you have a use-case that needs only a subset of the data to be indexed, then a partial filter selector at index-time can help to make the index smaller and more efficient. For example, you might want to index only completed orders, or only expired accounts, or only published blog posts.\n\nTo summarize, the _index endpoint is used to define the index, and an optional partial filter can be applied at query time to make smaller, sparse indexes.\n\nThat's the end of this part. The next part is called MapReduce.\n\n\n\n\n\n\n\n MapReduce video \n\nLearn about MapReduce, which is another way to configure secondary indexes.\n\n\n\n* MapReduce video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 12 - MapReduce.\n\nWe saw how a combination of the _find and _index endpoints allows queries to be performed on the contents of JSON documents. They are backed by secondary indexes to make queries scale as your application grows.\n\nIn this part, we introduce another way of configuring secondary indexes that are called MapReduce.\n\nMapReduce used to be the only way to configure secondary indexes in CouchDB and is still a popular way of querying data from within the document body.\n\nTo create a MapReduce index, you need to supply a JavaScript function that is wrapped in a special document that is called a design document to IBM Cloudant. Design documents' _id fields begin with _design/ for example, _design/mydesigndoc."
+            },
+            {
+              "chunk_id": "ibmcld_00576-10323-12287",
+              "text": "* If you're storing time-series data, encoding time at the start of your _id sorts the primary index by time, for example, 001j40Ox1b2c1B2ubbtm4CsuLB4L35wQ.\n* Partitioned databases group documents that share a partition key together. A partition key must have many values and must not include hot spots to avoid directing a large proportion of your application's traffic to a few partitions.\n\n\n\nFor more information, see the following blog posts:\n\n\n\n* [Time-sortable _ids](https://blog.cloudant.com/2018/08/24/Time-sortable-document-ids.html)\n* [Introduction to partitioned databases](https://blog.cloudant.com/2019/03/05/Partition-Databases-Introduction.html)\n\n\n\n\n\n\n\n Querying and secondary indexes \n\nIBM Cloudant allows queries to run against a single database that returns an array of matching documents and a bookmark, which allows access to the next block of search results. Achieving better query performance depends on having your queries that are supported by suitable secondary indexes. An index allows the database to answer a query without having to trawl through every document in the database, yielding much faster performance.\n\nSee the following tips:\n\n\n\n* It's sometimes difficult to measure the performance of your queries until your data set is large enough to expose slow operations. Generate enough realistic data so that you can test your indexing and query performance before you get to production.\n* IBM Cloudant might return data to you without an index, but you must never rely on this data for production workloads. If your result set includes the warning, No matching index found. Create an index to optimize query time, then you need to revisit your indexing strategy. Use the [explain](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryexplain-plans) feature to see which index is being selected for each query.\n* With several object types in the same database, many use cases can be serviced by a few indexes on fixed attributes."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "How does creating a secondary index impact the performance of IBM Cloudant Query and how is the index defined for fields used in a query?",
+            "index": {
+              "manifest": "/home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212_r3/arms/b2/cases/case_008/probes/probe_002/hippo-source/hipporag-runtime/cloud/Qwen3-8B-local__disk_sp2026rageval_winny_github_jaist_mtrag_rag_.hf-cache_hub_models--nvidia--NV-Embed-v2_snapshots_3fa59658547db50a1e8e3346cf057fd0c77ed6ef/index_manifest.json",
+              "sha256": "6079b6eff4a4c1f2b46ac0b14bf0df72640d73356537949fc8caa5830b534df4",
+              "graph": "/home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212_r3/arms/b2/cases/case_008/probes/probe_002/hippo-source/hipporag-runtime/cloud/Qwen3-8B-local__disk_sp2026rageval_winny_github_jaist_mtrag_rag_.hf-cache_hub_models--nvidia--NV-Embed-v2_snapshots_3fa59658547db50a1e8e3346cf057fd0c77ed6ef/graph.pickle"
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "I cannot get select query to work, what steps should I take?"
+              },
+              {
+                "role": "assistant",
+                "content": "Ensure the correct IBM Cloud Object Storage identifiers are provided as a Data Engine alias, verify 'Reader' access to the buckets, check the table schema matches the data format, use DESCRIBE TABLE to verify the schema, and ensure the query is correctly formatted with the appropriate STORED AS clause if needed."
+              },
+              {
+                "role": "user",
+                "content": "query definition"
+              },
+              {
+                "role": "assistant",
+                "content": "A query is any operation that submits a POST request to the /query endpoint of the API, used to retrieve subsets of data from a database by using clauses that operate on data inside the document. It is counted only if the request is successful, returning a response with message code 200."
+              },
+              {
+                "role": "user",
+                "content": "how can I improve query"
+              },
+              {
+                "role": "assistant",
+                "content": "You can improve query results by expanding query meaning with synonyms, using the Performance dashboard to fix queries with no results or train data, adjusting query parameters like passage retrieval and return fields, and using relevancy training with example queries and ratings."
+              },
+              {
+                "role": "user",
+                "content": "can you give more details about the query API?"
+              },
+              {
+                "role": "assistant",
+                "content": "The query API allows users to retrieve subsets of data from a database using clauses that operate on data inside the document. It supports features like the 'passages' parameter, which returns relevant passages from documents, and the 'sort' parameter, which enables sorting of results. The API also supports Discovery Query Language (DQL) for more complex queries and natural language queries for simpler searches. The query is counted only if it is successful, returning a response with message code 200. The API is used to submit queries to the /query endpoint and is available for private collections."
+              },
+              {
+                "role": "user",
+                "content": "Can I address my storage space limits? how can I add or delete storage?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you can address storage space limits by deleting unnecessary models, upgrading your plan, or managing storage through the IBM Cloud interface. To add or delete storage, you can adjust NFS storage capacity in the VMware Solutions console by following the outlined steps."
+              },
+              {
+                "role": "user",
+                "content": "what is Data lakes"
+              },
+              {
+                "role": "assistant",
+                "content": "A data lake is an approach to storing data in its native format for organizational use, allowing data to be stored in Object Storage and queried using SQL via Data Engine."
+              },
+              {
+                "role": "user",
+                "content": "how to create schema or tables?"
+              },
+              {
+                "role": "assistant",
+                "content": "To create a schema, log into the IBM watsonx.data console, go to Data manager, select the engine, and create a schema by specifying a name and retention time. To create a table, use the Data manager to upload a file and define the table structure or manually create a table by specifying columns, data types, and other properties."
+              },
+              {
+                "role": "user",
+                "content": "use IBM Cloudant Query"
+              },
+              {
+                "role": "assistant",
+                "content": "1862."
+              },
+              {
+                "role": "user",
+                "content": "How does IBM Cloudant Query submit a JSON selector to retrieve matching documents from a database?"
+              },
+              {
+                "role": "assistant",
+                "content": "IBM Cloudant Query submits a JSON selector to the database's _find endpoint via a POST request, where the JSON specification of the query is passed in the HTTP POST body."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 177,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "supported",
+            "answer": "Without a suitable secondary index, IBM Cloudant Query scans documents one by one until it finds enough matches; as the data set and number of documents scanned grow, response time becomes slower. A secondary index is a pre-calculated data structure that lets Cloudant jump to the relevant data without scanning irrelevant documents. Define the index by POSTing a JSON index definition to `/{db}/_index`; list the fields used by the query in `index.fields` (the example lists `firstname` and `surname`).",
+            "reason": "The snapshot directly describes the performance effect of having no suitable secondary index and the purpose of a secondary index. It also supplies the index endpoint and an example definition listing fields. These details support the answer without relying on prior assistant history.",
+            "citations": [
+              {
+                "ref": "context_1",
+                "quote": "Without a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time."
+              },
+              {
+                "ref": "context_1",
+                "quote": "A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents."
+              },
+              {
+                "ref": "context_1",
+                "quote": "For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\","
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "Without a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\","
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "b7651c5b83dbf73de30e940d0b8376c22a8d73b61f2f2390811ca10f16c966aa"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "Without a suitable secondary index, Cloudant Query may scan documents one by one, which makes response time slower as the data set grows. A secondary index is a pre-calculated structure that lets Cloudant jump to relevant data without scanning irrelevant documents. Define the index by listing the fields used by the query in the index definition’s `fields` array, for example, `\"fields\": [\"firstname\", \"surname\"]`.",
+            "reason": "The snapshot directly describes the performance cost of queries without a suitable index and gives a JSON index definition listing query fields. The explanation combines those supported points.",
+            "citations": [
+              {
+                "ref": "retrieved_6",
+                "quote": "Without a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time."
+              },
+              {
+                "ref": "retrieved_6",
+                "quote": "A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents."
+              },
+              {
+                "ref": "retrieved_6",
+                "quote": "\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\","
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_6",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "Without a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time."
+              },
+              {
+                "ref": "retrieved_6",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents."
+              },
+              {
+                "ref": "retrieved_6",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\","
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "732ee335f1f34bee330ffc261f1a03856c248b966e7a792836cf51a180981f60"
+          },
+          "answer": {
+            "status": "not_found",
+            "answer": "The original answer is “1862.” It makes no claim about how a secondary index affects IBM Cloudant Query performance or how the index is defined.",
+            "reason": "The supplied snapshot contains no supporting span about secondary-index performance or index definitions. The original answer’s source has no usable citation ref, so its text cannot be cited using an actual supplied ref.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "3c444c1a54cac46b00d7262092619197bb2ab1cecd882ab4223d2adc95201e9f"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Fresh-answer verifier failed its evidence contract; native answer remains unverified.",
+          "citations": [],
+          "validation_error": "Nonexact citation: fresh_2",
+          "validation_passed": false
+        },
+        "verification_status": "needs_review"
       }
     ],
     "status": "in_progress",
@@ -957,20 +1703,20 @@
     "pending_question": {
       "stop": false,
       "target_requirement_id": "R1",
-      "question": "How does creating a secondary index affect the performance of an IBM Cloudant Query, and how is the index defined for fields used in a query?",
+      "question": "How does the selector in an IBM Cloudant Query JSON body express fixed-value matches and combined conditions on document fields?",
       "category": "missing_information_questions",
       "probe_kind": "necessary_decomposition",
       "answer_source_type": "corpus_factual",
       "claim_anchor": null,
-      "factual_target": "The relationship between secondary indexes and query performance, including how an index definition specifies fields used by a query.",
-      "dependency_reason": "Indexing is a practical part of using IBM Cloudant Query effectively, complementing the already investigated method for submitting a query.",
+      "factual_target": "How selector syntax represents fixed-value field matches and combines multiple conditions.",
+      "dependency_reason": "Knowing how to construct the selector is a central part of explaining how to use IBM Cloudant Query, beyond submitting it to the endpoint or creating an index.",
       "suspect_context_refs": [],
       "question_review": {
         "accepted": true,
         "target_requirement_id": "R1",
         "rejection_type": "none",
         "required_category": null,
-        "reason": "The question targets a distinct, useful part of explaining IBM Cloudant Query: how a secondary index affects query performance and how its field definition relates to the query. The provided Cloudant context directly supports both points, so possible findings can advance R1 beyond the previously covered submission method."
+        "reason": "Selector syntax is a distinct, practically useful part of explaining how to use IBM Cloudant Query, and the context describes fixed-value matches and combining conditions without duplicating the prior endpoint or indexing questions. The possible findings advance R1 by showing how to construct the query’s selector."
       }
     }
   }

@@ -668,7 +668,7 @@
             ]
           }
         },
-        "verification_complete": false,
+        "verification_complete": true,
         "scope_checks": {
           "context": {
             "status": "supported",
@@ -813,12 +813,82 @@
             "semantic_correctness_verified": false,
             "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
           }
-        }
+        },
+        "fresh_answer_check": {
+          "status": "supported",
+          "answer": "The documented workflow is to open SQL from the navigation menu, select an engine and the relevant catalog, schema, table, or column, choose the required query from its overflow menu, save it, run it, and view the results in the Result set or Details tab. The passages do not specify what each results tab displays individually.",
+          "reason": "The supplied passages document the main steps in the native answer. The extra explanation that Result set shows query output and Details provides execution information is not stated in the passages, so it is not independently verified.",
+          "citations": [
+            {
+              "ref": "fresh_1",
+              "quote": "1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            },
+            {
+              "ref": "fresh_5",
+              "quote": "5.  Log in to the console with your IBM ID and password."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            },
+            {
+              "ref": "fresh_5",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16630-0-1185",
+              "quote": "5.  Log in to the console with your IBM ID and password."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
       }
     ],
     "status": "in_progress",
     "min_questions": 1,
     "max_questions": 6,
-    "first_probe_started_at_unix": 1797065306.1205502
+    "first_probe_started_at_unix": 1797065306.1205502,
+    "pending_question": {
+      "stop": false,
+      "target_requirement_id": "R1",
+      "question": "For a select query run in the IBM Query editor, what statement-separator setting is documented for queries that contain semicolons, and what issue is that setting intended to avoid?",
+      "category": "missing_information_questions",
+      "probe_kind": "necessary_decomposition",
+      "answer_source_type": "corpus_factual",
+      "claim_anchor": null,
+      "factual_target": "The documented statement-separator setting for Query editor queries containing semicolons and its relationship to avoiding errors",
+      "dependency_reason": "The user requests troubleshooting steps for a select query that is not working; a documented setting that can cause query errors is directly relevant and was not covered by the previous probe.",
+      "suspect_context_refs": [],
+      "question_review": {
+        "accepted": true,
+        "target_requirement_id": "R1",
+        "rejection_type": "none",
+        "required_category": null,
+        "reason": "The Query editor documentation says the default statement separator is a semicolon and instructs changing it to an ampersand when queries contain semicolons to avoid errors. This is a distinct, actionable troubleshooting check for the requested SELECT-query problem and advances R1 beyond the prior workflow question."
+      }
+    }
   }
 ]

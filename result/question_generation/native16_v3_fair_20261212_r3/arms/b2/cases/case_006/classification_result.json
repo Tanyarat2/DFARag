@@ -1,0 +1,1446 @@
+{
+  "engine": "failure_classification",
+  "case_id": "HippoRag_N:5503c6e98c54d4901332d0f1c6030bd9#2",
+  "classification_input_sha256": "cac3da8eddd2c558f2f3044ec9e089d7fbc284925438a63ab75a0837236ad827",
+  "model": "openai/gpt-6-luna",
+  "policy": "semantic_requirement_attribution_v3",
+  "prediction": {
+    "checks": [
+      {
+        "code": "E2",
+        "status": "unknown",
+        "reason": "Original chunk boundaries are unavailable, so the selected text cannot establish that oversized chunks mixed topics in a way that hid needed facts or distracted generation.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine whether hydrogen is available on Mars to make water with oxygen, and relate the oxygen to MOXIE.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E4",
+        "status": "unknown",
+        "reason": "The complete saved top-20 candidate pool does not show Mars-specific hydrogen-availability evidence, but the original index is unavailable. There is therefore no proof that the needed evidence was indexed and missed; verified corpus references do not establish index membership.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_001",
+          "probe_003"
+        ],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Evidence that hydrogen is available on Mars for making water.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E5",
+        "status": "supported",
+        "reason": "The complete original candidate pool supplies related information about the generic hydrogen–oxygen reaction and MOXIE’s oxygen production, but little substantive help with the core question of whether hydrogen is available on Mars. The retrieved hydrogen passage explicitly treats hydrogen as a generic fuel-cell example, while the Mars-specific passage describes MOXIE using carbon dioxide. This is weak substantive relevance to R1, not proof that the corpus lacks an answer.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "retrieved_3",
+            "quote": "the hydrogen fuel cell, used in some automobiles, which combines hydrogen and oxygen to make water and electricity."
+          },
+          {
+            "ref": "retrieved_3",
+            "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "The generic hydrogen-fuel-cell example is not evidence that hydrogen is available on Mars; the Mars-specific MOXIE passage concerns oxygen made from carbon dioxide.",
+          "requested_need": "Determine whether hydrogen is available on Mars for making water with oxygen.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_3",
+            "source": "retrieved_candidates",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "the hydrogen fuel cell, used in some automobiles, which combines hydrogen and oxygen to make water and electricity."
+          },
+          {
+            "ref": "retrieved_3",
+            "source": "retrieved_candidates",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E6",
+        "status": "supported",
+        "reason": "The selected original retrieval includes hydrogen information about Enceladus, a different world, rather than Mars. This is a concrete entity mismatch in a passage selected for a Mars-hydrogen question. It supports retrieval semantic drift, but does not establish that this passage caused the original answer’s limitation.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "retrieved_8",
+            "quote": "hydrogen gas, which could potentially provide a chemical energy source for life, is pouring into the subsurface ocean of Enceladus"
+          },
+          {
+            "ref": "query",
+            "quote": "Is there H on Mars to make water with O?"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "retrieved_8"
+          ],
+          "misleading_relation": "Hydrogen evidence about Enceladus is not evidence about hydrogen availability on Mars.",
+          "requested_need": "Determine whether hydrogen is available on Mars.",
+          "answered_need": "The answer gives no Mars-specific determination.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_8",
+            "source": "retrieved_candidates",
+            "item_id": "2e1a27a4607df60c-1379-3583",
+            "quote": "hydrogen gas, which could potentially provide a chemical energy source for life, is pouring into the subsurface ocean of Enceladus"
+          },
+          {
+            "ref": "query",
+            "source": "original_question",
+            "item_id": null,
+            "quote": "Is there H on Mars to make water with O?"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E7",
+        "status": "not_supported",
+        "reason": "The complete original candidate pool and reranking trace show no usable Mars-specific hydrogen-availability support that was retrieved and then excluded from selected context. The selected MOXIE passages retain the generic hydrogen–oxygen reaction and Mars-specific oxygen-production information; no lost candidate is shown to answer the core availability question.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_001",
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "retrieved_3",
+            "quote": "which combines hydrogen and oxygen to make water and electricity"
+          },
+          {
+            "ref": "retrieved_3",
+            "quote": "uses carbon dioxide to make the gasses carbon monoxide and oxygen"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Evidence that hydrogen is available on Mars.",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_3",
+            "source": "retrieved_candidates",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "which combines hydrogen and oxygen to make water and electricity"
+          },
+          {
+            "ref": "retrieved_3",
+            "source": "retrieved_candidates",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "uses carbon dioxide to make the gasses carbon monoxide and oxygen"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E8",
+        "status": "not_supported",
+        "reason": "An Enceladus passage was selected, and the trace confirms its selection, but the original answer only says it lacks specific information. There is no demonstrated link between that passage and a misleading claim in the answer, as required for E8.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          },
+          {
+            "ref": "retrieved_8",
+            "quote": "the subsurface ocean of Enceladus"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "retrieved_8"
+          ],
+          "misleading_relation": "The selected passage concerns Enceladus, but no misleading relation in the original answer is demonstrated.",
+          "requested_need": "Determine whether hydrogen is available on Mars.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          },
+          {
+            "ref": "retrieved_8",
+            "source": "retrieved_candidates",
+            "item_id": "2e1a27a4607df60c-1379-3583",
+            "quote": "the subsurface ocean of Enceladus"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E9",
+        "status": "not_supported",
+        "reason": "The original answer is a limitation, not an unjustified substantive answer. No corpus-wide unanswerability or essential ambiguity is established; the complete original source collection and index are unavailable.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [
+          "probe_001",
+          "probe_002",
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine whether hydrogen is available on Mars and whether it can combine with MOXIE-produced oxygen to make water.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": "Corpus-wide answerability is unknown; the full source collection and original index are unavailable."
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E10",
+        "status": "not_supported",
+        "reason": "The answer makes no substantive factual claim beyond stating that it lacks specific information, so there is no unsupported detail shown to be fabricated.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E12",
+        "status": "not_supported",
+        "reason": "The answer is a bare limitation, not an otherwise supported partial answer omitting an essential aspect. The original context supplies general reaction and MOXIE facts but does not establish usable Mars-specific hydrogen-availability support that the answer omitted.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [
+          "probe_001",
+          "probe_002",
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          },
+          {
+            "ref": "context_1",
+            "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine whether hydrogen is available on Mars for making water, and relate the oxygen to MOXIE.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          },
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E13",
+        "status": "not_supported",
+        "reason": "The original answer does not state or combine facts from the supplied passages. No misreading or incorrect use of those facts is demonstrated.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Assess Mars hydrogen availability and the possible role of MOXIE-produced oxygen.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E14",
+        "status": "not_supported",
+        "reason": "The original answer does not substitute a different factual aspect for the requested one; it limits itself rather than answering a different Mars or MOXIE question.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "query",
+            "quote": "Is there H on Mars to make water with O?"
+          },
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine whether hydrogen is available on Mars to combine with oxygen, with oxygen related to MOXIE.",
+          "answered_need": "State that specific information is unavailable.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "query",
+            "source": "original_question",
+            "item_id": null,
+            "quote": "Is there H on Mars to make water with O?"
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E15",
+        "status": "not_supported",
+        "reason": "The original answer gives no date, timeline, or event ordering.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E16",
+        "status": "not_supported",
+        "reason": "The original answer gives no number, unit, operand, or calculation.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "I do not have specific information."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+          "answered_need": "The answer states that it lacks specific information.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      }
+    ],
+    "primary_failure": "E5",
+    "limitations": [
+      "The original index and full source collection are unavailable; verified corpus excerpts do not establish original index membership or corpus-wide answerability.",
+      "Probe observations are separate runs and do not establish historical retrieval or generation causality."
+    ],
+    "supported_failures": [
+      "E5",
+      "E6"
+    ],
+    "automatically_assigned_failures": [],
+    "policy": "semantic_requirement_attribution_v3"
+  },
+  "audit": {
+    "initial": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "Original chunk boundaries are unavailable, so the selected passages cannot establish whether a chunk mixed topics in a way that hid needed facts or distracted generation.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars for making water with oxygen, and relate the oxygen to MOXIE.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The saved original top-20 retrieval pool is complete as a candidate pool, but the full original index is unavailable. Thus there is no evidence that needed content was in the index and absent from retrieval; corpus-reference excerpts do not establish index membership.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars for making water.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "The original retrieved pool contains substantive, directly related material about the hydrogen–oxygen water reaction and MOXIE’s oxygen production, even though it does not establish Mars hydrogen availability. This is not merely topical discussion with little help on the requested facts.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_002"
+          ],
+          "citations": [
+            {
+              "ref": "retrieved_3",
+              "quote": "which combines hydrogen and oxygen to make water and electricity"
+            },
+            {
+              "ref": "retrieved_3",
+              "quote": "uses carbon dioxide to make the gasses carbon monoxide and oxygen"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars for combining with MOXIE-produced oxygen to make water.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_3",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "which combines hydrogen and oxygen to make water and electricity"
+            },
+            {
+              "ref": "retrieved_3",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "uses carbon dioxide to make the gasses carbon monoxide and oxygen"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "not_supported",
+          "reason": "Some retrieved passages concern hydrogen on other worlds, but the original selected passages also include Mars- and MOXIE-specific material. The record does not establish that a word/entity match displaced the requested meaning or caused the answer’s abstention.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_8",
+              "quote": "hydrogen gas"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Mars hydrogen availability and its relation to MOXIE oxygen.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_8",
+              "source": "retrieved_candidates",
+              "item_id": "2e1a27a4607df60c-1379-3583",
+              "quote": "hydrogen gas"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E7",
+          "status": "not_supported",
+          "reason": "The reranking trace shows actual ranking, but no necessary, usable Mars-hydrogen support is identified as retrieved and then excluded from selected context. Candidate absence from selected context alone does not prove retrieval loss.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "retrieved_4",
+              "quote": "To produce oxygen from the Martian carbon-dioxide atmosphere"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Evidence that hydrogen is available on Mars.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_4",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-1227-3016",
+              "quote": "To produce oxygen from the Martian carbon-dioxide atmosphere"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "not_supported",
+          "reason": "The selected context includes an Enceladus passage, but the original answer only says it lacks specific information. There is no demonstrated link between selected irrelevant material and a misleading claim in that answer; lower-ranked alternatives do not establish a reranking defect.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Mars hydrogen availability.",
+            "answered_need": "No specific information is available to the answer.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E9",
+          "status": "unknown",
+          "reason": "The answer is an appropriate limitation given the available context, not an unjustified substantive answer. But the full corpus is not certified unanswerable, and missing generator-context evidence does not establish corpus-wide unanswerability or essential ambiguity.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_002",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars and whether MOXIE-produced oxygen can be used with it to make water.",
+            "answered_need": "The answer states it lacks specific information.",
+            "unanswerable_scope": "Corpus-wide answerability is unknown; full source collection and index are unavailable."
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "not_supported",
+          "reason": "The original answer makes no factual or optional substantive claim beyond stating that it lacks specific information; no fabricated detail is present.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars and relate it to MOXIE oxygen.",
+            "answered_need": "No specific information is claimed.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The answer is a bare limitation, not an otherwise supported partial answer omitting an essential aspect. Original context does not establish usable Mars-specific hydrogen availability that the answer omitted.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_002",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars for water-making, including the relation to MOXIE oxygen.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "not_supported",
+          "reason": "The answer does not state or combine any facts from the supplied passages, so there is no evidence that it misread or misstated them.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Assess Mars hydrogen availability and MOXIE oxygen’s possible role.",
+            "answered_need": "The answer states it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "not_supported",
+          "reason": "The original answer does not substitute a different factual aspect for the requested one; it explicitly limits itself rather than answering a different Mars or MOXIE question.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars to combine with oxygen, with the oxygen related to MOXIE.",
+            "answered_need": "State that specific information is unavailable.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "The original answer gives no date, timeline, or event ordering.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+            "answered_need": "No specific information is claimed.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The original answer gives no number, unit, operand, or calculation.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+            "answered_need": "No specific information is claimed.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": null,
+      "limitations": [
+        "Original index membership and full corpus answerability are unknown; verified reference excerpts do not establish either.",
+        "Probe observations are separate runs and do not establish historical retrieval or generation causality."
+      ],
+      "supported_failures": [],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "reviewed": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "Original chunk boundaries are unavailable, so the selected text cannot establish that oversized chunks mixed topics in a way that hid needed facts or distracted generation.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars to make water with oxygen, and relate the oxygen to MOXIE.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The complete saved top-20 candidate pool does not show Mars-specific hydrogen-availability evidence, but the original index is unavailable. There is therefore no proof that the needed evidence was indexed and missed; verified corpus references do not establish index membership.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Evidence that hydrogen is available on Mars for making water.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "supported",
+          "reason": "The complete original candidate pool supplies related information about the generic hydrogen–oxygen reaction and MOXIE’s oxygen production, but little substantive help with the core question of whether hydrogen is available on Mars. The retrieved hydrogen passage explicitly treats hydrogen as a generic fuel-cell example, while the Mars-specific passage describes MOXIE using carbon dioxide. This is weak substantive relevance to R1, not proof that the corpus lacks an answer.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_3",
+              "quote": "the hydrogen fuel cell, used in some automobiles, which combines hydrogen and oxygen to make water and electricity."
+            },
+            {
+              "ref": "retrieved_3",
+              "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "The generic hydrogen-fuel-cell example is not evidence that hydrogen is available on Mars; the Mars-specific MOXIE passage concerns oxygen made from carbon dioxide.",
+            "requested_need": "Determine whether hydrogen is available on Mars for making water with oxygen.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_3",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "the hydrogen fuel cell, used in some automobiles, which combines hydrogen and oxygen to make water and electricity."
+            },
+            {
+              "ref": "retrieved_3",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "supported",
+          "reason": "The selected original retrieval includes hydrogen information about Enceladus, a different world, rather than Mars. This is a concrete entity mismatch in a passage selected for a Mars-hydrogen question. It supports retrieval semantic drift, but does not establish that this passage caused the original answer’s limitation.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_8",
+              "quote": "hydrogen gas, which could potentially provide a chemical energy source for life, is pouring into the subsurface ocean of Enceladus"
+            },
+            {
+              "ref": "query",
+              "quote": "Is there H on Mars to make water with O?"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_8"
+            ],
+            "misleading_relation": "Hydrogen evidence about Enceladus is not evidence about hydrogen availability on Mars.",
+            "requested_need": "Determine whether hydrogen is available on Mars.",
+            "answered_need": "The answer gives no Mars-specific determination.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_8",
+              "source": "retrieved_candidates",
+              "item_id": "2e1a27a4607df60c-1379-3583",
+              "quote": "hydrogen gas, which could potentially provide a chemical energy source for life, is pouring into the subsurface ocean of Enceladus"
+            },
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "Is there H on Mars to make water with O?"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E7",
+          "status": "not_supported",
+          "reason": "The complete original candidate pool and reranking trace show no usable Mars-specific hydrogen-availability support that was retrieved and then excluded from selected context. The selected MOXIE passages retain the generic hydrogen–oxygen reaction and Mars-specific oxygen-production information; no lost candidate is shown to answer the core availability question.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "retrieved_3",
+              "quote": "which combines hydrogen and oxygen to make water and electricity"
+            },
+            {
+              "ref": "retrieved_3",
+              "quote": "uses carbon dioxide to make the gasses carbon monoxide and oxygen"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Evidence that hydrogen is available on Mars.",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_3",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "which combines hydrogen and oxygen to make water and electricity"
+            },
+            {
+              "ref": "retrieved_3",
+              "source": "retrieved_candidates",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "uses carbon dioxide to make the gasses carbon monoxide and oxygen"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "not_supported",
+          "reason": "An Enceladus passage was selected, and the trace confirms its selection, but the original answer only says it lacks specific information. There is no demonstrated link between that passage and a misleading claim in the answer, as required for E8.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            },
+            {
+              "ref": "retrieved_8",
+              "quote": "the subsurface ocean of Enceladus"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "retrieved_8"
+            ],
+            "misleading_relation": "The selected passage concerns Enceladus, but no misleading relation in the original answer is demonstrated.",
+            "requested_need": "Determine whether hydrogen is available on Mars.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            },
+            {
+              "ref": "retrieved_8",
+              "source": "retrieved_candidates",
+              "item_id": "2e1a27a4607df60c-1379-3583",
+              "quote": "the subsurface ocean of Enceladus"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E9",
+          "status": "not_supported",
+          "reason": "The original answer is a limitation, not an unjustified substantive answer. No corpus-wide unanswerability or essential ambiguity is established; the complete original source collection and index are unavailable.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_002",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars and whether it can combine with MOXIE-produced oxygen to make water.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": "Corpus-wide answerability is unknown; the full source collection and original index are unavailable."
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "not_supported",
+          "reason": "The answer makes no substantive factual claim beyond stating that it lacks specific information, so there is no unsupported detail shown to be fabricated.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The answer is a bare limitation, not an otherwise supported partial answer omitting an essential aspect. The original context supplies general reaction and MOXIE facts but does not establish usable Mars-specific hydrogen-availability support that the answer omitted.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_002",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            },
+            {
+              "ref": "context_1",
+              "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars for making water, and relate the oxygen to MOXIE.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "not_supported",
+          "reason": "The original answer does not state or combine facts from the supplied passages. No misreading or incorrect use of those facts is demonstrated.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Assess Mars hydrogen availability and the possible role of MOXIE-produced oxygen.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "not_supported",
+          "reason": "The original answer does not substitute a different factual aspect for the requested one; it limits itself rather than answering a different Mars or MOXIE question.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "query",
+              "quote": "Is there H on Mars to make water with O?"
+            },
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine whether hydrogen is available on Mars to combine with oxygen, with oxygen related to MOXIE.",
+            "answered_need": "State that specific information is unavailable.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "Is there H on Mars to make water with O?"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "The original answer gives no date, timeline, or event ordering.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The original answer gives no number, unit, operand, or calculation.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "I do not have specific information."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Determine Mars hydrogen availability and its relation to MOXIE oxygen.",
+            "answered_need": "The answer states that it lacks specific information.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E5",
+      "limitations": [
+        "The original index and full source collection are unavailable; verified corpus excerpts do not establish original index membership or corpus-wide answerability.",
+        "Probe observations are separate runs and do not establish historical retrieval or generation causality."
+      ],
+      "supported_failures": [
+        "E5",
+        "E6"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "condition_blind": true
+  },
+  "api_calls": 26,
+  "cache_hits": 0,
+  "usage": {
+    "prompt_tokens": 245202,
+    "completion_tokens": 12785,
+    "total_tokens": 257987
+  }
+}

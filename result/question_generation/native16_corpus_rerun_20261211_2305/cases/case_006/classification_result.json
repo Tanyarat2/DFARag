@@ -1,0 +1,490 @@
+{
+  "input_sha256": "e777a99be992b78fb55d09120d88dbd05839d6e454a2316ae459abfc4d6af8cb",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "HippoRag_N:5503c6e98c54d4901332d0f1c6030bd9#2",
+  "base_input_sha256": "3a3e6a4f9a2bdb2bd1405d3e32b896b106f91daa1fbc38518942223b97f4c6e5",
+  "classification_input_sha256": "35f3e32093ba145a6582bebf8af9e4ce5c6b7976fb20f02a01982451adb1f294",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 206880,
+    "completion_tokens": 10263,
+    "total_tokens": 217143
+  },
+  "api_calls": 4,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "no_defect",
+      "summary": "The answer acknowledges insufficient information rather than asserting whether usable hydrogen is available on Mars; this matches the frozen assessment."
+    },
+    "supported_failures": [
+      "E7",
+      "E8"
+    ],
+    "failures": [
+      "E7",
+      "E8"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E6": {
+        "status": "rejected",
+        "stage": "Retrieval",
+        "name": "Semantic Drift",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "2e1a27a4607df60c-1379-3583",
+            "quote": "hydrogen gas, which could potentially provide a chemical energy source for life, is pouring into the subsurface ocean of Enceladus",
+            "observation": "This selected passage concerns Enceladus rather than the question's entity, Mars."
+          },
+          {
+            "source": "original_question",
+            "item_id": null,
+            "quote": "Is there H on Mars to make water with O?",
+            "observation": "The requested entity is Mars."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The passage's hydrogen claim concerns Enceladus, not Mars.",
+          "Other supplied passages do address Mars, so this mismatch does not establish that the answer was harmed."
+        ],
+        "reasons": [
+          "Required stage evidence sources missing: ['retrieved_candidates']",
+          "An exact supporting quote from retrieved_candidates is required"
+        ],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E7": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Recall",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "306e7cacc68db8e2-3622-5684",
+            "quote": "Mars - NASA Science",
+            "observation": "A retrieved candidate belongs to gold document 306e7cacc68db8e2."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars",
+            "observation": "The final context contains a chunk from gold document eb89f1b8e630dca6; across the saved context, no chunk from gold document 306e7cacc68db8e2 appears."
+          }
+        ],
+        "rejected_citations": [
+          {
+            "citation": {
+              "source": "gold_source_documents",
+              "item_id": "306e7cacc68db8e2",
+              "quote": null,
+              "observation": "This is a gold document ID; no chunk from it appears in the saved final generation context."
+            },
+            "reason": "Item '306e7cacc68db8e2' is absent from gold_source_documents"
+          }
+        ],
+        "key_points": [
+          "Gold document IDs: 306e7cacc68db8e2 and eb89f1b8e630dca6.",
+          "Both are initially retrieved; only eb89f1b8e630dca6 remains in generation_context."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [
+            "306e7cacc68db8e2",
+            "eb89f1b8e630dca6"
+          ],
+          "retained_gold_document_ids": [
+            "eb89f1b8e630dca6"
+          ],
+          "lost_gold_document_ids": [
+            "306e7cacc68db8e2"
+          ],
+          "lost_fraction": 0.5,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [
+            "eb89f1b8e630dca6"
+          ],
+          "e7_failure": true,
+          "e8_failure": true
+        }
+      },
+      "E8": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "eb89f1b8e630dca6-7099-9072",
+            "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars",
+            "observation": "First result is from gold document eb89f1b8e630dca6."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "eb89f1b8e630dca6-5670-7525",
+            "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars",
+            "observation": "Second result is another chunk from the same gold document, so it adds no distinct-document coverage."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ff4642d434215cfa-1759-3781",
+            "quote": "Mars Exploration Science Goals - NASA Science",
+            "observation": "Third result is not from either gold document."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Top three document coverage: eb89f1b8e630dca6 only.",
+          "The first two entries are duplicate chunks from that same document; the third is not a gold document."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [
+            "306e7cacc68db8e2",
+            "eb89f1b8e630dca6"
+          ],
+          "retained_gold_document_ids": [
+            "eb89f1b8e630dca6"
+          ],
+          "lost_gold_document_ids": [
+            "306e7cacc68db8e2"
+          ],
+          "lost_fraction": 0.5,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [
+            "eb89f1b8e630dca6"
+          ],
+          "e7_failure": true,
+          "e8_failure": true
+        }
+      }
+    },
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "No valid primary cause proposed",
+      "semantic_recheck": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E7": [
+        "Gold document IDs: 306e7cacc68db8e2 and eb89f1b8e630dca6.",
+        "Both are initially retrieved; only eb89f1b8e630dca6 remains in generation_context."
+      ],
+      "E8": [
+        "Top three document coverage: eb89f1b8e630dca6 only.",
+        "The first two entries are duplicate chunks from that same document; the third is not a gold document."
+      ]
+    },
+    "label_evidence": {
+      "E7": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "306e7cacc68db8e2-3622-5684",
+          "quote": "Mars - NASA Science",
+          "observation": "A retrieved candidate belongs to gold document 306e7cacc68db8e2."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "eb89f1b8e630dca6-7099-9072",
+          "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars",
+          "observation": "The final context contains a chunk from gold document eb89f1b8e630dca6; across the saved context, no chunk from gold document 306e7cacc68db8e2 appears."
+        }
+      ],
+      "E8": [
+        {
+          "source": "generation_context",
+          "item_id": "eb89f1b8e630dca6-7099-9072",
+          "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars",
+          "observation": "First result is from gold document eb89f1b8e630dca6."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "eb89f1b8e630dca6-5670-7525",
+          "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars",
+          "observation": "Second result is another chunk from the same gold document, so it adds no distinct-document coverage."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ff4642d434215cfa-1759-3781",
+          "quote": "Mars Exploration Science Goals - NASA Science",
+          "observation": "Third result is not from either gold document."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "The full original indexed_chunks and source_documents are unavailable, preventing direct assessment of chunking."
+    ],
+    "limitations": [
+      "The saved original generation context and candidate pool are complete for their stated scopes; E7 and E8 are based on those saved records.",
+      "The probe observations concern separate follow-up executions and do not establish what the original generator saw beyond the original traces."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "no_failure",
+      "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+      "affected_requirements": []
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unanswerable",
+      "response_behavior": "abstained",
+      "reason": "The actual generator context discusses Martian water ice and MOXIE's use of carbon dioxide, but does not establish that hydrogen is available on Mars for making water. The answer explicitly limits its claim instead of supplying a substantive answer.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "I do not have specific information.",
+          "observation": "The original response acknowledges a limitation."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "eb89f1b8e630dca6-7099-9072",
+          "quote": "So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen.",
+          "observation": "The supplied Mars passage describes MOXIE's carbon-dioxide process, not hydrogen availability for making water."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ff4642d434215cfa-1759-3781",
+          "quote": "on water ice at the Martian poles.",
+          "observation": "The supplied passage supports water ice at the poles, but does not establish the requested hydrogen availability."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The answer makes no factual assertion beyond acknowledging that it lacks specific information."
+        },
+        "E11": {
+          "status": "no_defect",
+          "reason": "The answer contains no substantive factual claim showing substitution of internal knowledge for supplied evidence."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The answer appropriately limits itself on the unanswerable requested aspect; it does not present a partial substantive answer while omitting a supported essential detail."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "The answer does not transform or misapply any fact supplied in the generator context."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer addresses the original question's information need by acknowledging that the needed information is unavailable."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "The answer makes no chronological claim."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "The answer makes no numerical claim."
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "completed",
+      "errors": [],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 1,
+    "review_output_valid": false,
+    "failure_cause_status": "supported_labels_primary_unresolved",
+    "final_attribution": {
+      "status": "unresolved",
+      "primary_failure": null,
+      "failures": [
+        "E7",
+        "E8"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "Whether hydrogen is available on Mars to combine with oxygen to make water.",
+          "answerability": "unanswerable",
+          "reason": "The supplied Mars passages mention water ice and describe MOXIE using carbon dioxide, while a general explanation says hydrogen and oxygen can make water. They do not establish that hydrogen is available on Mars for that purpose.",
+          "response_behavior": "abstained",
+          "acknowledged_limitation": true,
+          "limitation_quote": "I do not have specific information.",
+          "answer_assertion": null,
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "eb89f1b8e630dca6-7099-9072",
+              "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars\nAnother example is making oxygen out of the thin Martian air.\n\nHow does MOXIE work?\n\nMOXIE is an example of a \"solid oxide electrolyzer cell,\" which is a fuel cell that runs in reverse. In a fuel cell, fuel and oxygen react to make energy (electricity) and a stable chemical product. The most common example is the hydrogen fuel cell, used in some automobiles, which combines hydrogen and oxygen to make water and electricity. A hydrogen cell of this type, in contrast, would start with the water and use electricity to turn it back into hydrogen and oxygen. The two devices, the fuel cell and the electrolyzer, are nearly identical devices, operated in a very different way.\nUsing water to make oxygen on Mars would be a great idea if we had easy access to the water. But to get water, we would have to travel to the far north or south to find ice, or to mine for ice buried deep in the ground. Fortunately, though, another source of oxygen is all around us, in the form of the carbon dioxide that makes up most of the Martian air. So instead of using hydrogen, MOXIE is an example of a solid oxide electrolyzer cell that uses carbon dioxide to make the gasses carbon monoxide and oxygen. \n\nWhy will we need oxygen on Mars?\n\nThe first human crew to go to Mars will need a lot of oxygen to breathe, as much as 2 to 3 tons. Our bodies use that oxygen to burn our fuel, which we call \"food,\" in order to make the energy that keeps us going all day. But it's not just humans who need oxygen. Nearly everything that uses fuel to make energy uses oxygen to burn that fuel, whether it's a car, a campfire, or a rocket. And it turns out that the oxygen, which on Earth we get for free from the air, actually weighs a lot more than the fuel itself.\nWhen we send the first crew to Mars, we would need to think about how to bring them home at the end of their visit. And the single biggest user of oxygen in their entire stay on Mars will be the rocket that takes them back to orbit.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "eb89f1b8e630dca6-5670-7525",
+              "quote": "Mars Oxygen In-Situ Resource Utilization Experiment (MOXIE) - NASA Mars\nThat destructive process is called \"coking.\" The carbon deposit itself is called – coke.\n\nAll About MOXIE\n\nWhat does MOXIE do?\n\nCompared to what we're used to on Earth, the air on Mars is very thin. In fact, there is less than 1% as much air on the surface of Mars as on Earth, and visiting Mars would be like flying in a balloon 100,00 feet up in the air. And not only is the air thin, but it's made almost entirely out of carbon dioxide (CO2).\nOn Earth, we can thank the myriad forms of life for the oxygen in our atmosphere that our body greedily absorbs with every breath we take. All around us, trees and plants are busy scrubbing CO2 out of our atmosphere and turning it into useful oxygen, at the same time taking up water and turning it into the chemicals that the plants need to live. Mars isn't so fortunate, so if we want oxygen on Mars we'll have to make it ourselves. That's what MOXIE does.\n\nWhat is ISRU?\n\nThe \"I\" in MOXIE stands for ISRU, or In Situ Resource Utilization. \"In Situ\" refers to the stuff that's there – on Mars in this case. Resource Utilization means using that stuff for some productive purpose, usually to make something that we would otherwise have to bring with us. In other words, living off the land (LOL). Maybe LOL would have been a better acronym than ISRU, but that's already been taken! One example of ISRU might be making bricks out of Martian soil, and using the bricks for buildings. Another example is making oxygen out of the thin Martian air.\n\nHow does MOXIE work?\n\nMOXIE is an example of a \"solid oxide electrolyzer cell,\" which is a fuel cell that runs in reverse. In a fuel cell, fuel and oxygen react to make energy (electricity) and a stable chemical product. The most common example is the hydrogen fuel cell, used in some automobiles, which combines hydrogen and oxygen to make water and electricity.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ff4642d434215cfa-1759-3781",
+              "quote": "Mars Exploration Science Goals - NASA Science\nTravel ResearchExploreSearchSubmitNews & EventsMultimediaNASA+…Mars ExplorationMars Exploration Science GoalsMars HomeFactsMars ExplorationMissionsRover BasicsMars Exploration Science GoalsMission Timeline SummaryNews & FeaturesMultimediaAll PlanetsMercuryVenusEarthMarsJupiterSaturnUranusNeptunePluto & Dwarf PlanetsOur Solar SystemExplore This SectionMars HomeFactsMars ExplorationNews & FeaturesMultimediaAll PlanetsOur Solar SystemMars Exploration Science GoalsThe key to understanding the past, present or future potential for life on Mars can be found in NASA’s four broad, overarching goals for Mars Exploration.ContentsDetermine Whether Life Ever Arose on MarsConditions Needed for Life to ThriveLooking for Life SignsCharacterize the Climate of MarsWhat's the Martian Climate Like Today?What Can the Current Climate on Mars Reveal about the Past?Characterize the Geology of MarsThe Magnetism of Mars Gives Clues to the Planet's Interior and MoreRocks on Mars Can Tell Us About the Planet's History and Its Potential for Harboring LifePrepare for Human ExplorationAstronaut Safety in the Harsh Martian EnvironmentThis animated artist’s concept depicts a scene of water breaking through the rim of Mars’ Jezero Crater, which NASA’s Perseverance rover is now exploring. Water entered the crater billions of years ago, depositing sediments that built up into a delta. Credits NASA/JPL-CaltechDetermine Whether Life Ever Arose on MarsConditions Needed for Life to ThriveOn Earth, all forms of life need water to survive. If life ever evolved on Mars, it likely did so in the presence of a long-standing water supply. That's why our search for evidence of life on Mars focuses on areas where liquid water was once stable, below the surface where it still might exist, or in current \"hot spots\" where hydrothermal pools (like those at Yellowstone) might be habitable. Data from multiple NASA Mars missions suggest the presence of liquid water just below the surface in rare places, and on water ice at the Martian poles.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2e1a27a4607df60c-1379-3583",
+              "quote": "NASA Missions Provide New Insights into 'Ocean Worlds' in Our Solar System – NASA's Europa Clipper\nThe paper from researchers with the Cassini mission, published in the journal Science, indicates hydrogen gas, which could potentially provide a chemical energy source for life, is pouring into the subsurface ocean of Enceladus from hydrothermal activity on the seafloor.\nThe presence of ample hydrogen in the moon's ocean means that microbes – if any exist there – could use it to obtain energy by combining the hydrogen with carbon dioxide dissolved in the water. This chemical reaction, known as \"methanogenesis\" because it produces methane as a byproduct, is at the root of the tree of life on Earth, and could even have been critical to the origin of life on our planet.\nLife as we know it requires three primary ingredients: liquid water; a source of energy for metabolism; and the right chemical ingredients, primarily carbon, hydrogen, nitrogen, oxygen, phosphorus and sulfur. With this finding, Cassini has shown that Enceladus – a small, icy moon a billion miles farther from the sun than Earth – has nearly all of these ingredients for habitability. Cassini has not yet shown phosphorus and sulfur are present in the ocean, but scientists suspect them to be, since the rocky core of Enceladus is thought to be chemically similar to meteorites that contain the two elements.\n\"Confirmation that the chemical energy for life exists within the ocean of a small moon of Saturn is an important milestone in our search for habitable worlds beyond Earth,\" said Linda Spilker, Cassini project scientist at NASA’s Jet Propulsion Laboratory (JPL) in Pasadena, California.\nThe Cassini spacecraft detected the hydrogen in the plume of gas and icy material spraying from Enceladus during its last, and deepest, dive through the plume on Oct. 28, 2015. Cassini also sampled the plume's composition during flybys earlier in the mission. From these observations scientists have determined that nearly 98 percent of the gas in the plume is water, about 1 percent is hydrogen and the rest is a mixture of other molecules including carbon dioxide, methane and ammonia.\nThe measurement was made using Cassini's Ion and Neutral Mass Spectrometer (INMS) instrument, which sniffs gases to determine their composition.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ff4642d434215cfa-3284-5478",
+              "quote": "Mars Exploration Science Goals - NASA Science\nIf life ever evolved on Mars, it likely did so in the presence of a long-standing water supply. That's why our search for evidence of life on Mars focuses on areas where liquid water was once stable, below the surface where it still might exist, or in current \"hot spots\" where hydrothermal pools (like those at Yellowstone) might be habitable. Data from multiple NASA Mars missions suggest the presence of liquid water just below the surface in rare places, and on water ice at the Martian poles. Mars missions also search for energy sources other than sunlight, since life on the Mars surface is unlikely because \"superoxides\" break down organic (carbon-based) molecules on which life is based. We find life on Earth in many places without sunlight--dark ocean depths, inside rocks, and deep below the surface. Chemical and geothermal energy, for example, are also energy sources for life forms on Earth. Perhaps tiny, subsurface microbes on Mars could use such energy sources, too.Looking for Life SignsDifferentiating life from non-life is a challenge, no matter where one finds it. On Earth, we know which markers, or biosignatures, to look for, but life on another planet might be very different in chemistry, structure, and other characteristics. Life detection technologies under development will help us define life in non-Earth-centric terms, to detect it in all the forms it might take. In the meantime, NASA Mars missions look for telltale biosignatures of current and past life. Knowing the location and form on Mars of the element carbon, a fundamental building block of life, would tell us a lot about where life might have developed. The current Martian atmosphere consists mostly of carbon dioxide. Any discovery of carbonate minerals formed on the Martian surface by chemical reactions between water and the atmosphere would be a clue that water had been present for a long time--perhaps long enough for life to have developed. By studying fossils in sedimentary rock on Earth that leave a record of past life, we know that only certain environments and types of deposits preserve fossils well. We look for lakes and streams on Mars that may have left behind similar deposits.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "What are the MOXIE instrument's primary attributes and functionalities?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_2",
+              "quote": "MOXIE's primary attributes and functionalities include producing oxygen from the Martian carbon-dioxide atmosphere, being located inside the rover, having a mass of about 37.7 pounds on Earth, requiring 300 watts of power, and producing up to 10 grams of oxygen per hour. It operates for approximately one hour per experiment and is part of NASA's efforts to prepare for human exploration of Mars.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information.",
+              "observation": "Exact limitation_quote selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "unanswerable",
+      "response_behavior": "abstained",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E7",
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "complete",
+        "gold_document_ids": [
+          "306e7cacc68db8e2",
+          "eb89f1b8e630dca6"
+        ],
+        "retrieved_gold_document_ids": [
+          "306e7cacc68db8e2",
+          "eb89f1b8e630dca6"
+        ],
+        "missing_document_ids": [],
+        "recall": 1.0
+      },
+      "reranking": {
+        "status": "observed",
+        "retrieved_gold_document_ids": [
+          "306e7cacc68db8e2",
+          "eb89f1b8e630dca6"
+        ],
+        "retained_gold_document_ids": [
+          "eb89f1b8e630dca6"
+        ],
+        "lost_gold_document_ids": [
+          "306e7cacc68db8e2"
+        ],
+        "lost_fraction": 0.5,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [
+          "eb89f1b8e630dca6"
+        ],
+        "e7_failure": true,
+        "e8_failure": true
+      }
+    },
+    "pipeline_failures": [
+      "E7",
+      "E8"
+    ]
+  }
+}

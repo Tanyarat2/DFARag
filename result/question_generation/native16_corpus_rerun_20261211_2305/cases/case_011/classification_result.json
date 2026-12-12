@@ -1,0 +1,504 @@
+{
+  "input_sha256": "61ab1ed59780b430345689f46add55992835d59d6c8e01625e3b5e3a0ce2f05f",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Vector_N:927077bd895f0c292618f4a34789bef3#1",
+  "base_input_sha256": "c08434b40b8f528a2d8b6a3e6e25ca024562240f7082d09cbf2afffeed73484d",
+  "classification_input_sha256": "79434e3f32fdd6aaaeb578298bf31fafd4e721fc8851ba8d706b604f13b0bd77",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 40076,
+    "completion_tokens": 5572,
+    "total_tokens": 45648
+  },
+  "api_calls": 2,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "no_defect",
+      "summary": "The answer states that it lacks specific information rather than inventing a comparison; the actual generator context does not establish the requested versions’ differences."
+    },
+    "supported_failures": [
+      "E4",
+      "E5",
+      "E6",
+      "E8"
+    ],
+    "failures": [
+      "E4",
+      "E5",
+      "E6",
+      "E8"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E4": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "ibmcld_16034-7-1778",
+            "quote": "VPC CLI release notes",
+            "observation": "The verified evaluator reference passage identifies the gold document as the VPC CLI release notes."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved top-20 candidate collection contains no candidate with doc_id ibmcld_16034."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold document: ibmcld_16034",
+          "Retrieved gold documents: none",
+          "Document recall: 0/1"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "incomplete",
+          "gold_document_ids": [
+            "ibmcld_16034"
+          ],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [
+            "ibmcld_16034"
+          ],
+          "recall": 0.0
+        }
+      },
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_00861-253444-254619",
+            "quote": "Gradle 6.0.1",
+            "observation": "This candidate concerns Gradle rather than the requested version comparison."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_05713-383422-384686",
+            "quote": "* [Change log for 1.15.0, released 15 September 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1150)",
+            "observation": "This candidate concerns Istio version 1.15.0, not version 6.15.0."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The retrieved pool includes Gradle 6.0.1, OpenShift 4.6, and older appliance 6.7R14 material.",
+          "The Istio passage concerns versions 1.15.x and 1.14.x, not the requested pair."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E6": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Semantic Drift",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_05713-383422-384686",
+            "quote": "* [Change log for 1.15.0, released 15 September 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1150)",
+            "observation": "This is a different product and version identifier from the requested 6.15.0."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_10534-463876-465160",
+            "quote": "Red Hat OpenShift version 4.6 change log",
+            "observation": "This candidate concerns OpenShift 4.6, not the requested 6.15.0-versus-6.14.0 comparison."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The requested identifiers are 6.15.0 and 6.14.0.",
+          "The retrieved Istio entry is 1.15.0; the retrieved OpenShift material is version 4.6."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E8": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10534-426878-427956",
+            "quote": "* [Version 4.6.0_2289, released on 14 Jul 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_2289)",
+            "observation": "The first ranked context entry is from ibmcld_10534, not the gold document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_05713-383422-384686",
+            "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+            "observation": "The second ranked context entry is from ibmcld_05713, not the gold document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10534-427684-428772",
+            "quote": "* [Version 4.6.0_1360, released on 14 March 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1360)",
+            "observation": "The third ranked context entry is also from ibmcld_10534, not the gold document."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold document: ibmcld_16034",
+          "Top-three generation-context documents: ibmcld_10534, ibmcld_05713, ibmcld_10534",
+          "Distinct top-three gold documents: 0"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": true
+        }
+      }
+    },
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "No valid primary cause proposed",
+      "semantic_recheck": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E4": [
+        "Gold document: ibmcld_16034",
+        "Retrieved gold documents: none",
+        "Document recall: 0/1"
+      ],
+      "E5": [
+        "The retrieved pool includes Gradle 6.0.1, OpenShift 4.6, and older appliance 6.7R14 material.",
+        "The Istio passage concerns versions 1.15.x and 1.14.x, not the requested pair."
+      ],
+      "E6": [
+        "The requested identifiers are 6.15.0 and 6.14.0.",
+        "The retrieved Istio entry is 1.15.0; the retrieved OpenShift material is version 4.6."
+      ],
+      "E8": [
+        "Gold document: ibmcld_16034",
+        "Top-three generation-context documents: ibmcld_10534, ibmcld_05713, ibmcld_10534",
+        "Distinct top-three gold documents: 0"
+      ]
+    },
+    "label_evidence": {
+      "E4": [
+        {
+          "source": "reference_passages",
+          "item_id": "ibmcld_16034-7-1778",
+          "quote": "VPC CLI release notes",
+          "observation": "The verified evaluator reference passage identifies the gold document as the VPC CLI release notes."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": null,
+          "quote": null,
+          "observation": "The complete saved top-20 candidate collection contains no candidate with doc_id ibmcld_16034."
+        }
+      ],
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_00861-253444-254619",
+          "quote": "Gradle 6.0.1",
+          "observation": "This candidate concerns Gradle rather than the requested version comparison."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.0, released 15 September 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1150)",
+          "observation": "This candidate concerns Istio version 1.15.0, not version 6.15.0."
+        }
+      ],
+      "E6": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.0, released 15 September 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1150)",
+          "observation": "This is a different product and version identifier from the requested 6.15.0."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_10534-463876-465160",
+          "quote": "Red Hat OpenShift version 4.6 change log",
+          "observation": "This candidate concerns OpenShift 4.6, not the requested 6.15.0-versus-6.14.0 comparison."
+        }
+      ],
+      "E8": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10534-426878-427956",
+          "quote": "* [Version 4.6.0_2289, released on 14 Jul 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_2289)",
+          "observation": "The first ranked context entry is from ibmcld_10534, not the gold document."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+          "observation": "The second ranked context entry is from ibmcld_05713, not the gold document."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10534-427684-428772",
+          "quote": "* [Version 4.6.0_1360, released on 14 March 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1360)",
+          "observation": "The third ranked context entry is also from ibmcld_10534, not the gold document."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "The original source_documents and indexed_chunks collections are unavailable, preventing direct assessment of E1–E3 and any claim about full-corpus availability."
+    ],
+    "limitations": [
+      "The candidate pool is complete only for the saved original top-20 results, not the corpus.",
+      "Generation context is documented as the exact frozen original passages; its contents do not establish whether the requested information existed elsewhere in the corpus or index.",
+      "E7 is undefined because no gold document appears in initial retrieval."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "no_failure",
+      "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+      "affected_requirements": []
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unanswerable",
+      "response_behavior": "abstained",
+      "reason": "The frozen assessment finds that the actual supplied passages do not establish the requested version comparison. The answer expressly acknowledges insufficient information; the separate retrieved-document misses do not make that response defective.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "I do not have specific information.",
+          "observation": "The answer communicates a limitation and supplies no substantive version comparison."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.0, released 15 September 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1150)",
+          "observation": "The context refers to version 1.15.0, not the requested 6.15.0 or 6.14.0."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The answer makes no substantive factual claim about the versions; it only states that it lacks specific information."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "No observable evidence establishes reliance on internal knowledge; the answer’s origin cannot be inferred."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The actual generation context does not provide usable support for the requested comparison, so omission of comparison details does not establish an essential supported omission."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "The answer does not transform or misapply any supplied fact."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer does not substitute a different information need; it declines to provide the requested comparison and acknowledges its limitation."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "The answer makes no chronology or event-order claim."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "The answer makes no numerical claim or calculation."
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "completed",
+      "errors": [],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 0,
+    "review_output_valid": null,
+    "failure_cause_status": "supported_labels_primary_unresolved",
+    "final_attribution": {
+      "status": "unresolved",
+      "primary_failure": null,
+      "failures": [
+        "E4",
+        "E5",
+        "E6",
+        "E8"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "How version 6.15.0 differs from version 6.14.0",
+          "answerability": "unanswerable",
+          "reason": "The complete supplied generator passages list version series such as 4.6 and 1.15/1.14, but do not identify versions 6.15.0 or 6.14.0 or state any differences between them. The supplied input therefore cannot establish the requested comparison.",
+          "response_behavior": "abstained",
+          "acknowledged_limitation": true,
+          "limitation_quote": "I do not have specific information.",
+          "answer_assertion": null,
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_10534-426878-427956",
+              "quote": "* [Version 4.6.0_2289, released on 14 Jul 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_2289)\n* [Version 4.6.0_2245, released on 7 Jul 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_2245)\n* [Version 4.6.0_1986, released on 13 Jun 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_1986)\n* [Version 4.6.0_1570, released on 4 May 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_1570)\n* [Version 4.6.0_1468, released on 11 April 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_1468)\n* [Version 4.6.0_1383, released on 24 March 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_1383)\n* [Version 4.6.0_1360, released on 14 March 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1360)\n* [Version 4.6.0_1308, released on 28 February 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_1308)",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_05713-383422-384686",
+              "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)\n* [Change log for 1.15.5, released 14 February 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1155)\n* [Change log for 1.15.4, released 10 January 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1154)\n* [Change log for 1.15.3, released 10 November 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1153)\n* [Change log for 1.15.2, released 25 October 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1152)\n* [Change log for 1.15.1, released 11 October 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1151)\n* [Change log for 1.15.0, released 15 September 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1150)\n\n\n\n* [Unsupported: Version 1.14](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelogv114)\n\n\n\n* [Change log for 1.14.6, released 10 January 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1146)\n* [Change log for 1.14.5, released 25 October 2022](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1145)",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_10534-427684-428772",
+              "quote": "* [Version 4.6.0_1360, released on 14 March 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1360)\n* [Version 4.6.0_1308, released on 28 February 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_1308)\n* [Version 4.6.0_1227, released on 25 January 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1227)\n* [Version 4.6.0_1126, released on 11 January 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1126)\n* [Version 4.6.0_1012, released on 19 November 2021](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1012)\n* [Version 4.6.0_987, released on 16 November 2021](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0987)\n* [Version 4.6.0_860, released on 21 September 2021](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0860)\n* [Version 4.6.0_838, released on 23 August 2021](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0838)",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_05713-518942-520300",
+              "quote": "* [Change log for master fix pack 1.15.2_1513, released 15 August 2019](https://cloud.ibm.com/docs/containers?topic=containers-115_changelog1152_1513)\n* [Change log for 1.15.1_1511, released 5 August 2019](https://cloud.ibm.com/docs/containers?topic=containers-115_changelog1151_1511)\n\n\n\n[Version 1.14 change log (unsupported 31 May 2020)](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog114_changelog)\n\n\n\n* [Change log for worker node fix pack 1.14.10_1555, released 26 May 2020](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog11410_1555)\n* [Change log for worker node fix pack 1.14.10_1554, released 11 May 2020](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog11410_1554)\n* [Change log for worker node fix pack 1.14.10_1553, released 27 April 2020](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog11410_1553)\n* [Change log for master fix pack 1.14.10_1552, released 23 April 2020](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog11410_1552)\n* [Change log for worker node fix pack 1.14.10_1551, released 13 April 2020](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog11410_1551)\n* [Change log for worker node fix pack 1.14.10_1550, released 30 March 2020](https://cloud.ibm.com/docs/containers?topic=containers-114_changelog11410_1550)",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_10534-463876-465160",
+              "quote": "* [5.6 General policies](https://cloud.ibm.com/docs/openshift?topic=openshift-cis-benchmark-47cis-benchmark-56-47)\n\n\n\n* [IBM remediations and explanations](https://cloud.ibm.com/docs/openshift?topic=openshift-cis-benchmark-47cis-benchmark-remediations-47)\n\n\n\n\n\n\n\n Version 4.6 \n\n[4.6 version information and update actions](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_versions_46cs_versions_46)\n\n\n\n* [Release timeline](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_versions_46release_timeline_46)\n* [Preparing to update](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_versions_46prep-up-46)\n\n\n\n* [Update before master](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_versions_4646_before)\n\n\n\n\n\n[Red Hat OpenShift version 4.6 change log](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_changelog_46openshift_changelog_46)\n\n\n\n* [Overview](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_changelog_46openshift_changelog_overview_46)\n* [Change logs](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_changelog_4646_changelog)\n\n\n\n* [Change log for master fix pack 4.6.61_1605_openshift, released 27 October 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_changelog_464661_1605_openshift)",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "I do not have specific information.",
+              "observation": "Exact limitation_quote selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "unanswerable",
+      "response_behavior": "abstained",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4",
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_16034"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "ibmcld_16034"
+        ],
+        "recall": 0.0
+      },
+      "reranking": {
+        "status": "observed",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": true
+      }
+    },
+    "pipeline_failures": [
+      "E4",
+      "E8"
+    ]
+  }
+}

@@ -11,6 +11,15 @@ attribution experiment; live probing and the final comparison are not implemente
 
 ## Quick start
 
+Use `main` for ongoing work, classifiers, and published experiment results. V2
+and V3 results are separate directories under `result/question_generation` and
+do not need separate branches. Pull updates with `git pull --ff-only origin main`.
+
+On Windows, open `START_NATIVE16.bat` to view all Native16 runs on port 8773.
+After pulling viewer code, stop the existing server with Ctrl+C and start it
+again so Python loads the updated code. V3 classification results live under
+`arms/b1/cases` and `arms/b2/cases`; the viewer displays their paired report.
+
 Run these commands from the repository root with Python 3. The tools use the
 standard library; no package installation is required. Review and offline checks
 make no judge API calls.
@@ -92,6 +101,7 @@ budgets, recovery, and the authoritative score definitions.
 | `judge_run/gold_support.json` | Shared gold answers and reference documents |
 | `judge_run/runs/<name>/` | Inputs, canonical results, recovery files, checkpoints, and human annotations |
 | `annotate_server/` | Live server, static HTML generator/template, annotation storage, and tests |
+| `Question_generation/B2/` | Adaptive B2 follow-up generation, diagnostic answer verification, and RAG adapter; see its README for commands |
 
 Judging code stays in `judge_run/`; human review code stays in `annotate_server/`.
 `judge_run/judge_mtrag.py` owns mtRAG scoring and resume/checkpoint validation.

@@ -61,6 +61,11 @@ support. Recovery of any missing target establishes retrieval failure; knowledge
 boundary requires exhaustive unsuccessful review of every probed missing target.
 It describes those targets, not every fact in the user query.
 
+The saved-Dragonball runner shares pinned embedding revisions with the B2
+adapter now located in `Question_generation/B2/dragonball_rag_adapter.py`.
+Include/install `Question_generation/` as well when copying this runner to
+another project and using its secondary vector search.
+
 `InconclusiveDiagnosis` is raised when no failure is established or secondary
 search cannot establish corpus absence. Successful inputs cannot truthfully be
 forced into the six failure-only labels. Plain string chunks lack source and

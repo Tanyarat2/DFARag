@@ -1,0 +1,810 @@
+[
+  {
+    "query_id": "Vector_N:d5b1e735a040853ed361a3dfde1b8ef0#9",
+    "question": "Great! One last thing, where can I find python SDK for pushing and fetching data?",
+    "rag_answer": "To find the Python SDK for pushing and fetching data with IBM Cloudant, you can refer to the IBM Cloud documentation and GitHub repositories. The Python SDK for IBM Cloudant is available on the [IBM GitHub organization](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionopen-source). Additionally, you can check the [PyPI](https://pypi.org/) repository for Python packages related to IBM Cloudant. For specific examples and usage, refer to the IBM Cloud documentation and the SDK's README.md file.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "does IBM offer document databases?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, IBM offers document databases through IBM Cloudant, which is a document-oriented database as a service (DBaaS). It stores data as JSON documents and is accessible via an HTTP API. IBM Cloudant is a managed service that provides high availability and can be used for various applications."
+      },
+      {
+        "role": "user",
+        "content": "So it can store any random JSON object or I need to specify fields in advances?"
+      },
+      {
+        "role": "assistant",
+        "content": "IBM Cloudant allows storing any JSON object as a document, as it does not require predefined schemas. You can write a JSON document of your own design to the database without specifying fields in advance. However, it is still important to consider data design, especially for querying and indexing. Documents can contain strings, numbers, booleans, arrays, and nested objects, with a maximum size of 1 MB."
+      },
+      {
+        "role": "user",
+        "content": "What if I want to store an image or pdf with a document?"
+      },
+      {
+        "role": "assistant",
+        "content": "IBM Cloudant allows storing images or PDFs with documents using attachments. Attachments are Binary Large OBject (BLOB) files stored within documents, and they can include images, multimedia, and other binary data. To store an image or PDF, you can include it as an inline component of the JSON document, represented in BASE64 format. The attachment's content type, such as \"image/jpeg\" for a JPEG image or \"application/pdf\" for a PDF, must be specified. However, performance considerations should be noted, as large or numerous attachments can impact performance. For large files, it is recommended to use an alternative BLOB storage mechanism and store metadata in IBM Cloudant."
+      },
+      {
+        "role": "user",
+        "content": "Is there a limit on the file size?"
+      },
+      {
+        "role": "assistant",
+        "content": "IBM Cloudant imposes a maximum document size of 1 MB. However, it is recommended to keep documents much smaller than this limit, typically a few KB, for optimal performance. For attachments, such as images or PDFs, the file size limit depends on the specific service plan and deployment type, with some plans allowing up to 50 MB for certain data sources."
+      },
+      {
+        "role": "user",
+        "content": "Not documents, I was asking for attachments?"
+      },
+      {
+        "role": "assistant",
+        "content": "You can store images or PDFs as attachments with a document in IBM Cloudant. Attachments are Binary Large OBject (BLOB) files stored within documents and can include images, multimedia, and other binary data. To store an image or PDF, you can include it as an inline component of the JSON document, represented in BASE64 format. The attachment's content type, such as \"image/jpeg\" for a JPEG image or \"application/pdf\" for a PDF, must be specified. However, performance considerations should be noted, as large or numerous attachments can impact performance. For large files, it is recommended to use an alternative BLOB storage mechanism and store metadata in IBM Cloudant."
+      },
+      {
+        "role": "user",
+        "content": "Ok. How do I get started? I just look through cloud catelog for IBM Cloudant?"
+      },
+      {
+        "role": "assistant",
+        "content": "To get started with IBM Cloudant, you can look through the IBM Cloud catalog. Log in to your IBM Cloud account, search for \"Cloudant,\" and select an offering and environment. Then, create a service instance by providing an instance name and verifying the resource group and authentication methods. Once the instance is created, you can access the IBM Cloudant Dashboard to manage your database, create documents, and run queries. For more detailed steps, refer to the \"Getting started\" tutorial available in the IBM Cloud documentation."
+      },
+      {
+        "role": "user",
+        "content": "What are difference between lite and standard plan?"
+      },
+      {
+        "role": "assistant",
+        "content": "The Lite plan is free and designed for development and evaluation purposes, with a fixed amount of provisioned throughput capacity (20 reads/sec, 10 writes/sec, 5 global queries/sec) and a data storage limit of 1 GB. It does not allow writing new data once the storage limit is exceeded. The Standard plan is a paid option that offers configurable provisioned throughput capacity and data storage, allowing for scaling as application needs change. It also provides more storage capacity and removes write limitations. The Lite plan is limited to one instance per IBM Cloud account, while the Standard plan offers more flexibility and features."
+      },
+      {
+        "role": "user",
+        "content": "So does that mean if I am just exploring things for now, I should stick to to Lite plan?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, if you are just exploring things for now, the Lite plan is suitable. The Lite plan is free and designed for development and evaluation purposes. It provides a fixed amount of provisioned throughput capacity and data storage, with a 1 GB storage limit. However, if you need more storage or scalable throughput, you should consider the Standard plan."
+      }
+    ],
+    "generation_context": [
+      {
+        "chunk_id": "context_1",
+        "text": "Python \n\nGiven its ease of use and adoption for data science applications, [Python](https://www.python.org/) support is imperative to increase adoption of your IBM Cloud service. Supporting Python applications using [Flask](https://github.com/pallets/flask), [Django](https://www.djangoproject.com/), [Jupyter](https://jupyter.org/), and functional programming paradigms introduces special considerations that need to be observed by your SDK.\n\n\n\n Environment support \n\n\n\n* Your Python SDK should be written to support all [Python >=3.5](https://www.python.org/downloads/) releases.\n* Ensure your SDK is compatible with data science usecases, such as [Jupyter Notebooks](https://jupyter.org/).\n\n\n\n\n\n\n\n Publishing \n\nAll Python SDKs should be publicly available on an [IBM GitHub organization](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionopen-source). The releases of these SDKs should be published on [PyPI](https://pypi.org/).\n\nYour SDK should follow the [semantic versioning best practices](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionsemantic-versioning).\n\n\n\n\n\n Community support \n\nAllow your users to find answers to their questions. Users should be able to report problems on GitHub by raising issues on your SDK repository. Having a public Slack channel is a great way to engage with users who have questions specific to their use cases.\n\n\n\n\n\n Style guidelines \n\nYou should follow the [PEP8 style guide for Python](https://www.python.org/dev/peps/pep-0008/), with a few modifications, like four spaces instead of tabs for indentation.\n\nYou should use the standard [development tools](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-developer-tools) for Python to check style and code coverage."
+      },
+      {
+        "chunk_id": "context_2",
+        "text": "* [Getting started with the Discovery tooling](https://cloud.ibm.com/docs/discovery?topic=discovery-getting-started)\n* [Getting started with the Discovery API](https://cloud.ibm.com/docs/discovery?topic=discovery-gs-api)\n\n\n\n* Discovery supports a number of SDKs to simplify the development of applications. The SDKs are available for many popular programming languages and platforms, including Node.js, Java, and Python. All SDKs are available from the [watson-developer-cloud namespace](https://github.com/watson-developer-cloud) on GitHub.\n\n\n\n* For a complete list of SDKs and information about using them, see [Watson SDKs](https://cloud.ibm.com/docs/watson?topic=watson-using-sdks).\n* For detailed information about all methods of the Node, Java, and Python SDKs, see the [API reference](https://cloud.ibm.com/apidocs/discovery)."
+      },
+      {
+        "chunk_id": "context_3",
+        "text": "In the interests of making your SDK easy to consume and cloud native, you should provide the ability to read in environment variables. Abstracting the application logic from the environment logic allows your users to focus on using your service capabilities their applications.\n\nIf you build this capability into your SDK, you must document this mechanism clearly with examples.\n\n\n\n\n\n Using python-sdk-core \n\n[IBM python-sdk-core](https://github.com/IBM/python-sdk-core) provides configuration and authentication support. You can use the existing functionality provided by this dependency in your SDK.\n\n\n\n\n\n Documentation \n\nYour SDK is not useful if your audience cannot understand how to consume it in order to do the basic operations for your service. Your SDK needs to contain the following resources to help your users:\n\n\n\n* README.md\n* [Contributor guidelines](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentationsdk-contributor-docs)\n* Code Samples\n* [Service documentation](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentation)\n\n\n\n\n\n\n\n Samples \n\nFor your Python SDK, you will want some simple code samples and explanations of what each does. Linking out to the API reference documentation for more advanced use is strongly encouraged.\n\nAt minimum, the samples should be included in the README.md file. They should communicate how to install the library, and complete the basic operations provided by your API.\n\nThe samples should include simple installation and initialization instructions for the popular frameworks and data science tools. Additional examples should be available in an /examples directory for more advanced operations which can be copied and pasted in to user applications."
+      },
+      {
+        "chunk_id": "context_4",
+        "text": "Using the Python SDK \n\nThe IBM Analytics Engine SDK can be installed by installing the library iaesdk from the Python Package Index.\n\nType the following command into a command line:\n\npip install --upgrade \"iaesdk>=1.1.1\"\n\nSource code can be found at [GitHub](https://github.com/IBM/ibm-iae-python-sdk). The iaesdk library provides complete access to the IBM Analytics Engine API.\n\nYou need to provide the service endpoints and the API key when you create a IBM Analytics Engine service resource or a low-level client.\n\nThe service instance ID is also referred to as a instance GUID. You can retrieve the service instance ID when you create service credentials or through the CLI. See [Retrieving service endpoints](https://cloud.ibm.com/docs/AnalyticsEngine?topic=AnalyticsEngine-retrieve-endpoints-serverless).\n\nTo use the iaesdk library, you need the following values:\n\n\n\n* IAM_API_KEY: The API key generated when creating the service credentials. You can retrieve by viewing the service credentials on the [IBM Cloud dashboard](https://cloud.ibm.com/resources).\n* instance_guid: The value in resource_instance_id generated when the service credentials are created. You can retrieve by viewing the service credentials on the [IBM Cloud dashboard](https://cloud.ibm.com/resources).\n* IAE_ENDPOINT_URL: The service endpoint URL including the https:// protocol. See [Service endpoints](https://cloud.ibm.com/apidocs/ibm-analytics-engineservice-endpoints).\n\n\n\n\n\n Code samples using iaesdk \n\nGetting started with the Python SDK after you have installed it, involves sourcing credentials to the IBM Analytics Engine service, invoking the service and then issuing different cluster commands as shown in the following sample code snippets. The code examples are written for Python 3.7."
+      },
+      {
+        "chunk_id": "context_5",
+        "text": "You should follow the [PEP8 style guide for Python](https://www.python.org/dev/peps/pep-0008/), with a few modifications, like four spaces instead of tabs for indentation.\n\nYou should use the standard [development tools](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-developer-tools) for Python to check style and code coverage.\n\n\n\n Docstrings \n\nAll non-trivial methods should have docstrings. Docstrings should follow the [PEP257 guidelines](https://www.python.org/dev/peps/pep-0257/). For more examples, see the [Google style guide regarding docstrings](https://google.github.io/styleguide/pyguide.html381-docstrings).\n\n\n\n\n\n\n\n Dependencies \n\nYour Python SDK should use synchronous network calls, using a library like [requests](https://pypi.org/project/requests/).\n\n[PyJWT](https://pyjwt.readthedocs.io/en/latest/) is recommended for encoding and decoding JSON web tokens.\n\nYour SDK should use [logging](https://docs.python.org/3/library/logging.html) to assist users with low-level debugging.\n\n\n\n\n\n Standard features \n\n\n\n\n\n Authentication \n\nYou are not required to use a particular library to provide the authentication for your service.\n\nYour SDK must support all of the authentication methods for your service.\n\n\n\n\n\n Configuration \n\nIn the interests of making your SDK easy to consume and cloud native, you should provide the ability to read in environment variables. Abstracting the application logic from the environment logic allows your users to focus on using your service capabilities their applications.\n\nIf you build this capability into your SDK, you must document this mechanism clearly with examples.\n\n\n\n\n\n Using python-sdk-core \n\n[IBM python-sdk-core](https://github.com/IBM/python-sdk-core) provides configuration and authentication support."
+      }
+    ],
+    "context_provenance": {
+      "source_field": "contexts",
+      "scope": "saved_generator_context_only",
+      "historical_index_identity": "unverified"
+    },
+    "turns": [
+      {
+        "category": "claim_verification_questions",
+        "question": "What repository and PyPI package, if any, does IBM identify for its Python SDK specifically for IBM Cloudant?",
+        "response": "IBM identifies the PyPI package \"ibmcloudant\" for its Python SDK specifically for IBM Cloudant. The repository for the Python SDK is available on GitHub at [IBM/cloudant-python-sdk](https://github.com/IBM/cloudant-python-sdk).",
+        "question_review": {
+          "accepted": true,
+          "stop": false,
+          "reason": "The failed answer asserts that IBM Cloudant’s Python SDK can be found through IBM GitHub and PyPI, but the selected context only gives general IBM SDK publishing guidance and no Cloudant-specific repository or package. This question can clarify those claimed locations; the supplied context does not itself resolve them.",
+          "factual_target": "The IBM-identified GitHub repository and PyPI package, if any, for the Python SDK specifically for IBM Cloudant."
+        },
+        "rag_trace": {
+          "answer": "IBM identifies the PyPI package \"ibmcloudant\" for its Python SDK specifically for IBM Cloudant. The repository for the Python SDK is available on GitHub at [IBM/cloudant-python-sdk](https://github.com/IBM/cloudant-python-sdk).",
+          "answer_mode": "live_native_rag",
+          "backend": "vector",
+          "source_method": "Vector_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_00462-1307-2903",
+              "title": "",
+              "text": "The IBM Cloudant SDK for Python library is the official IBM Cloudant library for Python.\n\nInstall the [IBM Cloudant SDK for Python](https://pypi.org/project/ibmcloudant/) library by running pip or easy_install as shown in the following examples:\n\npip install --upgrade \"ibmcloudant>=0.0.27\"\n\nor\n\neasy_install --upgrade \"ibmcloudant>=0.0.27\"\n\nFor more information, see the [python.org](https://www.python.org/about/) website.\n\n\n\n Library for Python \n\n\n\n* [IBM Cloudant SDK for Python](https://github.com/IBM/cloudant-python-sdk)\n\n\n\n\n\n\n\n\n\n Go \n\nThe IBM Cloudant SDK for Go library is the official IBM Cloudant library for Go.\n\nInstall the [IBM Cloudant SDK for Go](https://pkg.go.dev/mod/github.com/IBM/cloudant-go-sdk) library by running the following command:\n\ngo get -u github.com/IBM/cloudant-go-sdk/cloudantv1\n\n\n\n Library for Go \n\n\n\n* [IBM Cloudant SDK for Go](https://github.com/ibm/cloudant-go-sdk)\n\n\n\n\n\n\n\n\n\n Useful tools \n\nYou can use the following tools with IBM Cloudant.\n\n\n\n Supported tools \n\nSupported tools are maintained and supported by IBM Cloudant.\n\n\n\n couchbackup \n\nA tool that you use from the command line to back up an IBM Cloudant or CouchDB database to a text file.\n\nTo install couchbackup, run the following command by using npm:\n\nnpm install -g @cloudant/couchbackup\n\nFor more information, see [couchbackup](https://github.com/cloudant/couchbackup).\n\n\n\n\n\n\n\n Unsupported tools \n\nUnsupported tools are not maintained or supported by IBM Cloudant.\n\n\n\n cURL \n\nA tool that you use from the command line to transfer data.\n\nFor more information, see [curl](https://curl.haxx.se/).",
+              "score": 0.637818455696106,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-client-libraries"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00462-1307-2903"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 0.637818455696106,
+              "rerank_score": 4.217309951782227,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 463,
+                  "document_tokens": 463,
+                  "logit": 4.217309951782227
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_12332-1034-2510",
+              "title": "",
+              "text": "Your Go SDK should be packaged as a [Go Module](https://blog.golang.org/using-go-modules), using the GitHub repository URL as a package name.\n\n\n\n\n\n Java \n\nYour Java SDK should publish its artifacts on [Maven Central](https://search.maven.org/). It is recommended that artifacts use a Maven groupId of com.ibm.cloud.\n\n\n\n\n\n Node \n\nYour Node SDK should be released as an [npm](https://www.npmjs.com/) package within the [ibm-cloud](https://www.npmjs.com/org/ibm-cloud) organization. It is recommended that your package name follows the pattern of ibm-<service-category> if possible (for example, ibm-platform-services or ibm-networking-services). Using [NPM Scopes](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-nodenode-publishing) is strongly encouraged.\n\n\n\n\n\n Python \n\nYour Python SDK should be released on [PyPI](https://pypi.python.org/) / [pip](https://pypi.python.org/pypi/pip) and should have a package name beginning with ibm-. It is recommended that your package name follows the pattern of ibm-<service-category> if possible (for example, ibm-platform-services or ibm-networking-services).\n\n\n\n\n\n Swift \n\nYour Swift SDK should be released on [Swift Package Manager](https://swift.org/package-manager/) / [CocoaPods](https://cocoapods.org/) / [Carthage](https://github.com/Carthage/Carthage) and should have a package name beginning with IBM.\n\nAdditional information is present in the [Common SDK Documentation](https://github.com/IBM/ibm-cloud-sdk-common).",
+              "score": 0.5612818002700806,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-devtools"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12332-1034-2510"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 0.5612818002700806,
+              "rerank_score": 3.5572779178619385,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 482,
+                  "document_tokens": 482,
+                  "logit": 3.5572779178619385
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16726-4636-5367",
+              "title": "",
+              "text": "](https://cloud.ibm.com/apidocs/cloud-databases-api/cloud-databases-api-v5)Cloud Databases v5 API Service SDK[Cloudant](https://cloud.ibm.com/apidocs/cloudant)Cloudant Service SDK[Data Engine (previously SQL Query) V3](https://cloud.ibm.com/apidocs/sql-query/sql-query-v3)Data Engine (previously SQL Query) V3 Service[Data Management Console](https://cloud.ibm.com/apidocs/data-management-console)Data Management Console Software[Db2 Warehouse on Cloud v4](https://cloud.ibm.com/apidocs/db2-warehouse-on-cloud/db2-warehouse-on-cloud-v4)Db2 Warehouse on Cloud v4 Service[Db2 Warehouse on Cloud v5 (AWS only)](https://cloud.ibm.com/apidocs/db2-warehouse-on-cloud/db2-warehouse-on-cloud-v5)Db2 Warehouse on Cloud v5 (AWS only) Service",
+              "score": 0.5569340586662292,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs?tab=api-docs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16726-4636-5367"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 0.5569340586662292,
+              "rerank_score": -0.7407864332199097,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 274,
+                  "document_tokens": 274,
+                  "logit": -0.7407864332199097
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00462-7-1647",
+              "title": "",
+              "text": "Client libraries \n\nClient libraries are the tools that you use to develop your own applications to work with IBM® Cloudant® for IBM Cloud® databases.\n\nThe following client libraries are formally supported by IBM Cloudant: Java™, Node.js, Python, and Go.\n\nA supported library is one where you can contact IBM Cloudant if you come across a specific, reproducible problem in the current version of the library.\n\n\n\n Java \n\nThe IBM Cloudant SDK for Java™ is the official IBM Cloudant library for Java™.\n\nTo install the IBM Cloudant SDK for the Java™ library, see [Installation](https://github.com/ibm/cloudant-java-sdkinstallation) about installing the library by adding it as a dependency to your Maven or Gradle builds. You can also see details and examples of how to use the library in the guide.\n\n\n\n Library for Java \n\n\n\n* [IBM Cloudant SDK for Java™](https://github.com/ibm/cloudant-java-sdk)\n\n\n\n\n\n\n\n\n\n Node.js \n\nThe IBM Cloudant SDK for the Node.js library is the official IBM Cloudant library for Node.js.\n\nInstall the [IBM Cloudant SDK for Node.js](https://www.npmjs.com/package/@ibm-cloud/cloudant) library by running the following command:\n\nnpm install @ibm-cloud/cloudant\n\n\n\n Library for Node.js \n\n\n\n* [IBM Cloudant SDK for Node.js](https://github.com/ibm/cloudant-node-sdk)\n\n\n\n\n\n\n\n\n\n Python \n\nThe IBM Cloudant SDK for Python library is the official IBM Cloudant library for Python.\n\nInstall the [IBM Cloudant SDK for Python](https://pypi.org/project/ibmcloudant/) library by running pip or easy_install as shown in the following examples:\n\npip install --upgrade \"ibmcloudant>=0.0.27\"\n\nor\n\neasy_install --upgrade \"ibmcloudant>=0.0.27\"",
+              "score": 0.5531134009361267,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-client-libraries"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00462-7-1647"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 0.5531134009361267,
+              "rerank_score": 3.2800326347351074,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 464,
+                  "document_tokens": 464,
+                  "logit": 3.2800326347351074
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00589-18424-20018",
+              "title": "",
+              "text": "* [cloudant-java-sdk](https://github.com/IBM/cloudant-java-sdk/releases)\n\n\n\nFor an example that uses IBM Cloudant SDK for Java, see the [API and SDK documentation](https://cloud.ibm.com/apidocs/cloudant?code=javaauthentication).\n\n\n\n\n\n Node.js \n\nThe following link provides the latest supported version of the IBM Cloudant Node.js library:\n\n\n\n* [cloudant-node-sdk](https://github.com/IBM/cloudant-node-sdk/releases)\n\n\n\nFor an example that uses IBM Cloudant SDK for Node, see the [API and SDK documentation](https://cloud.ibm.com/apidocs/cloudant?code=nodeauthentication).\n\n\n\n\n\n Python \n\nThe following link provides the latest supported version of the IBM Cloudant Python library:\n\n\n\n* [cloudant-python-sdk](https://github.com/IBM/cloudant-python-sdk/releases)\n\n\n\nFor an example that uses IBM Cloudant SDK for Python, see the [API and SDK documentation](https://cloud.ibm.com/apidocs/cloudant?code=pythonauthentication).\n\n\n\n\n\n Go \n\nThe following link provides the latest supported version of the IBM Cloudant Go library:\n\n\n\n* [go-sdk](https://github.com/IBM/cloudant-go-sdk/releases)\n\n\n\nFor an example that uses IBM Cloudant SDK for Go, see the [API and SDK documentation](https://cloud.ibm.com/apidocs/cloudant?code=goauthentication).\n\n\n\n\n\n\n\n Access by using HTTP client \n\nIBM Cloud IAM requires that an IAM API key is exchanged for a time-limited access token before you make a request to a resource or service. The access token is then included in the Authorization HTTP header to the service. When the access token expires, the client must handle getting a new one from the IAM token service.",
+              "score": 0.5473442077636719,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-managing-access-for-cloudant"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00589-18424-20018"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 0.5473442077636719,
+              "rerank_score": 1.5655068159103394,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 467,
+                  "document_tokens": 467,
+                  "logit": 1.5655068159103394
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_12889-3-1157",
+              "title": "",
+              "text": "IBM Cloudant docs \n\nThe IBM Cloudant portfolio includes two complementary, document-oriented NoSQL database-as-a-service offerings on the IBM Cloud. In addition to the comprehensive information in the IBM Cloudant docs, links to additional sources of information are provided below.\n\n Developer tools \n\n[API & SDK reference](https://cloud.ibm.com/apidocs/cloudantintroduction)[CLI reference](https://cloud.ibm.com/docs/Cloudant-cli-plugin/Cloudant-cli-plugin-cloudant-cli)[Terraform reference](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/cloudant)\n\n Recommended content \n\n[IBM Cloudant plans Describes the plans you can use with IBM Cloudant and how IBM Cloudant calculates usage.](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloud-public)[IBM Cloudant security Describes IAM, security compliance, and securing your connection and data.](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-managing-access-for-cloudant)[Try IBM Cloudant for free Describes the steps to get started with IBM Cloudant for free.](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant)\n\n Video library \n\n[!",
+              "score": 0.5457776784896851,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/Cloudant/getting-started.html"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12889-3-1157"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 0.5457776784896851,
+              "rerank_score": -0.7992876768112183,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 346,
+                  "document_tokens": 346,
+                  "logit": -0.7992876768112183
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_12343-7-1769",
+              "title": "",
+              "text": "Python \n\nGiven its ease of use and adoption for data science applications, [Python](https://www.python.org/) support is imperative to increase adoption of your IBM Cloud service. Supporting Python applications using [Flask](https://github.com/pallets/flask), [Django](https://www.djangoproject.com/), [Jupyter](https://jupyter.org/), and functional programming paradigms introduces special considerations that need to be observed by your SDK.\n\n\n\n Environment support \n\n\n\n* Your Python SDK should be written to support all [Python >=3.5](https://www.python.org/downloads/) releases.\n* Ensure your SDK is compatible with data science usecases, such as [Jupyter Notebooks](https://jupyter.org/).\n\n\n\n\n\n\n\n Publishing \n\nAll Python SDKs should be publicly available on an [IBM GitHub organization](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionopen-source). The releases of these SDKs should be published on [PyPI](https://pypi.org/).\n\nYour SDK should follow the [semantic versioning best practices](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionsemantic-versioning).\n\n\n\n\n\n Community support \n\nAllow your users to find answers to their questions. Users should be able to report problems on GitHub by raising issues on your SDK repository. Having a public Slack channel is a great way to engage with users who have questions specific to their use cases.\n\n\n\n\n\n Style guidelines \n\nYou should follow the [PEP8 style guide for Python](https://www.python.org/dev/peps/pep-0008/), with a few modifications, like four spaces instead of tabs for indentation.\n\nYou should use the standard [development tools](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-developer-tools) for Python to check style and code coverage.",
+              "score": 0.5362483859062195,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-python"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12343-7-1769"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 0.5362483859062195,
+              "rerank_score": 3.4256062507629395,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 496,
+                  "document_tokens": 496,
+                  "logit": 3.4256062507629395
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_12896-1393-3153",
+              "title": "",
+              "text": "Retrieving data](https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudretrieving-data).\n\n\n\n\n\n\n\n Installing Python \n\nNormally, you don't run commands individually in Python. You usually create a script, which is a list of the commands you want to run, stored in a Python file, with a py extension.\n\n\n\n1. Set up service credential requirements.\n\na. Create a service instance and credentials by following the [Getting started](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant) tutorial.\n\nb. [Locate your service credentials](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-locating-your-service-credentialslocating-your-service-credentials) by following this tutorial.\n2. Install the required version of Python.\n\nYou must have a current version of the [Python programming language](https://www.python.org/) that is installed on your system. [: note]\n\na. Check that Python is installed by running the following command at a prompt:\n\npython3 --version\n\nb. Verify that you get a result similar to the following example:\n\nPython 3.8.1\n3. Verify that your Python Client Library meets the requirement.\n\nThe following examples use the deprecated python-cloudant client library.\n\na. Check that the client library installed successfully by running the following command at a prompt:\n\npip freeze\n\nYou get a list of all the Python modules installed on your system.\n\nb. Inspect the list, looking for an IBM Cloudant entry similar to the following example:\n\ncloudant==2.14.0\n\n\n\n\n\n\n\n Step 1: Connecting to a service instance \n\nYou must connect to your service instance before you create a database.\n\nThe following components are identified as normal import statements.",
+              "score": 0.5337840914726257,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloud"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12896-1393-3153"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 0.5337840914726257,
+              "rerank_score": -0.485880583524704,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 450,
+                  "document_tokens": 450,
+                  "logit": -0.485880583524704
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09715-2612-4022",
+              "title": "",
+              "text": "[IBM Cloudant](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant) IBM Cloudant is a document-oriented database as a service (DBaaS). It stores data as documents in JSON format. [Platform metrics](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-monitor-ibm-cloud-pm) \n [IBM Cloud Databases for PostgreSQL](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-getting-started) IBM Cloud Databases for PostgreSQL is a managed PostgreSQL service that is hosted in the IBM Cloud and integrated with other IBM Cloud services. [Platform metrics](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-monitoring) \n [IBM Cloud Databases for Redis](https://cloud.ibm.com/docs/databases-for-redis?topic=databases-for-redis-getting-started) IBM Cloud Databases for Redis is a managed service that is hosted in the IBM Cloud and integrated with other IBM Cloud services. [Platform metrics](https://cloud.ibm.com/docs/databases-for-redis?topic=databases-for-redis-monitoring) \n [IBM Cloud Databases for etcd](https://cloud.ibm.com/docs/databases-for-etcd?topic=databases-for-etcd-getting-started) IBM Cloud Databases for etcd is a managed etcd service that is hosted in the IBM Cloud and integrated with other IBM Cloud services. [Platform metrics](https://cloud.ibm.com/docs/databases-for-etcd?topic=databases-for-etcd-monitoring)",
+              "score": 0.532715916633606,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-cloud_services"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09715-2612-4022"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 0.532715916633606,
+              "rerank_score": -1.608247995376587,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 472,
+                  "document_tokens": 472,
+                  "logit": -1.608247995376587
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00635-5584-7407",
+              "title": "",
+              "text": "If you're using IBM Cloudant legacy authentication, you must use [API keys](https://cloud.ibm.com/apidocs/cloudantintroduction) rather than account-level credentials for programmatic access and replication jobs.\n\n\n\n\n\n IBM Cloudant Dashboard \n\nYou can open the IBM Cloudant Dashboard for your instance by going to the Manage tab of the IBM Cloud Dashboard instance details page. You can use either Launch or Launch Cloudant Dashboard to open the dashboard in a new browser tab. You can do the following tasks by using the IBM Cloudant Dashboard:\n\n\n\n* Monitor your current consumption of the instance.\n* Perform create, read, update, and delete on IBM Cloudant databases, documents, and indexes.\n* Set up and view replication jobs.\n* View active tasks.\n* View and update account information like provisioned throughput capacity, announcements, CORS, and settings.\n\n\n\n\n\n\n\n Programmatic access \n\n\n\n Command line (curl) \n\nYou can leverage the curl command-line utility to access the IBM Cloudant HTTPS API.\n\nFor more information about IBM Cloudant legacy authentication, see the [API & SDK reference](https://cloud.ibm.com/apidocs/cloudant). In the API reference examples, you find details on supplying a username and password to access the IBM Cloudant API with curl.\n\nIf you use IBM Cloud IAM authentication, you must first get an IBM Cloud IAM token by using an API key. Then, you pass the IAM token to the IBM Cloudant instance to authenticate. For more information, see [Passing an IBM Cloud IAM token to authenticate with a service's API](https://cloud.ibm.com/docs/account?topic=account-iamapikeysforservicestoken_auth) tutorial.\n\nYou can't use an IAM API key directly to authenticate against IBM Cloudant.\n\n\n\n\n\n Client libraries \n\nIBM Cloudant has official client libraries for Java™, Node.js, Python, Swift, and Mobile.",
+              "score": 0.5321801900863647,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-securing-your-connection-to-cloudant"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00635-5584-7407"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 0.5321801900863647,
+              "rerank_score": -0.045545127242803574,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 456,
+                  "document_tokens": 456,
+                  "logit": -0.045545127242803574
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00495-1384-3135",
+              "title": "",
+              "text": "Retrieving data](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudretrieving-data).\n\n\n\n\n\n\n\n Installing Python \n\nNormally, you don't run commands individually in Python. You usually create a script, which is a list of the commands you want to run, stored in a Python file, with a py extension.\n\n\n\n1. Set up service credential requirements.\n\na. Create a service instance and credentials by following the [Getting started](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant) tutorial.\n\nb. [Locate your service credentials](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-locating-your-service-credentialslocating-your-service-credentials) by following this tutorial.\n2. Install the required version of Python.\n\nYou must have a current version of the [Python programming language](https://www.python.org/) that is installed on your system. [: note]\n\na. Check that Python is installed by running the following command at a prompt:\n\npython3 --version\n\nb. Verify that you get a result similar to the following example:\n\nPython 3.8.1\n3. Verify that your Python Client Library meets the requirement.\n\nThe following examples use the deprecated python-cloudant client library.\n\na. Check that the client library installed successfully by running the following command at a prompt:\n\npip freeze\n\nYou get a list of all the Python modules installed on your system.\n\nb. Inspect the list, looking for an IBM Cloudant entry similar to the following example:\n\ncloudant==2.14.0\n\n\n\n\n\n\n\n Step 1: Connecting to a service instance \n\nYou must connect to your service instance before you create a database.\n\nThe following components are identified as normal import statements.",
+              "score": 0.5298553109169006,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloud"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00495-1384-3135"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 0.5298553109169006,
+              "rerank_score": -0.5425413846969604,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 447,
+                  "document_tokens": 447,
+                  "logit": -0.5425413846969604
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00635-7028-7651",
+              "title": "",
+              "text": "For more information, see [Passing an IBM Cloud IAM token to authenticate with a service's API](https://cloud.ibm.com/docs/account?topic=account-iamapikeysforservicestoken_auth) tutorial.\n\nYou can't use an IAM API key directly to authenticate against IBM Cloudant.\n\n\n\n\n\n Client libraries \n\nIBM Cloudant has official client libraries for Java™, Node.js, Python, Swift, and Mobile. For more information, see the [client libraries documentation](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-client-librariesclient-libraries) to access the libraries, and see examples for connecting to an IBM Cloudant instance from each.",
+              "score": 0.5288389921188354,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-securing-your-connection-to-cloudant"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00635-7028-7651"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 0.5288389921188354,
+              "rerank_score": -0.5261904001235962,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 170,
+                  "document_tokens": 170,
+                  "logit": -0.5261904001235962
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00553-12587-13836",
+              "title": "",
+              "text": "* [Comparing Apache CouchDB and IBM Cloudant](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-couchdb-and-cloudant)\n* [Comparison of IBM Cloudant and Apache CouchDB API endpoints](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-comparison-of-ibm-cloudant-and-couchdb-api-endpoints)\n\n\n\n* Other offerings\n\n\n\n* [IBM Cloud Dedicated](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloud-dedicated)\n* [cloudant.com](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant.com)\n\n\n\n* [API & SDK reference docs](https://cloud.ibm.com/apidocs/cloudant)\n* CLI\n\n\n\n* [IBM Cloudant CLI change log](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-cli-change-log)\n\n\n\n* [Terraform reference docs](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/resources/cloudant)\n\n\n\n* Help\n\n\n\n* FAQs\n\n\n\n* [Authenticating with IBM Cloudant FAQ](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-authenticating-cloudant)\n* [Availability zones FAQ](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-availability-zones)\n* [Document versioning and conflicts FAQ](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-document-versioning-conflicts)\n* [Migration FAQ](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-migration)",
+              "score": 0.5286393761634827,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-how-http-works-with-cloudant"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00553-12587-13836"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 0.5286393761634827,
+              "rerank_score": -0.4806564748287201,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 462,
+                  "document_tokens": 462,
+                  "logit": -0.4806564748287201
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_12333-0-1273",
+              "title": "",
+              "text": "Distribution \n\n\n\n  Open-source \n\nThe SDK MUST be open-source and hosted on a public GitHub repository in the [IBM organization](https://github.com/IBM). The repository name SHOULD follow the pattern of <service>-<language>-sdk (for example, platform-services-node-sdk). The SDK SHOULD be discoverable through simple GitHub and Google searches. The SDK SHOULD use the Apache 2.0 license.\n\n\n\n\n\n  Package management \n\nThe SDK SHOULD be distributed using the most popular package management systems for the language. See [package management](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-devtoolsdevtools-pkg-mgmt) for the recommended package managers by language and their respective requirements.\n\n\n\n\n\n  Package dependencies \n\nThe SDK SHOULD use the common dependency management system for declaring its dependencies, including \"lock\" files wherever supported to specify checksummed versions of dependencies used in an SDK release. Dependency versions should be specified with a fixed major version to avoid incompatible changes that might occur in major version updates.\n\n\n\n\n\n  Semantic versioning \n\nThe SDK MUST use [semantic versioning](https://semver.org/) for SDK releases (this requirement is enforced by some package management systems).",
+              "score": 0.5166282057762146,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distribution"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12333-0-1273"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 0.5166282057762146,
+              "rerank_score": 3.0993103981018066,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 320,
+                  "document_tokens": 320,
+                  "logit": 3.0993103981018066
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16726-2348-3148",
+              "title": "",
+              "text": "API Service SDK[IBM Analytics Engine v3 API](https://cloud.ibm.com/apidocs/ibm-analytics-engine/ibm-analytics-engine-v3)IBM Analytics Engine v3 API Service SDK[IBM Cloud Pak for Data](https://cloud.ibm.com/apidocs/cloud-pak-data/cloud-pak-data-4.7.0)IBM Cloud Pak for Data Software[Open Data for Industries](https://cloud.ibm.com/apidocs/open-data-industries)Open Data for Industries SoftwareBlockchain[IBM Blockchain Platform](https://cloud.ibm.com/apidocs/blockchain)IBM Blockchain Platform Service SDKCompute[IBM Cloud Foundry](https://cloud.ibm.com/apidocs/cloudfoundry)IBM Cloud Foundry Service Deprecated SDK[IBM Quantum Qiskit Runtime](https://cloud.ibm.com/apidocs/quantum-computing)IBM Quantum Qiskit Runtime Beta[Power Systems Virtual Server](https://cloud.ibm.com/apidocs/power-cloud)Power",
+              "score": 0.5141075253486633,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs?tab=api-docs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16726-2348-3148"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 0.5141075253486633,
+              "rerank_score": -1.235375165939331,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 271,
+                  "document_tokens": 271,
+                  "logit": -1.235375165939331
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_08722-4773-5520",
+              "title": "",
+              "text": "Hyper Protect Crypto Services has dependencies on the following IBM Cloud services:\n\n\n\n* [IBM Cloud® Identity and Access Management (IAM)](https://cloud.ibm.com/docs/account?topic=account-iamoverview)\n* [IBM Cloud Databases for PostgreSQL](https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-getting-started)\n* [IBM Cloudant](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant)\n* [IBM Log Analysis](https://cloud.ibm.com/docs/log-analysis?topic=log-analysis-getting-started)\n* [IBM Cloud Activity Tracker](https://cloud.ibm.com/docs/activity-tracker?topic=activity-tracker-getting-started)\n* [IBM Cloud Monitoring](https://cloud.ibm.com/docs/monitoring?topic=monitoring-getting-started)",
+              "score": 0.5130295157432556,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-uko-architecture-workload-isolation"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_08722-4773-5520"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 0.5130295157432556,
+              "rerank_score": -3.6255321502685547,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 263,
+                  "document_tokens": 263,
+                  "logit": -3.6255321502685547
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00578-7-1549",
+              "title": "",
+              "text": "cloudant.com \n\nIBM® Cloudant® for IBM Cloud® is a hosted and fully managed database-as-a-service (DBaaS). It was built to scale globally, run non-stop, and handle a wide variety of data types like [JSON](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant-basicsjson-overview-basics) and [full-text](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querycreating-an-index).\n\nIBM Cloudant Shared Plan is being retired on 31 March 2018. Starting 24 July 2017, no new Shared Plan accounts can be created from the [IBM Cloudant product page](https://www.ibm.com/cloud/cloudant).\n\nIBM Cloudant is an operational data store optimized to handle concurrent reads and writes, and enable high availability and data durability.\n\nIt provides an [HTTP API](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant-basicshttp-api-basics) for working with your [JSON](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant-basicsjson-overview-basics) data, and 24-hour operational support and maintenance. IBM Cloudant is based on [Apache CouchDB](https://couchdb.apache.org/), and is delivered as various multi-tenant, dedicated, and installed services.\n\nAll currency values in this document are in US dollars ($).\n\nIBM Cloudant is offered as either a [Shared Plan](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant.comshared-plan) or an [Enterprise (Dedicated) Plan](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant.comenterprise-plan), and as an [IBM Cloud® service](https://www.ibm.com/cloud/).",
+              "score": 0.5125209093093872,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant.com"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00578-7-1549"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 0.5125209093093872,
+              "rerank_score": -0.03748614341020584,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 492,
+                  "document_tokens": 492,
+                  "logit": -0.03748614341020584
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_11542-7-1775",
+              "title": "",
+              "text": "ABAP SDK for IBM Watson \n\nThe ABAP SDK for IBM Watson, enables developers to easily call and use IBM Watson Developer Services directly from ABAP to create an Intelligent Enterprise.\n\nABAP SDK is a community-driven SDK for the ABAP open source community that is written by ABAPers from IBM Cloud, IBM Services, and IBM Systems. The SDK includes tight collaboration with the SAP Cloud Platform ABAP Environment development team to provide optimal usage of IBM Watson for side-by-side extensibility development.\n\nThe ABAP SDK includes over 40,000 lines of ABAP code so that any ABAP developer needs to use only 10 - 20 lines of ABAP code to call IBM Watson APIs.\n\n\n\n Summary of ABAP SDK capabilities \n\nThe ABAP SDK for IBM Watson includes:\n\n\n\n* Pre-built Classes for each IBM Watson API; use only 10 - 20 lines to call IBM Watson APIs\n* Pre-built Methods and data types\n* API responses that are provided in ABAP Structures or Tables\n* Packaged using [abapGit (Git client for ABAP)](https://docs.abapgit.org), for easy use with [APACK (package and dependency manager)](https://docs.abapgit.org/ref-apack.html)\n* SAP-standard-generated documentation (abap-docs)\n\n\n\nThis IBM first-of-a-kind release of ABAP code to open source (licensed under the [Apache 2.0 license](http://www.apache.org/licenses/LICENSE-2.0)), is designed for and released with variants for both:\n\n\n\n* SAP NetWeaver Application Server 7.50+\n* SAP Cloud Platform ABAP Environment 2002+\n\n\n\nThe ABAP SDK for IBM Watson is available in two variants:\n\n\n\n* [ABAP SDK for IBM Watson, using SAP NetWeaver](https://github.com/watson-developer-cloud/abap-sdk-nwas)\n* [ABAP SDK for IBM Watson, using SAP Cloud Platform ABAP Environment](https://github.com/watson-developer-cloud/abap-sdk-scp)\n\n\n\nIt is tested with:",
+              "score": 0.5087100267410278,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sap?topic=sap-abap-sdk-watson"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_11542-7-1775"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 0.5087100267410278,
+              "rerank_score": -4.6538405418396,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 494,
+                  "document_tokens": 494,
+                  "logit": -4.6538405418396
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00580-33278-35323",
+              "title": "",
+              "text": "So far, our API interactions were triggered by the dashboard or by using curl from the command line. In the following section, we see how IBM Cloudant is accessed programmatically.\n\nThe examples use Node.js, so if you want to try the code yourself, you need to install node and npm from nodejs.org.\n\nWe can then install the official IBM Cloudant Node.js library with npm install @cloudant/cloudant. (Npm is the package manager that comes with Node.js - allowing you to access thousands of open source projects and build them into your application for free).\n\nOnce the IBM Cloudant library is installed, we can build some source code. Let's go through this code snippet line-by line:\n\nThe IBM Cloudant service URL is gleaned from the environment variable that we created earlier.\n\nThe @cloudant/cloudant library is loaded into your Node.js app with the built-in required functions. We then create an instance of the library that is configured with the credentials we stored in the first line. We use the IBM Cloudant object to get a reference to the books database and store it in a variable database. We haven't made any API calls - only created data structures that store credentials and which database that we are working on. The main function calls db.list, which maps 1-1 with the _all_docs endpoint we saw earlier. The parameters passed to db.list must be familiar as the options that _all_docs expects to limit the result set and to return document bodies for each ID.\n\nSee another code snippet that writes a document.\n\nYou can see from the first line that standard JavaScript objects can be used in your code and sent to IBM Cloudant with no conversion, as they turn into JSON natively in JavaScript.\n\nWriting a document is simply a matter of calling db.insert, which maps to a PUT/POST API call or to _bulk_docs.\n\nTo summarize, the official libraries for IBM Cloudant are Java™, Python, and Nodejs. They are thin wrappers around the IBM Cloudant HTTP API - so it's worth understanding the underlying API to understand all the parameters.",
+              "score": 0.5079139471054077,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-33278-35323"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 0.5079139471054077,
+              "rerank_score": 1.1342030763626099,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 500,
+                  "document_tokens": 500,
+                  "logit": 1.1342030763626099
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_00489-1366-2967",
+              "title": "",
+              "text": "API endpoint: https://cloud.ibm.com\n\nEmail> J.Doe@email.com\n\nPassword>\n\nIBM Cloud validates your details and summarizes the information about your login session.\n\nAPI endpoint: https://cloud.ibm.com\n\nEmail> J.Doe@email.com\n\nPassword>\nAuthenticating...\nOK\n\nTargeted account J DOE's Account (707...a32)\n\nTargeted org J.Doe@email.com\n\nTargeted space dev\n\nAPI endpoint: https://cloud.ibm.com (API version: 2.54.0)\nRegion: au-syd\nUser: j.doe@email.com\nAccount: J DOE's Account (707...a32)\nOrg: J.Doe@email.com\nSpace: dev\nShow more\n3. You're now logged in to your IBM Cloud account.\n\n\n\n\n\n\n\n Step 2: Creating the IBM Cloudant service \n\nIBM Cloudant uses resource groups for provisioning new instances. For more information, see the [Resource Groups FAQ](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-ibm-cloud-resource-groups).\n\nIn this example, you create a service instance within IBM Cloud by running the following command.\n\nibmcloud resource service-instance-create NAME SERVICE_NAME SERVICE_PLAN_NAME LOCATION [-p, --parameters @JSON_FILE | JSON_STRING ]\n\nThe fields in the command are described in the table that follows.\n\n\n\nTable 1. Basic command format fields\n\n Field Description \n\n NAME Arbitrary name that you give to the instance. \n SERVICE_NAME cloudantnosqldb \n SERVICE_PLAN_NAME Lite plan (lite) or Standard plan (standard) \n LOCATION The location where you want to deploy includes the following cities: Sydney au-syd, Chennai in-che, Osaka jp-osa, Tokyo jp-tok, Seoul kr-seo, Frankfurt eu-de, London eu-gb, Dallas us-south, Washington DC us-east. \n legacyCredentials Defaults to true.",
+              "score": 0.5066742300987244,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-instance-on-ibm-cloud-by-using-the-ibm-cloud-cli"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00489-1366-2967"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 0.5066742300987244,
+              "rerank_score": -2.41394305229187,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 455,
+                  "document_tokens": 455,
+                  "logit": -2.41394305229187
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_00462-1307-2903",
+              "text": "The IBM Cloudant SDK for Python library is the official IBM Cloudant library for Python.\n\nInstall the [IBM Cloudant SDK for Python](https://pypi.org/project/ibmcloudant/) library by running pip or easy_install as shown in the following examples:\n\npip install --upgrade \"ibmcloudant>=0.0.27\"\n\nor\n\neasy_install --upgrade \"ibmcloudant>=0.0.27\"\n\nFor more information, see the [python.org](https://www.python.org/about/) website.\n\n\n\n Library for Python \n\n\n\n* [IBM Cloudant SDK for Python](https://github.com/IBM/cloudant-python-sdk)\n\n\n\n\n\n\n\n\n\n Go \n\nThe IBM Cloudant SDK for Go library is the official IBM Cloudant library for Go.\n\nInstall the [IBM Cloudant SDK for Go](https://pkg.go.dev/mod/github.com/IBM/cloudant-go-sdk) library by running the following command:\n\ngo get -u github.com/IBM/cloudant-go-sdk/cloudantv1\n\n\n\n Library for Go \n\n\n\n* [IBM Cloudant SDK for Go](https://github.com/ibm/cloudant-go-sdk)\n\n\n\n\n\n\n\n\n\n Useful tools \n\nYou can use the following tools with IBM Cloudant.\n\n\n\n Supported tools \n\nSupported tools are maintained and supported by IBM Cloudant.\n\n\n\n couchbackup \n\nA tool that you use from the command line to back up an IBM Cloudant or CouchDB database to a text file.\n\nTo install couchbackup, run the following command by using npm:\n\nnpm install -g @cloudant/couchbackup\n\nFor more information, see [couchbackup](https://github.com/cloudant/couchbackup).\n\n\n\n\n\n\n\n Unsupported tools \n\nUnsupported tools are not maintained or supported by IBM Cloudant.\n\n\n\n cURL \n\nA tool that you use from the command line to transfer data.\n\nFor more information, see [curl](https://curl.haxx.se/)."
+            },
+            {
+              "chunk_id": "ibmcld_12332-1034-2510",
+              "text": "Your Go SDK should be packaged as a [Go Module](https://blog.golang.org/using-go-modules), using the GitHub repository URL as a package name.\n\n\n\n\n\n Java \n\nYour Java SDK should publish its artifacts on [Maven Central](https://search.maven.org/). It is recommended that artifacts use a Maven groupId of com.ibm.cloud.\n\n\n\n\n\n Node \n\nYour Node SDK should be released as an [npm](https://www.npmjs.com/) package within the [ibm-cloud](https://www.npmjs.com/org/ibm-cloud) organization. It is recommended that your package name follows the pattern of ibm-<service-category> if possible (for example, ibm-platform-services or ibm-networking-services). Using [NPM Scopes](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-nodenode-publishing) is strongly encouraged.\n\n\n\n\n\n Python \n\nYour Python SDK should be released on [PyPI](https://pypi.python.org/) / [pip](https://pypi.python.org/pypi/pip) and should have a package name beginning with ibm-. It is recommended that your package name follows the pattern of ibm-<service-category> if possible (for example, ibm-platform-services or ibm-networking-services).\n\n\n\n\n\n Swift \n\nYour Swift SDK should be released on [Swift Package Manager](https://swift.org/package-manager/) / [CocoaPods](https://cocoapods.org/) / [Carthage](https://github.com/Carthage/Carthage) and should have a package name beginning with IBM.\n\nAdditional information is present in the [Common SDK Documentation](https://github.com/IBM/ibm-cloud-sdk-common)."
+            },
+            {
+              "chunk_id": "ibmcld_12343-7-1769",
+              "text": "Python \n\nGiven its ease of use and adoption for data science applications, [Python](https://www.python.org/) support is imperative to increase adoption of your IBM Cloud service. Supporting Python applications using [Flask](https://github.com/pallets/flask), [Django](https://www.djangoproject.com/), [Jupyter](https://jupyter.org/), and functional programming paradigms introduces special considerations that need to be observed by your SDK.\n\n\n\n Environment support \n\n\n\n* Your Python SDK should be written to support all [Python >=3.5](https://www.python.org/downloads/) releases.\n* Ensure your SDK is compatible with data science usecases, such as [Jupyter Notebooks](https://jupyter.org/).\n\n\n\n\n\n\n\n Publishing \n\nAll Python SDKs should be publicly available on an [IBM GitHub organization](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionopen-source). The releases of these SDKs should be published on [PyPI](https://pypi.org/).\n\nYour SDK should follow the [semantic versioning best practices](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionsemantic-versioning).\n\n\n\n\n\n Community support \n\nAllow your users to find answers to their questions. Users should be able to report problems on GitHub by raising issues on your SDK repository. Having a public Slack channel is a great way to engage with users who have questions specific to their use cases.\n\n\n\n\n\n Style guidelines \n\nYou should follow the [PEP8 style guide for Python](https://www.python.org/dev/peps/pep-0008/), with a few modifications, like four spaces instead of tabs for indentation.\n\nYou should use the standard [development tools](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-developer-tools) for Python to check style and code coverage."
+            },
+            {
+              "chunk_id": "ibmcld_00462-7-1647",
+              "text": "Client libraries \n\nClient libraries are the tools that you use to develop your own applications to work with IBM® Cloudant® for IBM Cloud® databases.\n\nThe following client libraries are formally supported by IBM Cloudant: Java™, Node.js, Python, and Go.\n\nA supported library is one where you can contact IBM Cloudant if you come across a specific, reproducible problem in the current version of the library.\n\n\n\n Java \n\nThe IBM Cloudant SDK for Java™ is the official IBM Cloudant library for Java™.\n\nTo install the IBM Cloudant SDK for the Java™ library, see [Installation](https://github.com/ibm/cloudant-java-sdkinstallation) about installing the library by adding it as a dependency to your Maven or Gradle builds. You can also see details and examples of how to use the library in the guide.\n\n\n\n Library for Java \n\n\n\n* [IBM Cloudant SDK for Java™](https://github.com/ibm/cloudant-java-sdk)\n\n\n\n\n\n\n\n\n\n Node.js \n\nThe IBM Cloudant SDK for the Node.js library is the official IBM Cloudant library for Node.js.\n\nInstall the [IBM Cloudant SDK for Node.js](https://www.npmjs.com/package/@ibm-cloud/cloudant) library by running the following command:\n\nnpm install @ibm-cloud/cloudant\n\n\n\n Library for Node.js \n\n\n\n* [IBM Cloudant SDK for Node.js](https://github.com/ibm/cloudant-node-sdk)\n\n\n\n\n\n\n\n\n\n Python \n\nThe IBM Cloudant SDK for Python library is the official IBM Cloudant library for Python.\n\nInstall the [IBM Cloudant SDK for Python](https://pypi.org/project/ibmcloudant/) library by running pip or easy_install as shown in the following examples:\n\npip install --upgrade \"ibmcloudant>=0.0.27\"\n\nor\n\neasy_install --upgrade \"ibmcloudant>=0.0.27\""
+            },
+            {
+              "chunk_id": "ibmcld_12333-0-1273",
+              "text": "Distribution \n\n\n\n  Open-source \n\nThe SDK MUST be open-source and hosted on a public GitHub repository in the [IBM organization](https://github.com/IBM). The repository name SHOULD follow the pattern of <service>-<language>-sdk (for example, platform-services-node-sdk). The SDK SHOULD be discoverable through simple GitHub and Google searches. The SDK SHOULD use the Apache 2.0 license.\n\n\n\n\n\n  Package management \n\nThe SDK SHOULD be distributed using the most popular package management systems for the language. See [package management](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-devtoolsdevtools-pkg-mgmt) for the recommended package managers by language and their respective requirements.\n\n\n\n\n\n  Package dependencies \n\nThe SDK SHOULD use the common dependency management system for declaring its dependencies, including \"lock\" files wherever supported to specify checksummed versions of dependencies used in an SDK release. Dependency versions should be specified with a fixed major version to avoid incompatible changes that might occur in major version updates.\n\n\n\n\n\n  Semantic versioning \n\nThe SDK MUST use [semantic versioning](https://semver.org/) for SDK releases (this requirement is enforced by some package management systems)."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "What is the repository and PyPI package name for IBM's Python SDK specifically for IBM Cloudant?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/mtrag-rerun/assets/vector/cloud",
+              "configuration": {
+                "provider": "openai",
+                "endpoint": "https://api.openai.com/v1",
+                "embedding_model": "text-embedding-3-small",
+                "dimensions": 1536,
+                "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+                "tokenizer": "cl100k_base",
+                "max_window_tokens": 8191,
+                "normalize_embeddings": true,
+                "metric": "cosine_via_inner_product",
+                "include_title": false,
+                "storage_dtype": "float32",
+                "schema": 1
+              }
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "does IBM offer document databases?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, IBM offers document databases through IBM Cloudant, which is a document-oriented database as a service (DBaaS). It stores data as JSON documents and is accessible via an HTTP API. IBM Cloudant is a managed service that provides high availability and can be used for various applications."
+              },
+              {
+                "role": "user",
+                "content": "So it can store any random JSON object or I need to specify fields in advances?"
+              },
+              {
+                "role": "assistant",
+                "content": "IBM Cloudant allows storing any JSON object as a document, as it does not require predefined schemas. You can write a JSON document of your own design to the database without specifying fields in advance. However, it is still important to consider data design, especially for querying and indexing. Documents can contain strings, numbers, booleans, arrays, and nested objects, with a maximum size of 1 MB."
+              },
+              {
+                "role": "user",
+                "content": "What if I want to store an image or pdf with a document?"
+              },
+              {
+                "role": "assistant",
+                "content": "IBM Cloudant allows storing images or PDFs with documents using attachments. Attachments are Binary Large OBject (BLOB) files stored within documents, and they can include images, multimedia, and other binary data. To store an image or PDF, you can include it as an inline component of the JSON document, represented in BASE64 format. The attachment's content type, such as \"image/jpeg\" for a JPEG image or \"application/pdf\" for a PDF, must be specified. However, performance considerations should be noted, as large or numerous attachments can impact performance. For large files, it is recommended to use an alternative BLOB storage mechanism and store metadata in IBM Cloudant."
+              },
+              {
+                "role": "user",
+                "content": "Is there a limit on the file size?"
+              },
+              {
+                "role": "assistant",
+                "content": "IBM Cloudant imposes a maximum document size of 1 MB. However, it is recommended to keep documents much smaller than this limit, typically a few KB, for optimal performance. For attachments, such as images or PDFs, the file size limit depends on the specific service plan and deployment type, with some plans allowing up to 50 MB for certain data sources."
+              },
+              {
+                "role": "user",
+                "content": "Not documents, I was asking for attachments?"
+              },
+              {
+                "role": "assistant",
+                "content": "You can store images or PDFs as attachments with a document in IBM Cloudant. Attachments are Binary Large OBject (BLOB) files stored within documents and can include images, multimedia, and other binary data. To store an image or PDF, you can include it as an inline component of the JSON document, represented in BASE64 format. The attachment's content type, such as \"image/jpeg\" for a JPEG image or \"application/pdf\" for a PDF, must be specified. However, performance considerations should be noted, as large or numerous attachments can impact performance. For large files, it is recommended to use an alternative BLOB storage mechanism and store metadata in IBM Cloudant."
+              },
+              {
+                "role": "user",
+                "content": "Ok. How do I get started? I just look through cloud catelog for IBM Cloudant?"
+              },
+              {
+                "role": "assistant",
+                "content": "To get started with IBM Cloudant, you can look through the IBM Cloud catalog. Log in to your IBM Cloud account, search for \"Cloudant,\" and select an offering and environment. Then, create a service instance by providing an instance name and verifying the resource group and authentication methods. Once the instance is created, you can access the IBM Cloudant Dashboard to manage your database, create documents, and run queries. For more detailed steps, refer to the \"Getting started\" tutorial available in the IBM Cloud documentation."
+              },
+              {
+                "role": "user",
+                "content": "What are difference between lite and standard plan?"
+              },
+              {
+                "role": "assistant",
+                "content": "The Lite plan is free and designed for development and evaluation purposes, with a fixed amount of provisioned throughput capacity (20 reads/sec, 10 writes/sec, 5 global queries/sec) and a data storage limit of 1 GB. It does not allow writing new data once the storage limit is exceeded. The Standard plan is a paid option that offers configurable provisioned throughput capacity and data storage, allowing for scaling as application needs change. It also provides more storage capacity and removes write limitations. The Lite plan is limited to one instance per IBM Cloud account, while the Standard plan offers more flexibility and features."
+              },
+              {
+                "role": "user",
+                "content": "So does that mean if I am just exploring things for now, I should stick to to Lite plan?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, if you are just exploring things for now, the Lite plan is suitable. The Lite plan is free and designed for development and evaluation purposes. It provides a fixed amount of provisioned throughput capacity and data storage, with a 1 GB storage limit. However, if you need more storage or scalable throughput, you should consider the Standard plan."
+              },
+              {
+                "role": "user",
+                "content": "Great! One last thing, where can I find python SDK for pushing and fetching data?"
+              },
+              {
+                "role": "assistant",
+                "content": "To find the Python SDK for pushing and fetching data with IBM Cloudant, you can refer to the IBM Cloud documentation and GitHub repositories. The Python SDK for IBM Cloudant is available on the [IBM GitHub organization](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-distributionopen-source). Additionally, you can check the [PyPI](https://pypi.org/) repository for Python packages related to IBM Cloudant. For specific examples and usage, refer to the IBM Cloud documentation and the SDK's README.md file."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 52,
+                "finish_reason": "stop"
+              }
+            ],
+            "query_embedding_transport": {
+              "provider": "openrouter",
+              "endpoint": "https://openrouter.ai/api/v1",
+              "embedding_model": "openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+              "tokenizer": "cl100k_base",
+              "max_window_tokens": 8191,
+              "normalize_embeddings": true,
+              "metric": "cosine_via_inner_product",
+              "include_title": false,
+              "storage_dtype": "float32",
+              "schema": 1
+            }
+          }
+        }
+      }
+    ],
+    "status": "complete",
+    "prompt_sha256": "c1cb89495cc3fa0303a8392379e81a7df0af8e38da2368881a42a9c6833a25ad",
+    "generation_model": "openai/gpt-6-luna",
+    "model_settings": {
+      "question_generation": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 2000
+      },
+      "question_review": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 4000
+      },
+      "answer_verification": {
+        "model": "openai/gpt-6-luna",
+        "reasoning_effort": "low",
+        "max_completion_tokens": 6000
+      }
+    },
+    "reviewer_prompt_sha256": "88433254c63eea790217fea972eaddae6d40fbc70aadd7b378e5cd8cf122d870",
+    "reviewer_model": "openai/gpt-6-luna",
+    "review_decisions": [
+      {
+        "category": "missing_information_questions",
+        "question": "What is the official Python SDK for IBM Cloudant used to push and fetch data, and where can it be found?",
+        "accepted": false,
+        "stop": false,
+        "reason": "The failed answer asserts that a Python SDK for IBM Cloudant is available through IBM’s GitHub organization and PyPI, so testing that assertion requires claim_verification_questions, not missing_information_questions. The selected context gives general IBM SDK publishing guidance but does not identify a Cloudant-specific SDK; a probe could clarify that gap.",
+        "factual_target": "Whether an official Python SDK for IBM Cloudant exists for pushing and fetching data, and where it is available"
+      },
+      {
+        "category": "claim_verification_questions",
+        "question": "What repository and PyPI package, if any, does IBM identify for its Python SDK specifically for IBM Cloudant?",
+        "accepted": true,
+        "stop": false,
+        "reason": "The failed answer asserts that IBM Cloudant’s Python SDK can be found through IBM GitHub and PyPI, but the selected context only gives general IBM SDK publishing guidance and no Cloudant-specific repository or package. This question can clarify those claimed locations; the supplied context does not itself resolve them.",
+        "factual_target": "The IBM-identified GitHub repository and PyPI package, if any, for the Python SDK specifically for IBM Cloudant."
+      }
+    ],
+    "planner_trace_sha256": null
+  }
+]

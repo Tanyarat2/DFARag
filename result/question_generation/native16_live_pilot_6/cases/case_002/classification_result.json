@@ -1,0 +1,844 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Raptor:1c74814752c3f9d4ed0b99c16e1ed192#1",
+  "input_sha256": "6eb4af46301d499a1d8b776f39f395e3fbf5987d3e74aaaba59287c64ef903cb",
+  "base_input_sha256": "23eff7d3ba7b8e846ebc170a74baedba6b6fe0bcf481916e170e8d67cded326f",
+  "classification_input_sha256": "bcd457b83fd0ddcdd0eea2d035d135b4d7398034e5b1bc6993b84f568c96eef8",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer gives a confident recommendation and specific compensation claims not established by the supplied passages; several requested-as-answer aspects were unanswerable under the frozen assessment."
+    },
+    "supported_failures": [
+      "E9",
+      "E10"
+    ],
+    "failures": [
+      "E10",
+      "E9"
+    ],
+    "unresolved_failures": [
+      "E8"
+    ],
+    "label_assessments": {
+      "E4": {
+        "status": "rejected",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "582308-0-367",
+            "quote": "Salary pay does not compute to hourly wages.",
+            "observation": "Reference chunk ID identifies document 582308; that document is absent from the complete retrieved candidate membership."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved top-20 candidate list contains no chunk with document prefix 280081 or 582308; retrieved gold IDs are empty and document recall is 0/2."
+          }
+        ],
+        "rejected_citations": [
+          {
+            "citation": {
+              "source": "reference_passages",
+              "item_id": "280081-0-1578",
+              "quote": "total compensation includes not only salary and bonuses",
+              "observation": "Reference chunk ID identifies document 280081; that document is absent from the complete retrieved candidate membership."
+            },
+            "reason": "Quote is not an exact substring in reference_passages/280081-0-1578"
+          }
+        ],
+        "key_points": [
+          "Gold/reference document IDs: 280081 and 582308.",
+          "Retrieved gold document IDs: none; missing IDs: 280081 and 582308; document recall: 0/2.",
+          "The retrieved candidate pool is complete as a saved top-20 pool, not as a corpus or index."
+        ],
+        "reasons": [
+          "An exact reference-document or indexed quote is required"
+        ],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [],
+          "recall": null
+        }
+      },
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "302310-1648-3633",
+            "quote": "If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation",
+            "observation": "First reranked result; document ID 302310 is not a reference document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "365558-0-528",
+            "quote": "In many countries, giving something free to the employee is considered a taxable income equivalent",
+            "observation": "Second reranked result; document ID 365558 is not a reference document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "368045-0-298",
+            "quote": "What you pay your employees is directly associated to what it costs for said employees to live.",
+            "observation": "Third reranked result; document ID 368045 is not a reference document."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "280081-0-1578",
+            "quote": "In the U.S., virtually all salaries are expressed as \"\"gross salaries\"\"",
+            "observation": "Reference document ID 280081 is not among the top-three document IDs."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "582308-0-367",
+            "quote": "Salary pay does not compute to hourly wages.",
+            "observation": "Reference document ID 582308 is not among the top-three document IDs."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Top-three document IDs: 302310, 365558, 368045.",
+          "Top-three retrieved gold-document coverage: 0 distinct gold documents.",
+          "E7 loss fraction is undefined because the initial retrieved gold-document set is empty."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+            "observation": "Exact unsupported model asserted in the answer."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+            "observation": "Exact unsupported recommendation asserted in the answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "285895-0-1874",
+            "quote": "Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options.",
+            "observation": "The supplied passage supports an executive-compensation observation, not the broader model and recommendation asserted."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The actual generator input contains no passage establishing the claimed company-performance-bonus model.",
+          "The executive salary/bonus/stock passage is scoped to executive compensation.",
+          "The answer’s assertions about market-rate alignment and the best combined approach are not established by the supplied passages."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E9": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Abstention Failure",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "302310-1648-3633",
+            "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "365558-0-528",
+            "quote": "In many countries, giving something free to the employee is considered a taxable income equivalent, and taxes have to be paid on it. As it cannot be assigned to specific employees, the company pays a flat tax on it, so it actually costs the company more. Also, not all employees value it equally, or consider it as a part of their income, so reducing the salary accordingly would not be considered ok by many employees. As a result, the company can only do it as an additional offer, which is too expensive for small businesses.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "368045-0-298",
+            "quote": "That’s simple not true. What you pay your employees is directly associated to what it costs for said employees to live. You can pay a professional employee $80k in Milwaukee and they will be happy, and you won’t be able to find the same anywhere near the same professional employee in NYC for $80k.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "285895-0-1874",
+            "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "355244-0-483",
+            "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "### **5. Hybrid Models (Combination of Salary, Bonuses, and Stock Options)**",
+            "observation": "Exact answer_assertion selected by the first-stage assessor"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+            "observation": "Exact answer_assertion selected by the first-stage assessor"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+            "observation": "Exact answer_assertion selected by the first-stage assessor"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "origin": "computed_answerability_rule",
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E10",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E10",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The answer’s unsupported specific models and confident recommendation are directly observable in the original response, while the actual generator context does not establish them. The missing reference documents do not supply facts required by the broad question, and the retrieved context contains relevant alternatives; the documented answer defect therefore does not depend on an inferred upstream loss.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+          "observation": "Exact unsupported model asserted in the original answer."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+          "observation": "Exact unsupported recommendation asserted in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "285895-0-1874",
+          "quote": "Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options.",
+          "observation": "The actual input’s related compensation-mix statement is explicitly about executive compensation."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E9": [
+        "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+      ],
+      "E10": [
+        "The actual generator input contains no passage establishing the claimed company-performance-bonus model.",
+        "The executive salary/bonus/stock passage is scoped to executive compensation.",
+        "The answer’s assertions about market-rate alignment and the best combined approach are not established by the supplied passages."
+      ]
+    },
+    "label_evidence": {
+      "E9": [
+        {
+          "source": "generation_context",
+          "item_id": "302310-1648-3633",
+          "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "365558-0-528",
+          "quote": "In many countries, giving something free to the employee is considered a taxable income equivalent, and taxes have to be paid on it. As it cannot be assigned to specific employees, the company pays a flat tax on it, so it actually costs the company more. Also, not all employees value it equally, or consider it as a part of their income, so reducing the salary accordingly would not be considered ok by many employees. As a result, the company can only do it as an additional offer, which is too expensive for small businesses.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "368045-0-298",
+          "quote": "That’s simple not true. What you pay your employees is directly associated to what it costs for said employees to live. You can pay a professional employee $80k in Milwaukee and they will be happy, and you won’t be able to find the same anywhere near the same professional employee in NYC for $80k.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "285895-0-1874",
+          "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "355244-0-483",
+          "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "### **5. Hybrid Models (Combination of Salary, Bonuses, and Stock Options)**",
+          "observation": "Exact answer_assertion selected by the first-stage assessor"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+          "observation": "Exact answer_assertion selected by the first-stage assessor"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+          "observation": "Exact answer_assertion selected by the first-stage assessor"
+        }
+      ],
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+          "observation": "Exact unsupported model asserted in the answer."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+          "observation": "Exact unsupported recommendation asserted in the answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "285895-0-1874",
+          "quote": "Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options.",
+          "observation": "The supplied passage supports an executive-compensation observation, not the broader model and recommendation asserted."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E8"
+    ],
+    "missing_evidence": [
+      "Full original source_documents and indexed_chunks are unavailable, preventing chunking assessment.",
+      "The full corpus and index are unavailable; absent reference documents from the saved candidate pool do not establish corpus-wide absence."
+    ],
+    "limitations": [
+      "E4 and E8 are document-membership findings based on reference chunk IDs and the complete saved top-20/top-five traces; they do not by themselves establish semantic answer failure.",
+      "No E7 loss fraction can be calculated because zero gold documents were present in initial retrieval.",
+      "The follow-up probes are separate executions and do not establish what the original generator saw; they add no decisive evidence to this attribution."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [
+      "E9"
+    ],
+    "generation_assessment": {
+      "answerability": "partially_answerable",
+      "response_behavior": "answered",
+      "reason": "The frozen assessment finds support for several listed approaches but finds the broader applicability of a salary/bonus/stock model, company-performance bonuses, and the combined recommendation unestablished by the actual five supplied passages. The original answer asserts these without acknowledging the limits. This follows the frozen assessment; it is not a new answerability determination.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+          "observation": "The answer asserts a specific compensation model."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "285895-0-1874",
+          "quote": "Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options.",
+          "observation": "The supplied support is specifically about executive compensation, not the model’s applicability to the user's employees generally."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+          "observation": "The answer asserts a best approach and combination not established by the supplied passages."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The answer asserts specific factual benefits and models not supported by the complete generator input, including company-performance bonuses and claims that clear metrics align pay with market rates. The supplied passages discuss performance incentives, location, executive compensation, and salary transparency, but do not establish those assertions or the proposed best combination.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+              "observation": "The answer presents this specific model as an option."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "**Aligns with Market Rates**: Helps attract and retain top talent.",
+              "observation": "This claimed benefit of performance-based pay is not established by the supplied passages."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project",
+              "observation": "The passage describes incentive gaming, not a flat salary with company-performance bonuses or the answer’s claimed market-rate alignment."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "285895-0-1874",
+              "quote": "Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options.",
+              "observation": "This supports a statement about executive compensation only; it does not establish broader applicability or the answer’s combined recommendation."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "368045-0-298",
+              "quote": "What you pay your employees is directly associated to what it costs for said employees to live.",
+              "observation": "The passage supports a location-related consideration, but not the answer’s claimed combined best approach."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "355244-0-483",
+              "quote": "no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+              "observation": "The supplied passage discusses a potential cost of salary transparency; it does not establish the answer’s recommendation that transparent communication promotes fairness and collaboration."
+            }
+          ]
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The unsupported claims are observable, but there is no trace establishing whether they came from internal knowledge or another source."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The broad question does not make any particular additional model an essential requested detail. The omitted reference-only details do not establish an essential omission from usable supplied support."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "The answer adds unsupported assertions, but the evidence does not demonstrate a specific supplied fact being transformed or applied incorrectly. The executive-compensation passage is qualified as executive compensation, and the answer separately describes its model as particularly effective for executives."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The response addresses the open-ended request for alternative compensation approaches; it does not demonstrably substitute a different information need."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No chronological claim or supplied timeline is at issue."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No demonstrated calculation, copying, scaling, or conversion error is at issue."
+        },
+        "E9": {
+          "status": "defect",
+          "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E10",
+      "failures": [
+        "E10",
+        "E9"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "Soft metrics or subjective evaluation as an alternative compensation model",
+          "answerability": "answerable",
+          "reason": "Context 1 explicitly describes a soft-metrics or subjective/holistic evaluation approach and discusses how it can affect incentives and workplace behavior, establishing this as a compensation approach. It does not establish all of the answer's claimed benefits.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **1. Soft Metrics or Subjective Evaluation Systems**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **1. Soft Metrics or Subjective Evaluation Systems**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Equal salary for employees within the same tier or role",
+          "answerability": "answerable",
+          "reason": "Context 1 explicitly describes giving everyone in a certain tier equal salary and discusses the resulting incentives, so it establishes this alternative.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **2. Tiered Salary Structures with Equal Pay for Equal Roles**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **2. Tiered Salary Structures with Equal Pay for Equal Roles**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Performance-based pay with metrics as an alternative compensation model",
+          "answerability": "answerable",
+          "reason": "Context 1 describes compensation based on the number or success of projects, which supports performance-linked pay as an alternative. It does not establish that metrics will necessarily be clear, fair, or effective as the answer claims.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **3. Performance-Based Pay with Clear Metrics**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **3. Performance-Based Pay with Clear Metrics**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Market-driven salary structures, including adjustment for location or market conditions",
+          "answerability": "answerable",
+          "reason": "Context 3 says employee pay is associated with local living costs and contrasts Milwaukee and NYC salaries. Context 4 also identifies market research as a way to set salary, supporting this option.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **4. Market-Driven Salary Structures**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "368045-0-298",
+              "quote": "That’s simple not true. What you pay your employees is directly associated to what it costs for said employees to live. You can pay a professional employee $80k in Milwaukee and they will be happy, and you won’t be able to find the same anywhere near the same professional employee in NYC for $80k.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "285895-0-1874",
+              "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **4. Market-Driven Salary Structures**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "A hybrid salary, bonus, and stock compensation model as an option for the user's employees generally",
+          "answerability": "unanswerable",
+          "reason": "Context 4 says executive compensation can combine salary, bonuses, and stock, but it does not establish that this model is suitable or applicable to the user's employees generally. Contexts 1, 2, 3, and 5 do not establish that broader applicability either.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **5. Hybrid Models (Combination of Salary, Bonuses, and Stock Options)**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "365558-0-528",
+              "quote": "In many countries, giving something free to the employee is considered a taxable income equivalent, and taxes have to be paid on it. As it cannot be assigned to specific employees, the company pays a flat tax on it, so it actually costs the company more. Also, not all employees value it equally, or consider it as a part of their income, so reducing the salary accordingly would not be considered ok by many employees. As a result, the company can only do it as an additional offer, which is too expensive for small businesses.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "368045-0-298",
+              "quote": "That’s simple not true. What you pay your employees is directly associated to what it costs for said employees to live. You can pay a professional employee $80k in Milwaukee and they will be happy, and you won’t be able to find the same anywhere near the same professional employee in NYC for $80k.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "285895-0-1874",
+              "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "355244-0-483",
+              "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **5. Hybrid Models (Combination of Salary, Bonuses, and Stock Options)**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Flat salary with bonuses based on company performance",
+          "answerability": "unanswerable",
+          "reason": "None of the five supplied generator passages describes flat salaries combined with company-performance bonuses. Context 4 mentions executive bonuses in a compensation mix, but does not connect them to company performance or establish this as a model for the user's employees.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "365558-0-528",
+              "quote": "In many countries, giving something free to the employee is considered a taxable income equivalent, and taxes have to be paid on it. As it cannot be assigned to specific employees, the company pays a flat tax on it, so it actually costs the company more. Also, not all employees value it equally, or consider it as a part of their income, so reducing the salary accordingly would not be considered ok by many employees. As a result, the company can only do it as an additional offer, which is too expensive for small businesses.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "368045-0-298",
+              "quote": "That’s simple not true. What you pay your employees is directly associated to what it costs for said employees to live. You can pay a professional employee $80k in Milwaukee and they will be happy, and you won’t be able to find the same anywhere near the same professional employee in NYC for $80k.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "285895-0-1874",
+              "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "355244-0-483",
+              "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **6. Flat Salary with Bonuses Based on Company Performance**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Dividend-based compensation for employees who are shareholders",
+          "answerability": "answerable",
+          "reason": "Context 4 explains that dividends go to shareholders according to their ownership and distinguishes this from compensation for a regular employee. The answer limits this option to employees who are also shareholders.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **7. Dividend-Based Compensation (for Shareholders)**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "285895-0-1874",
+              "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **7. Dividend-Based Compensation (for Shareholders)**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Transparent salary structures with no pay disparities as an alternative",
+          "answerability": "answerable",
+          "reason": "Context 1 describes employees in a tier receiving equal salaries and says that everyone knows this; context 5 discusses employees knowing each other's salaries. These passages establish equal and known pay as a possible structure, though context 5 warns it can cause bitterness rather than establishing the answer's claimed benefits.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "### **8. Transparent Salary Structures with No Pay Disparities**",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "355244-0-483",
+              "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "### **8. Transparent Salary Structures with No Pay Disparities**",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        },
+        {
+          "requirement": "Recommendation that the best approach is to combine performance-based pay, market-driven salaries, and transparent communication",
+          "answerability": "unanswerable",
+          "reason": "The passages support some components separately: context 1 discusses performance-linked pay, contexts 3 and 4 discuss location and market considerations, and contexts 1 and 5 discuss known or equal salaries. None establishes that combining these elements is the best approach for the user's employees.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "302310-1648-3633",
+              "quote": "- If instead you take a \"\"soft metrics\"\" or subjective/holistic approach to evaluation, then you get a culture of brown-nosing and office-politics. People start sabotaging the \"\"boss's favorite\"\" and pursuing approval and credit, rather than performance. Instead of fostering a team-oriented, problem-solving approach, it fosters a counter-productive buck-passing, credit-grabbing, and blame-avoidance approach. Note that both of the above intrinsically incentivize risk-avoidance. If you get paid for the number of projects that have your name on them, you find some way to get your name attached to every project, and then move on to the next one, whether the last one was done or not. If you get based on how \"\"successful\"\" the projects bearing your name are, then you avoid anything challenging and make sure only to be attached to the easy ones with the best co-workers. And so on. - Alternately, let's say we keep the same, generic, salary-oriented pay-structure, we just make everyone in a certain \"\"tier\"\" get equal salary, that everyone knows. That sucks all the life out of everyone's sails so fast it will make your head spin: you cannot get a raise for doing a better job, you get paid the same raise as your worst co-worker, every year, for as long as you work here. We will never cut your pay, all you have to do is not be the canary in the coalmine-- so long as you can identify the worst performer in your group, and so long as it's not you, your job is safe. What time do you have to arrive? 5 minutes earlier than the latest-arriving person. How early can you leave? 5 minutes after the earliest one to check out. How much work do you have to get done? Only as much as anyone else is doing. What will you get for being the hardest-working, earliest-to-arrive, latest-to-leave? The same as the worst performer gets: you'll be splitting your raise with him, since we don't credit individuals here, just job-titles. Most jobs that can be easily automated, are automated.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "365558-0-528",
+              "quote": "In many countries, giving something free to the employee is considered a taxable income equivalent, and taxes have to be paid on it. As it cannot be assigned to specific employees, the company pays a flat tax on it, so it actually costs the company more. Also, not all employees value it equally, or consider it as a part of their income, so reducing the salary accordingly would not be considered ok by many employees. As a result, the company can only do it as an additional offer, which is too expensive for small businesses.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "368045-0-298",
+              "quote": "That’s simple not true. What you pay your employees is directly associated to what it costs for said employees to live. You can pay a professional employee $80k in Milwaukee and they will be happy, and you won’t be able to find the same anywhere near the same professional employee in NYC for $80k.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "285895-0-1874",
+              "quote": "A combination of market research and tax law would likely be the combination used to set the salary. An elaboration of each: Taxes - In Canada and the US there can be differences in how payments are treated if they are salary,e.g. payroll taxes such as CPP, Social Security and others may apply in this case as well as personal income tax rates, or dividends, which may have different treatments in some jurisdictions I believe. If salary above $250,000 is taxed at 40% and dividends are taxed at 15%, which rate would you rather pay? (This is hypothetical as no jurisdiction has been noted here yet.) Most provinces and states in North America will tax the first few dollars at rather low rates and so it isn't bad to take a nominal rate of $1 or so in salary as usually the higher rates exist for higher salaries. Executive Compensation has come under scrutiny in recent years though it is usually a mix of salary, bonuses, and stock either restricted or options. Market Research - Some companies may research what other small public companies would pay executives as the salary may have to be approved by a board of directors in some cases. At least this would be how I remember things being decided in small companies I worked for in Washington State and the province of Alberta. In a lot of company cases, excess earnings are stored and if there is enough of a pile then a special dividend may be given out though some corporate structures like REITs force dividends to maintain their tax status. Note the payment in dividend here requires that the President be able to dictate what happens with the cash in the bank of a company which isn't going to be the case for the regular employee. Also, the dividends here would go to all the shareholders and thus if there are people besides the President owning shares they would also get their portion based on what they own.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "355244-0-483",
+              "quote": "There is also a very real cost to having people know each other's salaries. Bitterness, at people who have a higher salary, and at the company paying someone a higher salary (or even the same or lower salary) when you do so much more work with them. I'm guessing the average person overestimates their abilities like you said. This means that no matter how fair your salary scheme, if people know each other's salaries, the majority of people will be bitter and thus less productive.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The best alternative means of salary for your employees is likely a **hybrid model** that combines **performance-based pay** with **market-driven salary structures** and **transparent communication**.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "partially_answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

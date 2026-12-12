@@ -1,0 +1,366 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "HippoRag_N:5e79e465134d923edf68580733a81c68#1",
+  "input_sha256": "c9297decdd252814b60496a00c7aff1fc5ddb626695f9dc25e8104a1ea7d89aa",
+  "base_input_sha256": "0d8ad68968448efe25485970bd64a38a78681a30611fe62f698cbfdc7d902f2c",
+  "classification_input_sha256": "5b0327d6307ada89796898f708377c38fd0be75b74ecb6e118bcb9a81c266bed",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The unqualified answer “18.” is not established as the minimum age to drive by the supplied context, which identifies 15½ as the minimum age to apply for an instruction permit."
+    },
+    "supported_failures": [
+      "E10"
+    ],
+    "failures": [
+      "E10"
+    ],
+    "unresolved_failures": [
+      "E8"
+    ],
+    "label_assessments": {
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Instruction and Learner's Permits - California DMV",
+            "observation": "A chunk from the reference DMV document is present in the complete saved candidate pool."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Instruction and Learner's Permits - California DMV",
+            "observation": "First reranked result belongs to the sole gold document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-7816-9924",
+            "quote": "Instruction and Learner's Permits - California DMV",
+            "observation": "Second reranked result is a duplicate document for document-level coverage."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-4797-6729",
+            "quote": "Instruction and Learner's Permits - California DMV",
+            "observation": "Third reranked result is also the same document; top-three gold coverage is one distinct document."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The reference passages are from one DMV document, represented by prefix 2946b6131be9cbab.",
+          "The first three reranked results are all chunks from that same document.",
+          "Top-three distinct gold-document coverage is 1; required coverage is 2."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "18.",
+            "observation": "Unsupported unqualified age assertion."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Be at least 15 ½ but under 18.",
+            "observation": "Actual generator input provides a different age for the instruction-permit interpretation."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-4797-6729",
+            "quote": "To apply for a California Instruction Permit (over age 18), you must:",
+            "observation": "Actual generator input scopes the 18-year reference to an instruction-permit application, not the requested general driving-age relation."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer is an unqualified “18.”",
+          "The context supports 15½ for an under-18 instruction-permit application.",
+          "The other 18-year reference concerns applying for an instruction permit when over 18, not a general driving minimum."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "The observed answer defect is an unqualified age claim not established by the actual generator input. The records do not prove that the answer specifically resulted from misapplying the supplied over-18 permit passage.",
+      "semantic_recheck": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E10": [
+        "The answer is an unqualified “18.”",
+        "The context supports 15½ for an under-18 instruction-permit application.",
+        "The other 18-year reference concerns applying for an instruction permit when over 18, not a general driving minimum."
+      ]
+    },
+    "label_evidence": {
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Unsupported unqualified age assertion."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Actual generator input provides a different age for the instruction-permit interpretation."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-4797-6729",
+          "quote": "To apply for a California Instruction Permit (over age 18), you must:",
+          "observation": "Actual generator input scopes the 18-year reference to an instruction-permit application, not the requested general driving-age relation."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E8"
+    ],
+    "missing_evidence": [
+      "The question does not specify whether “drive” means driving with an instruction permit or with a license; the frozen assessment leaves the answerability of that combined request unresolved.",
+      "The full source_documents and indexed_chunks collections are unavailable, preventing a chunk-boundary assessment."
+    ],
+    "limitations": [
+      "Gold-document membership is inferred from the matching reference and candidate chunk IDs and their shared DMV document title; gold_source_documents is unavailable.",
+      "The saved top-20 candidate pool is complete as a retrieval trace, but not a complete corpus or index.",
+      "The follow-up probes are separate executions and do not establish what the original generator saw beyond its recorded context.",
+      "The supplied computed pipeline diagnostics report E4, E7, and E8 as unknown; the document-level observations above use the visible reference passages, candidate membership, and ordered five-result context."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "answered",
+      "reason": "The frozen assessment finds the requested permit-versus-license meaning unresolved. The actual context supports a 15½ instruction-permit threshold but does not establish a licensed-driving minimum; the answer gives 18 without qualifying its meaning.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "The original answer gives an unqualified age."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Actual generator input supports this age for applying for an instruction permit."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-4797-6729",
+          "quote": "To apply for a California Instruction Permit (over age 18), you must:",
+          "observation": "Actual generator input scopes the other 18-year reference to an instruction-permit application."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "“18.” is asserted as the answer to the driving-age question, but the actual input does not establish 18 as a minimum age to drive. The context’s 18-year reference concerns applying for an instruction permit when over 18."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The input and answer do not establish whether the claim came from internal knowledge or another source."
+        },
+        "E12": {
+          "status": "unknown",
+          "reason": "The context supplies a 15½ instruction-permit age, but the original question does not specify that interpretation; whether omitting it is an essential supported-detail omission remains unresolved."
+        },
+        "E13": {
+          "status": "unknown",
+          "reason": "Although the context contains an 18-year instruction-permit threshold, the bare answer does not establish that the generator misapplied that passage rather than making a separate unsupported assertion."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer attempts to address the requested age rather than demonstrably substituting a different information need; its support and scope are the issue."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No conflicting chronology or event ordering is asserted."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No supplied quantity is miscalculated, copied, or converted."
+        },
+        "E9": {
+          "status": "unknown",
+          "reason": "Answerability or response behavior is unresolved for: The minimum age to drive in California, without specifying whether this means driving with an instruction permit or driving with a license.",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "unresolved",
+      "primary_failure": null,
+      "failures": [
+        "E10"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "The minimum age to drive in California, without specifying whether this means driving with an instruction permit or driving with a license.",
+          "answerability": "unknown",
+          "reason": "The supplied DMV passages establish that a person may apply for an instruction permit at 15½, and describe it as the first milestone for people learning to drive. They do not establish the minimum age for driving with a license, and the question does not specify which meaning of “drive” is intended.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "18.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Instruction and Learner's Permits - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver’s Licenses & Identification Cards\t\n\n\tInstruction Permits\t\n\nInstruction Permits\n\n \n\nDriver’s License & ID Online Renewal\n\nDriver’s License & ID Card Status\n\nREAL ID\n\nDriver’s License / ID Card Application\n\nDriver’s License & ID Card Online Renewal\n\nDriver’s License or ID Card Renewal\n\nDriver’s License or ID Card Updates\n\nLicensing Fees\n\nDriver’s License or ID Card Replacement\n\nDriver’s Licenses\n\nID Cards\n\nCommercial Driver’s Licenses\n\nMotorcycle Licenses\n\nAB 60 Driver’s Licenses\n\nKnowledge and Drive Tests Preparation\n\nThe first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive and working on the requirements to get a DL.\n\nVisit the California Driver’s Handbook to get all the knowledge you need to start!\n\ninfo-icon\n\n\tNotification icon\t\n\nHelp improve the way California drivers get a license. Download the new mobile DMV TestBuddy App!\n\n\tTo apply for a California Instruction Permit (under age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½ but under 18.\nHave a Certificate of Completion/Enrollment of Driver Education.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "Instruction and Learner's Permits - California DMV\nIf you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:\n\n$15,000 for injury or death of 1 person per accident.\n$30,000 for injury or death of 2 or more persons per accident.\n$5,000 for any property damage per accident.\n\nWhen parents or guardians sign for a minor to get a DL, they are stating that they will accept financial responsibility for that minor.\nI’m almost 18. Do I need to take driver education/driver training (DE/DT) in order to get my instruction permit?\nIf you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.\nWhat do I do if I completed my DE/DT in another state? (Applies to applicants under 18 years of age) \nIf your DE/DT were completed in a state other than California, DMV will accept a letter from your out-of-state secondary school on the school’s official stationery. The letter must be signed by a school official stating that the completed courses you have taken are equivalent to a California secondary school course as described in Section 10020 of Title 5 of the California Code of Regulations and on form “To Secondary Schools Other Than California Schools” (DL 33). Obtain a DL 33 form from your local DMV office or by calling DMV at 1-800-777-0133. Send the DL 33 form to your out-of-state school for completion. An out-of-state driving instruction permit is not acceptable proof of DE/DT.\nWhat if my provisional instruction permit expires before I take the driving test?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-4797-6729",
+              "quote": "Instruction and Learner's Permits - California DMV\n(Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 18.\nComplete the California Driver’s License or ID Card Application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Driver’s Licenses for additional information.\n\n\tTo apply for a California Motorcycle Instruction Permit, you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½.\nHave a Certificate of Completion of Driver Education and Driver Training if you are between the ages of 15 ½ and 17 ½.\nComplete a California Highway Patrol approved California Motorcyclist Safety Program (CMSP) motorcyclist training course, and receive a Certificate of Completion of Motorcycle Training (DL 389) if you are between the ages of 15 ½ to 21.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application if you are under 18.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-6292-8430",
+              "quote": "Instruction and Learner's Permits - California DMV\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.\n\n\tFAQs\n\t\n\nplus\n\nminus\n\nCan I apply for my REAL ID driver’s license?\nYes! If applying for a REAL ID DL, two residency documents are required.If you are 15 ½ – 17 ½ years old, you will need to provide proof that you completed driver education (certificate of completion of driver education) or are enrolled and participating in an approved integrated driver education/driver training (DE/DT) program (certificate of enrollment in an integrated [classroom] driver education and driver training program).\nCan I take my knowledge test online before visiting a DMV office?\nDMV offers an online knowledge test. This test is offered in 35 languages and is available Monday-Friday from 8 a.m. to 4 p.m. The test needs a webcam and cannot be done on a smartphone or tablet. You will verify your identity before starting and will be monitored during the test.\nIf eligible, you can choose this option after filling out your driver’s license application. If you are under 18, your parent or guardian will need to give permission before you can take the test.\nThe test can be attempted online twice. If you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "e7f51275295e9072-3201-5209",
+              "quote": "New California Resident Portal - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver Education and Safety\t\n\n\tSpecial Interest Driver Guides\t\n\n\tNew to California\t\n\nNew to California\n\nWelcome to the Golden State! If you’re new to California, learn how to get your driver’s license and register your vehicle.\n\nNew to driving in the Golden State? See the California Driver’s Handbook to learn all there is to know about driving in California!\n\n\tAm I a California resident?\n\t\n\nplus\n\nminus\n\n You are considered a resident of California if you are present in this state for six months or longer within a 12-month period,California Vehicle Code (CVC) §516 and you are not visiting on a temporary or transient basis. \n\n\tAlso, you are considered a resident of California if:\n\t\n\nplus\n\nminus\n\nYou are registered to vote in California.\nYou are gainfully employed in California.\nYour place of business is located in California.\n\nThis does not include military personnel.\n\nYou pay resident tuition at a public institution of higher education such as a university or college.\nYou have dependents who attend a primary or secondary school.\nYou are a homeowner with a property tax exemption.\nYou rent a property in California.\nYou have claimed residency to obtain a license, privilege, or other benefit that non-residents cannot obtain.\nYou have a current California driver’s license or ID card.\nYou are determined to be a resident because of acts, occurrences, or events that indicate that your presence in the state is more than temporary or transient. \n\n\tEverything you need to get set up in California\t\n\nRegistering Your Vehicle \n\tA nonresident vehicle is a vehicle last registered in another state or country. Registration fees for nonresident vehicles must be paid to DMV within 20 days of the date they become due.\t\n\n\tLearn More\t\n\nGetting a California Driver's License \n\tIf you become a California resident, you must get a California DL within 10 days.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "unknown",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

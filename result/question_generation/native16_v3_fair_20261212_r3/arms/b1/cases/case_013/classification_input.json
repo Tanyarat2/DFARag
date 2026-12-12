@@ -1,0 +1,765 @@
+{
+  "question": "I cannot get select query to work, what steps should I take?",
+  "original_answer": "To troubleshoot your issue with the SELECT query not working, follow these steps based on the provided information:\n\n1. **Check the INTO Clause**: If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI. This clause is necessary to define where the result is stored and the format of the result.\n\n2. **Set Up an Object Storage Instance**: If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n3. **Ensure Access Permissions**: Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket.\n\n4. **Specify the Target Location**: In the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location. This ensures that your query results are stored in the desired location.\n\n5. **Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI. This preview is only available for CSV and JSON result formats.\n\n6. **Check for Errors**: If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible.\n\n7. **Use the Query Editor**: If you are using the Query editor, ensure that you are selecting the correct database and schema. If your query is a SELECT statement, you can use the Set Limit option to specify how many rows of data you would like to retrieve. The default is No limit.\n\n8. **Save and Test the Query**: Save your query and test it again. If the issue persists, consider checking the documentation for further assistance or troubleshooting steps.",
+  "intent": {
+    "query_role": "new_request",
+    "resolved_request": "Provide steps to troubleshoot a SELECT query that is not working.",
+    "ambiguities": [
+      "The database system, query, and error or unexpected behavior are not specified."
+    ],
+    "anchors": [
+      {
+        "id": "A1",
+        "ref": "query",
+        "quote": "I cannot get select query to work, what steps should I take?",
+        "use": "user_intent"
+      }
+    ],
+    "requirements": [
+      {
+        "id": "R1",
+        "description": "Give troubleshooting steps for a SELECT query that is not working.",
+        "importance": "core",
+        "anchor_ids": [
+          "A1"
+        ],
+        "protected_terms": [
+          "select query"
+        ]
+      }
+    ]
+  },
+  "source_catalog": {
+    "query": {
+      "source": "original_question",
+      "item_id": null,
+      "text": "I cannot get select query to work, what steps should I take?",
+      "role": null
+    },
+    "answer": {
+      "source": "original_rag_answer",
+      "item_id": null,
+      "text": "To troubleshoot your issue with the SELECT query not working, follow these steps based on the provided information:\n\n1. **Check the INTO Clause**: If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI. This clause is necessary to define where the result is stored and the format of the result.\n\n2. **Set Up an Object Storage Instance**: If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n3. **Ensure Access Permissions**: Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket.\n\n4. **Specify the Target Location**: In the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location. This ensures that your query results are stored in the desired location.\n\n5. **Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI. This preview is only available for CSV and JSON result formats.\n\n6. **Check for Errors**: If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible.\n\n7. **Use the Query Editor**: If you are using the Query editor, ensure that you are selecting the correct database and schema. If your query is a SELECT statement, you can use the Set Limit option to specify how many rows of data you would like to retrieve. The default is No limit.\n\n8. **Save and Test the Query**: Save your query and test it again. If the issue persists, consider checking the documentation for further assistance or troubleshooting steps.",
+      "role": null
+    },
+    "context_1": {
+      "source": "generation_context",
+      "item_id": "ibmcld_13493-2289-4276",
+      "text": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.\n\n\n\n2. The Target location field displays where the result is stored. An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause. To ensure the automatic setup of an initial bucket, do the following steps in advance:\n\n\n\n* You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket.\n\n\n\nIn the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location.\n3. Click Run.\n\nWhen the query completes, a preview of the query result is displayed in the query result tab of the UI. The preview function is only available for CSV and JSON result formats. You can run up to five queries simultaneously with a Standard plan instance of Data Engine.\n\n\n\n\n\n Sample queries \n\nWhat does a typical query look like? The following sample queries give you an idea to get you started:\n\n\n\n Example of a table exploration query \n\nThe following query selects all columns of a table and limits the result to 50 rows. Use it to explore a particular table.\n\nSELECT \nFROM cos://us-geo/sql/customers.csv STORED AS CSV\nORDER BY CustomerID\nLIMIT 50\n\n\n\n\n\n Example of an exact target path specification \n\nThe following query writes an SQL result into an exact result path. Normally, Data Engine always appends jobid=<jobid> to the provided target path to ensure a unique result location with each query execution. However, in the following sample query, this suffix is eliminated by adding JOBPREFIX NONE to the path in the INTO clause.",
+      "role": null
+    },
+    "context_2": {
+      "source": "generation_context",
+      "item_id": "ibmcld_16662-0-1981",
+      "text": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+      "role": null
+    },
+    "context_3": {
+      "source": "generation_context",
+      "item_id": "ibmcld_16340-17817-19321",
+      "text": "If you want the search for an answer to be the last step in the action, select End the action after returning results.\n4. Click Apply.\n\n\n\n\n\n\n\n Test the search integration \n\nAfter you configure search, you can send test queries to see the search results that get returned from Discovery by using the Preview page.\n\nTo test the full experience that customers have when they ask questions that are either answered by the action or trigger a search, use the Preview for your assistant.\n\n\n\n\n\n Use search when no action matches \n\nYou can use the search integration with the built-in [No action matches](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-handle-errorsno-action-matches) capability. By adding search to No action matches, you can have your assistant refer to search when a customer asks a question that isn't addressed by an existing action.\n\nTo update No action matches to use search:\n\n\n\n1. In your assistant, click Actions, then click Set by assistant.\n2. Click No action matches to open it in the editor.\n3. Click New step.\n4. In the And then section, click Continue to next step, then choose Search for the answer.\n5. Because you're adding search, you no longer need step 2, which is the step for when the No action matches count is 3 or less. Click the delete (trash can) icon to remove it.\n6. Close No action matches. Now your assistant uses search to provide customers with potentially useful answers, if the customer question does not trigger any of the existing actions.",
+      "role": null
+    },
+    "context_4": {
+      "source": "generation_context",
+      "item_id": "ibmcld_03054-11901-13902",
+      "text": "[Shows that the Title, Shortdesc, and url fields are selected and the preview search card is populated with information from those fields](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/search-skill-configure-fields.png)\n\nAs you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-addskill-search-add-troubleshoot).\n4. Draft different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Field name Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Error message I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n5. Specify the number of results to return.\n\nThe top three results are returned automatically. Can you choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n\nThis option was introduced with the 1.5.0 release.\n6. Decide whether to be more selective with the answers that are returned.\n\nBy default, all search query matches, regardless of the confidence score of the match, are returned as search results. You can limit the search results to include only matches with a confidence score of 20% or higher in Discovery.",
+      "role": null
+    },
+    "context_5": {
+      "source": "generation_context",
+      "item_id": "ibmcld_09989-0-1547",
+      "text": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database. You can also save any of the queries that you create.\n\n\n\n  Creating queries \n\n\n\n1.  Go to Query editor.\n2.  From Data objects, select the database and schema in which you want to run the query.\nIf you do not pick a schema, the default database schema is selected.\n3.  Type the SQL query that you want to run.\nIf your query is a select statement, a Set Limit option shows up to allow you to specify how many rows of data you would like to retrieve. The default is No limit.\n\nIn the Worksheet settings you can specify your Default maximum number of rows limit in result. If you decide, however, to add a limit clause in a select statement that is greater than your Default maximum number of rows limit in result, for example: select * from table1 limit 10;, the Results field shows the smaller value of these two parameters.\n\nIn the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors.\n4.  When you input the information, you can do one of the following:\n\n\n\n*  Click Run to run the query.\nThe results of the query are displayed in the panel.\n*  Click the floppy disk icon that is in the SQLworksheet toolbar to save the query as a template.\nThe saved query is added to Saved queries and Queries > Recent Queries.\n*  Click Clear to clear the query.",
+      "role": null
+    },
+    "retrieved_1": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16340-17817-19321",
+      "text": "If you want the search for an answer to be the last step in the action, select End the action after returning results.\n4. Click Apply.\n\n\n\n\n\n\n\n Test the search integration \n\nAfter you configure search, you can send test queries to see the search results that get returned from Discovery by using the Preview page.\n\nTo test the full experience that customers have when they ask questions that are either answered by the action or trigger a search, use the Preview for your assistant.\n\n\n\n\n\n Use search when no action matches \n\nYou can use the search integration with the built-in [No action matches](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-handle-errorsno-action-matches) capability. By adding search to No action matches, you can have your assistant refer to search when a customer asks a question that isn't addressed by an existing action.\n\nTo update No action matches to use search:\n\n\n\n1. In your assistant, click Actions, then click Set by assistant.\n2. Click No action matches to open it in the editor.\n3. Click New step.\n4. In the And then section, click Continue to next step, then choose Search for the answer.\n5. Because you're adding search, you no longer need step 2, which is the step for when the No action matches count is 3 or less. Click the delete (trash can) icon to remove it.\n6. Close No action matches. Now your assistant uses search to provide customers with potentially useful answers, if the customer question does not trigger any of the existing actions.",
+      "role": null
+    },
+    "retrieved_2": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16666-11924-13606",
+      "text": "For the steps to perform ingestion, see the [Ingesting data through the command-line interface (CLI)](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ingest_data_cli)\n\n\n\n\n\n Step 7: Querying data \n\nIn this section of the tutorial, you learn how to navigate to the Query workspace, and create SQL queries to query your data from the bucket.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select a catalog, for example, default schema, and a table, for example, order_detail, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from the table:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.\n\n\n\n\n\n\n\n Step 8: Keep exploring \n\n\n\n1. Explore the other tutorials in the documentation.\n2. Monitor the promo code consumption to decide whether to buy, build on (default), decline or manually delete your instance.",
+      "role": null
+    },
+    "retrieved_3": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16671-5931-7034",
+      "text": "From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from iceberg-beta:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click the Run on button to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+      "role": null
+    },
+    "retrieved_4": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16662-0-1981",
+      "text": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+      "role": null
+    },
+    "retrieved_5": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_13042-10425-12696",
+      "text": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/services/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+      "role": null
+    },
+    "retrieved_6": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_03383-10407-12669",
+      "text": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+      "role": null
+    },
+    "retrieved_7": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_13042-12242-14534",
+      "text": "6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\nIf you want to change the configuration of the search result card later, open the search skill again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search skill.\n\nIf you decide you want to connect to a different Discovery service instance or data collection, then create a new search skill and configure it to connect to the other instance. You cannot change the service instance or data collection details for a search skill after you create it.\n\n\n\n\n\n Troubleshooting \n\nReview this information for help with performing common tasks.\n\n\n\n* Creating a Web crawl data collection: Things to know when you create a web crawl data source:\n\n\n\n* To increase the number of documents that are available to the data collection, click add a URL group where you can list the URLs for pages that you want to crawl but that are not linked to from the initial seed URL.\n* To decrease the number of documents that are available to the data collection, specify a subdomain of the base URL. Or, in the web crawl settings, limit the number of hops that Watson can make from the original page. You can specify subdomains to explicitly exclude from the crawl also.\n* If no documents are listed after a few minutes and a page refresh, then make sure that the content you want to ingest is available from the URL's page source. Some web page content is dynamically generated and therefore cannot be crawled.\n\n\n\n* Configuring search results for uploaded documents: If you are using a collection of uploaded documents and cannot get the correct search results or the results are not concise enough, consider using Smart Document Understanding when you create the data collection.",
+      "role": null
+    },
+    "retrieved_8": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_03383-12215-14507",
+      "text": "6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\nIf you want to change the configuration of the search result card later, open the search skill again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search skill.\n\nIf you decide you want to connect to a different Discovery service instance or data collection, then create a new search skill and configure it to connect to the other instance. You cannot change the service instance or data collection details for a search skill after you create it.\n\n\n\n\n\n Troubleshooting \n\nReview this information for help with performing common tasks.\n\n\n\n* Creating a Web crawl data collection: Things to know when you create a web crawl data source:\n\n\n\n* To increase the number of documents that are available to the data collection, click add a URL group where you can list the URLs for pages that you want to crawl but that are not linked to from the initial seed URL.\n* To decrease the number of documents that are available to the data collection, specify a subdomain of the base URL. Or, in the web crawl settings, limit the number of hops that Watson can make from the original page. You can specify subdomains to explicitly exclude from the crawl also.\n* If no documents are listed after a few minutes and a page refresh, then make sure that the content you want to ingest is available from the URL's page source. Some web page content is dynamically generated and therefore cannot be crawled.\n\n\n\n* Configuring search results for uploaded documents: If you are using a collection of uploaded documents and cannot get the correct search results or the results are not concise enough, consider using Smart Document Understanding when you create the data collection.",
+      "role": null
+    },
+    "retrieved_9": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_09988-7-1841",
+      "text": "Queries \n\n\n\n Recent queries \n\nOn the page, you can see the most recent 2000 queries.\n\nYou do not need to have the administrator privileges to view recent queries. You must have the List permission for database objects used in the queries to see the history records. The Recent Queries view is only showing SQL statements that involve the generation of a query plan, for example, INSERT, UPDATE, DELETE, or SELECT statements.\n\n\n\n\n\n Stored queries \n\n\n\n Creating stored queries \n\n\n\n1. Go to Queries > Stored queries.\n2. Type a name for your query.\n3. Select the database in which you want to run the query.\n4. Select the schema where you want to run the query.\n\nIf you do not pick a schema, the default database schema is selected.\n5. Type the SQL query that you want to run.\n\nIf your query is a select statement, a Set Limit option appears to allow you to specify how many rows of data you want to retrieve. The default is No limit.\n6. When you add the necessary information, you can do one of the following:\n\n\n\n* Click Run to run the query.\n\nThe results of the query are displayed in the panel.\n* Click the floppy disk icon that is next to the Query field name to save the query as a template.\n\nThe saved query is added to Queries > Recent Queries.\n* Click Clear to clear the query.\n\n\n\n\n\n\n\n\n\n Finding stored queries \n\n\n\n1. Go to Queries > Recent queries.\n2. Type the name of the query you are looking for in the search bar.\n\n\n\n\n\n\n\n Deleting stored queries \n\n\n\n1. Go to Queries > Stored queries.\n2. Select a query.\n3. From the overflow menu, click Remove.\n4. Confirm your choice by clicking Remove again.\n\n\n\n\n\n\n\n\n\n Query history \n\nTo access the page, go to Queries > Query history or select Query history from the home page.\n\nWhen you are on the Query history page, you can do the following:\n\n\n\n* View your data in a table or card view.",
+      "role": null
+    },
+    "retrieved_10": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16670-5968-7639",
+      "text": "You must link the Db2 and Netezza databases to the Presto engine that is used to process the data.\n\nTo associate Db2 with the Presto engine, do the following steps:\n\n\n\n1. From the Infrastructure manager, select Db2 database. Click the overflow menu icon at the end of the row and click Associate.\n2. In the Associate with engine form, select the Presto engine that you want to use to process the data.\n3. Click Associate and restart engine. The Db2 database is associated with the Presto engine.\n\n\n\nSimilarly, select the Netezza database and link it to the Presto engine.\n\n\n\n\n\n Step 6: Combine data \n\nYou can also navigate to the Query workspace to create SQL queries to query your data.\n\nTo run the SQL query to join two tables, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to join the details from Db2 and Netezza:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"Db2\".\"default\".\"order_detail\" AS details\nLEFT JOIN \"Netezza\".\"gosales\".\"order_detail\" AS header\nON details.order_number=header.order_number\nLIMIT 10;\n4. Click the Run on button to run the query.\n5. Select Result set or Details tab to view the combined result. If required, you can save the query.\n6. Click Saved queries to view the saved queries.\n7.",
+      "role": null
+    },
+    "retrieved_11": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_09989-0-1547",
+      "text": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database. You can also save any of the queries that you create.\n\n\n\n  Creating queries \n\n\n\n1.  Go to Query editor.\n2.  From Data objects, select the database and schema in which you want to run the query.\nIf you do not pick a schema, the default database schema is selected.\n3.  Type the SQL query that you want to run.\nIf your query is a select statement, a Set Limit option shows up to allow you to specify how many rows of data you would like to retrieve. The default is No limit.\n\nIn the Worksheet settings you can specify your Default maximum number of rows limit in result. If you decide, however, to add a limit clause in a select statement that is greater than your Default maximum number of rows limit in result, for example: select * from table1 limit 10;, the Results field shows the smaller value of these two parameters.\n\nIn the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors.\n4.  When you input the information, you can do one of the following:\n\n\n\n*  Click Run to run the query.\nThe results of the query are displayed in the panel.\n*  Click the floppy disk icon that is in the SQLworksheet toolbar to save the query as a template.\nThe saved query is added to Saved queries and Queries > Recent Queries.\n*  Click Clear to clear the query.",
+      "role": null
+    },
+    "retrieved_12": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16671-4467-6313",
+      "text": "When you register your own bucket, ensure to provide the correct details for bucket configuration. Quick start wizard does not validate the bucket configuration details and you cannot modify them later.\n\nEnsure that the data bucket contains data.\n2. Click Next. This displays the Catalogs configuration page.\n3. In the Catalogs configuration page, select Apache Iceberg.\n4. Click Next. This displays the Engine configuration page.\n5. In the Engine configuration page, select the engine type and size.\n\nDepending on the workload that you have, you can select the type and size of the Presto engine.\n6. Click Next. This displays the Summary page.\n7. In the Summary page, review the configurations before you finish setting up your data infrastructure.\n\nWhen the setup is complete, the watsonx.data home page is displayed. You are all set to use the watsonx.data or you can configure it further.\n8. Click Finish and go. This displays the Infrastructure manager page.\n\n\n\nYou can add more engines, catalogs, buckets, and databases in the Infrastructure manager page if you want to. For more information about creating engines, catalogs, buckets, databases, see Configuring watsonx.data components in the How To section.\n\n--------------------\n\n\n\n\n\n Step 4: Querying data \n\nIn this section of the tutorial, you learn how to navigate to the Query workspace, and create SQL queries to query your data from the bucket.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.",
+      "role": null
+    },
+    "retrieved_13": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_09988-1469-3494",
+      "text": "Go to Queries > Stored queries.\n2. Select a query.\n3. From the overflow menu, click Remove.\n4. Confirm your choice by clicking Remove again.\n\n\n\n\n\n\n\n\n\n Query history \n\nTo access the page, go to Queries > Query history or select Query history from the home page.\n\nWhen you are on the Query history page, you can do the following:\n\n\n\n* View your data in a table or card view.\n* Export data to export your query history to a data file.\n* Sort any column by placing the cursor on the column header.\n* Find specific queries by using various filtering criteria.\n\nFor example, you can use it to find queries that are submitted by a particular user or group, or queries that run on a particular database.\n* Search the query history but clicking Search. You can use a predefined search criteria, or create a new search option.\n* Select the columns to display in the table.\n\nClick the settings icon next to the Find query history field to edit columns.\n* View metrics, access the explain graph, explain summary, explain verbose, explain distribution pages, and view the plan file and statistics status.\n\n\n\n\n\n Query history columns \n\n\n\n* Start time Specifies the time when the query started.\n* End time Specifies the time when the query finished.\n* Elapsed time Specifies the time that it took the query to run.\n* Query text Specifies the SQL command of the query.\n* Database Specifies the name of the database on which the query ran.\n* Schema Specifies the schema that was used for the query.\n* User name Species the name of the user that ran the query.\n* Group Specifies the group of users from which the query originates.\n* Result rows Specifies the number of result rows that were returned by the query.\n* Prep time Specifies the preparation time that was needed for the query.\n* Status Specifies the completion status of the query.\n* Plan ID Specifies the ID of the system-generated plan for the query.\n* Client IP Specifies the IP of the client that ran the SQL query.\n* GRA time Specifies the time that the query spent at the GRA.",
+      "role": null
+    },
+    "retrieved_14": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_13039-5322-7410",
+      "text": "The following table show examples of queries for different actions:\n\n\n\nTable 4. Samples of queries by action type\n\n Action Sample query \n\n Provision a service action instance.create \n Remove an instance action instance.delete \n Add a user action user-management.user.create \n\n\n\n\n\n\n\n Query for events with a specific reason code \n\nYou can enter the following query to search for events with a specific reason code:\n\nreason.reasonCode:VALUE\n\nWhere VALUE represents the reason code value.\n\nFor example, to filter events with reason code 500, you can enter the following query:\n\nreason.reasonCode:500\n\n\n\n\n\n Query for events whose action fails \n\nWhen an action requested fails, the field outcome is set to failure. You can enter the following query to search for these type of events:\n\noutcome:failure\n\n\n\n\n\n Query by event criticallity \n\nEach event has a severity field that defines the level of threat an action may have on the Cloud.\n\nValid values are normal, warning, and critical.\n\n\n\n* Normal is set for routine actions in the Cloud. For example, starting an instance, or refreshing a token.\n* Warning is set for actions where a Cloud resource is updated or its metadata is modified. For example, updating the version of a worker node, renaming a certificate, or renaming a service instance.\n* Critical is set for actions that affect security in the Cloud. For example, changing credentials of a user, deleting data, unauthorized access to work with a Cloud resource.\n\n\n\nYou can enter the following query to search for these type of events:\n\nseverity:VALUE\n\nWhere VALUE can be set to normal, warning, or critical\n\nFor example, to query for critical events, you can run the following query:\n\nseverity:critical\n\n\n\n\n\n\n\n Step 3. Create a custom view \n\nAfter you apply the search query to the Everything view or to an existing custom view, complete the following steps to save the outcome as a custom view:\n\n\n\n1. In the web UI, click Unsaved View.\n2. Select Save as new view / alert. The Create new view page opens.\n3. Enter a name for the view in the Name field.\n4. Optionally, add a category.",
+      "role": null
+    },
+    "retrieved_15": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_03054-13423-15671",
+      "text": "If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n\nThis option was introduced with the 1.5.0 release.\n6. Decide whether to be more selective with the answers that are returned.\n\nBy default, all search query matches, regardless of the confidence score of the match, are returned as search results. You can limit the search results to include only matches with a confidence score of 20% or higher in Discovery.\n\nTo enable the beta feature that filters the results, toggle the Refine results to return more selective answers switch to On.\n\nThis option was introduced with the 1.5.0 release.\n7. Click Try it to open the Try it out pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\nIf you want to change the configuration of the search result card later, open the search skill again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search skill.\n\nIf you decide you want to connect to a different Discovery service instance or data collection, then create a new search skill and configure it to connect to the other instance. You cannot change the service instance or data collection details for a search skill after you create it.\n\n\n\n Tips for collection field selection \n\nThe appropriate collection fields to extract data from vary depending on your collection's data source and how the data source was enriched. After you choose a data collection type, the collection field values are prepopulated with source fields that are considered most likely to contain useful information given the collection's data source type. However, you know your data better than anyone. You can change the source fields to ones that contain the best information to meet your needs.\n\nTo learn more about the structure of the documents in your collection, including the names of fields that contain information you might want to extract, open the collection in Discovery.\n\nThe source fields are created when the collection is created.",
+      "role": null
+    },
+    "retrieved_16": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_03054-11901-13902",
+      "text": "[Shows that the Title, Shortdesc, and url fields are selected and the preview search card is populated with information from those fields](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/search-skill-configure-fields.png)\n\nAs you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-addskill-search-add-troubleshoot).\n4. Draft different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Field name Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Error message I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n5. Specify the number of results to return.\n\nThe top three results are returned automatically. Can you choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n\nThis option was introduced with the 1.5.0 release.\n6. Decide whether to be more selective with the answers that are returned.\n\nBy default, all search query matches, regardless of the confidence score of the match, are returned as search results. You can limit the search results to include only matches with a confidence score of 20% or higher in Discovery.",
+      "role": null
+    },
+    "retrieved_17": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_16340-8232-10560",
+      "text": "Search result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\n\n\n\n\n Edit the search integration configuration \n\nIf you want to change the configuration of the search result card later, open the search integration again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search integration.\n\nIf you decide you want to connect to a different Discovery service instance or project, open the search integration and click *Edit Discovery Settings. You can choose either a new project from the same instance, or a new instance and project.\n\n\n\n\n\n Troubleshooting",
+      "role": null
+    },
+    "retrieved_18": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_13493-2289-4276",
+      "text": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.\n\n\n\n2. The Target location field displays where the result is stored. An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause. To ensure the automatic setup of an initial bucket, do the following steps in advance:\n\n\n\n* You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket.\n\n\n\nIn the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location.\n3. Click Run.\n\nWhen the query completes, a preview of the query result is displayed in the query result tab of the UI. The preview function is only available for CSV and JSON result formats. You can run up to five queries simultaneously with a Standard plan instance of Data Engine.\n\n\n\n\n\n Sample queries \n\nWhat does a typical query look like? The following sample queries give you an idea to get you started:\n\n\n\n Example of a table exploration query \n\nThe following query selects all columns of a table and limits the result to 50 rows. Use it to explore a particular table.\n\nSELECT \nFROM cos://us-geo/sql/customers.csv STORED AS CSV\nORDER BY CustomerID\nLIMIT 50\n\n\n\n\n\n Example of an exact target path specification \n\nThe following query writes an SQL result into an exact result path. Normally, Data Engine always appends jobid=<jobid> to the provided target path to ensure a unique result location with each query execution. However, in the following sample query, this suffix is eliminated by adding JOBPREFIX NONE to the path in the INTO clause.",
+      "role": null
+    },
+    "retrieved_19": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_03196-46002-48092",
+      "text": "You can trigger a search of the existing material in real time to get the latest and most up-to-date answer for your customers.\n\nTo use the search skill response type, you must create a search skill and add it to the same assistant that uses this dialog skill. For more information, see [Creating a search skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-add).\n\nTo add a Search skill response type, complete the following steps:\n\n\n\n1. From the dialog node where you want to add the response type, click the dropdown menu in the Assistant responds field, and then choose Search skill.\n\nIndicates that you want to search an external data source for a relevant response.\n2. To edit the search query to pass to the Discovery service, click Customize, and then fill in the following fields:\n\n\n\n* Query: Optional. You can specify a specific query in natural language to pass to Discovery. If you do not add a query, then the customer's exact input text is passed as the query.\n\nFor example, you can specify What cities do you fly to?. This query value is passed to Discovery as a search query. Discovery uses natural language understanding to understand the query and to find an answer or relevant information about the subject in the data collection that is configured for the search skill.\n\nYou can include specific information provided by the user by referencing entities that were detected in the user's input as part of the query. For example, Tell me about @product. Or you can reference a context variable, such as Do you have flights to $destination?. Just be sure to design your dialog such that the search is not triggered unless any entities or context variables that you reference in the query have been set to valid values.\n\nThis field is equivalent to the Discovery natural_language_query parameter. For more information, see [Query parameters](https://cloud.ibm.com/docs/discovery?topic=discovery-query-parametersnlq).\n\n\n\n* Filter: Optional. Specify a text string that defines information that must be present in any of the search results that are returned.",
+      "role": null
+    },
+    "retrieved_20": {
+      "source": "retrieved_candidates",
+      "item_id": "ibmcld_02504-3222-4991",
+      "text": "[Pencil icon](https://cloud.ibm.com/docs-content/v1/content/6f3c07c34058f637b1c86044ca4f9b24214330a7/activity-tracker//images/pencil.png) and enter a name for your parsing rule.\n\nIf you name a template before you click Build Parsing Template, the name is not changed.\n12. Choose the Extract values by delimiter extractor.\n13. For Delimiter specify a , (comma). A preview of the output delimited by a comma is presented for your review.\n14. Choose one of the entries. For example, if your log contains a field called message you might select that line.\n15. For Choose an Operator select Extract Values by Delimiter.\n16. For Delimiter specify a delimiter that makes sense for your selected entry. For example, a reasonable delimiter might be a : (colon). A preview of the delimited output is presented for your review.\n17. Select an entry containing a date value.\n18. For Choose an Operator select Trim Value. Using the index range specify a starting and ending character position so only the date is retained in the displayed output.\n19. For Choose an Operator select Capture in Field to set the name of the field that will capture this information.\n20. For Field Name specify a name that you will use to reference this type of information.\n21. At the end of the page click Proceed to Validation.\n22. For Set a query and verify parsed output with different sample lines enter a search that will return multiple records. For example, message.\n23. If all log lines returned match the rule you specified, click Mark as Valid for each and then click Activate at the end of the page.\n\nUntil you validate all results, the Activate option will be disabled.\n\n\n\nThe rule will take affect for views in approximately 15 minutes. Dashboards and screen updates can take a bit longer.",
+      "role": null
+    },
+    "reference_1": {
+      "source": "reference_passages",
+      "item_id": "ibmcld_09989-0-1547",
+      "text": "\n\n\n\n\n\n\n  Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database. You can also save any of the queries that you create.\n\n\n\n  Creating queries \n\n\n\n1.  Go to Query editor.\n2.  From Data objects, select the database and schema in which you want to run the query.\nIf you do not pick a schema, the default database schema is selected.\n3.  Type the SQL query that you want to run.\nIf your query is a select statement, a Set Limit option shows up to allow you to specify how many rows of data you would like to retrieve. The default is No limit.\n\nIn the Worksheet settings you can specify your Default maximum number of rows limit in result. If you decide, however, to add a limit clause in a select statement that is greater than your Default maximum number of rows limit in result, for example: select * from table1 limit 10;, the Results field shows the smaller value of these two parameters.\n\nIn the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors.\n4.  When you input the information, you can do one of the following:\n\n\n\n*  Click Run to run the query.\nThe results of the query are displayed in the panel.\n*  Click the floppy disk icon that is in the SQLworksheet toolbar to save the query as a template.\nThe saved query is added to Saved queries and Queries > Recent Queries.\n*  Click Clear to clear the query.\n\n\n\n\n\n\n\n\n\n\n\n\n",
+      "role": null,
+      "scope": "Verified corpus excerpt, not original generator input or verified original index membership"
+    },
+    "reference_2": {
+      "source": "reference_passages",
+      "item_id": "ibmcld_13493-7-1679",
+      "text": "\nRunning a query \n\nWatch the following video to learn more about Data Engine and how you can get started to run a basic query.\n\nIn SQL, the term query is just another way of saying SELECT statement. To run a query:\n\n\n\n1. In the SQL editor field of the Data Engine UI, enter a SELECT statement.\n\n\n\n* After the FROM keyword, specify one or more [unique resource identifiers](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique) (URIs). Each URI can be thought of as a table. It specifies one or more input objects; each input object can be thought of as a table partition. You must have at least 'Reader' access to the buckets that contain the input objects.\n* If the format of the input objects is CSV, and no special options are required, it is not necessary to specify a STORED AS clause. However, if the format is JSON, ORC, Parquet, or AVRO, after the FROM clause, specify STORED AS JSON, STORED AS ORC, STORED AS PARQUET, or STORED AS AVRO.\n* If text formats, such as JSON and CSV, are compressed with either gzip or bzip2 and have the extensions .gz and .bz, they automatically get recognized as compressed files. However, do not use these kinds of compressed files due to performance reasons.\n* If the format of the input objects is CSV and a delimiter other than the default , (comma) is used, you must specify the delimiter by using the FIELDS TERMINATED BY option of the [STORED AS](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referenceexternalTableSpec) clause. All single Unicode characters are allowed as delimiters.\n* By default, it is assumed that CSV input objects have a header line that specifies the names of the input columns.",
+      "role": null,
+      "scope": "Verified corpus excerpt, not original generator input or verified original index membership"
+    }
+  },
+  "trace_status": {
+    "retrieved_candidates": "complete: saved original top-20 candidate pool; not a complete corpus",
+    "generation_context": "complete: exact frozen original generator passages",
+    "source_documents": "missing: full original source collection unavailable",
+    "indexed_chunks": "missing: full original index unavailable"
+  },
+  "pipeline_metadata": {
+    "method": "SelfRAG_N",
+    "turn": 1,
+    "original_evidence_source": "57b710f13eff4ced33c07d4852b4bf67cfcb7eaf:Failure_data/RAG_N/SelfRAG.jsonl",
+    "original_selected_ids": [
+      "ibmcld_13493-2289-4276",
+      "ibmcld_16662-0-1981",
+      "ibmcld_16340-17817-19321",
+      "ibmcld_03054-11901-13902",
+      "ibmcld_09989-0-1547"
+    ],
+    "original_reranked_ids": [
+      "ibmcld_13493-2289-4276",
+      "ibmcld_16662-0-1981",
+      "ibmcld_16340-17817-19321",
+      "ibmcld_03054-11901-13902",
+      "ibmcld_09989-0-1547",
+      "ibmcld_13039-5322-7410",
+      "ibmcld_16340-8232-10560",
+      "ibmcld_09988-7-1841",
+      "ibmcld_09988-1469-3494",
+      "ibmcld_03383-10407-12669",
+      "ibmcld_16671-4467-6313",
+      "ibmcld_16671-5931-7034",
+      "ibmcld_16670-5968-7639",
+      "ibmcld_13042-10425-12696",
+      "ibmcld_03196-46002-48092",
+      "ibmcld_13042-12242-14534",
+      "ibmcld_03383-12215-14507",
+      "ibmcld_03054-13423-15671",
+      "ibmcld_16666-11924-13606",
+      "ibmcld_02504-3222-4991"
+    ],
+    "reference_scope": "Evaluator reference excerpts only; full corpus/index membership is not inferred.",
+    "document_membership_enrichment": {
+      "policy": "verified_corpus_document_bounds_v2",
+      "reference_passages_verified": true,
+      "summary_policy": "Descendant documents are a possible-membership upper bound, not guaranteed preserved facts.",
+      "evidence_proof_sha256": "03696fdd5d7430edcb812b41d7cb01e4edfecebb14a5e345d27202f6aa042c88",
+      "gold_failure_labels_used": false
+    }
+  },
+  "original_reranking_trace": {
+    "reranker": {
+      "model": "selfrag/selfrag_llama2_7b",
+      "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+      "dtype": "float16",
+      "scoring": "native relevance token probability ratio",
+      "context_limit": 4096
+    },
+    "reranked_candidates": [
+      {
+        "chunk_id": "ibmcld_13493-2289-4276",
+        "text": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.\n\n\n\n2. The Target location field displays where the result is stored. An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI. It is then chosen as your default location, if your query does not specify an INTO clause. To ensure the automatic setup of an initial bucket, do the following steps in advance:\n\n\n\n* You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket.\n\n\n\nIn the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location.\n3. Click Run.\n\nWhen the query completes, a preview of the query result is displayed in the query result tab of the UI. The preview function is only available for CSV and JSON result formats. You can run up to five queries simultaneously with a Standard plan instance of Data Engine.\n\n\n\n\n\n Sample queries \n\nWhat does a typical query look like? The following sample queries give you an idea to get you started:\n\n\n\n Example of a table exploration query \n\nThe following query selects all columns of a table and limits the result to 50 rows. Use it to explore a particular table.\n\nSELECT \nFROM cos://us-geo/sql/customers.csv STORED AS CSV\nORDER BY CustomerID\nLIMIT 50\n\n\n\n\n\n Example of an exact target path specification \n\nThe following query writes an SQL result into an exact result path. Normally, Data Engine always appends jobid=<jobid> to the provided target path to ensure a unique result location with each query execution. However, in the following sample query, this suffix is eliminated by adding JOBPREFIX NONE to the path in the INTO clause.",
+        "title": "",
+        "retrieval_rank": 18,
+        "retrieval_score": 1.3519513607025146,
+        "rerank_rank": 1,
+        "rerank_score": 0.9753900698538485
+      },
+      {
+        "chunk_id": "ibmcld_16662-0-1981",
+        "text": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+        "title": "",
+        "retrieval_rank": 4,
+        "retrieval_score": 1.4017558097839355,
+        "rerank_rank": 2,
+        "rerank_score": 0.9559813521749853
+      },
+      {
+        "chunk_id": "ibmcld_16340-17817-19321",
+        "text": "If you want the search for an answer to be the last step in the action, select End the action after returning results.\n4. Click Apply.\n\n\n\n\n\n\n\n Test the search integration \n\nAfter you configure search, you can send test queries to see the search results that get returned from Discovery by using the Preview page.\n\nTo test the full experience that customers have when they ask questions that are either answered by the action or trigger a search, use the Preview for your assistant.\n\n\n\n\n\n Use search when no action matches \n\nYou can use the search integration with the built-in [No action matches](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-handle-errorsno-action-matches) capability. By adding search to No action matches, you can have your assistant refer to search when a customer asks a question that isn't addressed by an existing action.\n\nTo update No action matches to use search:\n\n\n\n1. In your assistant, click Actions, then click Set by assistant.\n2. Click No action matches to open it in the editor.\n3. Click New step.\n4. In the And then section, click Continue to next step, then choose Search for the answer.\n5. Because you're adding search, you no longer need step 2, which is the step for when the No action matches count is 3 or less. Click the delete (trash can) icon to remove it.\n6. Close No action matches. Now your assistant uses search to provide customers with potentially useful answers, if the customer question does not trigger any of the existing actions.",
+        "title": "",
+        "retrieval_rank": 1,
+        "retrieval_score": 1.4471133947372437,
+        "rerank_rank": 3,
+        "rerank_score": 0.9553191262290831
+      },
+      {
+        "chunk_id": "ibmcld_03054-11901-13902",
+        "text": "[Shows that the Title, Shortdesc, and url fields are selected and the preview search card is populated with information from those fields](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/search-skill-configure-fields.png)\n\nAs you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-addskill-search-add-troubleshoot).\n4. Draft different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Field name Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Error message I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n5. Specify the number of results to return.\n\nThe top three results are returned automatically. Can you choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n\nThis option was introduced with the 1.5.0 release.\n6. Decide whether to be more selective with the answers that are returned.\n\nBy default, all search query matches, regardless of the confidence score of the match, are returned as search results. You can limit the search results to include only matches with a confidence score of 20% or higher in Discovery.",
+        "title": "",
+        "retrieval_rank": 16,
+        "retrieval_score": 1.3542869091033936,
+        "rerank_rank": 4,
+        "rerank_score": 0.9372107848263145
+      },
+      {
+        "chunk_id": "ibmcld_09989-0-1547",
+        "text": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database. You can also save any of the queries that you create.\n\n\n\n  Creating queries \n\n\n\n1.  Go to Query editor.\n2.  From Data objects, select the database and schema in which you want to run the query.\nIf you do not pick a schema, the default database schema is selected.\n3.  Type the SQL query that you want to run.\nIf your query is a select statement, a Set Limit option shows up to allow you to specify how many rows of data you would like to retrieve. The default is No limit.\n\nIn the Worksheet settings you can specify your Default maximum number of rows limit in result. If you decide, however, to add a limit clause in a select statement that is greater than your Default maximum number of rows limit in result, for example: select * from table1 limit 10;, the Results field shows the smaller value of these two parameters.\n\nIn the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors.\n4.  When you input the information, you can do one of the following:\n\n\n\n*  Click Run to run the query.\nThe results of the query are displayed in the panel.\n*  Click the floppy disk icon that is in the SQLworksheet toolbar to save the query as a template.\nThe saved query is added to Saved queries and Queries > Recent Queries.\n*  Click Clear to clear the query.",
+        "title": "",
+        "retrieval_rank": 11,
+        "retrieval_score": 1.3651775121688843,
+        "rerank_rank": 5,
+        "rerank_score": 0.9079671380212156
+      },
+      {
+        "chunk_id": "ibmcld_13039-5322-7410",
+        "text": "The following table show examples of queries for different actions:\n\n\n\nTable 4. Samples of queries by action type\n\n Action Sample query \n\n Provision a service action instance.create \n Remove an instance action instance.delete \n Add a user action user-management.user.create \n\n\n\n\n\n\n\n Query for events with a specific reason code \n\nYou can enter the following query to search for events with a specific reason code:\n\nreason.reasonCode:VALUE\n\nWhere VALUE represents the reason code value.\n\nFor example, to filter events with reason code 500, you can enter the following query:\n\nreason.reasonCode:500\n\n\n\n\n\n Query for events whose action fails \n\nWhen an action requested fails, the field outcome is set to failure. You can enter the following query to search for these type of events:\n\noutcome:failure\n\n\n\n\n\n Query by event criticallity \n\nEach event has a severity field that defines the level of threat an action may have on the Cloud.\n\nValid values are normal, warning, and critical.\n\n\n\n* Normal is set for routine actions in the Cloud. For example, starting an instance, or refreshing a token.\n* Warning is set for actions where a Cloud resource is updated or its metadata is modified. For example, updating the version of a worker node, renaming a certificate, or renaming a service instance.\n* Critical is set for actions that affect security in the Cloud. For example, changing credentials of a user, deleting data, unauthorized access to work with a Cloud resource.\n\n\n\nYou can enter the following query to search for these type of events:\n\nseverity:VALUE\n\nWhere VALUE can be set to normal, warning, or critical\n\nFor example, to query for critical events, you can run the following query:\n\nseverity:critical\n\n\n\n\n\n\n\n Step 3. Create a custom view \n\nAfter you apply the search query to the Everything view or to an existing custom view, complete the following steps to save the outcome as a custom view:\n\n\n\n1. In the web UI, click Unsaved View.\n2. Select Save as new view / alert. The Create new view page opens.\n3. Enter a name for the view in the Name field.\n4. Optionally, add a category.",
+        "title": "",
+        "retrieval_rank": 14,
+        "retrieval_score": 1.3570667505264282,
+        "rerank_rank": 6,
+        "rerank_score": 0.8991213847035617
+      },
+      {
+        "chunk_id": "ibmcld_16340-8232-10560",
+        "text": "Search result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\n\n\n\n\n Edit the search integration configuration \n\nIf you want to change the configuration of the search result card later, open the search integration again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search integration.\n\nIf you decide you want to connect to a different Discovery service instance or project, open the search integration and click *Edit Discovery Settings. You can choose either a new project from the same instance, or a new instance and project.\n\n\n\n\n\n Troubleshooting",
+        "title": "",
+        "retrieval_rank": 17,
+        "retrieval_score": 1.3530991077423096,
+        "rerank_rank": 7,
+        "rerank_score": 0.880797068590724
+      },
+      {
+        "chunk_id": "ibmcld_09988-7-1841",
+        "text": "Queries \n\n\n\n Recent queries \n\nOn the page, you can see the most recent 2000 queries.\n\nYou do not need to have the administrator privileges to view recent queries. You must have the List permission for database objects used in the queries to see the history records. The Recent Queries view is only showing SQL statements that involve the generation of a query plan, for example, INSERT, UPDATE, DELETE, or SELECT statements.\n\n\n\n\n\n Stored queries \n\n\n\n Creating stored queries \n\n\n\n1. Go to Queries > Stored queries.\n2. Type a name for your query.\n3. Select the database in which you want to run the query.\n4. Select the schema where you want to run the query.\n\nIf you do not pick a schema, the default database schema is selected.\n5. Type the SQL query that you want to run.\n\nIf your query is a select statement, a Set Limit option appears to allow you to specify how many rows of data you want to retrieve. The default is No limit.\n6. When you add the necessary information, you can do one of the following:\n\n\n\n* Click Run to run the query.\n\nThe results of the query are displayed in the panel.\n* Click the floppy disk icon that is next to the Query field name to save the query as a template.\n\nThe saved query is added to Queries > Recent Queries.\n* Click Clear to clear the query.\n\n\n\n\n\n\n\n\n\n Finding stored queries \n\n\n\n1. Go to Queries > Recent queries.\n2. Type the name of the query you are looking for in the search bar.\n\n\n\n\n\n\n\n Deleting stored queries \n\n\n\n1. Go to Queries > Stored queries.\n2. Select a query.\n3. From the overflow menu, click Remove.\n4. Confirm your choice by clicking Remove again.\n\n\n\n\n\n\n\n\n\n Query history \n\nTo access the page, go to Queries > Query history or select Query history from the home page.\n\nWhen you are on the Query history page, you can do the following:\n\n\n\n* View your data in a table or card view.",
+        "title": "",
+        "retrieval_rank": 9,
+        "retrieval_score": 1.3772944211959839,
+        "rerank_rank": 8,
+        "rerank_score": 0.8774767874818407
+      },
+      {
+        "chunk_id": "ibmcld_09988-1469-3494",
+        "text": "Go to Queries > Stored queries.\n2. Select a query.\n3. From the overflow menu, click Remove.\n4. Confirm your choice by clicking Remove again.\n\n\n\n\n\n\n\n\n\n Query history \n\nTo access the page, go to Queries > Query history or select Query history from the home page.\n\nWhen you are on the Query history page, you can do the following:\n\n\n\n* View your data in a table or card view.\n* Export data to export your query history to a data file.\n* Sort any column by placing the cursor on the column header.\n* Find specific queries by using various filtering criteria.\n\nFor example, you can use it to find queries that are submitted by a particular user or group, or queries that run on a particular database.\n* Search the query history but clicking Search. You can use a predefined search criteria, or create a new search option.\n* Select the columns to display in the table.\n\nClick the settings icon next to the Find query history field to edit columns.\n* View metrics, access the explain graph, explain summary, explain verbose, explain distribution pages, and view the plan file and statistics status.\n\n\n\n\n\n Query history columns \n\n\n\n* Start time Specifies the time when the query started.\n* End time Specifies the time when the query finished.\n* Elapsed time Specifies the time that it took the query to run.\n* Query text Specifies the SQL command of the query.\n* Database Specifies the name of the database on which the query ran.\n* Schema Specifies the schema that was used for the query.\n* User name Species the name of the user that ran the query.\n* Group Specifies the group of users from which the query originates.\n* Result rows Specifies the number of result rows that were returned by the query.\n* Prep time Specifies the preparation time that was needed for the query.\n* Status Specifies the completion status of the query.\n* Plan ID Specifies the ID of the system-generated plan for the query.\n* Client IP Specifies the IP of the client that ran the SQL query.\n* GRA time Specifies the time that the query spent at the GRA.",
+        "title": "",
+        "retrieval_rank": 13,
+        "retrieval_score": 1.3597259521484375,
+        "rerank_rank": 9,
+        "rerank_score": 0.8749346256358219
+      },
+      {
+        "chunk_id": "ibmcld_03383-10407-12669",
+        "text": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+        "title": "",
+        "retrieval_rank": 6,
+        "retrieval_score": 1.3902148008346558,
+        "rerank_rank": 10,
+        "rerank_score": 0.863391611731321
+      },
+      {
+        "chunk_id": "ibmcld_16671-4467-6313",
+        "text": "When you register your own bucket, ensure to provide the correct details for bucket configuration. Quick start wizard does not validate the bucket configuration details and you cannot modify them later.\n\nEnsure that the data bucket contains data.\n2. Click Next. This displays the Catalogs configuration page.\n3. In the Catalogs configuration page, select Apache Iceberg.\n4. Click Next. This displays the Engine configuration page.\n5. In the Engine configuration page, select the engine type and size.\n\nDepending on the workload that you have, you can select the type and size of the Presto engine.\n6. Click Next. This displays the Summary page.\n7. In the Summary page, review the configurations before you finish setting up your data infrastructure.\n\nWhen the setup is complete, the watsonx.data home page is displayed. You are all set to use the watsonx.data or you can configure it further.\n8. Click Finish and go. This displays the Infrastructure manager page.\n\n\n\nYou can add more engines, catalogs, buckets, and databases in the Infrastructure manager page if you want to. For more information about creating engines, catalogs, buckets, databases, see Configuring watsonx.data components in the How To section.\n\n--------------------\n\n\n\n\n\n Step 4: Querying data \n\nIn this section of the tutorial, you learn how to navigate to the Query workspace, and create SQL queries to query your data from the bucket.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.",
+        "title": "",
+        "retrieval_rank": 12,
+        "retrieval_score": 1.3608241081237793,
+        "rerank_rank": 11,
+        "rerank_score": 0.8587185839992991
+      },
+      {
+        "chunk_id": "ibmcld_16671-5931-7034",
+        "text": "From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from iceberg-beta:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click the Run on button to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+        "title": "",
+        "retrieval_rank": 3,
+        "retrieval_score": 1.4120879173278809,
+        "rerank_rank": 12,
+        "rerank_score": 0.8568123033018699
+      },
+      {
+        "chunk_id": "ibmcld_16670-5968-7639",
+        "text": "You must link the Db2 and Netezza databases to the Presto engine that is used to process the data.\n\nTo associate Db2 with the Presto engine, do the following steps:\n\n\n\n1. From the Infrastructure manager, select Db2 database. Click the overflow menu icon at the end of the row and click Associate.\n2. In the Associate with engine form, select the Presto engine that you want to use to process the data.\n3. Click Associate and restart engine. The Db2 database is associated with the Presto engine.\n\n\n\nSimilarly, select the Netezza database and link it to the Presto engine.\n\n\n\n\n\n Step 6: Combine data \n\nYou can also navigate to the Query workspace to create SQL queries to query your data.\n\nTo run the SQL query to join two tables, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to join the details from Db2 and Netezza:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"Db2\".\"default\".\"order_detail\" AS details\nLEFT JOIN \"Netezza\".\"gosales\".\"order_detail\" AS header\nON details.order_number=header.order_number\nLIMIT 10;\n4. Click the Run on button to run the query.\n5. Select Result set or Details tab to view the combined result. If required, you can save the query.\n6. Click Saved queries to view the saved queries.\n7.",
+        "title": "",
+        "retrieval_rank": 10,
+        "retrieval_score": 1.3682037591934204,
+        "rerank_rank": 13,
+        "rerank_score": 0.8539127510928476
+      },
+      {
+        "chunk_id": "ibmcld_13042-10425-12696",
+        "text": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/services/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+        "title": "",
+        "retrieval_rank": 5,
+        "retrieval_score": 1.3946446180343628,
+        "rerank_rank": 14,
+        "rerank_score": 0.8311430499496096
+      },
+      {
+        "chunk_id": "ibmcld_03196-46002-48092",
+        "text": "You can trigger a search of the existing material in real time to get the latest and most up-to-date answer for your customers.\n\nTo use the search skill response type, you must create a search skill and add it to the same assistant that uses this dialog skill. For more information, see [Creating a search skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-add).\n\nTo add a Search skill response type, complete the following steps:\n\n\n\n1. From the dialog node where you want to add the response type, click the dropdown menu in the Assistant responds field, and then choose Search skill.\n\nIndicates that you want to search an external data source for a relevant response.\n2. To edit the search query to pass to the Discovery service, click Customize, and then fill in the following fields:\n\n\n\n* Query: Optional. You can specify a specific query in natural language to pass to Discovery. If you do not add a query, then the customer's exact input text is passed as the query.\n\nFor example, you can specify What cities do you fly to?. This query value is passed to Discovery as a search query. Discovery uses natural language understanding to understand the query and to find an answer or relevant information about the subject in the data collection that is configured for the search skill.\n\nYou can include specific information provided by the user by referencing entities that were detected in the user's input as part of the query. For example, Tell me about @product. Or you can reference a context variable, such as Do you have flights to $destination?. Just be sure to design your dialog such that the search is not triggered unless any entities or context variables that you reference in the query have been set to valid values.\n\nThis field is equivalent to the Discovery natural_language_query parameter. For more information, see [Query parameters](https://cloud.ibm.com/docs/discovery?topic=discovery-query-parametersnlq).\n\n\n\n* Filter: Optional. Specify a text string that defines information that must be present in any of the search results that are returned.",
+        "title": "",
+        "retrieval_rank": 19,
+        "retrieval_score": 1.3286949396133423,
+        "rerank_rank": 15,
+        "rerank_score": 0.8289388040954683
+      },
+      {
+        "chunk_id": "ibmcld_13042-12242-14534",
+        "text": "6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\nIf you want to change the configuration of the search result card later, open the search skill again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search skill.\n\nIf you decide you want to connect to a different Discovery service instance or data collection, then create a new search skill and configure it to connect to the other instance. You cannot change the service instance or data collection details for a search skill after you create it.\n\n\n\n\n\n Troubleshooting \n\nReview this information for help with performing common tasks.\n\n\n\n* Creating a Web crawl data collection: Things to know when you create a web crawl data source:\n\n\n\n* To increase the number of documents that are available to the data collection, click add a URL group where you can list the URLs for pages that you want to crawl but that are not linked to from the initial seed URL.\n* To decrease the number of documents that are available to the data collection, specify a subdomain of the base URL. Or, in the web crawl settings, limit the number of hops that Watson can make from the original page. You can specify subdomains to explicitly exclude from the crawl also.\n* If no documents are listed after a few minutes and a page refresh, then make sure that the content you want to ingest is available from the URL's page source. Some web page content is dynamically generated and therefore cannot be crawled.\n\n\n\n* Configuring search results for uploaded documents: If you are using a collection of uploaded documents and cannot get the correct search results or the results are not concise enough, consider using Smart Document Understanding when you create the data collection.",
+        "title": "",
+        "retrieval_rank": 7,
+        "retrieval_score": 1.3778316974639893,
+        "rerank_rank": 16,
+        "rerank_score": 0.7931059462938815
+      },
+      {
+        "chunk_id": "ibmcld_03383-12215-14507",
+        "text": "6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\nIf you want to change the configuration of the search result card later, open the search skill again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search skill.\n\nIf you decide you want to connect to a different Discovery service instance or data collection, then create a new search skill and configure it to connect to the other instance. You cannot change the service instance or data collection details for a search skill after you create it.\n\n\n\n\n\n Troubleshooting \n\nReview this information for help with performing common tasks.\n\n\n\n* Creating a Web crawl data collection: Things to know when you create a web crawl data source:\n\n\n\n* To increase the number of documents that are available to the data collection, click add a URL group where you can list the URLs for pages that you want to crawl but that are not linked to from the initial seed URL.\n* To decrease the number of documents that are available to the data collection, specify a subdomain of the base URL. Or, in the web crawl settings, limit the number of hops that Watson can make from the original page. You can specify subdomains to explicitly exclude from the crawl also.\n* If no documents are listed after a few minutes and a page refresh, then make sure that the content you want to ingest is available from the URL's page source. Some web page content is dynamically generated and therefore cannot be crawled.\n\n\n\n* Configuring search results for uploaded documents: If you are using a collection of uploaded documents and cannot get the correct search results or the results are not concise enough, consider using Smart Document Understanding when you create the data collection.",
+        "title": "",
+        "retrieval_rank": 8,
+        "retrieval_score": 1.3778316974639893,
+        "rerank_rank": 17,
+        "rerank_score": 0.7931059462938815
+      },
+      {
+        "chunk_id": "ibmcld_03054-13423-15671",
+        "text": "If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n\nThis option was introduced with the 1.5.0 release.\n6. Decide whether to be more selective with the answers that are returned.\n\nBy default, all search query matches, regardless of the confidence score of the match, are returned as search results. You can limit the search results to include only matches with a confidence score of 20% or higher in Discovery.\n\nTo enable the beta feature that filters the results, toggle the Refine results to return more selective answers switch to On.\n\nThis option was introduced with the 1.5.0 release.\n7. Click Try it to open the Try it out pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\nIf you want to change the configuration of the search result card later, open the search skill again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search skill.\n\nIf you decide you want to connect to a different Discovery service instance or data collection, then create a new search skill and configure it to connect to the other instance. You cannot change the service instance or data collection details for a search skill after you create it.\n\n\n\n Tips for collection field selection \n\nThe appropriate collection fields to extract data from vary depending on your collection's data source and how the data source was enriched. After you choose a data collection type, the collection field values are prepopulated with source fields that are considered most likely to contain useful information given the collection's data source type. However, you know your data better than anyone. You can change the source fields to ones that contain the best information to meet your needs.\n\nTo learn more about the structure of the documents in your collection, including the names of fields that contain information you might want to extract, open the collection in Discovery.\n\nThe source fields are created when the collection is created.",
+        "title": "",
+        "retrieval_rank": 15,
+        "retrieval_score": 1.3548126220703125,
+        "rerank_rank": 18,
+        "rerank_score": 0.689305616785446
+      },
+      {
+        "chunk_id": "ibmcld_16666-11924-13606",
+        "text": "For the steps to perform ingestion, see the [Ingesting data through the command-line interface (CLI)](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ingest_data_cli)\n\n\n\n\n\n Step 7: Querying data \n\nIn this section of the tutorial, you learn how to navigate to the Query workspace, and create SQL queries to query your data from the bucket.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select a catalog, for example, default schema, and a table, for example, order_detail, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from the table:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.\n\n\n\n\n\n\n\n Step 8: Keep exploring \n\n\n\n1. Explore the other tutorials in the documentation.\n2. Monitor the promo code consumption to decide whether to buy, build on (default), decline or manually delete your instance.",
+        "title": "",
+        "retrieval_rank": 2,
+        "retrieval_score": 1.4168310165405273,
+        "rerank_rank": 19,
+        "rerank_score": 0.5389832206876841
+      },
+      {
+        "chunk_id": "ibmcld_02504-3222-4991",
+        "text": "[Pencil icon](https://cloud.ibm.com/docs-content/v1/content/6f3c07c34058f637b1c86044ca4f9b24214330a7/activity-tracker//images/pencil.png) and enter a name for your parsing rule.\n\nIf you name a template before you click Build Parsing Template, the name is not changed.\n12. Choose the Extract values by delimiter extractor.\n13. For Delimiter specify a , (comma). A preview of the output delimited by a comma is presented for your review.\n14. Choose one of the entries. For example, if your log contains a field called message you might select that line.\n15. For Choose an Operator select Extract Values by Delimiter.\n16. For Delimiter specify a delimiter that makes sense for your selected entry. For example, a reasonable delimiter might be a : (colon). A preview of the delimited output is presented for your review.\n17. Select an entry containing a date value.\n18. For Choose an Operator select Trim Value. Using the index range specify a starting and ending character position so only the date is retained in the displayed output.\n19. For Choose an Operator select Capture in Field to set the name of the field that will capture this information.\n20. For Field Name specify a name that you will use to reference this type of information.\n21. At the end of the page click Proceed to Validation.\n22. For Set a query and verify parsed output with different sample lines enter a search that will return multiple records. For example, message.\n23. If all log lines returned match the rule you specified, click Mark as Valid for each and then click Activate at the end of the page.\n\nUntil you validate all results, the Activate option will be disabled.\n\n\n\nThe rule will take affect for views in approximately 15 minutes. Dashboards and screen updates can take a bit longer.",
+        "title": "",
+        "retrieval_rank": 20,
+        "retrieval_score": 1.3285367488861084,
+        "rerank_rank": 20,
+        "rerank_score": 0.3960681662740417
+      }
+    ],
+    "selected_ids": [
+      "ibmcld_13493-2289-4276",
+      "ibmcld_16662-0-1981",
+      "ibmcld_16340-17817-19321",
+      "ibmcld_03054-11901-13902",
+      "ibmcld_09989-0-1547"
+    ]
+  },
+  "probe_observations": [
+    {
+      "probe_id": "probe_001",
+      "target_requirement_id": "R1",
+      "question": "What general troubleshooting steps can identify why a select query fails, across SQL environments?",
+      "response_excerpt": "To identify why a SELECT query fails across SQL environments, consider the following general troubleshooting steps, which are grounded in the provided passages:\n\n1. **Check for Access Permissions**: Ensure that the user has the necessary permissions, such as 'Writer' access, to the database or storage bucket where the query results are intended to be stored. If the user lacks the appropriate privileges, they may encounter an \"Access Denied\" error when attempting to query or store results.\n\n2. **Verify Query Syntax**: Ensure that the SELECT query is correctly formatted and free of syntax errors. This includes checking for proper use of keywords, correct table and column names, and appropriate clauses (e.g., FROM, WHERE, INTO).\n\n3. **Confirm Schema and Table Existence**: Ensure that the schema and table referenced in the query exist in the database. If the schema or table is not found, the query will fail. This is especially important in environments where schemas are created under different catalogs (e.g., Iceberg and Hive).\n\n4. **Check for Schema Visibility Issues**: In some environments, users with limited access (e.g., only Create access) may not be able to view schemas or tables they have created. Ensure that the user has the necessary privileges to view the schema and table.\n\n5. **Validate Connection and Credentials**: Ensure that the database connection is properly configured with correct credentials (username, password, hostname, etc.). If the credentials are incorrect or the hostname is improperly specified, the query will fail to execute.\n\n6. **Check for Limitations and Known Issues**: Be aware of any limitations or known issues specific to the SQL environment or database system being used. For example, some systems may not support certain operations (e.g., deletion of Iceberg tables, creating views with custom column names).\n\n7. **Review Error Messages and Logs**: If the query fails, carefully review the error messages and logs provided by the system. These messages often indicate the root cause of the issue, such as an invalid CRN, incorrect API key, or unsupported operation.\n\n8. **Test with a Simple Query**: Start with a simple SELECT query to verify that the basic functionality is working. If the simple query works, gradually add complexity to identify the point at which the issue occurs.\n\n9. **Use the Query Workspace Interface**: If using an environment like IBM watsonx.data, utilize the Query workspace interface to run and test queries. This interface provides tools for viewing results, generating paths, and debugging queries.\n\n10. **Check for Configuration Issues**: Ensure that any required configurations (e.g., Object Storage settings, SSL certificates, or connection limits) are correctly set up. For example, if using Object Storage, ensure that the access key is valid and the necessary configurations are in place.\n\nBy following these steps, you can systematically identify and resolve issues that may cause a SELECT query to fail across different SQL environments.",
+      "response_excerpt_truncated": false,
+      "scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "To troubleshoot a SELECT query, verify that you have selected the intended database and schema (and, where applicable, engine and catalog), check the query and its statement separator, run it, inspect the results or details, and use an execution plan if available. These are steps supported by the snapshot; it does not establish that they apply identically across all SQL environments.",
+          "reason": "The snapshot provides query-running and inspection steps in specific IBM SQL interfaces, including a statement-separator setting that can avoid errors and an Explain option for viewing an execution plan. Applying these as general troubleshooting checks is a deduction from those supplied steps, not evidence that the interfaces or procedures are universal.",
+          "citations": [
+            {
+              "ref": "context_5",
+              "quote": "From Data objects, select the database and schema in which you want to run the query."
+            },
+            {
+              "ref": "context_5",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            },
+            {
+              "ref": "context_5",
+              "quote": "Click Run to run the query.\nThe results of the query are displayed in the panel."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Select an engine from the Engine drop-down."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Select the catalog, schema, table, or column in which you want to run the query."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Select Result set or Details tab to view the results."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "From Data objects, select the database and schema in which you want to run the query."
+            },
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            },
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "Click Run to run the query.\nThe results of the query are displayed in the panel."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "Select an engine from the Engine drop-down."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "Select the catalog, schema, table, or column in which you want to run the query."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "Select Result set or Details tab to view the results."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+        },
+        "retrieved": {
+          "status": "not_found",
+          "answer": "The snapshot does not provide general troubleshooting steps for a SELECT query that fails across SQL environments. It includes environment-specific instructions for running queries, but not a general diagnosis procedure.",
+          "reason": "The retrieved passages describe query-workspace steps, such as selecting a database/schema, running the query, and viewing results. One passage notes that a statement separator may need changing in a particular query editor to avoid errors. These details do not establish the requested cross-environment troubleshooting guidance. The evidence is a saved candidate pool, not the complete corpus, so this is only a finding about the supplied snapshot.",
+          "citations": [
+            {
+              "ref": "retrieved_11",
+              "quote": "In the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            },
+            {
+              "ref": "retrieved_4",
+              "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_11",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "In the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            },
+            {
+              "ref": "retrieved_4",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+        },
+        "answer": {
+          "status": "supported",
+          "answer": "The original answer recommends checking the INTO clause or setting up Object Storage, verifying Writer access and the target location, running the query and checking errors, confirming the selected database and schema in the Query editor, and saving and testing again. Its steps are specific to an Object Storage and query-editor workflow; the snapshot does not establish that they apply across SQL environments.",
+          "reason": "This describes the troubleshooting steps claimed in the supplied original answer, without treating them as verified or universally applicable.",
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+            },
+            {
+              "ref": "answer",
+              "quote": "Make sure you have at least 'Writer' access to the corresponding Object Storage bucket."
+            },
+            {
+              "ref": "answer",
+              "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+            },
+            {
+              "ref": "answer",
+              "quote": "If the query does not work, check for any errors in the query syntax or the specified location."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Make sure you have at least 'Writer' access to the corresponding Object Storage bucket."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If the query does not work, check for any errors in the query syntax or the specified location."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "unknown",
+        "answer": "The supplied passages support checking SELECT privileges and schema visibility, verifying connection details and credentials, considering documented environment-specific causes, and inspecting error messages. They do not establish most of the native answer’s broader recommendations—such as checking SQL syntax, testing with a simple query, or validating configurations generally—or support a general procedure across SQL environments.",
+        "reason": "The evidence is specific to watsonx.data and particular database-connection and Data Engine errors. It supports some of the listed checks, but is insufficient to verify the answer as a general troubleshooting guide across SQL environments. No supplied passage contradicts the unsupported recommendations; they are simply not established by these passages.",
+        "citations": [
+          {
+            "ref": "fresh_1",
+            "quote": "When a user with the User role and Create access (the user only has Create access), is added to an external database, they cannot run the select query from the table they have created. Though the user can connect to the Presto engine and create tables and schemas, they cannot query from the table. The system displays an Access Denied message."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "Workaround: Provide select privilege for the table the user created."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "Though the user can create schemas, they cannot view them."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "Workaround: Provide select privilege for the schema the user created."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "Schemas are available across Iceberg and Hive catalogs. When a schema is created under Iceberg catalog, it is listed under Hive catalog and vice versa."
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "Ensure the Database Username and Password are correct."
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "Copy and paste the database endpoint precisely in the appropriate field, with no extra characters or spaces."
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "Ensure you have uploaded a valid SSL certificate."
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "Some database instances contain a limit on the maximum allowed connections to the server."
+          },
+          {
+            "ref": "fresh_3",
+            "quote": "If you receive the following error message when you run the SQL statement, check which of the possible causes exist."
+          },
+          {
+            "ref": "fresh_3",
+            "quote": "The following possible causes might exist.\n\n\n\n* The CRN is invalid or the service does not exist.\n* THE APIKEY is invalid.\n* The Data Engine service has a Lite plan."
+          },
+          {
+            "ref": "fresh_4",
+            "quote": "Select Result set or Details tab to view the results."
+          }
+        ],
+        "validated_citations": [
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16640-7-2035",
+            "quote": "When a user with the User role and Create access (the user only has Create access), is added to an external database, they cannot run the select query from the table they have created. Though the user can connect to the Presto engine and create tables and schemas, they cannot query from the table. The system displays an Access Denied message."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16640-7-2035",
+            "quote": "Workaround: Provide select privilege for the table the user created."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16640-7-2035",
+            "quote": "Though the user can create schemas, they cannot view them."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16640-7-2035",
+            "quote": "Workaround: Provide select privilege for the schema the user created."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16640-7-2035",
+            "quote": "Schemas are available across Iceberg and Hive catalogs. When a schema is created under Iceberg catalog, it is listed under Hive catalog and vice versa."
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_12689-0-1073",
+            "quote": "Ensure the Database Username and Password are correct."
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_12689-0-1073",
+            "quote": "Copy and paste the database endpoint precisely in the appropriate field, with no extra characters or spaces."
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_12689-0-1073",
+            "quote": "Ensure you have uploaded a valid SSL certificate."
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_12689-0-1073",
+            "quote": "Some database instances contain a limit on the maximum allowed connections to the server."
+          },
+          {
+            "ref": "fresh_3",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_13481-8683-10099",
+            "quote": "If you receive the following error message when you run the SQL statement, check which of the possible causes exist."
+          },
+          {
+            "ref": "fresh_3",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_13481-8683-10099",
+            "quote": "The following possible causes might exist.\n\n\n\n* The CRN is invalid or the service does not exist.\n* THE APIKEY is invalid.\n* The Data Engine service has a Lite plan."
+          },
+          {
+            "ref": "fresh_4",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16662-0-1981",
+            "quote": "Select Result set or Details tab to view the results."
+          }
+        ],
+        "semantic_correctness_verified": false
+      }
+    }
+  ],
+  "controlled_replay": {
+    "status": "not_requested",
+    "reason": "No preselected original-context suspect",
+    "fresh_retrieval": false
+  }
+}

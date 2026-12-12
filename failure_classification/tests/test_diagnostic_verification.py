@@ -1,8 +1,8 @@
 """Probe contradictions must reach subsequent planning and classification evidence."""
 import json,tempfile,unittest
 from pathlib import Path
-from failure_classification.questiongeneration import dynamic_followup_q as dynamic
-from failure_classification.questiongeneration.diagnostic_verification import verification_input,validate_verification
+from Question_generation.B2 import dynamic_followup_q as dynamic
+from Question_generation.B2.diagnostic_verification import verification_input,validate_verification
 
 class VerificationTests(unittest.TestCase):
  def fixture(self):

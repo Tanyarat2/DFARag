@@ -1,0 +1,1636 @@
+{
+  "engine": "failure_classification",
+  "case_id": "HippoRag_N:62888f39e748c217054ee3af08fb4bdd#2",
+  "classification_input_sha256": "dc91bdcf8bd7cc8b210cc41309bebc3993f42c2b35b18d31b73bbd3360c29e8d",
+  "model": "openai/gpt-6-luna",
+  "policy": "semantic_requirement_attribution_v3",
+  "prediction": {
+    "checks": [
+      {
+        "code": "E2",
+        "status": "unknown",
+        "reason": "The selected passages include motorcycle and personal-watercraft material, but original chunk boundaries are unavailable, so it cannot be determined whether a large mixed-topic chunk hid or distracted from needed facts.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E4",
+        "status": "unknown",
+        "reason": "The complete saved top-20 candidate pool and original selected context are available, but the full original index is not. Needed content's absence from complete original retrieval cannot establish E4 without evidence that the needed content was in the original index; the reference excerpts do not establish index membership.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E5",
+        "status": "not_supported",
+        "reason": "The original retrieval included directly relevant New York motorcycle safety evidence, including an express motorcycle helmet law. The presence of a specific irrelevant personal-watercraft passage does not make the retrieved support substantively weak overall.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "retrieved_2",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "retrieved_2",
+            "source": "retrieved_candidates",
+            "item_id": "21ab6c12926e35e3-1395-3346",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E6",
+        "status": "unknown",
+        "reason": "The selected passage's phrase “motorcycles of the water” compares personal watercraft to motorcycles; it explicitly scopes its listed rules to personal watercraft. The answer transfers those rules to road motorcycle driving, a concrete entity/scope mismatch in original retrieved content. [Unmet evidence prerequisite: Upstream diagnosis needs original retrieval evidence]",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "Often considered the motorcycles of the water, personal watercraft are fast and fun to drive."
+          },
+          {
+            "ref": "context_3",
+            "quote": "there are some special regulations surrounding personal watercraft use."
+          },
+          {
+            "ref": "answer",
+            "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "The source compares personal watercraft to motorcycles and assigns the listed rules to personal watercraft; the answer applies those rules to road motorcycle driving.",
+          "requested_need": "New York regulations for road motorcycle driving",
+          "answered_need": "Personal-watercraft rules represented as road-motorcycle regulations",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "Often considered the motorcycles of the water, personal watercraft are fast and fun to drive."
+          },
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "there are some special regulations surrounding personal watercraft use."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false,
+        "model_proposed_status": "supported",
+        "prerequisite_error": "Upstream diagnosis needs original retrieval evidence"
+      },
+      {
+        "code": "E7",
+        "status": "not_supported",
+        "reason": "The trace shows useful motorcycle support retained in the selected context: the motorcycle safety passages ranked 1 and 2 after reranking. No useful original retrieved support is shown to have been lost after reranking.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_1",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "21ab6c12926e35e3-2-1988",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E8",
+        "status": "supported",
+        "reason": "The original trace places the personal-watercraft passage at rerank rank 3 and includes it among the five selected passages. Its rules are explicitly scoped to personal watercraft, while the answer repeats them as motorcycle-driving regulations, demonstrating a link between selected irrelevant content and the misleading answer.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "there are some special regulations surrounding personal watercraft use."
+          },
+          {
+            "ref": "context_3",
+            "quote": "Operation of personal watercraft after dusk and before dawn is prohibited."
+          },
+          {
+            "ref": "answer",
+            "quote": "not operating after dusk and before dawn, a minimum age of 14, wearing lifejackets"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "The selected passage explicitly assigns the certificate, time, age, lifejacket, and municipal rules to personal watercraft; the answer attributes them to motorcycle driving.",
+          "requested_need": "New York regulations for road motorcycle driving",
+          "answered_need": "Personal-watercraft restrictions represented as road-motorcycle regulations",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "there are some special regulations surrounding personal watercraft use."
+          },
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "Operation of personal watercraft after dusk and before dawn is prohibited."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "not operating after dusk and before dawn, a minimum age of 14, wearing lifejackets"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E9",
+        "status": "unknown",
+        "reason": "The answer is erroneous, but the supplied records do not certify corpus-wide unanswerability or essential ambiguity. Original context contains at least one motorcycle regulation, while missing licensing details in the supplied passages do not establish that the corpus cannot answer the request.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_1",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": "Corpus-wide answerability for the full set of New York road-motorcycle regulations is not established by the available records."
+        },
+        "validated_citations": [
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "21ab6c12926e35e3-2-1988",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E10",
+        "status": "supported",
+        "reason": "The answer asserts boating and personal-watercraft rules as rules for motorcycle driving. The selected source scopes those rules to personal watercraft, so the claims are unsupported for the requested motorcycle subject.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "there are some special regulations surrounding personal watercraft use."
+          },
+          {
+            "ref": "answer",
+            "quote": "having a boating safety certificate, not operating after dusk and before dawn"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "Rules stated for personal watercraft are asserted as rules for road motorcycle driving.",
+          "requested_need": "New York regulations for road motorcycle driving",
+          "answered_need": "Unsupported application of personal-watercraft regulations to road motorcycles",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "there are some special regulations surrounding personal watercraft use."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "having a boating safety certificate, not operating after dusk and before dawn"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E12",
+        "status": "not_supported",
+        "reason": "The original context contains a motorcycle helmet law that the answer omits, but the answer is not an otherwise supported partial account: its listed regulations are materially misattributed from personal watercraft. The omission therefore does not independently meet the E12 prerequisite.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_1",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          },
+          {
+            "ref": "answer",
+            "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "21ab6c12926e35e3-2-1988",
+            "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E13",
+        "status": "supported",
+        "reason": "The answer binds rules explicitly assigned to personal-watercraft operators to motorcycle driving. This is a misinterpretation of the entity governed by the supplied evidence.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+          },
+          {
+            "ref": "context_3",
+            "quote": "Lifejacket wear is always required for all operators and passengers of personal watercraft, regardless of age."
+          },
+          {
+            "ref": "answer",
+            "quote": "a minimum age of 14, wearing lifejackets"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "The answer changes the entity governed by the source rules from personal-watercraft operators to motorcycle drivers.",
+          "requested_need": "Regulations for motorcycle driving in New York",
+          "answered_need": "Personal-watercraft regulations misapplied to motorcycle driving",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+          },
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "Lifejacket wear is always required for all operators and passengers of personal watercraft, regardless of age."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "a minimum age of 14, wearing lifejackets"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E14",
+        "status": "supported",
+        "reason": "The grounded request is for New York motorcycle regulations. The answer's substantive list describes personal-watercraft operating restrictions, not the requested road-motorcycle regulations; this is a mismatch in the need actually answered, beyond merely sharing topical words.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "query",
+            "quote": "What are the regulations for motorcycle driving?"
+          },
+          {
+            "ref": "history_1",
+            "quote": "in New York"
+          },
+          {
+            "ref": "context_3",
+            "quote": "Some municipalities prohibit use of personal watercraft."
+          },
+          {
+            "ref": "answer",
+            "quote": "following restricted operation rules set by municipalities."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "The answer gives personal-watercraft restrictions as its substantive account of road-motorcycle regulations.",
+          "requested_need": "New York road-motorcycle regulations",
+          "answered_need": "Personal-watercraft operating restrictions",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "query",
+            "source": "original_question",
+            "item_id": null,
+            "quote": "What are the regulations for motorcycle driving?"
+          },
+          {
+            "ref": "history_1",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "in New York"
+          },
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "Some municipalities prohibit use of personal watercraft."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "following restricted operation rules set by municipalities."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E15",
+        "status": "not_supported",
+        "reason": "The answer makes no timeline or event-order claim. Its dusk-to-dawn wording is an operating restriction, not a chronological error.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "not operating after dusk and before dawn"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "not operating after dusk and before dawn"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E16",
+        "status": "not_supported",
+        "reason": "The answer includes an age value, but no supplied operands, units, or calculation are miscomputed. The supported issue is that the age-14 rule is scoped to personal watercraft, not a numerical calculation error.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+          },
+          {
+            "ref": "answer",
+            "quote": "a minimum age of 14"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "",
+          "answered_need": "",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "7eadb012a75fa0f1-5-1937",
+            "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "a minimum age of 14"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      }
+    ],
+    "primary_failure": "E13",
+    "limitations": [
+      "The original index and full original source-document collection are unavailable, so E4 cannot be determined from the saved candidate pool or reference excerpts.",
+      "The complete saved top-20 candidate pool is not a complete corpus; it cannot establish corpus-wide absence for E9.",
+      "Probe observations are separate runs and were not needed to establish the cited original-record mechanisms.",
+      "Controlled replay is not identifiable and historical equivalence is unverified; no replay-based historical causal attribution is made."
+    ],
+    "supported_failures": [
+      "E8",
+      "E10",
+      "E13",
+      "E14"
+    ],
+    "automatically_assigned_failures": [],
+    "policy": "semantic_requirement_attribution_v3"
+  },
+  "audit": {
+    "initial": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "The selected passages include distinct motorcycle and personal-watercraft material, but original chunk boundaries are unavailable, so a chunking error cannot be established.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The complete original top-20 candidate pool and original selected context are available, but the full original index is unavailable. Therefore absence of needed evidence from that index cannot be established.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "The original retrieved material was not merely loosely topical: it included New York motorcycle safety material with an express motorcycle helmet law. The distinct irrelevant personal-watercraft passage is assessed as a specific entity mismatch and reranking distraction rather than evidence that all retrieved support was weakly relevant.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_2",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_2",
+              "source": "retrieved_candidates",
+              "item_id": "21ab6c12926e35e3-1395-3346",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "unknown",
+          "reason": "A selected passage uses “motorcycles” only as a comparison for personal watercraft, then scopes the listed boating rules to personal watercraft. The answer applies those rules to road motorcycle driving, a concrete entity/scope mismatch. [Unmet evidence prerequisite: Upstream diagnosis needs original retrieval evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "Often considered the motorcycles of the water, personal watercraft are fast and fun to drive."
+            },
+            {
+              "ref": "context_3",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The passage's comparison of personal watercraft to “motorcycles of the water” appears to have been treated as identifying road motorcycles, transferring rules explicitly scoped to personal watercraft onto motorcycle driving.",
+            "requested_need": "New York regulations for road motorcycle driving",
+            "answered_need": "Personal-watercraft rules presented as motorcycle-driving regulations",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Often considered the motorcycles of the water, personal watercraft are fast and fun to drive."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Upstream diagnosis needs original retrieval evidence"
+        },
+        {
+          "code": "E7",
+          "status": "not_supported",
+          "reason": "The reranking trace shows the useful motorcycle helmet passages remained selected at ranks 1 and 2; no useful original retrieved support was lost after reranking.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "21ab6c12926e35e3-2-1988",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "supported",
+          "reason": "The original reranking trace places the personal-watercraft passage at rerank rank 3, and it was among the five selected passages. It explicitly labels the rules as personal-watercraft rules, while the original answer repeats those rules as motorcycle-driving regulations. This establishes both selected irrelevant content and a demonstrated link to the misleading answer.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "quote": "not operating after dusk and before dawn, a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The selected personal-watercraft passage contains the certificate, operating-hours, age, lifejacket, and municipal rules that the answer attributes to motorcycle driving.",
+            "requested_need": "New York regulations for road motorcycle driving",
+            "answered_need": "Personal-watercraft rules represented as road-motorcycle regulations",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "not operating after dusk and before dawn, a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E9",
+          "status": "not_supported",
+          "reason": "The original answer is erroneous, but no verified corpus-wide absence or essential ambiguity is established. The original context itself supplies at least one motorcycle regulation, and missing licensing details in supplied passages do not prove corpus unanswerability.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "21ab6c12926e35e3-2-1988",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer asserts that boating and personal-watercraft restrictions govern motorcycle driving. The original selected material scopes those restrictions to personal watercraft, not road motorcycles; the claims are therefore unsupported as stated for the requested subject.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "quote": "having a boating safety certificate, not operating after dusk and before dawn"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "Rules stated for personal watercraft are asserted as rules for motorcycle driving.",
+            "requested_need": "New York regulations for road motorcycle driving",
+            "answered_need": "Unsupported application of personal-watercraft regulations to road motorcycles",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "having a boating safety certificate, not operating after dusk and before dawn"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "Although the original context contains a motorcycle helmet law that the answer omits, the answer is not an otherwise supported partial account: its listed regulations are materially misattributed from personal watercraft. The omission does not independently meet the stated E12 prerequisite.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            },
+            {
+              "ref": "answer",
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "21ab6c12926e35e3-2-1988",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "supported",
+          "reason": "The answer binds rules that the selected passage explicitly assigns to personal watercraft to motorcycle driving. This is a factual entity/scope misinterpretation of the supplied evidence.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "All operators, regardless of age, must have a boating safety certificate on their person."
+            },
+            {
+              "ref": "context_3",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "answer",
+              "quote": "a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The answer changes the entity governed by the source rules from personal-watercraft operators to motorcycle drivers.",
+            "requested_need": "Regulations for motorcycle driving in New York",
+            "answered_need": "Personal-watercraft regulations misapplied to motorcycle driving",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "All operators, regardless of age, must have a boating safety certificate on their person."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "supported",
+          "reason": "The grounded request is about road motorcycle regulations, but the answer gives a list of personal-watercraft rules as its account of motorcycle driving. This is a mismatch in the need actually answered, not merely a topical wording difference.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "query",
+              "quote": "What are the regulations for motorcycle driving?"
+            },
+            {
+              "ref": "history_1",
+              "quote": "in New York"
+            },
+            {
+              "ref": "answer",
+              "quote": "following restricted operation rules set by municipalities."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The answer addresses personal-watercraft restrictions rather than regulations for road motorcycle driving.",
+            "requested_need": "New York road-motorcycle regulations",
+            "answered_need": "Personal-watercraft operating restrictions",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "What are the regulations for motorcycle driving?"
+            },
+            {
+              "ref": "history_1",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "in New York"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "following restricted operation rules set by municipalities."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "The answer does not make a timeline or event-order claim; the dusk-to-dawn wording is an operating restriction, not a chronological error.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "not operating after dusk and before dawn"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "not operating after dusk and before dawn"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The answer includes an age value, but no supplied operand, unit, or calculation is miscomputed. The issue is that the age-14 rule is scoped to personal watercraft, not that the number itself was calculated incorrectly.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "answer",
+              "quote": "a minimum age of 14"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "a minimum age of 14"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E13",
+      "limitations": [
+        "The original index and complete source-document collection are unavailable; E4 cannot be determined from the saved candidate pool or reference excerpts.",
+        "The probes are separate runs and are used only as scoped diagnostic observations, not as evidence of original retrieval or generator access.",
+        "The controlled replay is not identifiable and historical equivalence is unverified; no replay-based causal attribution is made.",
+        "E10, E13, and E14 describe distinguishable aspects of the same original answer error: unsupported claims, misbinding of source facts, and answering the wrong entity-specific need."
+      ],
+      "supported_failures": [
+        "E8",
+        "E10",
+        "E13",
+        "E14"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "reviewed": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "The selected passages include motorcycle and personal-watercraft material, but original chunk boundaries are unavailable, so it cannot be determined whether a large mixed-topic chunk hid or distracted from needed facts.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The complete saved top-20 candidate pool and original selected context are available, but the full original index is not. Needed content's absence from complete original retrieval cannot establish E4 without evidence that the needed content was in the original index; the reference excerpts do not establish index membership.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "The original retrieval included directly relevant New York motorcycle safety evidence, including an express motorcycle helmet law. The presence of a specific irrelevant personal-watercraft passage does not make the retrieved support substantively weak overall.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "retrieved_2",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "retrieved_2",
+              "source": "retrieved_candidates",
+              "item_id": "21ab6c12926e35e3-1395-3346",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "unknown",
+          "reason": "The selected passage's phrase “motorcycles of the water” compares personal watercraft to motorcycles; it explicitly scopes its listed rules to personal watercraft. The answer transfers those rules to road motorcycle driving, a concrete entity/scope mismatch in original retrieved content. [Unmet evidence prerequisite: Upstream diagnosis needs original retrieval evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "Often considered the motorcycles of the water, personal watercraft are fast and fun to drive."
+            },
+            {
+              "ref": "context_3",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The source compares personal watercraft to motorcycles and assigns the listed rules to personal watercraft; the answer applies those rules to road motorcycle driving.",
+            "requested_need": "New York regulations for road motorcycle driving",
+            "answered_need": "Personal-watercraft rules represented as road-motorcycle regulations",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Often considered the motorcycles of the water, personal watercraft are fast and fun to drive."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Upstream diagnosis needs original retrieval evidence"
+        },
+        {
+          "code": "E7",
+          "status": "not_supported",
+          "reason": "The trace shows useful motorcycle support retained in the selected context: the motorcycle safety passages ranked 1 and 2 after reranking. No useful original retrieved support is shown to have been lost after reranking.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "21ab6c12926e35e3-2-1988",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "supported",
+          "reason": "The original trace places the personal-watercraft passage at rerank rank 3 and includes it among the five selected passages. Its rules are explicitly scoped to personal watercraft, while the answer repeats them as motorcycle-driving regulations, demonstrating a link between selected irrelevant content and the misleading answer.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "context_3",
+              "quote": "Operation of personal watercraft after dusk and before dawn is prohibited."
+            },
+            {
+              "ref": "answer",
+              "quote": "not operating after dusk and before dawn, a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The selected passage explicitly assigns the certificate, time, age, lifejacket, and municipal rules to personal watercraft; the answer attributes them to motorcycle driving.",
+            "requested_need": "New York regulations for road motorcycle driving",
+            "answered_need": "Personal-watercraft restrictions represented as road-motorcycle regulations",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Operation of personal watercraft after dusk and before dawn is prohibited."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "not operating after dusk and before dawn, a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E9",
+          "status": "unknown",
+          "reason": "The answer is erroneous, but the supplied records do not certify corpus-wide unanswerability or essential ambiguity. Original context contains at least one motorcycle regulation, while missing licensing details in the supplied passages do not establish that the corpus cannot answer the request.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": "Corpus-wide answerability for the full set of New York road-motorcycle regulations is not established by the available records."
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "21ab6c12926e35e3-2-1988",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer asserts boating and personal-watercraft rules as rules for motorcycle driving. The selected source scopes those rules to personal watercraft, so the claims are unsupported for the requested motorcycle subject.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "quote": "having a boating safety certificate, not operating after dusk and before dawn"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "Rules stated for personal watercraft are asserted as rules for road motorcycle driving.",
+            "requested_need": "New York regulations for road motorcycle driving",
+            "answered_need": "Unsupported application of personal-watercraft regulations to road motorcycles",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "there are some special regulations surrounding personal watercraft use."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "having a boating safety certificate, not operating after dusk and before dawn"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The original context contains a motorcycle helmet law that the answer omits, but the answer is not an otherwise supported partial account: its listed regulations are materially misattributed from personal watercraft. The omission therefore does not independently meet the E12 prerequisite.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            },
+            {
+              "ref": "answer",
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "21ab6c12926e35e3-2-1988",
+              "quote": "requires any person operating or riding a motorcycle to wear a Department of Transportation (DOT)-approved helmet."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The regulations for motorcycle driving include having a boating safety certificate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "supported",
+          "reason": "The answer binds rules explicitly assigned to personal-watercraft operators to motorcycle driving. This is a misinterpretation of the entity governed by the supplied evidence.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "context_3",
+              "quote": "Lifejacket wear is always required for all operators and passengers of personal watercraft, regardless of age."
+            },
+            {
+              "ref": "answer",
+              "quote": "a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The answer changes the entity governed by the source rules from personal-watercraft operators to motorcycle drivers.",
+            "requested_need": "Regulations for motorcycle driving in New York",
+            "answered_need": "Personal-watercraft regulations misapplied to motorcycle driving",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Lifejacket wear is always required for all operators and passengers of personal watercraft, regardless of age."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "a minimum age of 14, wearing lifejackets"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "supported",
+          "reason": "The grounded request is for New York motorcycle regulations. The answer's substantive list describes personal-watercraft operating restrictions, not the requested road-motorcycle regulations; this is a mismatch in the need actually answered, beyond merely sharing topical words.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "query",
+              "quote": "What are the regulations for motorcycle driving?"
+            },
+            {
+              "ref": "history_1",
+              "quote": "in New York"
+            },
+            {
+              "ref": "context_3",
+              "quote": "Some municipalities prohibit use of personal watercraft."
+            },
+            {
+              "ref": "answer",
+              "quote": "following restricted operation rules set by municipalities."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The answer gives personal-watercraft restrictions as its substantive account of road-motorcycle regulations.",
+            "requested_need": "New York road-motorcycle regulations",
+            "answered_need": "Personal-watercraft operating restrictions",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "What are the regulations for motorcycle driving?"
+            },
+            {
+              "ref": "history_1",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "in New York"
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Some municipalities prohibit use of personal watercraft."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "following restricted operation rules set by municipalities."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "The answer makes no timeline or event-order claim. Its dusk-to-dawn wording is an operating restriction, not a chronological error.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "not operating after dusk and before dawn"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "not operating after dusk and before dawn"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The answer includes an age value, but no supplied operands, units, or calculation are miscomputed. The supported issue is that the age-14 rule is scoped to personal watercraft, not a numerical calculation error.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "answer",
+              "quote": "a minimum age of 14"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "",
+            "answered_need": "",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "7eadb012a75fa0f1-5-1937",
+              "quote": "Minimum age for operation of a personal watercraft is 14 years of age."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "a minimum age of 14"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E13",
+      "limitations": [
+        "The original index and full original source-document collection are unavailable, so E4 cannot be determined from the saved candidate pool or reference excerpts.",
+        "The complete saved top-20 candidate pool is not a complete corpus; it cannot establish corpus-wide absence for E9.",
+        "Probe observations are separate runs and were not needed to establish the cited original-record mechanisms.",
+        "Controlled replay is not identifiable and historical equivalence is unverified; no replay-based historical causal attribution is made."
+      ],
+      "supported_failures": [
+        "E8",
+        "E10",
+        "E13",
+        "E14"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "condition_blind": true
+  },
+  "api_calls": 11,
+  "cache_hits": 0,
+  "usage": {
+    "prompt_tokens": 119287,
+    "completion_tokens": 10205,
+    "total_tokens": 129492
+  }
+}

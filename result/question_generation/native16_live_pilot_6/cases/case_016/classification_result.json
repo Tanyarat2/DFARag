@@ -1,0 +1,464 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "SelfRAG_N:1be66272113492407e814eaf21a761d4#3",
+  "input_sha256": "e91f814f2e74e06b14b940540be29511564014523f842e4333e133e554d7e9d1",
+  "base_input_sha256": "c7226508b6b9327864dd0c46ce9c3744a9e6c365e72de190de73d7efd33a3dc5",
+  "classification_input_sha256": "c7226508b6b9327864dd0c46ce9c3744a9e6c365e72de190de73d7efd33a3dc5",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer discusses general IBM Cloud monitoring metrics instead of identifying the evaluation metrics relevant to weak understanding or poor model performance."
+    },
+    "supported_failures": [
+      "E14"
+    ],
+    "failures": [
+      "E14"
+    ],
+    "unresolved_failures": [
+      "E7",
+      "E8"
+    ],
+    "label_assessments": {
+      "E4": {
+        "status": "rejected",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "ibmcld_03036-2789-4951",
+            "quote": "Weak understanding: The number of individual messages with weak understanding. These messages are not classified by an intent, and do not contain any known entities.",
+            "observation": "Identifies reference document ibmcld_03036."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "ibmcld_09685-4-1903",
+            "quote": "You can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks",
+            "observation": "Identifies reference document ibmcld_09685, which is represented in the retrieved candidates."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved candidate pool contains a chunk from ibmcld_09685 and no chunk from ibmcld_03036."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Reference document IDs: ibmcld_03036 and ibmcld_09685.",
+          "Retrieved reference IDs: ibmcld_09685 only; recall 1/2."
+        ],
+        "reasons": [
+          "An exact reference-document or indexed quote is required"
+        ],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [],
+          "recall": null
+        }
+      },
+      "E7": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Recall",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_09685-4338-6295",
+            "quote": "When you configure a source by using an agent, data for default metrics is automatically collected.",
+            "observation": "A candidate from reference document ibmcld_09685 was retrieved."
+          },
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "None of the five ordered generation-context chunk IDs belongs to document ibmcld_09685; all initially retrieved reference-document membership was lost."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Initial retrieved reference documents: ibmcld_09685.",
+          "Retained reference documents: none."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_09679-1519-3858",
+            "quote": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.",
+            "observation": "First reranked result is not from either reference document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_09679-4-2116",
+            "quote": "A metric is a quantitative measure that has one or more labels to define its characteristics.",
+            "observation": "Second reranked result is not from either reference document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_09834-5099-6740",
+            "quote": "You can configure the metrics_filter section to remove metrics.",
+            "observation": "Third reranked result is not from either reference document."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Top-three retrieved reference-document coverage: 0/2 required.",
+          "The only reference document present initially, ibmcld_09685, does not appear in the top three."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E14": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Contextual Misalignment",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts.",
+            "observation": "Shows the answer's focus on cloud monitoring-agent collection."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_07033-26461-28860",
+            "quote": "The following table describes the available evaluation metrics.",
+            "observation": "The supplied passage identifies the evaluation-metric information relevant to the requested model-performance aspect."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer focuses on monitoring agents, infrastructure metrics, time series, labels, and filtering.",
+          "The supplied extractor-evaluation passage lists confusion matrix, F1, precision, and recall."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E14",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E14",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The answer defect is directly observable as an information-need substitution: it summarizes general cloud monitoring metrics although the original request concerns weak-understanding/model-performance metrics, and the generator context contains an extractor-evaluation passage that addresses that aspect.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure.",
+          "observation": "The answer begins with a general monitoring-metrics explanation instead of identifying the requested evaluation measures."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_07033-26461-28860",
+          "quote": "Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets.",
+          "observation": "The actual generator input includes evaluation-metric content relevant to the request."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E14": [
+        "The answer focuses on monitoring agents, infrastructure metrics, time series, labels, and filtering.",
+        "The supplied extractor-evaluation passage lists confusion matrix, F1, precision, and recall."
+      ]
+    },
+    "label_evidence": {
+      "E14": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts.",
+          "observation": "Shows the answer's focus on cloud monitoring-agent collection."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_07033-26461-28860",
+          "quote": "The following table describes the available evaluation metrics.",
+          "observation": "The supplied passage identifies the evaluation-metric information relevant to the requested model-performance aspect."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E7",
+      "E8"
+    ],
+    "missing_evidence": [
+      "Original source_documents and indexed_chunks are unavailable, so chunking defects cannot be assessed."
+    ],
+    "limitations": [
+      "The reference-document comparison uses the IDs represented by the supplied reference passages; the full corpus and index are unavailable.",
+      "The saved candidate pool is documented as complete for the original top 20, not as a complete corpus."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "reason": "The actual generation context contains an extractor-evaluation passage describing confusion matrix, F1, precision, and recall. The answer instead summarizes general monitoring metrics and does not identify those evaluation measures.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure.",
+          "observation": "The answer frames its response as a general explanation of monitoring metrics rather than naming the model-evaluation metrics."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_07033-26461-28860",
+          "quote": "The following table describes the available evaluation metrics.",
+          "observation": "The supplied passage proceeds to describe confusion matrix, F1 score, precision, and recall, with explanations of low scores and false positives/negatives."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The answer's general claims about monitoring metrics, time series, agents, and filtering are supported by the supplied context; the observed problem is that it answers a different need."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The record does not establish whether any answer content originated from internal knowledge rather than supplied passages."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The answer does not correctly provide a portion of the requested evaluation-metric answer while merely omitting another detail; it substitutes a general monitoring-metrics summary."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "No supplied fact is demonstrably transformed or misapplied in the answer."
+        },
+        "E14": {
+          "status": "defect",
+          "reason": "The request concerns weak-understanding or model-performance metrics, and the supplied context includes extractor evaluation measures. The answer instead describes general cloud monitoring metrics and collection."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No chronology or temporal relationship is asserted incorrectly."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No numerical calculation or representation error is established."
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E14",
+      "failures": [
+        "E14"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "Identify which metrics indicate weak understanding or poor performance of the model.",
+          "answerability": "answerable",
+          "reason": "The supplied extractor-evaluation passage identifies the confusion matrix, F1 score, precision, and recall as evaluation metrics. It explains what precision and recall measure and states that overall scores are lower when the model lacks enough training data. The other context passages discuss monitoring metrics and do not establish extractor-understanding measures; the history records concern different questions.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_09679-1519-3858",
+              "quote": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_09679-4-2116",
+              "quote": "--------------------\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics and labels \n\nA metric is a quantitative measure that has one or more labels to define its characteristics.\n\nUse metrics to analyze statistically data that has numerical values.\n\nA metric is represented by time series. A time-series is a unique combination of a metric name and label key-value pairs. For example: website_failedRequest |region='Asia', customer_ID='abc'. A data-point is the value generated for a time-series at a given point in time.\n\nLabels are classified as infrastructure labels and metric descriptor labels. Each metric has a set of pre-defined labels. For custom metrics, you can configure more labels.\n\nYou can use labels to identify and differentiate characteristics of a metric, for example,\n\n\n\n* You can group infrastructure objects into logical hierarchies.\n* You can filter out data.\n* You can split aggregated data into segments.\n\n\n\n\n\n\n\n Collecting default metrics by using the Monitoring agent \n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_09834-5099-6740",
+              "quote": "url: \"http://10.245.0.5:9182/metrics\"\ntags:\nregion: us-east\ninstance: my-windows-hostname\njob: my-job-name\n3. Configure the monitoring agent to reduce the number of metrics that are collected by the Windows windows_exporter.\n\nYou can configure the metrics_filter section to remove metrics. For example, you can remove collector metrics. You can also remove specific metrics that you do not wish to collect.\n\nFor example, to remove go metrics and the logical disk request metrics, you can set the section in the following way:\n\nmetrics_filter:\n- exclude: go_\n- exclude: windows_logical_disk_requests_queued\n\nThe go_* metrics are metrics generated by the Go programming language, and are collected by default. The windows_logical_disk_requests_queued is the number of requests outstanding on the disk at the time the performance data is collected.\n4. Restart the monitoring agent. Run the following command:\n\nservice dragent restart\n\n\n\n\n\n\n\n Option 2. Collect metrics by running Prometheus as a client collector on Windows \n\nUse the Prometheus remote-write capabilities to push the metrics from the Windows system by running Prometheus as a client collector on Windows.\n\nComplete the following steps:\n\n\n\n1. Download the Prometheus monitoring system and time series database. [Download prometheus-2.27.1.windows-amd64.tar.gz](https://prometheus.io/download/)\n2. Unzip the file prometheus-2.27.1.windows-amd64.tar.gz.\n3. Edit the prometheus.yml file. For example, you can edit it with Notepad.\n4. Configure the scrape_configs section of prometheus.yml configuration file as follows to have prometheus scrape the windows_exporter.\n\nscrape_configs:",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_01178-1621-3618",
+              "quote": "To advance to the dashboard selection menu, select Next and then Skip on the Choosing an installation method page. Accept the prompts that follow. You can then select the IBM Event Streams or IBM Event Streams (Enterprise) dashboard, depending on the plan that you use.\n\n\n\n\n\n\n\n Enabling enhanced Event Streams metrics \n\nThe enhanced Event Streams metrics consist of three groups; topic, partition and consumers. You can opt in to either one, two, or all. The metrics available are described in the [topic](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-topic), [partition](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-partition) and [consumers](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-consumers) tables.\n\nEnabling enhanced metrics introduces more global gauge metrics and therefore increases the costs.\n\nBefore you can start to use enhanced Event Streams metrics, you must first enable them by completing the following step:\n\n\n\n* Run the following command to update the service instance to start using enhanced metrics:\n\nibmcloud resource service-instance-update <instance-name> -p '{\"metrics\":[\"topic\",\"partition\",\"consumers\"]}'\n\n\n\nWhen enhanced metrics are enabled, depending on the selection, the following new dashboards are available; IBM Event Streams(Topic), IBM Event Streams(Partitions) and IBM Event Streams(Consumers).\n\nTo opt out of enhanced metrics, run the following command:\n\nibmcloud resource service-instance-update <instance-name> -p '{\"metrics\":[]}'\n\nDashboards are available only after metrics started to be recorded; it might take a few minutes to initialize.\n\n\n\n\n\n\n\n Event Streams metrics cost information \n\nBefore you opt in to using Monitoring metrics, be aware of the cost of doing so. The estimated cost depends on the following considerations:\n\n\n\n* The Event Streams plan that you use.\n* How many unique time series are sent for each plan.\n* The number of topics that you created.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "ibmcld_07033-26461-28860",
+              "quote": "For example, you might change the split ratio to 60%-33%-7%.\nIBM Cloud Pak for Data\n\nIncrease the capacity of your deployed service instance by scaling up service pods.\n\n\n\n\n\n\n\n\n\n Evaluating the extractor \n\nTo review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab.\n\nThe following table describes the available evaluation metrics.\n\n\n\nMetrics details\n\n Metric Description \n\n Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets. Use it to compare entity type mentions that are labeled by the machine learning model to entity type mentions that are labeled in the training data. \n F1 Score Measures whether the optimal balance between precision and recall is reached. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0. Overall scores are lower if the model doesn't have enough training data to learn from. \n Precision Measures how many of the overall extracted mentions are classified as the correct entity type. A false positive is when an entity label is incorrect, but was predicted to be correct (Predicted = Positive, Actual = Negative). False positives typically mean low precision. \n Recall Measures how often entity type mentions that should be extracted are extracted. A false negative is when an entity type label is correct, but was predicted to be incorrect (Predicted = Negative, Actual = Positive). False negatives typically mean low recall. \n\n\n\n\n\n1. Review the metrics that are provided about the extractor model test run to determine whether more training is needed.\n2. Explore the test results in more detail by clicking Review training results in test set.\n\nDocuments from the test set are displayed with the predicted labels shown in one panel and the ground truth shown in the other.\n\n\n\n* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_1",
+              "quote": "How can I compare the metrics for different periods?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_2",
+              "quote": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_3",
+              "quote": "some example of alerts",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_history",
+              "item_id": "generation_history_4",
+              "quote": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

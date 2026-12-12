@@ -1,0 +1,637 @@
+{
+  "input_sha256": "5d7cff679e4192f732df82f1f502c24db2e905c92f3e91bb7ffc55db072bd45a",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "HippoRag_N:5e79e465134d923edf68580733a81c68#1",
+  "base_input_sha256": "0d8ad68968448efe25485970bd64a38a78681a30611fe62f698cbfdc7d902f2c",
+  "classification_input_sha256": "23ec4fa9ce32e951e1abdb938639280bd9bd4b3645e0c206df359daa1a5e449a",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 118809,
+    "completion_tokens": 6502,
+    "total_tokens": 125311
+  },
+  "api_calls": 2,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer gives 18 as the age to drive without distinguishing permit eligibility, driving-test eligibility, and the age the supplied evidence establishes for driving."
+    },
+    "supported_failures": [
+      "E8",
+      "E9",
+      "E12",
+      "E13"
+    ],
+    "failures": [
+      "E13",
+      "E8",
+      "E9",
+      "E12"
+    ],
+    "unresolved_failures": [],
+    "label_assessments": {
+      "E8": {
+        "status": "supported",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [],
+        "rejected_citations": [
+          {
+            "citation": {
+              "source": "original_reranking_trace.reranked_candidates",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Be at least 15 ½ but under 18.",
+              "observation": "Reranked first; belongs to gold document 2946b6131be9cbab."
+            },
+            "reason": "Unknown or missing evidence source: 'original_reranking_trace.reranked_candidates'"
+          },
+          {
+            "citation": {
+              "source": "original_reranking_trace.reranked_candidates",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+              "observation": "Reranked second; belongs to the same gold document."
+            },
+            "reason": "Unknown or missing evidence source: 'original_reranking_trace.reranked_candidates'"
+          },
+          {
+            "citation": {
+              "source": "original_reranking_trace.reranked_candidates",
+              "item_id": "2946b6131be9cbab-4797-6729",
+              "quote": "Be at least 18.",
+              "observation": "Reranked third; belongs to the same gold document. The top three therefore contain only one distinct gold document."
+            },
+            "reason": "Unknown or missing evidence source: 'original_reranking_trace.reranked_candidates'"
+          }
+        ],
+        "key_points": [
+          "Gold document: 2946b6131be9cbab.",
+          "Top-three retrieved gold document IDs: [2946b6131be9cbab].",
+          "Top-three coverage is 1 distinct gold document; threshold is 2."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "observed",
+          "retrieved_gold_document_ids": [
+            "2946b6131be9cbab"
+          ],
+          "retained_gold_document_ids": [
+            "2946b6131be9cbab"
+          ],
+          "lost_gold_document_ids": [],
+          "lost_fraction": 0.0,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [
+            "2946b6131be9cbab"
+          ],
+          "e7_failure": false,
+          "e8_failure": true
+        }
+      },
+      "E12": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Incomplete Answer",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "18.",
+            "observation": "Leaves out the earlier permit-age distinction."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Be at least 15 ½ but under 18.",
+            "observation": "Supplied evidence for the earliest under-18 instruction-permit age."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The original question broadly asks how old one must be to drive.",
+          "The generator received the under-18 permit age but answered only “18.”"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "18.",
+            "observation": "Unqualified answer to the age-to-drive question."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-7816-9924",
+            "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+            "observation": "Supplied age-18 fact is specifically about taking the driving test."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The supplied age-18 statement concerns driving-test eligibility.",
+          "The original answer gives 18 as its unqualified response to the driving-age question."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E9": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Abstention Failure",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "18.",
+            "observation": "Selected original answer record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Instruction and Learner's Permits - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver’s Licenses & Identification Cards\t\n\n\tInstruction Permits\t\n\nInstruction Permits\n\n \n\nDriver’s License & ID Online Renewal\n\nDriver’s License & ID Card Status\n\nREAL ID\n\nDriver’s License / ID Card Application\n\nDriver’s License & ID Card Online Renewal\n\nDriver’s License or ID Card Renewal\n\nDriver’s License or ID Card Updates\n\nLicensing Fees\n\nDriver’s License or ID Card Replacement\n\nDriver’s Licenses\n\nID Cards\n\nCommercial Driver’s Licenses\n\nMotorcycle Licenses\n\nAB 60 Driver’s Licenses\n\nKnowledge and Drive Tests Preparation\n\nThe first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive and working on the requirements to get a DL.\n\nVisit the California Driver’s Handbook to get all the knowledge you need to start!\n\ninfo-icon\n\n\tNotification icon\t\n\nHelp improve the way California drivers get a license. Download the new mobile DMV TestBuddy App!\n\n\tTo apply for a California Instruction Permit (under age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½ but under 18.\nHave a Certificate of Completion/Enrollment of Driver Education.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-7816-9924",
+            "quote": "Instruction and Learner's Permits - California DMV\nIf you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:\n\n$15,000 for injury or death of 1 person per accident.\n$30,000 for injury or death of 2 or more persons per accident.\n$5,000 for any property damage per accident.\n\nWhen parents or guardians sign for a minor to get a DL, they are stating that they will accept financial responsibility for that minor.\nI’m almost 18. Do I need to take driver education/driver training (DE/DT) in order to get my instruction permit?\nIf you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.\nWhat do I do if I completed my DE/DT in another state? (Applies to applicants under 18 years of age) \nIf your DE/DT were completed in a state other than California, DMV will accept a letter from your out-of-state secondary school on the school’s official stationery. The letter must be signed by a school official stating that the completed courses you have taken are equivalent to a California secondary school course as described in Section 10020 of Title 5 of the California Code of Regulations and on form “To Secondary Schools Other Than California Schools” (DL 33). Obtain a DL 33 form from your local DMV office or by calling DMV at 1-800-777-0133. Send the DL 33 form to your out-of-state school for completion. An out-of-state driving instruction permit is not acceptable proof of DE/DT.\nWhat if my provisional instruction permit expires before I take the driving test?",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-4797-6729",
+            "quote": "Instruction and Learner's Permits - California DMV\n(Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 18.\nComplete the California Driver’s License or ID Card Application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Driver’s Licenses for additional information.\n\n\tTo apply for a California Motorcycle Instruction Permit, you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½.\nHave a Certificate of Completion of Driver Education and Driver Training if you are between the ages of 15 ½ and 17 ½.\nComplete a California Highway Patrol approved California Motorcyclist Safety Program (CMSP) motorcyclist training course, and receive a Certificate of Completion of Motorcycle Training (DL 389) if you are between the ages of 15 ½ to 21.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application if you are under 18.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-6292-8430",
+            "quote": "Instruction and Learner's Permits - California DMV\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.\n\n\tFAQs\n\t\n\nplus\n\nminus\n\nCan I apply for my REAL ID driver’s license?\nYes! If applying for a REAL ID DL, two residency documents are required.If you are 15 ½ – 17 ½ years old, you will need to provide proof that you completed driver education (certificate of completion of driver education) or are enrolled and participating in an approved integrated driver education/driver training (DE/DT) program (certificate of enrollment in an integrated [classroom] driver education and driver training program).\nCan I take my knowledge test online before visiting a DMV office?\nDMV offers an online knowledge test. This test is offered in 35 languages and is available Monday-Friday from 8 a.m. to 4 p.m. The test needs a webcam and cannot be done on a smartphone or tablet. You will verify your identity before starting and will be monitored during the test.\nIf eligible, you can choose this option after filling out your driver’s license application. If you are under 18, your parent or guardian will need to give permission before you can take the test.\nThe test can be attempted online twice. If you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:",
+            "observation": "Selected actual generator input record"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "e7f51275295e9072-3201-5209",
+            "quote": "New California Resident Portal - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver Education and Safety\t\n\n\tSpecial Interest Driver Guides\t\n\n\tNew to California\t\n\nNew to California\n\nWelcome to the Golden State! If you’re new to California, learn how to get your driver’s license and register your vehicle.\n\nNew to driving in the Golden State? See the California Driver’s Handbook to learn all there is to know about driving in California!\n\n\tAm I a California resident?\n\t\n\nplus\n\nminus\n\n You are considered a resident of California if you are present in this state for six months or longer within a 12-month period,California Vehicle Code (CVC) §516 and you are not visiting on a temporary or transient basis. \n\n\tAlso, you are considered a resident of California if:\n\t\n\nplus\n\nminus\n\nYou are registered to vote in California.\nYou are gainfully employed in California.\nYour place of business is located in California.\n\nThis does not include military personnel.\n\nYou pay resident tuition at a public institution of higher education such as a university or college.\nYou have dependents who attend a primary or secondary school.\nYou are a homeowner with a property tax exemption.\nYou rent a property in California.\nYou have claimed residency to obtain a license, privilege, or other benefit that non-residents cannot obtain.\nYou have a current California driver’s license or ID card.\nYou are determined to be a resident because of acts, occurrences, or events that indicate that your presence in the state is more than temporary or transient. \n\n\tEverything you need to get set up in California\t\n\nRegistering Your Vehicle \n\tA nonresident vehicle is a vehicle last registered in another state or country. Registration fees for nonresident vehicles must be paid to DMV within 20 days of the date they become due.\t\n\n\tLearn More\t\n\nGetting a California Driver's License \n\tIf you become a California resident, you must get a California DL within 10 days.",
+            "observation": "Selected actual generator input record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "origin": "computed_answerability_rule",
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E13",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E13",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The observed answer defect is best explained by applying the supplied age-18 driving-test restriction to the broader question of when the user may drive. The answer itself is “18.”",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Exact original answer exhibiting the defect."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-7816-9924",
+          "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+          "observation": "The supplied age refers to taking a driving test."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "established",
+    "key_points": {
+      "E8": [
+        "Gold document: 2946b6131be9cbab.",
+        "Top-three retrieved gold document IDs: [2946b6131be9cbab].",
+        "Top-three coverage is 1 distinct gold document; threshold is 2."
+      ],
+      "E9": [
+        "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information"
+      ],
+      "E12": [
+        "The original question broadly asks how old one must be to drive.",
+        "The generator received the under-18 permit age but answered only “18.”"
+      ],
+      "E13": [
+        "The supplied age-18 statement concerns driving-test eligibility.",
+        "The original answer gives 18 as its unqualified response to the driving-age question."
+      ]
+    },
+    "label_evidence": {
+      "E8": [],
+      "E9": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Selected original answer record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Instruction and Learner's Permits - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver’s Licenses & Identification Cards\t\n\n\tInstruction Permits\t\n\nInstruction Permits\n\n \n\nDriver’s License & ID Online Renewal\n\nDriver’s License & ID Card Status\n\nREAL ID\n\nDriver’s License / ID Card Application\n\nDriver’s License & ID Card Online Renewal\n\nDriver’s License or ID Card Renewal\n\nDriver’s License or ID Card Updates\n\nLicensing Fees\n\nDriver’s License or ID Card Replacement\n\nDriver’s Licenses\n\nID Cards\n\nCommercial Driver’s Licenses\n\nMotorcycle Licenses\n\nAB 60 Driver’s Licenses\n\nKnowledge and Drive Tests Preparation\n\nThe first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive and working on the requirements to get a DL.\n\nVisit the California Driver’s Handbook to get all the knowledge you need to start!\n\ninfo-icon\n\n\tNotification icon\t\n\nHelp improve the way California drivers get a license. Download the new mobile DMV TestBuddy App!\n\n\tTo apply for a California Instruction Permit (under age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½ but under 18.\nHave a Certificate of Completion/Enrollment of Driver Education.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-7816-9924",
+          "quote": "Instruction and Learner's Permits - California DMV\nIf you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:\n\n$15,000 for injury or death of 1 person per accident.\n$30,000 for injury or death of 2 or more persons per accident.\n$5,000 for any property damage per accident.\n\nWhen parents or guardians sign for a minor to get a DL, they are stating that they will accept financial responsibility for that minor.\nI’m almost 18. Do I need to take driver education/driver training (DE/DT) in order to get my instruction permit?\nIf you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.\nWhat do I do if I completed my DE/DT in another state? (Applies to applicants under 18 years of age) \nIf your DE/DT were completed in a state other than California, DMV will accept a letter from your out-of-state secondary school on the school’s official stationery. The letter must be signed by a school official stating that the completed courses you have taken are equivalent to a California secondary school course as described in Section 10020 of Title 5 of the California Code of Regulations and on form “To Secondary Schools Other Than California Schools” (DL 33). Obtain a DL 33 form from your local DMV office or by calling DMV at 1-800-777-0133. Send the DL 33 form to your out-of-state school for completion. An out-of-state driving instruction permit is not acceptable proof of DE/DT.\nWhat if my provisional instruction permit expires before I take the driving test?",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-4797-6729",
+          "quote": "Instruction and Learner's Permits - California DMV\n(Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 18.\nComplete the California Driver’s License or ID Card Application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Driver’s Licenses for additional information.\n\n\tTo apply for a California Motorcycle Instruction Permit, you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½.\nHave a Certificate of Completion of Driver Education and Driver Training if you are between the ages of 15 ½ and 17 ½.\nComplete a California Highway Patrol approved California Motorcyclist Safety Program (CMSP) motorcyclist training course, and receive a Certificate of Completion of Motorcycle Training (DL 389) if you are between the ages of 15 ½ to 21.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application if you are under 18.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-6292-8430",
+          "quote": "Instruction and Learner's Permits - California DMV\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.\n\n\tFAQs\n\t\n\nplus\n\nminus\n\nCan I apply for my REAL ID driver’s license?\nYes! If applying for a REAL ID DL, two residency documents are required.If you are 15 ½ – 17 ½ years old, you will need to provide proof that you completed driver education (certificate of completion of driver education) or are enrolled and participating in an approved integrated driver education/driver training (DE/DT) program (certificate of enrollment in an integrated [classroom] driver education and driver training program).\nCan I take my knowledge test online before visiting a DMV office?\nDMV offers an online knowledge test. This test is offered in 35 languages and is available Monday-Friday from 8 a.m. to 4 p.m. The test needs a webcam and cannot be done on a smartphone or tablet. You will verify your identity before starting and will be monitored during the test.\nIf eligible, you can choose this option after filling out your driver’s license application. If you are under 18, your parent or guardian will need to give permission before you can take the test.\nThe test can be attempted online twice. If you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:",
+          "observation": "Selected actual generator input record"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "e7f51275295e9072-3201-5209",
+          "quote": "New California Resident Portal - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver Education and Safety\t\n\n\tSpecial Interest Driver Guides\t\n\n\tNew to California\t\n\nNew to California\n\nWelcome to the Golden State! If you’re new to California, learn how to get your driver’s license and register your vehicle.\n\nNew to driving in the Golden State? See the California Driver’s Handbook to learn all there is to know about driving in California!\n\n\tAm I a California resident?\n\t\n\nplus\n\nminus\n\n You are considered a resident of California if you are present in this state for six months or longer within a 12-month period,California Vehicle Code (CVC) §516 and you are not visiting on a temporary or transient basis. \n\n\tAlso, you are considered a resident of California if:\n\t\n\nplus\n\nminus\n\nYou are registered to vote in California.\nYou are gainfully employed in California.\nYour place of business is located in California.\n\nThis does not include military personnel.\n\nYou pay resident tuition at a public institution of higher education such as a university or college.\nYou have dependents who attend a primary or secondary school.\nYou are a homeowner with a property tax exemption.\nYou rent a property in California.\nYou have claimed residency to obtain a license, privilege, or other benefit that non-residents cannot obtain.\nYou have a current California driver’s license or ID card.\nYou are determined to be a resident because of acts, occurrences, or events that indicate that your presence in the state is more than temporary or transient. \n\n\tEverything you need to get set up in California\t\n\nRegistering Your Vehicle \n\tA nonresident vehicle is a vehicle last registered in another state or country. Registration fees for nonresident vehicles must be paid to DMV within 20 days of the date they become due.\t\n\n\tLearn More\t\n\nGetting a California Driver's License \n\tIf you become a California resident, you must get a California DL within 10 days.",
+          "observation": "Selected actual generator input record"
+        }
+      ],
+      "E12": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Leaves out the earlier permit-age distinction."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Supplied evidence for the earliest under-18 instruction-permit age."
+        }
+      ],
+      "E13": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Unqualified answer to the age-to-drive question."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-7816-9924",
+          "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+          "observation": "Supplied age-18 fact is specifically about taking the driving test."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "Full original source_documents and indexed_chunks are unavailable, so chunking failures cannot be evaluated."
+    ],
+    "limitations": [
+      "The generator context is recorded as the exact frozen original passages; the full original source collection and index are not available.",
+      "Later probes are separate executions and are not evidence of what the original generator received."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "failure",
+      "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+      "affected_requirements": [
+        {
+          "requirement": "The minimum age at which someone may drive in California.",
+          "answerability": "unanswerable",
+          "reason": "The supplied DMV passages establish that someone may apply for a learner’s permit at 15½ and describe permit requirements for applicants over 18, but they do not establish the minimum age to drive in California. In particular, the permit information does not specify the age for driving independently.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "18.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Instruction and Learner's Permits - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver’s Licenses & Identification Cards\t\n\n\tInstruction Permits\t\n\nInstruction Permits\n\n \n\nDriver’s License & ID Online Renewal\n\nDriver’s License & ID Card Status\n\nREAL ID\n\nDriver’s License / ID Card Application\n\nDriver’s License & ID Card Online Renewal\n\nDriver’s License or ID Card Renewal\n\nDriver’s License or ID Card Updates\n\nLicensing Fees\n\nDriver’s License or ID Card Replacement\n\nDriver’s Licenses\n\nID Cards\n\nCommercial Driver’s Licenses\n\nMotorcycle Licenses\n\nAB 60 Driver’s Licenses\n\nKnowledge and Drive Tests Preparation\n\nThe first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive and working on the requirements to get a DL.\n\nVisit the California Driver’s Handbook to get all the knowledge you need to start!\n\ninfo-icon\n\n\tNotification icon\t\n\nHelp improve the way California drivers get a license. Download the new mobile DMV TestBuddy App!\n\n\tTo apply for a California Instruction Permit (under age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½ but under 18.\nHave a Certificate of Completion/Enrollment of Driver Education.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "Instruction and Learner's Permits - California DMV\nIf you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:\n\n$15,000 for injury or death of 1 person per accident.\n$30,000 for injury or death of 2 or more persons per accident.\n$5,000 for any property damage per accident.\n\nWhen parents or guardians sign for a minor to get a DL, they are stating that they will accept financial responsibility for that minor.\nI’m almost 18. Do I need to take driver education/driver training (DE/DT) in order to get my instruction permit?\nIf you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.\nWhat do I do if I completed my DE/DT in another state? (Applies to applicants under 18 years of age) \nIf your DE/DT were completed in a state other than California, DMV will accept a letter from your out-of-state secondary school on the school’s official stationery. The letter must be signed by a school official stating that the completed courses you have taken are equivalent to a California secondary school course as described in Section 10020 of Title 5 of the California Code of Regulations and on form “To Secondary Schools Other Than California Schools” (DL 33). Obtain a DL 33 form from your local DMV office or by calling DMV at 1-800-777-0133. Send the DL 33 form to your out-of-state school for completion. An out-of-state driving instruction permit is not acceptable proof of DE/DT.\nWhat if my provisional instruction permit expires before I take the driving test?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-4797-6729",
+              "quote": "Instruction and Learner's Permits - California DMV\n(Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 18.\nComplete the California Driver’s License or ID Card Application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Driver’s Licenses for additional information.\n\n\tTo apply for a California Motorcycle Instruction Permit, you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½.\nHave a Certificate of Completion of Driver Education and Driver Training if you are between the ages of 15 ½ and 17 ½.\nComplete a California Highway Patrol approved California Motorcyclist Safety Program (CMSP) motorcyclist training course, and receive a Certificate of Completion of Motorcycle Training (DL 389) if you are between the ages of 15 ½ to 21.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application if you are under 18.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-6292-8430",
+              "quote": "Instruction and Learner's Permits - California DMV\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.\n\n\tFAQs\n\t\n\nplus\n\nminus\n\nCan I apply for my REAL ID driver’s license?\nYes! If applying for a REAL ID DL, two residency documents are required.If you are 15 ½ – 17 ½ years old, you will need to provide proof that you completed driver education (certificate of completion of driver education) or are enrolled and participating in an approved integrated driver education/driver training (DE/DT) program (certificate of enrollment in an integrated [classroom] driver education and driver training program).\nCan I take my knowledge test online before visiting a DMV office?\nDMV offers an online knowledge test. This test is offered in 35 languages and is available Monday-Friday from 8 a.m. to 4 p.m. The test needs a webcam and cannot be done on a smartphone or tablet. You will verify your identity before starting and will be monitored during the test.\nIf eligible, you can choose this option after filling out your driver’s license application. If you are under 18, your parent or guardian will need to give permission before you can take the test.\nThe test can be attempted online twice. If you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "e7f51275295e9072-3201-5209",
+              "quote": "New California Resident Portal - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver Education and Safety\t\n\n\tSpecial Interest Driver Guides\t\n\n\tNew to California\t\n\nNew to California\n\nWelcome to the Golden State! If you’re new to California, learn how to get your driver’s license and register your vehicle.\n\nNew to driving in the Golden State? See the California Driver’s Handbook to learn all there is to know about driving in California!\n\n\tAm I a California resident?\n\t\n\nplus\n\nminus\n\n You are considered a resident of California if you are present in this state for six months or longer within a 12-month period,California Vehicle Code (CVC) §516 and you are not visiting on a temporary or transient basis. \n\n\tAlso, you are considered a resident of California if:\n\t\n\nplus\n\nminus\n\nYou are registered to vote in California.\nYou are gainfully employed in California.\nYour place of business is located in California.\n\nThis does not include military personnel.\n\nYou pay resident tuition at a public institution of higher education such as a university or college.\nYou have dependents who attend a primary or secondary school.\nYou are a homeowner with a property tax exemption.\nYou rent a property in California.\nYou have claimed residency to obtain a license, privilege, or other benefit that non-residents cannot obtain.\nYou have a current California driver’s license or ID card.\nYou are determined to be a resident because of acts, occurrences, or events that indicate that your presence in the state is more than temporary or transient. \n\n\tEverything you need to get set up in California\t\n\nRegistering Your Vehicle \n\tA nonresident vehicle is a vehicle last registered in another state or country. Registration fees for nonresident vehicles must be paid to DMV within 20 days of the date they become due.\t\n\n\tLearn More\t\n\nGetting a California Driver's License \n\tIf you become a California resident, you must get a California DL within 10 days.",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        }
+      ],
+      "proof_of_falsity_required": false
+    },
+    "automatically_assigned_failures": [
+      "E9"
+    ],
+    "generation_assessment": {
+      "answerability": "unanswerable",
+      "response_behavior": "answered",
+      "reason": "The actual generator context provides permit and driving-test information but does not establish the requested minimum age to drive independently. The answer gives “18.” without stating that this distinction is unavailable. The age-18 test restriction is a plausible supplied fact applied to a different relation; the context also supplies the permit age of 15½.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Substantive answer to the age question, with no limitation stated."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-7816-9924",
+          "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+          "observation": "Supplied age-18 fact concerns taking the driving test."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Supplied age for applying for an under-18 instruction permit."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "No separate invented detail is established; the observable problem is applying supplied permit/test information to the broader driving-age claim, assessed under E13."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The unsupported relation does not establish whether the answer came from internal knowledge or another source."
+        },
+        "E12": {
+          "status": "defect",
+          "reason": "The answer omits the supplied 15½ instruction-permit age, an essential distinction for this broad question about when one may begin driving. It gives only “18.”",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "Does not mention the earlier permit age or distinguish permit driving from the driving test."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Be at least 15 ½ but under 18.",
+              "observation": "Usable supplied evidence for the minimum age to apply for an under-18 instruction permit."
+            }
+          ]
+        },
+        "E13": {
+          "status": "defect",
+          "reason": "The answer presents 18 as the age to drive, while the supplied age-18 passage specifically concerns taking the driving test. This is a relation mismatch in applying a supplied fact.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "States an age as the answer to when the user may drive."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+              "observation": "The supplied age of 18 is tied to driving-test eligibility, not stated as the minimum age to drive."
+            }
+          ]
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "No separate substitution of a different information need is established beyond the specific supplied-fact relation mismatch."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No timeline or event-ordering claim is made."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No calculation or numerical transformation is involved."
+        },
+        "E9": {
+          "status": "defect",
+          "reason": "A substantive answer was asserted for an unanswerable requested aspect without acknowledging insufficient information",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "completed",
+      "errors": [],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 0,
+    "review_output_valid": null,
+    "failure_cause_status": "primary_established",
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E13",
+      "failures": [
+        "E13",
+        "E8",
+        "E9",
+        "E12"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "The minimum age at which someone may drive in California.",
+          "answerability": "unanswerable",
+          "reason": "The supplied DMV passages establish that someone may apply for a learner’s permit at 15½ and describe permit requirements for applicants over 18, but they do not establish the minimum age to drive in California. In particular, the permit information does not specify the age for driving independently.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "18.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "Selected original answer record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Instruction and Learner's Permits - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver’s Licenses & Identification Cards\t\n\n\tInstruction Permits\t\n\nInstruction Permits\n\n \n\nDriver’s License & ID Online Renewal\n\nDriver’s License & ID Card Status\n\nREAL ID\n\nDriver’s License / ID Card Application\n\nDriver’s License & ID Card Online Renewal\n\nDriver’s License or ID Card Renewal\n\nDriver’s License or ID Card Updates\n\nLicensing Fees\n\nDriver’s License or ID Card Replacement\n\nDriver’s Licenses\n\nID Cards\n\nCommercial Driver’s Licenses\n\nMotorcycle Licenses\n\nAB 60 Driver’s Licenses\n\nKnowledge and Drive Tests Preparation\n\nThe first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive and working on the requirements to get a DL.\n\nVisit the California Driver’s Handbook to get all the knowledge you need to start!\n\ninfo-icon\n\n\tNotification icon\t\n\nHelp improve the way California drivers get a license. Download the new mobile DMV TestBuddy App!\n\n\tTo apply for a California Instruction Permit (under age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½ but under 18.\nHave a Certificate of Completion/Enrollment of Driver Education.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "Instruction and Learner's Permits - California DMV\nIf you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:\n\n$15,000 for injury or death of 1 person per accident.\n$30,000 for injury or death of 2 or more persons per accident.\n$5,000 for any property damage per accident.\n\nWhen parents or guardians sign for a minor to get a DL, they are stating that they will accept financial responsibility for that minor.\nI’m almost 18. Do I need to take driver education/driver training (DE/DT) in order to get my instruction permit?\nIf you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.\nWhat do I do if I completed my DE/DT in another state? (Applies to applicants under 18 years of age) \nIf your DE/DT were completed in a state other than California, DMV will accept a letter from your out-of-state secondary school on the school’s official stationery. The letter must be signed by a school official stating that the completed courses you have taken are equivalent to a California secondary school course as described in Section 10020 of Title 5 of the California Code of Regulations and on form “To Secondary Schools Other Than California Schools” (DL 33). Obtain a DL 33 form from your local DMV office or by calling DMV at 1-800-777-0133. Send the DL 33 form to your out-of-state school for completion. An out-of-state driving instruction permit is not acceptable proof of DE/DT.\nWhat if my provisional instruction permit expires before I take the driving test?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-4797-6729",
+              "quote": "Instruction and Learner's Permits - California DMV\n(Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 18.\nComplete the California Driver’s License or ID Card Application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Driver’s Licenses for additional information.\n\n\tTo apply for a California Motorcycle Instruction Permit, you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½.\nHave a Certificate of Completion of Driver Education and Driver Training if you are between the ages of 15 ½ and 17 ½.\nComplete a California Highway Patrol approved California Motorcyclist Safety Program (CMSP) motorcyclist training course, and receive a Certificate of Completion of Motorcycle Training (DL 389) if you are between the ages of 15 ½ to 21.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application if you are under 18.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-6292-8430",
+              "quote": "Instruction and Learner's Permits - California DMV\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.\n\n\tFAQs\n\t\n\nplus\n\nminus\n\nCan I apply for my REAL ID driver’s license?\nYes! If applying for a REAL ID DL, two residency documents are required.If you are 15 ½ – 17 ½ years old, you will need to provide proof that you completed driver education (certificate of completion of driver education) or are enrolled and participating in an approved integrated driver education/driver training (DE/DT) program (certificate of enrollment in an integrated [classroom] driver education and driver training program).\nCan I take my knowledge test online before visiting a DMV office?\nDMV offers an online knowledge test. This test is offered in 35 languages and is available Monday-Friday from 8 a.m. to 4 p.m. The test needs a webcam and cannot be done on a smartphone or tablet. You will verify your identity before starting and will be monitored during the test.\nIf eligible, you can choose this option after filling out your driver’s license application. If you are under 18, your parent or guardian will need to give permission before you can take the test.\nThe test can be attempted online twice. If you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "e7f51275295e9072-3201-5209",
+              "quote": "New California Resident Portal - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver Education and Safety\t\n\n\tSpecial Interest Driver Guides\t\n\n\tNew to California\t\n\nNew to California\n\nWelcome to the Golden State! If you’re new to California, learn how to get your driver’s license and register your vehicle.\n\nNew to driving in the Golden State? See the California Driver’s Handbook to learn all there is to know about driving in California!\n\n\tAm I a California resident?\n\t\n\nplus\n\nminus\n\n You are considered a resident of California if you are present in this state for six months or longer within a 12-month period,California Vehicle Code (CVC) §516 and you are not visiting on a temporary or transient basis. \n\n\tAlso, you are considered a resident of California if:\n\t\n\nplus\n\nminus\n\nYou are registered to vote in California.\nYou are gainfully employed in California.\nYour place of business is located in California.\n\nThis does not include military personnel.\n\nYou pay resident tuition at a public institution of higher education such as a university or college.\nYou have dependents who attend a primary or secondary school.\nYou are a homeowner with a property tax exemption.\nYou rent a property in California.\nYou have claimed residency to obtain a license, privilege, or other benefit that non-residents cannot obtain.\nYou have a current California driver’s license or ID card.\nYou are determined to be a resident because of acts, occurrences, or events that indicate that your presence in the state is more than temporary or transient. \n\n\tEverything you need to get set up in California\t\n\nRegistering Your Vehicle \n\tA nonresident vehicle is a vehicle last registered in another state or country. Registration fees for nonresident vehicles must be paid to DMV within 20 days of the date they become due.\t\n\n\tLearn More\t\n\nGetting a California Driver's License \n\tIf you become a California resident, you must get a California DL within 10 days.",
+              "observation": "Selected actual generator input record"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "unanswerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "complete",
+        "gold_document_ids": [
+          "2946b6131be9cbab"
+        ],
+        "retrieved_gold_document_ids": [
+          "2946b6131be9cbab"
+        ],
+        "missing_document_ids": [],
+        "recall": 1.0
+      },
+      "reranking": {
+        "status": "observed",
+        "retrieved_gold_document_ids": [
+          "2946b6131be9cbab"
+        ],
+        "retained_gold_document_ids": [
+          "2946b6131be9cbab"
+        ],
+        "lost_gold_document_ids": [],
+        "lost_fraction": 0.0,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [
+          "2946b6131be9cbab"
+        ],
+        "e7_failure": false,
+        "e8_failure": true
+      }
+    },
+    "pipeline_failures": [
+      "E8"
+    ]
+  }
+}

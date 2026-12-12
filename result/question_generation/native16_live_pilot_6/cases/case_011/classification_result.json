@@ -1,0 +1,363 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Vector_N:927077bd895f0c292618f4a34789bef3#1",
+  "input_sha256": "4c9fd44e0bde3970ef81b9655ff2dfc93e1381a595bd6dbba26fa3b023388d7c",
+  "base_input_sha256": "c08434b40b8f528a2d8b6a3e6e25ca024562240f7082d09cbf2afffeed73484d",
+  "classification_input_sha256": "d396525cf66f95a102be522fe6d51b50b443a42851940b2bc505a1dbc7ffcd4f",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "no_defect",
+      "summary": "The answer abstains rather than asserting an incorrect comparison. The supplied generation context does not establish changes for versions 6.15.0 and 6.14.0, so the abstention is not an observed answer defect."
+    },
+    "supported_failures": [
+      "E5",
+      "E6"
+    ],
+    "failures": [
+      "E5",
+      "E6"
+    ],
+    "unresolved_failures": [
+      "E8"
+    ],
+    "label_assessments": {
+      "E4": {
+        "status": "rejected",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "ibmcld_16034-7-1778",
+            "quote": "VPC CLI release notes",
+            "observation": "The reference chunk ID identifies document ibmcld_16034 and its subject."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "The complete saved top-20 candidate set has no chunk ID with the ibmcld_16034 document prefix."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold/reference document ID: ibmcld_16034, derived from reference chunk ID ibmcld_16034-7-1778.",
+          "Retrieved gold IDs: none; missing gold ID: ibmcld_16034; document recall: 0/1."
+        ],
+        "reasons": [
+          "An exact reference-document or indexed quote is required"
+        ],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [],
+          "retrieved_gold_document_ids": [],
+          "missing_document_ids": [],
+          "recall": null
+        }
+      },
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_05713-383422-384686",
+            "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+            "observation": "The candidate offers a different release listing and does not answer the requested comparison."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The original request asks how versions 6.15.0 and 6.14.0 differ.",
+          "The cited candidate is an Istio 1.15.6 changelog listing, not a comparison of the requested versions."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E6": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Semantic Drift",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_05713-383422-384686",
+            "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+            "observation": "This is a different product/version family from the one named in the query."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The original query names versions 6.15.0 and 6.14.0.",
+          "The cited result identifies an Istio 1.15.6 changelog."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10534-426878-427956",
+            "quote": "* [Version 4.6.0_2289, released on 14 Jul 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_2289)",
+            "observation": "First ordered generation-context entry; not from gold document ibmcld_16034."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_05713-383422-384686",
+            "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+            "observation": "Second ordered generation-context entry; not from gold document ibmcld_16034."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10534-427684-428772",
+            "quote": "* [Version 4.6.0_1360, released on 14 March 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_1360)",
+            "observation": "Third ordered generation-context entry; not from gold document ibmcld_16034."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold document ID: ibmcld_16034.",
+          "Top-three generation-context IDs: ibmcld_10534-426878-427956, ibmcld_05713-383422-384686, ibmcld_10534-427684-428772.",
+          "Top-three gold-document coverage: 0; required: 2."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      }
+    },
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "No valid primary cause proposed",
+      "semantic_recheck": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E5": [
+        "The original request asks how versions 6.15.0 and 6.14.0 differ.",
+        "The cited candidate is an Istio 1.15.6 changelog listing, not a comparison of the requested versions."
+      ],
+      "E6": [
+        "The original query names versions 6.15.0 and 6.14.0.",
+        "The cited result identifies an Istio 1.15.6 changelog."
+      ]
+    },
+    "label_evidence": {
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+          "observation": "The candidate offers a different release listing and does not answer the requested comparison."
+        }
+      ],
+      "E6": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+          "observation": "This is a different product/version family from the one named in the query."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E8"
+    ],
+    "missing_evidence": [
+      "The frozen answerability-first assessment failed validation, so its answerability and response-behavior results remain unknown.",
+      "The full original source-document collection and indexed chunks are unavailable.",
+      "The product is not specified in the original question; the reference passage identifies a VPC CLI interpretation, but that reference was not in the generator context."
+    ],
+    "limitations": [
+      "The saved candidate list is complete for the original top-20 results, not for the full corpus or index.",
+      "The reference document ID was derived from the reference chunk ID because gold_source_documents is null; the original source-document and index membership cannot otherwise be verified.",
+      "The later probe is a separate execution and does not establish what the original generator received; it adds no decisive evidence beyond the original records."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 2,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The frozen answerability-first assessment failed validation and reports answerability and response behavior as unknown. Directly, the original answer abstains, while the exact generator context lists unrelated OpenShift and Istio release material rather than changes for the requested versions.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "I do not have specific information.",
+          "observation": "The original response is an abstention, not a substantive comparison."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10534-426878-427956",
+          "quote": "* [Version 4.6.0_2289, released on 14 Jul 2022](https://cloud.ibm.com/docs/openshift?topic=openshift-hpcs-router-changelog4_6_0_2289)",
+          "observation": "This context entry lists OpenShift 4.6 releases and does not supply the requested 6.15.0/6.14.0 comparison."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_05713-383422-384686",
+          "quote": "* [Change log for 1.15.6, released 9 March 2023](https://cloud.ibm.com/docs/containers?topic=containers-istio-changelog1156)",
+          "observation": "This entry concerns Istio 1.15.6, not the requested version pair."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The original answer makes no factual claim about the versions; it states that it lacks specific information."
+        },
+        "E11": {
+          "status": "no_defect",
+          "reason": "There is no substantive factual answer from which substitution of internal knowledge can be observed."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The actual context does not supply the requested version comparison, so no supported comparison detail is shown to have been omitted."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "The answer does not transform or apply any supplied fact."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer does not substitute a different information need; it responds with an information-limitation statement."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "The answer asserts no event sequence or date."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "The answer makes no numerical claim or calculation."
+        },
+        "E9": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "unresolved",
+      "primary_failure": null,
+      "failures": [
+        "E5",
+        "E6"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The answerability-first assessment did not pass its evidence/format checks",
+      "requirements": [],
+      "validation_errors": [
+        "Requirement 1: Citation is not an object"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

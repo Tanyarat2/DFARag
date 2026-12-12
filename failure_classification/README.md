@@ -1,7 +1,9 @@
 # RAG failure classification
 
-This folder contains the current classification and question-generation workflows. You can copy or
-push the whole `failure_classification/` folder into another project. Datasets,
+This folder contains classification, B1, and the separate diagnostic evaluator.
+B2 is in [`../Question_generation/B2/`](../Question_generation/B2/README.md).
+You can copy the `failure_classification/` folder into another project for classification;
+include/install `Question_generation/` as well for B2 and its compatibility imports. Datasets,
 API credentials, caches, saved results, old baselines and unrelated historical tools are
 not part of this source package.
 
@@ -10,8 +12,9 @@ not part of this source package.
 | Folder | Purpose | Where to start |
 |---|---|---|
 | `errorclassification/` | Classifier components grouped into named folders, each with its own README | `pipeline/classifier.py` |
-| `questiongeneration/` | Your restored B1 subquestions, B2 follow-ups and diagnostic evaluation | `README.md` |
-| `rag/` | Default Dragonball RAG adapter used by dynamic question generation | `dragonball_rag_adapter.py` |
+| `questiongeneration/` | B1 subquestions, diagnostic evaluation, and compatibility imports for B2 | `README.md` |
+| `../Question_generation/B2/` | Adaptive B2 follow-ups, answer verification, and default RAG adapter | `README.md` |
+| `rag/` | Compatibility import for the relocated B2 Dragonball adapter | `dragonball_rag_adapter.py` |
 | `evidence/` | Source/reconstruction helpers required by diagnostic search | `dragonball_reconstruction.py` |
 | `conf/` | Editable model, failure-limit, path and run settings | `config-classification.yaml` |
 | `experiments/` | The three current tools: run cases, review gold labels, build the viewer | `run_document_threshold_pilot.py` |
@@ -128,13 +131,15 @@ Inside `errorclassification/`, code is separated into `pipeline`, `answerability
 Use the public imports shown in the classifier README; old direct flat-module
 imports now use the corresponding subfolder path.
 
-## Question generation restored
+## Question generation
 
-`questiongeneration/` was moved to the project-level legacy archive during the
-previous cleanup. It is restored as active source, together with the `rag/` and
-`evidence/` helpers its dynamic workflow needs. See `questiongeneration/README.md`
-for B1 and B2 commands, inputs and optional runtime dependencies. Install Excel
-example support with `python -m pip install './failure_classification[excel]'`.
+B1 and the six-category evaluator remain in `questiongeneration/`. B2 has moved
+to `../Question_generation/B2/`, including its verification helper and default
+Dragonball adapter. Old B2 imports forward to the new package. Install it with
+`python -m pip install ./Question_generation` from the repository root and run
+`python -m Question_generation.B2 --help`. See the B2 README for inputs and
+backend requirements. Install B1 Excel example support with
+`python -m pip install './failure_classification[excel]'`.
 The built-in Dragonball adapter requires the separate RAG project and its assets;
 a custom RAG adapter can be supplied instead.
 

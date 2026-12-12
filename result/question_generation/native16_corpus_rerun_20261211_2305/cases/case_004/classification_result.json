@@ -1,0 +1,531 @@
+{
+  "input_sha256": "6de2c2840fc063a730f22e88fef192b964467f00b61c9caef115276b66b5f725",
+  "engine": "failure_classification",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Raptor:4da5a7f42f3b2dc4d875dcfa2fcdefef#3",
+  "base_input_sha256": "509977c0b7a9ddf9a30d33a282d463ab907c78fe6edea5bbc8fc9a394851d61f",
+  "classification_input_sha256": "dc76ceb9ac6e5a575c239aefe54be3c875e61a7fde4c25eaefb7bbcaea9d2110",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "runtime_sha256": "6800e3b533c6ea472cb298219419f2bb3ea6b0387ded439ae31fc42c9a3ac386",
+    "corpus_sha256": "d3b9de890a7f977e2bf1968ea999d8670d3ca1e78f4b39a07fa43c25645dc1cb",
+    "experiment_id": "b2_native16_corpus_rerun_20261211_2305",
+    "driver_sha256": "e5b9f53297668756a59e65cf50b92d3948c5ec6bc9be57056f8ea9c444674b49"
+  },
+  "baseline_policy": "Historical B0 result reused exactly; corpus enrichment applies only to new B2.",
+  "usage": {
+    "prompt_tokens": 85284,
+    "completion_tokens": 12706,
+    "total_tokens": 97990
+  },
+  "api_calls": 3,
+  "cache_hits": 0,
+  "prediction": {
+    "method": "evidence_first_b2_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer states a specific bankruptcy-reporting duration that is not established by the complete supplied generator context or history."
+    },
+    "supported_failures": [
+      "E10"
+    ],
+    "failures": [
+      "E10"
+    ],
+    "unresolved_failures": [
+      "E4",
+      "E7",
+      "E8"
+    ],
+    "label_assessments": {
+      "E4": {
+        "status": "insufficient_evidence",
+        "stage": "Retrieval",
+        "name": "Missed Retrieval",
+        "evidence": [
+          {
+            "source": "reference_passages",
+            "item_id": "113167-0-2188",
+            "quote": "Having a large number of active credit accounts may be seen as a negative.",
+            "observation": "Evaluator reference passage identifies gold document 113167; no candidate from this document appears in the complete saved candidate pool."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "188406-0-584",
+            "quote": "VantageScore will now mark a borrower negatively for having   excessively large credit card limits",
+            "observation": "Evaluator reference passage identifies gold document 188406; no candidate from this document appears in the complete saved candidate pool."
+          },
+          {
+            "source": "reference_passages",
+            "item_id": "2460-0-671",
+            "quote": "it is possible having a large available credit balance can negatively effect your credit score directly",
+            "observation": "Evaluator reference passage identifies gold document 2460; no candidate from this document appears in the complete saved candidate pool."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": null,
+            "quote": null,
+            "observation": "Scoped absence in the complete saved top-20 candidate pool: IDs 113167, 188406, and 2460 are absent; IDs 44223 and 578184 are present."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Gold IDs: 113167, 188406, 2460, 44223, 578184.",
+          "Retrieved gold IDs: 44223, 578184; missing: 113167, 188406, 2460.",
+          "Document recall: 2/5 = 40%."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Gold-document IDs or complete retrieval membership are unavailable']"
+        ],
+        "missing_evidence": [
+          "Gold-document IDs or complete retrieval membership are unavailable"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_coverage": {
+          "status": "unknown",
+          "gold_document_ids": [
+            "113167",
+            "188406",
+            "2460",
+            "44223",
+            "578184"
+          ],
+          "retrieved_gold_document_ids": [
+            "44223",
+            "578184"
+          ],
+          "missing_document_ids": [
+            "113167",
+            "188406",
+            "2460"
+          ],
+          "recall": null
+        }
+      },
+      "E7": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Recall",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "44223-0-689",
+            "quote": "The biggest risk is Credit Utilization rate.",
+            "observation": "Identifies initially retrieved gold document 44223."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "578184-0-213",
+            "quote": "Opening and closing bank accounts, buying or selling cars without debt, or even buying or selling houses without debt won't affect your credit score.",
+            "observation": "Identifies initially retrieved gold document 578184."
+          },
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "The ordered five-item context contains no chunk from document 44223 or 578184; both initially retrieved gold documents were lost."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Initially retrieved gold documents: 44223 and 578184.",
+          "Retained in generation context: none.",
+          "Loss: 2/2 = 100%, meeting the E7 threshold."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [
+            "44223",
+            "578184"
+          ],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [
+            "44223",
+            "578184"
+          ],
+          "lost_fraction": 1.0,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "520674-0-618",
+            "quote": "Checking your own credit score or report will not affect it in any way.",
+            "observation": "First context entry is from document 520674, not a retrieved gold document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "37070-1719-2530",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating.",
+            "observation": "Second context entry is from document 37070, not a retrieved gold document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "337863-0-704",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score.",
+            "observation": "Third context entry is from document 337863, not a retrieved gold document."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "44223-0-689",
+            "quote": "The biggest risk is Credit Utilization rate.",
+            "observation": "Document 44223 is one of the retrieved gold documents used for the top-three coverage comparison."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "578184-0-213",
+            "quote": "Your credit score is based on your use of Debt.",
+            "observation": "Document 578184 is the other retrieved gold document used for the top-three coverage comparison."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "First three context document IDs: 520674, 37070, 337863.",
+          "Distinct retrieved gold documents in the top three: 0; threshold: at least 2."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [
+            "44223",
+            "578184"
+          ],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [
+            "44223",
+            "578184"
+          ],
+          "lost_fraction": 1.0,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy.",
+            "observation": "Exact unsupported factual detail in the original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "Scoped absence from the complete actual generator context: no passage supports the stated bankruptcy-reporting duration."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer asserts a 7-to-10-year duration.",
+          "The supplied context does not establish that duration."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E10",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E10",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The observed answer defect is the unsupported bankruptcy-reporting duration. The demonstrated retrieval and reranking coverage losses are independent pipeline findings, but they do not establish the source or cause of that particular claim.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy.",
+          "observation": "Exact affected assertion in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "Scoped absence from the complete actual generator context of support for that duration."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E10": [
+        "The answer asserts a 7-to-10-year duration.",
+        "The supplied context does not establish that duration."
+      ]
+    },
+    "label_evidence": {
+      "E10": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy.",
+          "observation": "Exact unsupported factual detail in the original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "Scoped absence from the complete actual generator context: no passage supports the stated bankruptcy-reporting duration."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E4",
+      "E7",
+      "E8"
+    ],
+    "missing_evidence": [
+      "Full original source-document collection and indexed chunks are unavailable, preventing verification of E1–E3.",
+      "The frozen answerability-first assessment is invalidated by missing-history validation errors, so answerability and E9 remain unknown."
+    ],
+    "limitations": [
+      "E4–E8 findings use the complete saved candidate pool, verified reference-document identities, and the recorded ordered generation context; the saved pool is not the full corpus.",
+      "Reference passages establish evaluator document identity and coverage comparisons only; they are not treated as original generator input.",
+      "Probes are later, separate executions and do not establish what the original generator received or explain its answer."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "e9_assessment": {
+      "status": "unknown",
+      "reason": "A valid answerability-first assessment is unavailable",
+      "affected_requirements": []
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The frozen answerability-first assessment is invalidated by missing-history validation errors, and computed E9 is unknown. The original answer is substantive; independently, its stated bankruptcy-reporting duration is not established by the actual generator input.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy.",
+          "observation": "The answer asserts a specific reporting duration."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "37070-1719-2530",
+          "quote": "Finally, maxing out your credit cards hurts your credit rating.",
+          "observation": "Actual supplied context addresses utilization and loan-payment difficulties, but this passage does not establish the asserted bankruptcy duration."
+        },
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "Scoped absence: the complete five-passage generator context contains no support for the answer's 7-to-10-year bankruptcy-reporting duration."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "defect",
+          "reason": "The answer asserts a bankruptcy-reporting duration not supported by the complete actual generator context or reliable supplied history; this establishes lack of support, not that the duration is false.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy.",
+              "observation": "Exact unsupported duration asserted by the original answer."
+            },
+            {
+              "source": "generation_context",
+              "item_id": null,
+              "quote": null,
+              "observation": "Scoped absence from the complete supplied generator context: no passage establishes the bankruptcy-reporting duration."
+            }
+          ]
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The unsupported duration's source is not observable; unsupported content alone does not establish reliance on internal knowledge."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The question is broad and does not require an exhaustive inventory. No essential requested detail omitted from the answer is demonstrated by usable supplied support."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "No clear transformation or misapplication of a supplied fact is established. The unsupported bankruptcy duration is not shown to result from misreading a supplied passage."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer addresses the requested topic—what can hurt credit—rather than a demonstrably different information need."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No timeline or temporal-order contradiction in the supplied evidence is established."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "Some answer numbers lack supplied support, but no incorrect calculation, copying, scaling, or conversion of a supplied quantity is demonstrated."
+        },
+        "E9": {
+          "status": "unknown",
+          "reason": "A valid answerability-first assessment is unavailable",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "needs_review",
+      "errors": [
+        "Answerability-first assessment is incomplete",
+        "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 4: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 5: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 7: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 8: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 9: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "format_retries": 0,
+    "review_output_valid": null,
+    "failure_cause_status": "primary_established",
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E10",
+      "failures": [
+        "E10"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "The answerability-first assessment did not pass its evidence/format checks",
+      "requirements": [],
+      "validation_errors": [
+        "Requirement 2: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 3: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 4: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 5: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 7: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 8: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']",
+        "Requirement 9: inspect the entire input before declaring unanswerable; missing generation_history records: ['generation_history_1', 'generation_history_2', 'generation_history_3', 'generation_history_4']"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [
+          "113167",
+          "188406",
+          "2460",
+          "44223",
+          "578184"
+        ],
+        "retrieved_gold_document_ids": [
+          "44223",
+          "578184"
+        ],
+        "missing_document_ids": [
+          "113167",
+          "188406",
+          "2460"
+        ],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [
+          "44223",
+          "578184"
+        ],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [
+          "44223",
+          "578184"
+        ],
+        "lost_fraction": 1.0,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    },
+    "pipeline_failures": []
+  }
+}

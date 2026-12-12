@@ -1,0 +1,403 @@
+{
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b0",
+  "model": "openai/gpt-6-luna",
+  "case_id": "HippoRag_N:5e79e465134d923edf68580733a81c68#1",
+  "input_sha256": "4bda634cb0c6c2809cd8237dca91f5a452bed73314b02469cbb3aa19a9153275",
+  "base_input_sha256": "0d8ad68968448efe25485970bd64a38a78681a30611fe62f698cbfdc7d902f2c",
+  "classification_input_sha256": "0d8ad68968448efe25485970bd64a38a78681a30611fe62f698cbfdc7d902f2c",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b0_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "defect",
+      "summary": "“18.” gives the wrong minimum age for beginning to learn to drive under a California instruction permit; the supplied context says applicants under 18 may apply at 15½."
+    },
+    "supported_failures": [
+      "E13"
+    ],
+    "failures": [
+      "E13"
+    ],
+    "unresolved_failures": [
+      "E8"
+    ],
+    "label_assessments": {
+      "E8": {
+        "status": "insufficient_evidence",
+        "stage": "Reranking",
+        "name": "Low Precision",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Be at least 15 ½ but under 18.",
+            "observation": "The reference document is present in the candidate pool."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Be at least 15 ½ but under 18.",
+            "observation": "The first ordered context entry is from the reference document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-7816-9924",
+            "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+            "observation": "The second ordered context entry is from the same reference document."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-4797-6729",
+            "quote": "Be at least 18.",
+            "observation": "The third ordered context entry is also from the same reference document; thus top-three distinct reference-document coverage is one."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Reference document ID derived from the reference chunk IDs: 2946b6131be9cbab.",
+          "Initial retrieved reference documents: 1; retained after reranking: 1; loss fraction: 0/1 = 0%.",
+          "Distinct reference documents in top three: 1; threshold: at least 2."
+        ],
+        "reasons": [
+          "Original evidence unavailable: ['Complete candidate/context document membership is required']"
+        ],
+        "missing_evidence": [
+          "Complete candidate/context document membership is required"
+        ],
+        "mechanism": null,
+        "semantic_correctness_verified": false,
+        "document_metrics": {
+          "status": "unknown",
+          "retrieved_gold_document_ids": [],
+          "retained_gold_document_ids": [],
+          "lost_gold_document_ids": [],
+          "lost_fraction": null,
+          "top_k": 3,
+          "required_top_k_gold_documents": 2,
+          "top_k_gold_document_ids": [],
+          "e7_failure": null,
+          "e8_failure": null
+        }
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "18.",
+            "observation": "Exact original answer."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "The first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive",
+            "observation": "Supplied relationship between the permit and learning to drive."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-3204-5180",
+            "quote": "Be at least 15 ½ but under 18.",
+            "observation": "Supplied minimum under-18 permit application age."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "2946b6131be9cbab-7816-9924",
+            "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+            "observation": "The age-18 evidence concerns a driving test in a specific circumstance, not the general age to begin learning."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Original answer: “18.”",
+          "Context identifies the learner’s permit as the first milestone for people learning to drive and sets the under-18 application age at 15½."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "primary_failure": "E13",
+    "primary_stage": "Generation",
+    "primary_assessment": {
+      "failure": "E13",
+      "stage": "Generation",
+      "status": "supported",
+      "reason": "The answer defect is directly contradicted by relevant age information actually supplied to the generator: the permit for people learning to drive is available to under-18 applicants from age 15½. The retrieval context retained this evidence, so the observed defect is at generation rather than a demonstrated evidence loss.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Exact affected answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Supplied evidence conflicting with the answer as a minimum age to begin learning."
+        }
+      ],
+      "semantic_recheck": false,
+      "semantic_correctness_verified": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E13": [
+        "Original answer: “18.”",
+        "Context identifies the learner’s permit as the first milestone for people learning to drive and sets the under-18 application age at 15½."
+      ]
+    },
+    "label_evidence": {
+      "E13": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "Exact original answer."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "The first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive",
+          "observation": "Supplied relationship between the permit and learning to drive."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Supplied minimum under-18 permit application age."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-7816-9924",
+          "quote": "However, you will not be able to take the driving test until you are 18 years of age.",
+          "observation": "The age-18 evidence concerns a driving test in a specific circumstance, not the general age to begin learning."
+        }
+      ]
+    },
+    "unresolved_alternatives": [
+      "E8"
+    ],
+    "missing_evidence": [
+      "Full original source_documents and indexed_chunks are unavailable, preventing E1–E3 assessment."
+    ],
+    "limitations": [
+      "The saved retrieved-candidate pool is complete for the recorded top 20, not for the full corpus or index.",
+      "The gold source-document collection is unavailable; document membership is derived from the shared document-ID prefix in the provided reference and candidate chunk IDs.",
+      "The question’s wording could distinguish beginning to learn from driving independently; the frozen assessment scopes the required aspect to beginning to drive, including under an instruction permit."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "verification_status": "partially_passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "reason": "The frozen assessment identifies the requested minimum age to begin driving, including learning under an instruction permit, as answerable from the actual context. The answer “18.” conflicts with the supplied 15½ permit threshold. The context also mentions age 18 for taking a driving test in a stated circumstance, but does not make that the general minimum age to begin learning.",
+      "evidence": [
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "18.",
+          "observation": "The original answer asserts 18 as the response to the age question."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "The first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive",
+          "observation": "Connects the permit threshold to beginning to learn to drive."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "2946b6131be9cbab-3204-5180",
+          "quote": "Be at least 15 ½ but under 18.",
+          "observation": "Supplied minimum age for an under-18 instruction-permit applicant."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The identified answer defect is specifically a conflict with supplied permit-age evidence, assessed as E13; no separate unsupported factual addition is established."
+        },
+        "E11": {
+          "status": "unknown",
+          "reason": "The answer’s origin cannot be established from the available trace; an incorrect answer alone does not show reliance on internal knowledge."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "No separate essential supported detail is omitted from an otherwise correct response; the answer gives a conflicting age."
+        },
+        "E13": {
+          "status": "defect",
+          "reason": "The response gives 18 despite supplied evidence that the learner’s permit is for people learning to drive and that under-18 applicants may apply at 15½. The context’s age-18 driving-test statement is conditional, not a general minimum age to begin learning.",
+          "evidence": [
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "Conflicting answer to the requested minimum age."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "The first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive",
+              "observation": "The supplied passage describes the permit as the means for people learning to drive."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Be at least 15 ½ but under 18.",
+              "observation": "The supplied passage gives the under-18 permit application threshold."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "If you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.",
+              "observation": "The age-18 statement is specifically about taking the driving test under this stated circumstance, not the general age to begin learning."
+            }
+          ]
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer attempts to address the age question rather than substituting a different information need."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No timeline or event-order assertion is at issue."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No calculation or numerical transformation is at issue; the age discrepancy is assessed as supplied-fact misuse."
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "final_attribution": {
+      "status": "primary_passed_record_checks",
+      "primary_failure": "E13",
+      "failures": [
+        "E13"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "The minimum age to begin driving in California, including driving while learning under an instruction permit.",
+          "answerability": "answerable",
+          "reason": "Context 1 says an instruction permit is for people learning to drive and sets the minimum application age for applicants under 18 at 15½. Context 2 also distinguishes permit eligibility from taking the driving test, which may require waiting until age 18 in the stated circumstance. The answer “18.” does not reflect the supported minimum age to begin learning to drive.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "18.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-3204-5180",
+              "quote": "Instruction and Learner's Permits - California DMV\nQuick LinksChoose the Best Test Option Find out the difference between eLearning and online knowledge testing.\n \nAppointments\nLocations\n\n\tHome\t\n\n\tDriver’s Licenses & Identification Cards\t\n\n\tInstruction Permits\t\n\nInstruction Permits\n\n \n\nDriver’s License & ID Online Renewal\n\nDriver’s License & ID Card Status\n\nREAL ID\n\nDriver’s License / ID Card Application\n\nDriver’s License & ID Card Online Renewal\n\nDriver’s License or ID Card Renewal\n\nDriver’s License or ID Card Updates\n\nLicensing Fees\n\nDriver’s License or ID Card Replacement\n\nDriver’s Licenses\n\nID Cards\n\nCommercial Driver’s Licenses\n\nMotorcycle Licenses\n\nAB 60 Driver’s Licenses\n\nKnowledge and Drive Tests Preparation\n\nThe first milestone on the road to getting your California driver’s license (DL) is to obtain your provisional instruction permit, sometimes called a “learner’s permit.” This is for people who are learning to drive and working on the requirements to get a DL.\n\nVisit the California Driver’s Handbook to get all the knowledge you need to start!\n\ninfo-icon\n\n\tNotification icon\t\n\nHelp improve the way California drivers get a license. Download the new mobile DMV TestBuddy App!\n\n\tTo apply for a California Instruction Permit (under age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½ but under 18.\nHave a Certificate of Completion/Enrollment of Driver Education.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-7816-9924",
+              "quote": "Instruction and Learner's Permits - California DMV\nIf you fail both attempts, you will need to go to a DMV office to take the test a third time.\nWhat is Financial Responsibility (Insurance)?\nProof of financial responsibility must be always carried in the vehicle. Most Californians maintain financial responsibility through insurance companies, which provide the policy holder with an identification card to be used as proof of coverage. The card must state the insurance company’s name and address, the period of coverage, and policy number.\nFinancial responsibility in California requires that drivers and vehicle owners carry the following minimum dollar limits:\n\n$15,000 for injury or death of 1 person per accident.\n$30,000 for injury or death of 2 or more persons per accident.\n$5,000 for any property damage per accident.\n\nWhen parents or guardians sign for a minor to get a DL, they are stating that they will accept financial responsibility for that minor.\nI’m almost 18. Do I need to take driver education/driver training (DE/DT) in order to get my instruction permit?\nIf you are over 17 ½ but under 18 years of age, you may get your instruction permit without the DE/DT certificates. However, you will not be able to take the driving test until you are 18 years of age.\nWhat do I do if I completed my DE/DT in another state? (Applies to applicants under 18 years of age) \nIf your DE/DT were completed in a state other than California, DMV will accept a letter from your out-of-state secondary school on the school’s official stationery. The letter must be signed by a school official stating that the completed courses you have taken are equivalent to a California secondary school course as described in Section 10020 of Title 5 of the California Code of Regulations and on form “To Secondary Schools Other Than California Schools” (DL 33). Obtain a DL 33 form from your local DMV office or by calling DMV at 1-800-777-0133. Send the DL 33 form to your out-of-state school for completion. An out-of-state driving instruction permit is not acceptable proof of DE/DT.\nWhat if my provisional instruction permit expires before I take the driving test?",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "generation_context",
+              "item_id": "2946b6131be9cbab-4797-6729",
+              "quote": "Instruction and Learner's Permits - California DMV\n(Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Provisional Licensing for additional information.\n\n\tTo apply for a California Instruction Permit (over age 18), you must:\n\t\n\nplus\n\nminus\n\nBe at least 18.\nComplete the California Driver’s License or ID Card Application.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Driver’s Handbook, and a passing score is 80%.\n\nPlease refer to Driver’s Licenses for additional information.\n\n\tTo apply for a California Motorcycle Instruction Permit, you must:\n\t\n\nplus\n\nminus\n\nBe at least 15 ½.\nHave a Certificate of Completion of Driver Education and Driver Training if you are between the ages of 15 ½ and 17 ½.\nComplete a California Highway Patrol approved California Motorcyclist Safety Program (CMSP) motorcyclist training course, and receive a Certificate of Completion of Motorcycle Training (DL 389) if you are between the ages of 15 ½ to 21.\nComplete the California Driver’s License or ID Card Application.\nHave a parent(s)/guardian(s) sign the application if you are under 18.\nVisit a DMV office (schedule an appointment), where you will:\n\nBring your California Identification Card or proof of identity and residency. (Federal Noncompliant/REAL ID/AB60)\nPay the application fee.\nPass a vision exam.\nTake a photo.\nTake the knowledge test(s). There are multiple choice questions based on the California Motorcycle Handbook, and a passing score is 80%.\n\nPlease refer to Motorcycle Licenses for additional information.",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "18.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    }
+  }
+}

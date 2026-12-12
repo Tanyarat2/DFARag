@@ -113,15 +113,16 @@ An existing OpenRouter credential must be inherited without storing it in Git.
 `publish.py --experiment <directory> --watch --push` exports named review artifacts
 only and publishes each completed classification batch, with a final complete or
 incomplete status. Caches, logs, credentials and model assets are excluded.
-The local viewer is a self-contained paired B1/B2 page at port 8774:
+All Native16 experiments use one viewer at **http://127.0.0.1:8773/**.
+Choose V1/V2/V3 from **Question run**. Start it once from the repository root:
 
 ```bash
-python -m http.server 8774 --bind 127.0.0.1 \
-  --directory result/question_generation/native16_v3_fair_20261212_r3
+python -B -m Question_generation.B2.interview_server \
+  --output-dir result/question_generation/native16_v3_fair_20261212_r3 \
+  --runs-dir result/question_generation --port 8773 --open-browser
 ```
 
-The existing interview server on port **8773** also discovers V3 alongside V1/V2
-and displays its saved paired report when selected. Restart the server after
-pulling the viewer update. Windows users can run `START_NATIVE16_V3.bat`, which
-starts this shared viewer with V3 selected; stop the previous port 8773 server
-first. The standalone port 8774 command above remains available.
+Windows users can run **`START_NATIVE16.bat`**. The older version-specific
+launchers are aliases for this same entry point. Stop the previous viewer once
+before starting the updated server after pulling. New published runs are
+discovered on reload without opening another server.

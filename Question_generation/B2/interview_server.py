@@ -522,7 +522,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, default=DEFAULT_RUN)
     parser.add_argument('--runs-dir', type=Path, default=Path('outputs/question_generation'))
-    parser.add_argument('--port', type=int, default=8772)
+    parser.add_argument('--port', type=int, default=8773)
     parser.add_argument('--open-browser', action='store_true')
     args = parser.parse_args()
     for name in ('inputs.json', 'selection.json'):

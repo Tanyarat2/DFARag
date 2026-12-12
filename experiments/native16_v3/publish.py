@@ -58,9 +58,11 @@ def publish(exp, push=False):
             +'Both use six workers, at most six answered probes, shared native backends, semantic evidence rules and budget ceilings. '
             +'E1/E3/E11 excluded. E8 is not assigned from reference-document counts. '
             +'Scores compare the same completed aligned pairs. Historical B0 and all V2 results are preserved.\n\n'
-            +'Run `START_NATIVE16_V3.bat`, or from the repository root:\n\n```bash\n'
-            +'python -m http.server 8774 --bind 127.0.0.1 --directory result/question_generation/'+result_name
-            +'\n```\n\nOpen http://127.0.0.1:8774/ .\n')
+            +'Run `START_NATIVE16.bat`, or from the repository root:\n\n```bash\n'
+            +'python -B -m Question_generation.B2.interview_server --output-dir result/question_generation/'+result_name
+            +' --runs-dir result/question_generation --port 8773 --open-browser'
+            +'\n```\n\nOpen http://127.0.0.1:8773/ and select the experiment from Question run. '
+            +'All Native16 versions share this one viewer. Start only one server.\n')
         print('EXPORTED V3:', status, 'files=', len(hashes), flush=True)
         if push:
             branch = subprocess.check_output(['git', 'branch', '--show-current'], cwd=REPOSITORY, text=True).strip()

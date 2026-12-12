@@ -153,30 +153,819 @@
       ],
       "classifier_condition_blind": true
     },
-    "turns": [],
-    "status": "in_progress",
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "What general troubleshooting steps can identify why a select query fails, across SQL environments?",
+        "response": "To identify why a SELECT query fails across SQL environments, consider the following general troubleshooting steps, which are grounded in the provided passages:\n\n1. **Check for Access Permissions**: Ensure that the user has the necessary permissions, such as 'Writer' access, to the database or storage bucket where the query results are intended to be stored. If the user lacks the appropriate privileges, they may encounter an \"Access Denied\" error when attempting to query or store results.\n\n2. **Verify Query Syntax**: Ensure that the SELECT query is correctly formatted and free of syntax errors. This includes checking for proper use of keywords, correct table and column names, and appropriate clauses (e.g., FROM, WHERE, INTO).\n\n3. **Confirm Schema and Table Existence**: Ensure that the schema and table referenced in the query exist in the database. If the schema or table is not found, the query will fail. This is especially important in environments where schemas are created under different catalogs (e.g., Iceberg and Hive).\n\n4. **Check for Schema Visibility Issues**: In some environments, users with limited access (e.g., only Create access) may not be able to view schemas or tables they have created. Ensure that the user has the necessary privileges to view the schema and table.\n\n5. **Validate Connection and Credentials**: Ensure that the database connection is properly configured with correct credentials (username, password, hostname, etc.). If the credentials are incorrect or the hostname is improperly specified, the query will fail to execute.\n\n6. **Check for Limitations and Known Issues**: Be aware of any limitations or known issues specific to the SQL environment or database system being used. For example, some systems may not support certain operations (e.g., deletion of Iceberg tables, creating views with custom column names).\n\n7. **Review Error Messages and Logs**: If the query fails, carefully review the error messages and logs provided by the system. These messages often indicate the root cause of the issue, such as an invalid CRN, incorrect API key, or unsupported operation.\n\n8. **Test with a Simple Query**: Start with a simple SELECT query to verify that the basic functionality is working. If the simple query works, gradually add complexity to identify the point at which the issue occurs.\n\n9. **Use the Query Workspace Interface**: If using an environment like IBM watsonx.data, utilize the Query workspace interface to run and test queries. This interface provides tools for viewing results, generating paths, and debugging queries.\n\n10. **Check for Configuration Issues**: Ensure that any required configurations (e.g., Object Storage settings, SSL certificates, or connection limits) are correctly set up. For example, if using Object Storage, ensure that the access key is valid and the necessary configurations are in place.\n\nBy following these steps, you can systematically identify and resolve issues that may cause a SELECT query to fail across different SQL environments.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "This asks for general diagnostic steps for a failed SELECT query, preserving the user’s product-unspecified scope instead of assuming a particular platform. The supplied material supports useful checks such as selecting the right database/schema or engine, reviewing the query and statement separator, and checking result-location permissions, all of which advance R1."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "What general troubleshooting steps can identify why a select query fails, across SQL environments?",
+          "category": "missing_information_questions",
+          "probe_kind": "core_fact",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "General troubleshooting steps for identifying causes of a failed select query",
+          "dependency_reason": "The user directly requests troubleshooting steps for a select query that is not working, without specifying a database product.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "This asks for general diagnostic steps for a failed SELECT query, preserving the user’s product-unspecified scope instead of assuming a particular platform. The supplied material supports useful checks such as selecting the right database/schema or engine, reviewing the query and statement separator, and checking result-location permissions, all of which advance R1."
+          }
+        },
+        "rag_trace": {
+          "answer": "To identify why a SELECT query fails across SQL environments, consider the following general troubleshooting steps, which are grounded in the provided passages:\n\n1. **Check for Access Permissions**: Ensure that the user has the necessary permissions, such as 'Writer' access, to the database or storage bucket where the query results are intended to be stored. If the user lacks the appropriate privileges, they may encounter an \"Access Denied\" error when attempting to query or store results.\n\n2. **Verify Query Syntax**: Ensure that the SELECT query is correctly formatted and free of syntax errors. This includes checking for proper use of keywords, correct table and column names, and appropriate clauses (e.g., FROM, WHERE, INTO).\n\n3. **Confirm Schema and Table Existence**: Ensure that the schema and table referenced in the query exist in the database. If the schema or table is not found, the query will fail. This is especially important in environments where schemas are created under different catalogs (e.g., Iceberg and Hive).\n\n4. **Check for Schema Visibility Issues**: In some environments, users with limited access (e.g., only Create access) may not be able to view schemas or tables they have created. Ensure that the user has the necessary privileges to view the schema and table.\n\n5. **Validate Connection and Credentials**: Ensure that the database connection is properly configured with correct credentials (username, password, hostname, etc.). If the credentials are incorrect or the hostname is improperly specified, the query will fail to execute.\n\n6. **Check for Limitations and Known Issues**: Be aware of any limitations or known issues specific to the SQL environment or database system being used. For example, some systems may not support certain operations (e.g., deletion of Iceberg tables, creating views with custom column names).\n\n7. **Review Error Messages and Logs**: If the query fails, carefully review the error messages and logs provided by the system. These messages often indicate the root cause of the issue, such as an invalid CRN, incorrect API key, or unsupported operation.\n\n8. **Test with a Simple Query**: Start with a simple SELECT query to verify that the basic functionality is working. If the simple query works, gradually add complexity to identify the point at which the issue occurs.\n\n9. **Use the Query Workspace Interface**: If using an environment like IBM watsonx.data, utilize the Query workspace interface to run and test queries. This interface provides tools for viewing results, generating paths, and debugging queries.\n\n10. **Check for Configuration Issues**: Ensure that any required configurations (e.g., Object Storage settings, SSL certificates, or connection limits) are correctly set up. For example, if using Object Storage, ensure that the access key is valid and the necessary configurations are in place.\n\nBy following these steps, you can systematically identify and resolve issues that may cause a SELECT query to fail across different SQL environments.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_13042-10425-12696",
+              "title": "",
+              "text": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/services/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+              "score": 1.4970197677612305,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/assistant?topic=assistant-skill-search-add"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13042-10425-12696"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.4970197677612305,
+              "rerank_score": 0.41869690935568665,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_03383-10407-12669",
+              "title": "",
+              "text": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+              "score": 1.4889628887176514,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-add"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03383-10407-12669"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.4889628887176514,
+              "rerank_score": 0.49023561657398396,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_12689-0-1073",
+              "title": "",
+              "text": "How to resolve the Database related issues? \n\nIf you get error messages or warnings during the database enrolment, check for the following troubleshooting tips:\n\n\n\n1.  Message: Database credentials are incorrect\n\nEnsure the Database Username and Password are correct.\n2.  Message: Hostname or IP address is not submitted\n\nCopy and paste the database endpoint precisely in the appropriate field, with no extra characters or spaces.\n3.  Message: SSL certificate is not accepted\n\nEnsure you have uploaded a valid SSL certificate.\n4.  Message: Max connections reached on the database\n\nSome database instances contain a limit on the maximum allowed connections to the server.\n\n\n\n*  If the Postgres database is not connecting, check for the following troubleshooting tips:\n\n\n\na. Specify the Postgres Database name.\n\nb. For PostgreSQL database servers, you must also pass the name of the database itself, which you intend to connect.\n\nc. The default name is postgres; however, if there is not a database named \"postgres\" on your server, then the connection fails.",
+              "score": 1.467334270477295,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/security-broker?topic=security-broker-sb_support_database"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12689-0-1073"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.467334270477295,
+              "rerank_score": 0.9536217966413395,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16452-7-2383",
+              "title": "",
+              "text": "Troubleshooting, support, and FAQs \n\nTo isolate and resolve problems with your IBM products, you can use the troubleshooting and support information. This information contains instructions for using the problem-determination resources that are provided with your IBM products, including IBM Watson™ Knowledge Studio.\n\n\n\n Techniques for troubleshooting problems \n\nTroubleshooting is a systematic approach to solving a problem. The goal of troubleshooting is to determine why something does not work as expected and how to resolve the problem. Certain common techniques can help with the task of troubleshooting.\n\nThe first step in the troubleshooting process is to describe the problem completely. Problem descriptions help you and the IBM technical-support representative know where to start to find the cause of the problem. This step includes asking yourself basic questions:\n\n\n\n* What are the symptoms of the problem?\n* Where does the problem occur?\n* When does the problem occur?\n* Under which conditions does the problem occur?\n* Can the problem be reproduced?\n\n\n\nThe answers to these questions typically lead to a good description of the problem, which can then lead you to a problem resolution.\n\n\n\n What are the symptoms of the problem? \n\nWhen starting to describe a problem, the most obvious question is \"What is the problem?\" This question might seem straightforward; however, you can break it down into several more-focused questions that create a more descriptive picture of the problem. These questions can include:\n\n\n\n* Who, or what, is reporting the problem?\n* What are the error codes and messages?\n* How does the system fail? For example, is it a loop, hang, crash, performance degradation, or incorrect result?\n\n\n\n\n\n\n\n Where does the problem occur? \n\nDetermining where the problem originates is not always easy, but it is one of the most important steps in resolving a problem. Many layers of technology can exist between the reporting and failing components. Networks, disks, and drivers are only a few of the components to consider when you are investigating problems.\n\nThe following questions help you to focus on where the problem occurs to isolate the problem layer:\n\n\n\n* Is the problem specific to one platform or operating system, or is it common across multiple platforms or operating systems?\n* Is the current environment and configuration supported?",
+              "score": 1.464740514755249,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-troubleshooting"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16452-7-2383"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.464740514755249,
+              "rerank_score": 0.9324533060447605,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13163-4079-5824",
+              "title": "",
+              "text": "Under File selection, click on Drag a file here or browse files to locate and pick the file \"cities1000.txt\" you downloaded in the first section of this guide.\n4. Click Next to get to the schema overview. Choose the schema starting with BLUADMIN, then the table CITIES. Click on Next again.\n\nBecause the table is empty it does not make a difference to either append to or overwrite existing data.\n5. Now customize how the data from the file \"cities1000.txt\" is interpreted during the load process. First, disable Header in first row because the file contains data only.\n6. Next, type in 0x09 as separator. It means that values within the file are delimited by tab(ulator).\n7. Last, pick \"YYYY-MM-DD\" as date format. Now, everything should look similar to what is shown in this screen capture.\n\nZoom\n\n![Screen capture showing the sampled data](https://cloud.ibm.com/docs-content/v1/content/f84e2238288b7f0355715a4c355609ce7ac48fb0/solution-tutorials/images/solution5/LoadTabSeparator.png)\n\nScreen capture showing the sampled data\n8. Click Next and you are offered to review the load settings. Agree and click Begin Load to start loading the data into the CITIES table. The progress is displayed. Once the data is uploaded it should only take few seconds until the load is finished and some statistics are presented.\n9. Click on View Table to browse the data. You may scroll down or click on column names to change the sort order.\n\n\n\n\n\n\n\n Step 4: Verify Loaded Data Using SQL \n\nThe data has been loaded into the relational database. There were no errors, but you should run some quick tests anyway. Use the built-in SQL editor to type in and execute some SQL statements.\n\n\n\n1. In the left navigation click on Run SQL to get back to the SQL editor.",
+              "score": 1.4642970561981201,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/solution-tutorials?topic=solution-tutorials-sql-database"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13163-4079-5824"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.4642970561981201,
+              "rerank_score": 0.6057990438488957,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_01026-3352-3866",
+              "title": "",
+              "text": "db2 \"select * from db2inst1.test1\"\n\nC1 C2\n----------- -----------\n13 32\n1 record(s) selected.\n\ndb2 \"SET PASSTHRU RESET\"\n\nDB20000I The SQL command completed successfully.\n\n\n\n\n\n Create a nickname \n\nCreate a nickname for the remote database and test the nickname by running the following commands:\n\ndb2 \"create nickname db2inst1.rmttest1 FOR fed_server.db2inst1.test1\"\n\nDB20000I The SQL command completed successfully.\n\ndb2 \"select * from db2inst1.rmttest1\"\n\nC1 C2\n----------- -----------\n13 32\n\n1 record(s) selected.",
+              "score": 1.4565012454986572,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Db2onCloud?topic=Db2onCloud-fed_v2"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_01026-3352-3866"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.4565012454986572,
+              "rerank_score": 0.8031737940012418,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09506-5814-7537",
+              "title": "",
+              "text": "To execute this task on an environment, follow the instructions for [Submitting a Service Request](https://cloud.ibm.com/docs/mas-ms?topic=mas-ms-sspsubmitting-a-service-request), and select one of the following options from the drop down list in Step 5.\n\n![SSP-Reorg](https://cloud.ibm.com/docs-content/v1/content/bd177462727ef0a849ddcf8c842a6203b41f0625/mas-ms/images/SSP-Reorg-Chooser.png)\n\nRunstats only operation to improve SQL performance. This option updates statistics in the system catalog about tables, view, and indexes. DB2’s query optimizer uses these statistics to improve query performance.\n\nOffine reorganization of tablespaces along with runstats operation for the target asset to improve SQL performance and reclaim fragmented disk space.\n\nThe environment will be unavailable during the execution of this task, and depending on the size of the database, this task may take up to several hours complete.\n\nOnline reorganization of tablespaces along with runstats operation for the target asset to improve SQL performance and reclaim fragmented disk space. The environment is not stopped for this option.\n\nMost cases require only the Runstats operation. Reorganization of tablespaces need only be run if a significant amount of data has been deleted from the database since the last tablespace reorganization.\n\n\n\n\n\n Run MAS MustGather and upload to ECuRep \n\nThis task will collect application logs from the target environment and upload the logs to the ECuRep (IBM Support) server.\n\nTo execute this task on an environment, follow the instructions for [Submitting a Service Request](https://cloud.ibm.com/docs/mas-ms?topic=mas-ms-sspsubmitting-a-service-request), and fill-in the Support Case ID in Step 5.\n\n!",
+              "score": 1.4467496871948242,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/mas-ms?topic=mas-ms-ssp"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09506-5814-7537"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.4467496871948242,
+              "rerank_score": 0.40922079513160775,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_03054-11901-13902",
+              "title": "",
+              "text": "[Shows that the Title, Shortdesc, and url fields are selected and the preview search card is populated with information from those fields](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/search-skill-configure-fields.png)\n\nAs you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-addskill-search-add-troubleshoot).\n4. Draft different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Field name Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Error message I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n5. Specify the number of results to return.\n\nThe top three results are returned automatically. Can you choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n\nThis option was introduced with the 1.5.0 release.\n6. Decide whether to be more selective with the answers that are returned.\n\nBy default, all search query matches, regardless of the confidence score of the match, are returned as search results. You can limit the search results to include only matches with a confidence score of 20% or higher in Discovery.",
+              "score": 1.4377069473266602,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-add"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03054-11901-13902"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.4377069473266602,
+              "rerank_score": 0.787931190663057,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13472-3084-5036",
+              "title": "",
+              "text": "* Prepare your data first. Transform input formats, such as .csv or .json to a compressed format, such as Parquet.\n* Write results into [partitioned result sets](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencepartitionedClause). Start with a double digit partition value. An optimal single object size is about 128 MB. For more information, see [the following blog on big data layout](https://www.ibm.com/cloud/blog/big-data-layout).\n* Use Parquet as the output format (STORED AS clause) instead of .csv or .json. Avoid working with Gzip objects. Depending on how a join clause is written, it can cause memory-intensive operations. Avoid to use functions in the join clause, such as trim. It is better to cleanse the data first with a preparation step and then to use the cleansed data in the join operation, without needing the functions.\n* If you already follow the previous recommendations and still get the out of memory errors, try breaking down complex statements into multiple SQL statements.\n* When you use time series functions, look at the following [FAQ](https://cloud.ibm.com/docs/sql-query?topic=sql-query-faq).\n\n\n\n\n\n\n\n How to work with large number of objects? \n\nIf you have more than 150,000 objects in a single source location and you don't use a catalog table, it's possible that your query fails with an error, such as \"Too many objects for a single query\". If you don't use Hive-style partitioning or catalog tables, all objects in the source location must be listed as part of the query execution, even if only a single row from a single object is required for the query.\n\nTo successfully query the source location, use the following best practices.\n\n\n\n* Create a table with the correct schema specified. If you don't specify the schema, schema inference causes the same error to be returned.\n* If you use more than 10 UNION/JOIN constructs for different source URIs, try to lower the number of different sources.",
+              "score": 1.4172089099884033,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-faq"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13472-3084-5036"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.4172089099884033,
+              "rerank_score": 0.7745833737577158,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16662-0-1981",
+              "title": "",
+              "text": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+              "score": 1.4156732559204102,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-run_sql"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16662-0-1981"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.4156732559204102,
+              "rerank_score": 0.9394706106448243,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16340-8232-10560",
+              "title": "",
+              "text": "Search result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview. Enter a test message to see the results that are returned when your configuration choices are applied to the search. Make adjustments as necessary.\n8. Click Create.\n\n\n\n\n\n\n\n Edit the search integration configuration \n\nIf you want to change the configuration of the search result card later, open the search integration again, and make edits. You do not need to save changes as you make them; they are automatically applied. When you are happy with the search results, click Save to finish configuring the search integration.\n\nIf you decide you want to connect to a different Discovery service instance or project, open the search integration and click *Edit Discovery Settings. You can choose either a new project from the same instance, or a new instance and project.\n\n\n\n\n\n Troubleshooting",
+              "score": 1.4154667854309082,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-search-add"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16340-8232-10560"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.4154667854309082,
+              "rerank_score": 0.894789457685656,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16640-7-2035",
+              "title": "",
+              "text": "Known issues (Limitations) \n\nThe following limitations and known issues, apply to IBM® watsonx.data.\n\n\n\n Issue: Unable to view created schema \n\nWhen a user with the User role and the Create access (the user only has the Create access) is added to an external database, they cannot see the schemas that they created. Though the user can create schemas, they cannot view them. Following is the system response:\n\npresto:default> show schemas;\nSchema\n--------\n(0 rows)\n\nWorkaround: Provide select privilege for the schema the user created.\n\n\n\n\n\n Issue: Access denied message occurs when querying an external database \n\nWhen a user with the User role and Create access (the user only has Create access), is added to an external database, they cannot run the select query from the table they have created. Though the user can connect to the Presto engine and create tables and schemas, they cannot query from the table. The system displays an Access Denied message.\n\nQuery 20230608_132213_00042_wpmk2 failed: Access Denied: Cannot select from columns [id] in table or view tab_appiduser_01\n\nWorkaround: Provide select privilege for the table the user created.\n\n\n\n\n\n Issue: Schema created under different catalog \n\nSchemas are available across Iceberg and Hive catalogs. When a schema is created under Iceberg catalog, it is listed under Hive catalog and vice versa.\n\n\n\n\n\n Issue: Presto does not support deletion of Iceberg tables \n\n\n\n\n\n Issue: DROP SCHEMA in Db2 \n\nIn Db2, the schema can be dropped only if it is empty. Initiating DROP SCHEMA statement against a non-empty schema may result in Db2 SQL Error SQLCODE=-478 and SQLSTATE=42893.\n\n\n\n\n\n Issue: CREATE VIEW statement that is partially supported by Db2 \n\nDb2 connector partially supports CREATE VIEW statement. The Presto supported SQL syntax does not include creating views with custom column names (different than the table column names).\n\n\n\n\n\n Issue: CREATE VIEW statement that is partially supported by Netezza \n\nNetezza connector partially supports CREATE VIEW statement.",
+              "score": 1.4123421907424927,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-known_issues"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16640-7-2035"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.4123421907424927,
+              "rerank_score": 0.9640516758868881,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13481-8683-10099",
+              "title": "",
+              "text": ".appName(\"Spark DataEngine integration\")\n.enableDataengine(args(0), args(1), \"public\")\n.config(\"fs.cos.impl\", \"com.ibm.stocator.fs.ObjectStoreFileSystem\")\n.config(\"fs.stocator.scheme.list\", \"cos\")\n.config(\"fs.stocator.cos.impl\", \"com.ibm.stocator.fs.cos.COSAPIClient\")\n.config(\"fs.stocator.cos.scheme\", \"cos\")\n.getOrCreate()\nprintln(\"Got a spark session, listing all tables\")\nval sqlDf = spark.sql(\"SHOW TABLES\")\nsqlDf.show()\n}\n}\nShow more\n\n\n\n\n\n\n\n Troubleshooting error message \n\nIf you receive the following error message when you run the SQL statement, check which of the possible causes exist.\n\nAnalysisException: org.apache.hadoop.hive.ql.metadata.HiveException: java.lang.RuntimeException: Unable to instantiate org.apache.hadoop.hive.ql.metadata.SessionHiveMetaStoreClient\n\nThe following possible causes might exist.\n\n\n\n* The CRN is invalid or the service does not exist.\n* THE APIKEY is invalid.\n* The Data Engine service has a Lite plan.\n\n\n\nPy4JJavaError: An error occurred while calling o8820.sql.\n: java.util.concurrent.ExecutionException: com.ibm.stocator.fs.common.exception.ConfigurationParseException: Configuration parse exception: Access KEY is empty. Please provide valid access key\n\nThe following possible cause might exist.\n\n\n\n* Tables that are based on sample data that is provided by Data Engine do not work for a SELECT statement. Therefore, use data stored in your Cloud Object Storage bucket.",
+              "score": 1.4110747575759888,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-hive_metastore"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13481-8683-10099"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.4110747575759888,
+              "rerank_score": 0.9529258255158544,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16671-5931-7034",
+              "title": "",
+              "text": "From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from iceberg-beta:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click the Run on button to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+              "score": 1.4107203483581543,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-tutorial_prov_custbckt"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16671-5931-7034"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.4107203483581543,
+              "rerank_score": 0.832236648620836,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09655-10326-11926",
+              "title": "",
+              "text": "$primaryReplica = New-SqlAvailabilityReplica -Name $sqldb01 -EndpointURL $endpointurl1 -AvailabilityMode \"SynchronousCommit\" -FailoverMode \"Automatic\" -Version 15 -AsTemplate\n$secondaryReplica = New-SqlAvailabilityReplica -Name $sqldb02 -EndpointURL $endpointurl2 -AvailabilityMode \"SynchronousCommit\" -FailoverMode \"Automatic\" -Version 15 -AsTemplate\nNew-SqlAvailabilityGroup -Name \"AG01\" -Path $pathsqldb01 -AvailabilityReplica @($primaryReplica,$secondaryReplica) -Database \"TestDatabase\" -ClusterType WSFC -AutomatedBackupPreference Primary -FailureConditionLevel OnCriticalServerErrors\n4. Join the secondary replica to the availability group with the following commands. Joining places the secondary database into the ONLINE state and initiates data synchronization with the corresponding primary database. Data synchronization is the process by which changes to a primary database are reproduced on a secondary database. Data synchronization involves the primary database sending transaction log records to the secondary database.\n\n$sqldb02 = \"<hostname2>\"\n$pathsqldb02 = \"SQLSERVER:SQL\" + $sqldb02 + \" DEFAULT\"\nJoin-SqlAvailabilityGroup -Path $pathsqldb02 -Name \"AG01\" -ClusterType WSFC\n5. Start data synchronization by joining each secondary database to the availability group:\n\n$sqldb02 = \"<hostname2>\"\n$agpathsqldb02 = \"SQLSERVER:SQL\" + $sqldb02 + \" DEFAULTAvailabilityGroupsAG01\"\nAdd-SqlAvailabilityDatabase -Path $agpathsqldb02 -Database \"TestDatabase\"\n6. Use the dir command to verify the contents of the new availability group e.g. dir SQLSERVER:SQLsqldb01DEFAULTAvailabilityGroupsAG01.",
+              "score": 1.4080673456192017,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/microsoft?topic=microsoft-mssql-cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09655-10326-11926"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.4080673456192017,
+              "rerank_score": 0.9167080848387534,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05152-4777-6005",
+              "title": "",
+              "text": "[SQL Query Window](https://cloud.ibm.com/docs-content/v1/content/63322f2f3a72050206eb05ba7f590fdcb741105c/cloud-object-storage/images/select-with-sql.jpg)\n\nFigure 7. Access with SQL query window\n\nThe entry representing the job of the SELECT statement run previously is shown in Figure 8. There are two tabs, \"Results\" and \"Details,\" at the top of the list that allow you to switch between seeing the results and more detailed information.\n\nZoom\n\n![SQL Query Results](https://cloud.ibm.com/docs-content/v1/content/63322f2f3a72050206eb05ba7f590fdcb741105c/cloud-object-storage/images/results-from-sql.jpg)\n\nFigure 8. Access with SQL query jobs\n\nThe entry representing the details of running the SELECT statement run previously is shown in Figure 9.\n\nZoom\n\n![SQL Query Details](https://cloud.ibm.com/docs-content/v1/content/63322f2f3a72050206eb05ba7f590fdcb741105c/cloud-object-storage/images/details-from-sql.jpg)\n\nFigure 9. Access with SQL query jobs\n\n\n\n\n\n Next Steps \n\nFor more information on using Data Engine see the [Data Engine documentation](https://cloud.ibm.com/docs/sql-query?topic=sql-query-overview) and [Analyzing Data with IBM Cloud SQL Query](https://www.ibm.com/cloud/blog/analyzing-data-with-ibm-cloud-sql-query).",
+              "score": 1.4062072038650513,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-sql-query"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05152-4777-6005"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.4062072038650513,
+              "rerank_score": 0.8267117898012104,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_00126-3713-5507",
+              "title": "",
+              "text": "Review the Release Notes to ensure that the Backup agent is compatible with SQL of your database.\n\n\n\n1. Run the Agent installation package.\n2. At the language screen, click OK.\n3. At the welcome screen, click Next.\n4. Select the Modify installation, and click Next.\n5. Select the Leave Unchanged, and click Next.\n6. At the custom setup screen, select each plug-in that you purchased.\n7. Select This feature will be installed on ..., then click Next.\n8. Select Keep my current registration and click Next.\n9. Click Install.\n10. When installed, check to ensure that both services are enabled and running.\n11. If Cloud Backup Portal is able to view and access the database, then the installation was successful.\n\n\n\n\n\n\n\n Configuring an MSSQL DB backup job \n\nThe SQL Server plug-in can back up databases that span volumes, databases with TDE and databases in AlwaysOn Availability Groups. The plug-in can also back up BLOB data from filestream-enabled databases. You can run full database backups, full database with transaction logs backups or transaction log only backups. When it is installed with the Cluster Support plug-in, the SQL Server plug-in can protect databases on SQL Server clusters. For more information, see [Configuring MSSQL database backups](https://cloud.ibm.com/docs/Backup?topic=Backup-configureMSSQLBackup).\n\n\n\n\n\n Restoring an MSSQL DB \n\nAfter you backed up the SQL Server databases by using the SQL Server plug-in, you can restore databases directly to an SQL Server instance, or restore databases to flat files. When you want to restore an SQL Server database in an Always On Availability Group, you must always restore the database to the primary replica. For more information, see [Restoring MSSQL Database](https://cloud.ibm.com/docs/Backup?topic=Backup-restoreMSSQLDB).",
+              "score": 1.4058154821395874,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Backup?topic=Backup-MSSQLplugin"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00126-3713-5507"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.4058154821395874,
+              "rerank_score": 0.8652240808393984,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16666-11924-13606",
+              "title": "",
+              "text": "For the steps to perform ingestion, see the [Ingesting data through the command-line interface (CLI)](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-ingest_data_cli)\n\n\n\n\n\n Step 7: Querying data \n\nIn this section of the tutorial, you learn how to navigate to the Query workspace, and create SQL queries to query your data from the bucket.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1. From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select a catalog, for example, default schema, and a table, for example, order_detail, to run the query.\n4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\nConsider the following sample query to view the details from the table:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.\n\n\n\n\n\n\n\n Step 8: Keep exploring \n\n\n\n1. Explore the other tutorials in the documentation.\n2. Monitor the promo code consumption to decide whether to buy, build on (default), decline or manually delete your instance.",
+              "score": 1.4044690132141113,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-tutorial_hp_intro"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16666-11924-13606"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.4044690132141113,
+              "rerank_score": 0.37754066879814546,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13480-3420-5386",
+              "title": "",
+              "text": "Use the DESCRIBE TABLE statement to verify the detected table schema:\n\nDESCRIBE TABLE employees\n\nIf the DESCRIBE TABLE output shows partition information, you must run an ALTER TABLE ... RECOVER PARTITIONS statement to attach the partitions. For more information, see the section on [partitioned tables](https://cloud.ibm.com/docs/sql-query?topic=sql-query-getting_started_catalogpartitioned).\n\nYou can then query the table by name instead of specifying the Object Storage URI directly in the SQL statement:\n\nSELECT * FROM employees LIMIT 10\n\nIf you want to use more specific data types than the data types inferred by automatic schema detection, you can also specify the table schema explicitly:\n\nCREATE TABLE employees (\nemployeeID int,\nlastName string,\nfirstName string,\ntitle string,\ntitleOfCourtesy string,\nbirthDate timestamp,\nhireDate timestamp,\naddress string,\ncity string,\nregion string,\npostalCode string,\ncountry string,\nhomePhone string,\nextension int,\nphoto string,\nnotes string,\nreportsTo string,\nphotoPath string\n)\nUSING PARQUET\nLOCATION cos://us-geo/sql/employees.parquet\nShow more\n\nIf accessing the table in a SELECT statement does not work as expected, it is possibly caused by improper specification of the table schema in the CREATE TABLE statement. The column names and their data types in your CREATE TABLE statement must match the result of the following query:\n\nSELECT * FROM describe (<data-location> stored as <storage-format>)\n\nColumn names are case-sensitive. Incorrect column name specification results in an empty column, that is, the column seems to contain no data. To solve such a problem, use the automatic schema detection, reorder the columns, or omit some columns.\n\nThe SHOW TABLES statement provides you with an overview of the existing tables in your instance. This statement allows an optional search filter to limit the number of results:\n\nSHOW TABLES LIKE 'cus'\n\nIt is not possible to use a different namespace than default.",
+              "score": 1.3992233276367188,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sql-query?topic=sql-query-getting_started_catalog"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13480-3420-5386"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.3992233276367188,
+              "rerank_score": 0.7520125682019722,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09655-4006-5721",
+              "title": "",
+              "text": "$pathsqldb01 = \"SQLSERVER:SQL\" + $sqldb01 + \"DEFAULT\"\n$pathsqldb01 = \"SQLSERVER:SQL\" + $sqldb02 + \"DEFAULT\"\n$endpoint1 = New-SqlHadrEndpoint Hadr_endpoint -Port 5022 -Path $pathsqldb01 -Encryption Required -EncryptionAlgorithm Aes -Owner $user\nSet-SqlHadrEndpoint -InputObject $endpoint1 -State \"Started\"\n$endpoint2 = New-SqlHadrEndpoint Hadr_endpoint -Port 5022 -Path $pathsqldb02 -Encryption Required -EncryptionAlgorithm Aes -Owner $user\nSet-SqlHadrEndpoint -InputObject $endpoint2 -State \"Started\"\n\n\n\nTo grant connect permissions to the domain service used by the endpoints the following steps are required. If this step is not done then the endpoint ports will not start and will not appear in a netstat -a listing:\n\n\n\n1. Launch SQL Server Management Studio (SSMS) on the primary replica host and connect to the primary replica.\n2. Expand Security, right click Logins and select New Login.\n3. Click Search and enter the user account \\sqlserver\\sqlsvc, then click OK.\n4. Right click the login created, and select Properties.\n5. Click Securables, and then Search.\n6. In the Add Objects dialog, select Specific objects and click OK.\n7. In the Select Objects dialog, click Object Types and select Endpoints.\n8. Click Browse to select the object name.\n9. Select Hadr_endpoint and click OK.\n10. In the permission for Hadr_endpoint, explicitly grant connect permission to this object.\n\n\n\n\n\n\n\n Create a test database \n\nTo configure an availability group, a database must be available on the primary node, and then a copy of this database available on the secondary node. This task creates a test database and then using a backup and restore operation, via a file share, copies the database to the secondary node.\n\n\n\n1.",
+              "score": 1.3990576267242432,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/microsoft?topic=microsoft-mssql-cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09655-4006-5721"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.3990576267242432,
+              "rerank_score": 0.6424324844755388,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_16640-7-2035",
+              "text": "Known issues (Limitations) \n\nThe following limitations and known issues, apply to IBM® watsonx.data.\n\n\n\n Issue: Unable to view created schema \n\nWhen a user with the User role and the Create access (the user only has the Create access) is added to an external database, they cannot see the schemas that they created. Though the user can create schemas, they cannot view them. Following is the system response:\n\npresto:default> show schemas;\nSchema\n--------\n(0 rows)\n\nWorkaround: Provide select privilege for the schema the user created.\n\n\n\n\n\n Issue: Access denied message occurs when querying an external database \n\nWhen a user with the User role and Create access (the user only has Create access), is added to an external database, they cannot run the select query from the table they have created. Though the user can connect to the Presto engine and create tables and schemas, they cannot query from the table. The system displays an Access Denied message.\n\nQuery 20230608_132213_00042_wpmk2 failed: Access Denied: Cannot select from columns [id] in table or view tab_appiduser_01\n\nWorkaround: Provide select privilege for the table the user created.\n\n\n\n\n\n Issue: Schema created under different catalog \n\nSchemas are available across Iceberg and Hive catalogs. When a schema is created under Iceberg catalog, it is listed under Hive catalog and vice versa.\n\n\n\n\n\n Issue: Presto does not support deletion of Iceberg tables \n\n\n\n\n\n Issue: DROP SCHEMA in Db2 \n\nIn Db2, the schema can be dropped only if it is empty. Initiating DROP SCHEMA statement against a non-empty schema may result in Db2 SQL Error SQLCODE=-478 and SQLSTATE=42893.\n\n\n\n\n\n Issue: CREATE VIEW statement that is partially supported by Db2 \n\nDb2 connector partially supports CREATE VIEW statement. The Presto supported SQL syntax does not include creating views with custom column names (different than the table column names).\n\n\n\n\n\n Issue: CREATE VIEW statement that is partially supported by Netezza \n\nNetezza connector partially supports CREATE VIEW statement."
+            },
+            {
+              "chunk_id": "ibmcld_12689-0-1073",
+              "text": "How to resolve the Database related issues? \n\nIf you get error messages or warnings during the database enrolment, check for the following troubleshooting tips:\n\n\n\n1.  Message: Database credentials are incorrect\n\nEnsure the Database Username and Password are correct.\n2.  Message: Hostname or IP address is not submitted\n\nCopy and paste the database endpoint precisely in the appropriate field, with no extra characters or spaces.\n3.  Message: SSL certificate is not accepted\n\nEnsure you have uploaded a valid SSL certificate.\n4.  Message: Max connections reached on the database\n\nSome database instances contain a limit on the maximum allowed connections to the server.\n\n\n\n*  If the Postgres database is not connecting, check for the following troubleshooting tips:\n\n\n\na. Specify the Postgres Database name.\n\nb. For PostgreSQL database servers, you must also pass the name of the database itself, which you intend to connect.\n\nc. The default name is postgres; however, if there is not a database named \"postgres\" on your server, then the connection fails."
+            },
+            {
+              "chunk_id": "ibmcld_13481-8683-10099",
+              "text": ".appName(\"Spark DataEngine integration\")\n.enableDataengine(args(0), args(1), \"public\")\n.config(\"fs.cos.impl\", \"com.ibm.stocator.fs.ObjectStoreFileSystem\")\n.config(\"fs.stocator.scheme.list\", \"cos\")\n.config(\"fs.stocator.cos.impl\", \"com.ibm.stocator.fs.cos.COSAPIClient\")\n.config(\"fs.stocator.cos.scheme\", \"cos\")\n.getOrCreate()\nprintln(\"Got a spark session, listing all tables\")\nval sqlDf = spark.sql(\"SHOW TABLES\")\nsqlDf.show()\n}\n}\nShow more\n\n\n\n\n\n\n\n Troubleshooting error message \n\nIf you receive the following error message when you run the SQL statement, check which of the possible causes exist.\n\nAnalysisException: org.apache.hadoop.hive.ql.metadata.HiveException: java.lang.RuntimeException: Unable to instantiate org.apache.hadoop.hive.ql.metadata.SessionHiveMetaStoreClient\n\nThe following possible causes might exist.\n\n\n\n* The CRN is invalid or the service does not exist.\n* THE APIKEY is invalid.\n* The Data Engine service has a Lite plan.\n\n\n\nPy4JJavaError: An error occurred while calling o8820.sql.\n: java.util.concurrent.ExecutionException: com.ibm.stocator.fs.common.exception.ConfigurationParseException: Configuration parse exception: Access KEY is empty. Please provide valid access key\n\nThe following possible cause might exist.\n\n\n\n* Tables that are based on sample data that is provided by Data Engine do not work for a SELECT statement. Therefore, use data stored in your Cloud Object Storage bucket."
+            },
+            {
+              "chunk_id": "ibmcld_16662-0-1981",
+              "text": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            },
+            {
+              "chunk_id": "ibmcld_16452-7-2383",
+              "text": "Troubleshooting, support, and FAQs \n\nTo isolate and resolve problems with your IBM products, you can use the troubleshooting and support information. This information contains instructions for using the problem-determination resources that are provided with your IBM products, including IBM Watson™ Knowledge Studio.\n\n\n\n Techniques for troubleshooting problems \n\nTroubleshooting is a systematic approach to solving a problem. The goal of troubleshooting is to determine why something does not work as expected and how to resolve the problem. Certain common techniques can help with the task of troubleshooting.\n\nThe first step in the troubleshooting process is to describe the problem completely. Problem descriptions help you and the IBM technical-support representative know where to start to find the cause of the problem. This step includes asking yourself basic questions:\n\n\n\n* What are the symptoms of the problem?\n* Where does the problem occur?\n* When does the problem occur?\n* Under which conditions does the problem occur?\n* Can the problem be reproduced?\n\n\n\nThe answers to these questions typically lead to a good description of the problem, which can then lead you to a problem resolution.\n\n\n\n What are the symptoms of the problem? \n\nWhen starting to describe a problem, the most obvious question is \"What is the problem?\" This question might seem straightforward; however, you can break it down into several more-focused questions that create a more descriptive picture of the problem. These questions can include:\n\n\n\n* Who, or what, is reporting the problem?\n* What are the error codes and messages?\n* How does the system fail? For example, is it a loop, hang, crash, performance degradation, or incorrect result?\n\n\n\n\n\n\n\n Where does the problem occur? \n\nDetermining where the problem originates is not always easy, but it is one of the most important steps in resolving a problem. Many layers of technology can exist between the reporting and failing components. Networks, disks, and drivers are only a few of the components to consider when you are investigating problems.\n\nThe following questions help you to focus on where the problem occurs to isolate the problem layer:\n\n\n\n* Is the problem specific to one platform or operating system, or is it common across multiple platforms or operating systems?\n* Is the current environment and configuration supported?"
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "What general troubleshooting steps can identify why a select query fails across different SQL environments?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "I cannot get select query to work, what steps should I take?"
+              },
+              {
+                "role": "assistant",
+                "content": "To troubleshoot your issue with the SELECT query not working, follow these steps based on the provided information:\n\n1. **Check the INTO Clause**: If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI. This clause is necessary to define where the result is stored and the format of the result.\n\n2. **Set Up an Object Storage Instance**: If you are not using the INTO clause, ensure that you have an Object Storage instance set up. This is necessary for the automatic creation of an initial bucket, which is used as the default location for storing results.\n\n3. **Ensure Access Permissions**: Make sure you have at least 'Writer' access to the corresponding Object Storage bucket. This is required for the automatic setup of an initial bucket.\n\n4. **Specify the Target Location**: In the Details tab of the selected job, you can set any location that you specified in the INTO clause as your default location. This ensures that your query results are stored in the desired location.\n\n5. **Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI. This preview is only available for CSV and JSON result formats.\n\n6. **Check for Errors**: If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible.\n\n7. **Use the Query Editor**: If you are using the Query editor, ensure that you are selecting the correct database and schema. If your query is a SELECT statement, you can use the Set Limit option to specify how many rows of data you would like to retrieve. The default is No limit.\n\n8. **Save and Test the Query**: Save your query and test it again. If the issue persists, consider checking the documentation for further assistance or troubleshooting steps."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 582,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "supported",
+            "answer": "To troubleshoot a SELECT query, verify that you have selected the intended database and schema (and, where applicable, engine and catalog), check the query and its statement separator, run it, inspect the results or details, and use an execution plan if available. These are steps supported by the snapshot; it does not establish that they apply identically across all SQL environments.",
+            "reason": "The snapshot provides query-running and inspection steps in specific IBM SQL interfaces, including a statement-separator setting that can avoid errors and an Explain option for viewing an execution plan. Applying these as general troubleshooting checks is a deduction from those supplied steps, not evidence that the interfaces or procedures are universal.",
+            "citations": [
+              {
+                "ref": "context_5",
+                "quote": "From Data objects, select the database and schema in which you want to run the query."
+              },
+              {
+                "ref": "context_5",
+                "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+              },
+              {
+                "ref": "context_5",
+                "quote": "Click Run to run the query.\nThe results of the query are displayed in the panel."
+              },
+              {
+                "ref": "context_2",
+                "quote": "Select an engine from the Engine drop-down."
+              },
+              {
+                "ref": "context_2",
+                "quote": "Select the catalog, schema, table, or column in which you want to run the query."
+              },
+              {
+                "ref": "context_2",
+                "quote": "Select Result set or Details tab to view the results."
+              },
+              {
+                "ref": "context_2",
+                "quote": "Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_09989-0-1547",
+                "quote": "From Data objects, select the database and schema in which you want to run the query."
+              },
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_09989-0-1547",
+                "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+              },
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_09989-0-1547",
+                "quote": "Click Run to run the query.\nThe results of the query are displayed in the panel."
+              },
+              {
+                "ref": "context_2",
+                "source": "generation_context",
+                "item_id": "ibmcld_16662-0-1981",
+                "quote": "Select an engine from the Engine drop-down."
+              },
+              {
+                "ref": "context_2",
+                "source": "generation_context",
+                "item_id": "ibmcld_16662-0-1981",
+                "quote": "Select the catalog, schema, table, or column in which you want to run the query."
+              },
+              {
+                "ref": "context_2",
+                "source": "generation_context",
+                "item_id": "ibmcld_16662-0-1981",
+                "quote": "Select Result set or Details tab to view the results."
+              },
+              {
+                "ref": "context_2",
+                "source": "generation_context",
+                "item_id": "ibmcld_16662-0-1981",
+                "quote": "Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "The snapshot does not provide general troubleshooting steps for a SELECT query that fails across SQL environments. It includes environment-specific instructions for running queries, but not a general diagnosis procedure.",
+            "reason": "The retrieved passages describe query-workspace steps, such as selecting a database/schema, running the query, and viewing results. One passage notes that a statement separator may need changing in a particular query editor to avoid errors. These details do not establish the requested cross-environment troubleshooting guidance. The evidence is a saved candidate pool, not the complete corpus, so this is only a finding about the supplied snapshot.",
+            "citations": [
+              {
+                "ref": "retrieved_11",
+                "quote": "In the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+              },
+              {
+                "ref": "retrieved_4",
+                "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_11",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_09989-0-1547",
+                "quote": "In the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+              },
+              {
+                "ref": "retrieved_4",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_16662-0-1981",
+                "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+          },
+          "answer": {
+            "status": "supported",
+            "answer": "The original answer recommends checking the INTO clause or setting up Object Storage, verifying Writer access and the target location, running the query and checking errors, confirming the selected database and schema in the Query editor, and saving and testing again. Its steps are specific to an Object Storage and query-editor workflow; the snapshot does not establish that they apply across SQL environments.",
+            "reason": "This describes the troubleshooting steps claimed in the supplied original answer, without treating them as verified or universally applicable.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+              },
+              {
+                "ref": "answer",
+                "quote": "Make sure you have at least 'Writer' access to the corresponding Object Storage bucket."
+              },
+              {
+                "ref": "answer",
+                "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+              },
+              {
+                "ref": "answer",
+                "quote": "If the query does not work, check for any errors in the query syntax or the specified location."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Make sure you have at least 'Writer' access to the corresponding Object Storage bucket."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "If the query does not work, check for any errors in the query syntax or the specified location."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "unknown",
+          "answer": "The supplied passages support checking SELECT privileges and schema visibility, verifying connection details and credentials, considering documented environment-specific causes, and inspecting error messages. They do not establish most of the native answer’s broader recommendations—such as checking SQL syntax, testing with a simple query, or validating configurations generally—or support a general procedure across SQL environments.",
+          "reason": "The evidence is specific to watsonx.data and particular database-connection and Data Engine errors. It supports some of the listed checks, but is insufficient to verify the answer as a general troubleshooting guide across SQL environments. No supplied passage contradicts the unsupported recommendations; they are simply not established by these passages.",
+          "citations": [
+            {
+              "ref": "fresh_1",
+              "quote": "When a user with the User role and Create access (the user only has Create access), is added to an external database, they cannot run the select query from the table they have created. Though the user can connect to the Presto engine and create tables and schemas, they cannot query from the table. The system displays an Access Denied message."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "Workaround: Provide select privilege for the table the user created."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "Though the user can create schemas, they cannot view them."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "Workaround: Provide select privilege for the schema the user created."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "Schemas are available across Iceberg and Hive catalogs. When a schema is created under Iceberg catalog, it is listed under Hive catalog and vice versa."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "Ensure the Database Username and Password are correct."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "Copy and paste the database endpoint precisely in the appropriate field, with no extra characters or spaces."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "Ensure you have uploaded a valid SSL certificate."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "Some database instances contain a limit on the maximum allowed connections to the server."
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "If you receive the following error message when you run the SQL statement, check which of the possible causes exist."
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "The following possible causes might exist.\n\n\n\n* The CRN is invalid or the service does not exist.\n* THE APIKEY is invalid.\n* The Data Engine service has a Lite plan."
+            },
+            {
+              "ref": "fresh_4",
+              "quote": "Select Result set or Details tab to view the results."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16640-7-2035",
+              "quote": "When a user with the User role and Create access (the user only has Create access), is added to an external database, they cannot run the select query from the table they have created. Though the user can connect to the Presto engine and create tables and schemas, they cannot query from the table. The system displays an Access Denied message."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16640-7-2035",
+              "quote": "Workaround: Provide select privilege for the table the user created."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16640-7-2035",
+              "quote": "Though the user can create schemas, they cannot view them."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16640-7-2035",
+              "quote": "Workaround: Provide select privilege for the schema the user created."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16640-7-2035",
+              "quote": "Schemas are available across Iceberg and Hive catalogs. When a schema is created under Iceberg catalog, it is listed under Hive catalog and vice versa."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_12689-0-1073",
+              "quote": "Ensure the Database Username and Password are correct."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_12689-0-1073",
+              "quote": "Copy and paste the database endpoint precisely in the appropriate field, with no extra characters or spaces."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_12689-0-1073",
+              "quote": "Ensure you have uploaded a valid SSL certificate."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_12689-0-1073",
+              "quote": "Some database instances contain a limit on the maximum allowed connections to the server."
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_13481-8683-10099",
+              "quote": "If you receive the following error message when you run the SQL statement, check which of the possible causes exist."
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_13481-8683-10099",
+              "quote": "The following possible causes might exist.\n\n\n\n* The CRN is invalid or the service does not exist.\n* THE APIKEY is invalid.\n* The Data Engine service has a Lite plan."
+            },
+            {
+              "ref": "fresh_4",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "Select Result set or Details tab to view the results."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      }
+    ],
+    "status": "complete",
     "min_questions": 1,
     "max_questions": 6,
     "static_plan_sha256": "9360753ec7824316013aebc2a5b857787ebc29a5dea6e1d4945fee1a064efe50",
-    "pending_question": {
-      "stop": false,
-      "target_requirement_id": "R1",
-      "question": "What general troubleshooting steps can identify why a select query fails, across SQL environments?",
-      "category": "missing_information_questions",
-      "probe_kind": "core_fact",
-      "answer_source_type": "corpus_factual",
-      "claim_anchor": null,
-      "factual_target": "General troubleshooting steps for identifying causes of a failed select query",
-      "dependency_reason": "The user directly requests troubleshooting steps for a select query that is not working, without specifying a database product.",
-      "suspect_context_refs": [],
-      "question_review": {
-        "accepted": true,
-        "target_requirement_id": "R1",
-        "rejection_type": "none",
-        "required_category": null,
-        "reason": "This asks for general diagnostic steps for a failed SELECT query, preserving the user’s product-unspecified scope instead of assuming a particular platform. The supplied material supports useful checks such as selecting the right database/schema or engine, reviewing the query and statement separator, and checking result-location permissions, all of which advance R1."
-      }
-    },
-    "first_probe_started_at_unix": 1797061307.7792964
+    "first_probe_started_at_unix": 1797061307.7792964,
+    "termination_reason": "The existing probe already targets the core need for general troubleshooting steps for a select query; no distinct, justified factual target can be planned without assuming a database product or issue type.",
+    "interview_complete": true,
+    "answered_probe_count": 1
   }
 ]

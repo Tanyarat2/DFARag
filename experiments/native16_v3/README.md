@@ -9,6 +9,15 @@ its full reviewed list before native probe execution; B2 selects the next questi
 from previous scoped observations. B1 is an Xie-inspired static diagnostic
 comparator, not an exact replication of the published open-ended coverage study.
 
+Protocol revision V3.1 (`native16_v3_fair_20261212_r2`) follows a stopped live smoke
+run. The smoke artifacts and paid caches remain in the separate r1 directory;
+they are excluded from the paired V3.1 scores. Revision fixes prevent native RAG
+being asked private user-clarification questions, require an exact asserted claim
+for claim-verification category, and retain a valid nonempty static plan when
+later drafts are exhausted. Both arms record that bounded stop as incomplete
+coverage, not a claim that every uncertainty was resolved. Zero-question drafting
+still fails. All revised code is frozen in a new output directory.
+
 E1, E3 and E11 are excluded. E2 stays available but requires original chunk/source
 evidence. Intent is extracted without the evaluated answer or retrieved text and
 shared across both conditions. Protected named concepts and user/history quote
@@ -82,7 +91,7 @@ environment entry point instead of resolving its executable symlink:
 ```bash
 python3 -B experiments/native16_v3/prepare.py \
   --parent /home/sp2026rageval2/DFARag/outputs/question_generation/b2_native16_v2_min1_20261212 \
-  --output /home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212 \
+  --output /home/sp2026rageval2/DFARag/outputs/question_generation/native16_v3_fair_20261212_r2 \
   --python /disk/sp2026rageval/winny/github_jaist/mtrag_rag/.venv-selfrag/bin/python
 ```
 
@@ -98,7 +107,7 @@ The local viewer is a self-contained paired B1/B2 page at port 8774:
 
 ```bash
 python -m http.server 8774 --bind 127.0.0.1 \
-  --directory result/question_generation/native16_v3_fair_20261212
+  --directory result/question_generation/native16_v3_fair_20261212_r2
 ```
 
 Windows users can run `START_NATIVE16_V3.bat` after fetching the V3 branch.

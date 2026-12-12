@@ -1,6 +1,6 @@
 """Run the frozen static/adaptive V3 experiment with six whole-case workers."""
 import argparse
-from concurrent.futures import ThreadPoolExecutor, as_completed
+from concurrent.futures import ThreadPoolExecutor, as_completed, CancelledError
 import fcntl
 from pathlib import Path
 import random
@@ -98,7 +98,7 @@ def run(exp, execute=False):
         runner = Runner(manifest['model'], {}, {}, api_base_url=options['base_url'],
             api_key_env='OPENROUTER_API_KEY', cache_namespace='v3_'+digest(identity)[:24],
             cache_path=exp/'.request_cache'/f'{digest(identity)}.json')
-        return Model(runner, folder)
+        return Model(runner, folder, stop=stop.is_set)
 
     def shared_intent(i, case):
         folder = exp/'shared'/f'case_{i:03d}'
@@ -127,7 +127,10 @@ def run(exp, execute=False):
             update(key, state='running', phase='shared_intent', attempt=attempt,
                 method=meta['source_method'], conversation=meta['conversation_number'], turn=meta['original_turn'])
             model = model_for(folder/'.model', [manifest['experiment_id'], arm, i])
-            progress = lambda **fields: update(key, state='running', **fields)
+            def progress(**fields):
+                if stop.is_set():
+                    raise CancelledError('Run stopped')
+                update(key, state='running', **fields)
             try:
                 intent = shared_intent(i, case)
                 write(folder/'intent.json', intent)
@@ -144,6 +147,9 @@ def run(exp, execute=False):
                 update(key, state='complete', phase='complete', probes=len(record['turns']),
                     labels=result['prediction']['supported_failures'])
                 print(f'CLASSIFIED {arm.upper()} case_{i:03d} {meta["source_method"]} {meta["conversation_number"]}: {result["prediction"]["supported_failures"]}', flush=True)
+                return
+            except CancelledError:
+                update(key, state='stopped', phase='stopped')
                 return
             except Exception as error:
                 status = getattr(error, 'status_code', None)

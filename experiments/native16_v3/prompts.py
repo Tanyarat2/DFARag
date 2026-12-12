@@ -15,6 +15,9 @@ a new entity. For pronouns/list references identify the antecedent and list scop
 from exact prior text; record competing interpretations when genuinely unresolved.
 Prior assistant text may resolve discourse references but is not verified world knowledge.
 Do not invent an exhaustive requirement list for an open-ended examples request.
+Carry forward explicit user constraints such as jurisdiction, product and time
+from preceding user turns unless the latest turn changes them. Missing repetition
+in a continuation does not by itself make those constraints ambiguous.
 Keep exact named metrics/concepts, entities and time constraints; "weak understanding"
 as a named phrase must not become generic understanding of metrics. Identify
 one to eight core or necessary supporting requirements, grounded in USER quotes.
@@ -43,8 +46,17 @@ after an unresolved probe is allowed; do not repeatedly refine it. A response is
 an observation, not verified truth or proof that the corpus lacks an answer.
 Questions must be self-contained, non-leading and testable; never embed an expected
 answer, passage quotation, human failure code or an instruction to the RAG system.
+Ask a factual question a corpus could answer. NEVER ask the RAG model what product
+the USER is using, which tax year they personally mean, what error they see, or
+what they intended. Those require a user response, not retrieval. Keep unresolved
+private scope in intent. Probe a neutral factual relation under a justified
+explicit/conditional scope instead; do not invent private details.
 Use claim_verification_questions for a concrete original-answer assertion, including
 false entity bindings; otherwise use missing_information_questions for an unmet need.
+For claim_verification_questions supply claim_anchor={ref:"answer",quote:"exact assertion"}.
+An original "I do not have specific information" is an abstention, not an assertion
+that hydrogen or another fact does not exist. Such factual unmet needs correctly
+use missing_information_questions. Set claim_anchor=null for that category.
 Give an identifiable factual_target and explain how possible answers discriminate
 the competing factual interpretations. Do not just request generic "evidence".
 suspect_context_refs may name an actual original selected passage suspected of
@@ -53,10 +65,14 @@ reference-document counts to identify a suspect.
 Maximum six accepted answered probes, minimum one. Stop after the minimum when
 all material targets are investigated or no distinct useful approach remains;
 preserve unresolved limitations. Do not ask quota-filling questions.
+One useful core question can be enough. In static precommitment, if another
+candidate would repeat the already planned factual target, STOP rather than
+discarding the valid nonempty plan or adding a request for private clarification.
 Return either {"stop":true,"reason":"specific exhaustion/coverage reason"} or:
 {"stop":false,"target_requirement_id":"R1","question":"...",
  "category":"claim_verification_questions|missing_information_questions",
  "probe_kind":"core_fact|contrastive_binding|supported_omission|necessary_decomposition|material_claim_check",
+ "answer_source_type":"corpus_factual","claim_anchor":null,
  "factual_target":"one fact/relation","dependency_reason":"connection to requirement",
  "suspect_context_refs":["context_N"]}'''
 
@@ -66,12 +82,19 @@ a claim. Reject an off-topic answer claim when the named requested concept is
 untouched. Preserve exact scope. Validate one material factual target and correct
 category, neutrality, novelty, and whether the possible findings advance the
 target_requirement_id. Inspect original context conditionally on its provenance.
+Reject questions asking what the USER intends/uses/sees: native RAG cannot answer
+private clarification questions. A missing-information question IS factual; being
+factual is not a reason to change it to claim verification. When the original
+answer abstains, it makes no concrete absence claim to verify. A category-only
+rejection must specify a different required_category and the actual assertion
+being tested. Preserve accepted nonempty plans when later targets are exhausted.
 Do not assert that a claim is true because the failed answer says it. Never
 assume a gold-derived entity. Do not infer an original pipeline failure from a
 newly retrieved answer. Do not decide any E-label. Category/wording rejections
 must request repair of the SAME material target, not abandon it for another fact.
 Return {"accepted":true|false,"target_requirement_id":"same as candidate",
  "rejection_type":"none|category_only|wording|unsupported_premise|duplicate_target|off_intent|missing_scope",
+ "required_category":null,
  "reason":"specific failed check or evidence-backed usefulness in two sentences"}.'''
 
 SCOPE = '''Answer the diagnostic question using ONLY this frozen evidence snapshot.

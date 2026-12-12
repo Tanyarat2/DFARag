@@ -9,11 +9,19 @@ import time
 from common import ARMS, filehash, read, write
 
 REPOSITORY = Path(__file__).resolve().parents[2]
-RESULT_NAME = 'native16_v3_fair_20261212'
+RESULT_NAME = 'native16_v3_fair_20261212_r2'
 BRANCH = 'experiment/native16-v3-fair-diagnostics'
 
 
 def publish(exp, push=False):
+    if push:
+        approval = exp/'git_publication_approval.json'
+        if not approval.is_file() or read(approval).get('approved_by_user') is not True:
+            raise PermissionError('Explicit V3 GitHub publication approval is pending; local results are preserved.')
+        authorized = read(approval)
+        remote = subprocess.check_output(['git', 'remote', 'get-url', 'origin'], cwd=REPOSITORY, text=True).strip()
+        if authorized.get('remote') != remote or authorized.get('branch') != BRANCH:
+            raise PermissionError('Git destination differs from explicit publication approval')
     destination = REPOSITORY/'result/question_generation'/RESULT_NAME
     with (exp/'.publication.lock').open('a') as lock:
         fcntl.flock(lock, fcntl.LOCK_EX)

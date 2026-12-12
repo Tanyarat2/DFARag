@@ -1,5 +1,6 @@
 """Evidence and fairness contracts; quote validity never asserts semantic truth."""
 import copy
+import re
 from common import ACTIVE_CODES, BUDGET, digest, require
 
 
@@ -95,6 +96,15 @@ def validate_question(value, intent, case, previous):
     require(isinstance(text, str) and text.strip(), 'Question is empty')
     require(value.get('category') in ('claim_verification_questions', 'missing_information_questions'), 'Invalid question category')
     require(value.get('probe_kind') in ('core_fact', 'contrastive_binding', 'supported_omission', 'necessary_decomposition', 'material_claim_check'), 'Invalid probe kind')
+    require(value.get('answer_source_type') == 'corpus_factual', 'Native probes must ask corpus-answerable facts, not private user clarification')
+    require(not re.search(r'\bare you (?:asking|using|trying|referring)\b|\bwhat (?:error|result).{0,50}\b(?:do|did) you (?:see|get)\b', text, re.I),
+        'Do not ask the RAG system to supply private user intent, product choice, or observed error')
+    if value['category'] == 'claim_verification_questions':
+        anchor = value.get('claim_anchor')
+        require(isinstance(anchor, dict) and anchor.get('ref') == 'answer', 'Claim verification needs an exact original-answer assertion')
+        citations([anchor], catalog(case), {'original_rag_answer'})
+        require(not re.match(r"^\s*I (?:do not have|don't have|don't know|cannot answer|do not know)", anchor['quote'], re.I),
+            'An abstention is not a factual assertion; use missing_information_questions for unmet facts')
     require(isinstance(value.get('dependency_reason'), str) and value['dependency_reason'].strip(), 'Explain material dependency')
     require(isinstance(value.get('factual_target'), str) and value['factual_target'].strip(), 'Missing factual target')
     normalized = ' '.join(text.casefold().split()).rstrip('? .')
@@ -117,6 +127,9 @@ def validate_review(value, candidate):
     require(isinstance(value.get('reason'), str) and value['reason'].strip(), 'Review needs reason')
     require(value.get('target_requirement_id') == candidate['target_requirement_id'], 'Reviewer cannot silently change target')
     require(value.get('rejection_type') in ('none', 'category_only', 'wording', 'unsupported_premise', 'duplicate_target', 'off_intent', 'missing_scope'), 'Invalid rejection type')
+    if value.get('accepted') is False and value['rejection_type'] == 'category_only':
+        require(value.get('required_category') in ('claim_verification_questions', 'missing_information_questions')
+            and value['required_category'] != candidate['category'], 'Category-only rejection must specify a different required_category')
     return copy.deepcopy(value)
 
 

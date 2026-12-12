@@ -35,6 +35,9 @@ def next_question(case, intent, previous, observations, arm, model):
             feedback = dict(review, repair_rule='For category_only/wording preserve the SAME requirement and factual target; for off_intent return to the core requirement map.')
         except ContractError as error:
             feedback = str(error)
+    if previous:
+        return {'stop': True, 'reason': 'bounded_drafting_exhausted_with_valid_nonempty_plan',
+            'coverage_complete': False, 'unresolved_planning_feedback': feedback}
     raise ContractError('No valid material question after bounded drafting/review; last feedback: ' + str(feedback))
 
 
@@ -48,16 +51,20 @@ def static_plan(case, intent, model, path):
         return plan
     questions = []
     reason = 'question_budget_exhausted'
+    limitation = None
     for _ in range(BUDGET['max_answered_probes']):
         candidate = next_question(case, intent, questions, [], 'b1', model)
         if candidate.get('stop'):
             reason = candidate['reason']
+            limitation = candidate.get('unresolved_planning_feedback')
             break
         questions.append(candidate)
     require(questions, 'Static plan has no accepted question')
     plan = {'input_sha256': identity, 'questions': questions, 'reason': reason,
         'frozen_before_first_probe': True, 'frozen_at_unix': time.time(),
         'question_list_sha256': digest(questions), 'observed_probe_answers': 0}
+    if limitation:
+        plan.update(coverage_complete=False, unresolved_planning_feedback=limitation)
     write(path, plan)
     return plan
 
@@ -144,6 +151,8 @@ def interview(case, native_meta, intent, arm, folder, model, answerer_factory, p
     if plan:
         require(not record['turns'] or record.get('static_plan_sha256') == plan['question_list_sha256'], 'Static plan changed after execution')
         record['static_plan_sha256'] = plan['question_list_sha256']
+        if plan.get('coverage_complete') is False:
+            record.update(coverage_complete=False, unresolved_planning_feedback=plan.get('unresolved_planning_feedback'))
         save()
     answerer = answerer_factory()
     for turn in record['turns']:
@@ -162,6 +171,8 @@ def interview(case, native_meta, intent, arm, folder, model, answerer_factory, p
                 candidate = next_question(case, intent, previous, compact_observations(record['turns']), arm, model)
                 if candidate.get('stop'):
                     record['termination_reason'] = candidate['reason']
+                    if candidate.get('coverage_complete') is False:
+                        record.update(coverage_complete=False, unresolved_planning_feedback=candidate.get('unresolved_planning_feedback'))
                     break
             record['pending_question'] = candidate
             save()

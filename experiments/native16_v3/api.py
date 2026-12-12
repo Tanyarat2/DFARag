@@ -1,5 +1,6 @@
 """Bounded shared API transport with per-role accounting and cache reuse."""
 import copy
+from concurrent.futures import CancelledError
 from common import BUDGET, read, write, digest
 
 ROLE_LIMITS = {'planning': BUDGET['max_planning_requests'],
@@ -15,9 +16,10 @@ class ContractError(RuntimeError):
 
 
 class Model:
-    def __init__(self, runner, folder):
+    def __init__(self, runner, folder, stop=None):
         self.runner = runner
         self.folder = folder
+        self.stop = stop
         self.ledger_path = folder / 'api_ledger.json'
         self.ledger = read(self.ledger_path) if self.ledger_path.exists() else []
 
@@ -29,6 +31,8 @@ class Model:
             return validate(read(cache_path))
         feedback = ''
         for attempt in range(repairs + 1):
+            if self.stop is not None and self.stop():
+                raise CancelledError('Run stopped before next model request')
             if sum(r['role'] == role for r in self.ledger) >= ROLE_LIMITS[role]:
                 raise ContractError(f'{role} request budget exhausted; checkpoints retained')
             entry = {'role': role, 'stage': stage, 'attempt': attempt + 1,

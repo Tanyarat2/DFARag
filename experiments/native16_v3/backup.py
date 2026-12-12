@@ -7,7 +7,7 @@ import os
 from pathlib import Path
 import tarfile
 
-EXCLUDED = {'.cache', '.kernel-cache', '__pycache__', 'hippo-source', 'hippo-runtime', 'assets', '.git'}
+EXCLUDED = {'.cache', '.kernel-cache', 'worker_cache', '__pycache__', 'hippo-source', 'hippo-runtime', 'assets', '.git'}
 
 
 def backup(source, archive):

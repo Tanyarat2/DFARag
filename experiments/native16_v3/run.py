@@ -1,5 +1,6 @@
 """Run the frozen static/adaptive V3 experiment with six whole-case workers."""
 import argparse
+import copy
 from concurrent.futures import ThreadPoolExecutor, as_completed, CancelledError
 import fcntl
 import json
@@ -22,6 +23,59 @@ def validate_frozen(exp):
     if manifest['workers'] != 6 or manifest['budget_per_condition_case'] != BUDGET or manifest['active_codes'] != expected_codes:
         raise ValueError('Runtime protocol differs from manifest')
     return manifest
+
+
+
+def align_mesec_row(row, original_case, meta):
+    """Keep MESEC on the exact frozen execution used for the B2 interview."""
+    from error_classification.evidence_staged_method.data.multiturn import build_mtrag_case_input
+    row = copy.deepcopy(row)
+    row['case_id'] = meta['query_id']
+    if row.get('question') != original_case['original_question']:
+        raise ValueError('MESEC original question differs from the frozen interview')
+    alignment = {}
+    if row.get('history') != original_case['conversation_history']:
+        def user_history(history):
+            return [(m['role'], m['content'] if m['role'] == 'user' else None) for m in history]
+        if user_history(row.get('history') or []) != user_history(original_case['conversation_history']):
+            raise ValueError('MESEC user history differs from the frozen interview')
+        alignment['main_history_sha256'] = digest(row['history'])
+        alignment['frozen_history_sha256'] = digest(original_case['conversation_history'])
+        row['history'] = copy.deepcopy(original_case['conversation_history'])
+        row['generation_history'] = copy.deepcopy(original_case.get('generation_history'))
+        if row.get('conversation') is not None:
+            row['conversation'] = row['history'] + [
+                {'role': 'user', 'content': row['question']},
+                {'role': 'assistant', 'content': row['answer']}]
+    built = build_mtrag_case_input(row)
+    def execution(case):
+        return [case['original_rag_answer'],
+                [[p['chunk_id'], ' '.join(p['text'].split())] for p in case.get('generation_context') or []],
+                [[p['chunk_id'], ' '.join(p['text'].split())] for p in case.get('retrieved_candidates') or []]]
+    if execution(built) != execution(original_case):
+        if not meta.get('answer_variant'):
+            raise ValueError('MESEC execution differs without an explicit frozen answer variant')
+        # A known variant must carry its own answer, selected context and candidates.
+        row['answer'] = original_case['original_rag_answer']
+        row['selected_passages'] = copy.deepcopy(original_case['generation_context'])
+        row['contexts'] = [p['text'] for p in row['selected_passages']]
+        row['retrieved_documents'] = copy.deepcopy(original_case['retrieved_candidates'])
+        row['original_retrieved_candidates'] = copy.deepcopy(original_case['retrieved_candidates'])
+        row['original_reranking_trace'] = copy.deepcopy(original_case.get('original_reranking_trace'))
+        row['generation_history'] = copy.deepcopy(original_case.get('generation_history'))
+        if row.get('conversation') is not None:
+            row['conversation'][-1] = {'role': 'assistant', 'content': row['answer']}
+        alignment.update({
+            'answer_variant': meta.get('answer_variant'),
+            'policy': 'Exact frozen interview execution; main B0/B1 remain unchanged.',
+            'original_main_execution_sha256': digest(execution(built)),
+            'frozen_execution_sha256': digest(execution(original_case)),
+        })
+        if execution(build_mtrag_case_input(row)) != execution(original_case):
+            raise ValueError('Failed to align MESEC with the frozen interview execution')
+    if alignment:
+        row['b2_frozen_execution_alignment'] = alignment
+    return row
 
 
 def run(exp, execute=False):
@@ -69,9 +123,7 @@ def run(exp, execute=False):
         matches = [r for r in mesec_rows_cache[method] if r.get('id') == meta['conversation_id'] and r.get('turn') == meta['original_turn']]
         if len(matches) != 1:
             raise ValueError(f'Original Failure_data record missing/ambiguous for {meta["query_id"]}')
-        row = dict(matches[0])
-        row['case_id'] = meta['query_id']
-        return row
+        return align_mesec_row(matches[0], original_case, meta)
 
     def update(key=None, **fields):
         with mutex:
@@ -191,8 +243,14 @@ def run(exp, execute=False):
                     else:
                         from Question_generation.B2 import run_mesec_matched as mesec_runner
                         from Question_generation.B2.main_baselines import compact_mesec_prediction
-                        row = load_mesec_row(selection[i-1], case)
-                        packet = mesec_runner.diagnostic_packet(record, arm, original_case=case)
+                        row = load_mesec_row({**meta, **selection[i-1]}, case)
+                        write(folder/'mesec_original_row.json', row)
+                        original_only = not record['turns'] and bool(record.get('original_evidence_only_stop'))
+                        packet = {} if original_only else mesec_runner.diagnostic_packet(record, arm, original_case={
+                            'original_rag_answer': row['answer'],
+                            'generation_context': row.get('selected_passages'),
+                            'retrieved_candidates': row.get('retrieved_documents'),
+                        })
                         write(folder/'condition_packet.json', packet)
                         raw_res = mesec_runner.classify_case_with_mesec(
                             row, packet, arm,
@@ -203,9 +261,12 @@ def run(exp, execute=False):
                             checkpoint_dir=exp/'mesec_checkpoints',
                             temperature_policy='send',
                             spending_guard=mesec_guard,
-                            policy=f'native16_b2_mesec_{VERSION}',
+                            policy=f'native16_b2_mesec_{VERSION}'.replace('.', '_'),
                             engine_fingerprint=mesec_fingerprint,
+                            original_evidence_only=original_only,
                         )
+                        if original_only:
+                            raw_res['experiment_settings']['supplementary_evidence'] = 'none: B2 stopped before any probe; MESEC independently assesses original records'
                         raw_res['prediction'] = compact_mesec_prediction(raw_res['prediction'])
                         raw_res.pop('audit', None)
                         write(result_file, raw_res)

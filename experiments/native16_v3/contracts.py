@@ -83,11 +83,23 @@ def validate_intent(value, case):
     return copy.deepcopy(value)
 
 
-def validate_question(value, intent, case, previous):
+def validate_question(value, intent, case, previous, *, allow_initial_stop=False):
     require(isinstance(value, dict), 'Candidate must be an object')
     if value.get('stop') is True:
         require(isinstance(value.get('reason'), str) and value['reason'].strip(), 'Stop needs reason')
-        require(previous, 'Cannot stop before one accepted material question')
+        if not previous:
+            require(allow_initial_stop, 'Cannot stop before one accepted material question')
+            require(value.get('stop_basis') == 'original_answer_fully_supported',
+                    'Initial stop needs original_answer_fully_supported basis')
+            support = value.get('requirement_support')
+            require(isinstance(support, list), 'Initial stop needs requirement_support')
+            required = {r['id'] for r in intent['requirements']}
+            require({entry.get('requirement_id') for entry in support} == required,
+                    'Initial stop must cover every user requirement')
+            sources = catalog(case)
+            for entry in support:
+                require(citations(entry.get('citations'), sources, {'generation_context'}),
+                        'Initial stop needs exact selected-passage evidence for each requirement')
         return copy.deepcopy(value)
     requirements = {r['id']: r for r in intent['requirements']}
     rid = value.get('target_requirement_id')

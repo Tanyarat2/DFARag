@@ -269,6 +269,7 @@ def classify_case_with_mesec(
     spending_guard=None,
     policy=POLICY,
     engine_fingerprint=None,
+    original_evidence_only=False,
 ):
     """Thread-safe locked MESEC + finalize.py execution for one case (safe across 6 workers)."""
     from error_classification.ESEC.multi_turn import run as mesec, conditions, finalize as F
@@ -288,7 +289,10 @@ def classify_case_with_mesec(
 
     cond_upper = condition.upper()
     packages = {}
-    if cond_upper != 'B0':
+    if original_evidence_only:
+        if cond_upper != 'B2' or packet:
+            raise ValueError('Original-evidence-only mode requires B2 and no supplementary packet')
+    elif cond_upper != 'B0':
         conditions.check_packet(packet, cond_upper)
         packages = {case['case_id']: packet}
 
@@ -331,6 +335,7 @@ def classify_case_with_mesec(
                 'engine_fingerprint': engine_fingerprint,
                 'max_passes': 2,
                 'claim_batch_size': 4,
+                'original_evidence_only': original_evidence_only,
             },
             'usage': runner.usage,
             'api_calls': runner.api_calls,

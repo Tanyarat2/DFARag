@@ -154,6 +154,7 @@ def prepare(
             else 'Precommitted static diagnostic questions; Xie-inspired comparator, not an exact replication.'
         ),
         'b2_method': 'Adaptive next-question selection from previous verified diagnostic observations.',
+        'b2_initial_stop_policy': 'Zero probes allowed only with exact selected-passage citations covering every user requirement; MESEC independently classifies original records without supplementary observations.',
         'semantic_policy': (
             'MESEC locked engine (esec_engine_v2) + finalize.py.'
             if classifier == 'mesec'
@@ -180,7 +181,10 @@ def prepare(
         if not (reuse_cache / 'screen_exit_code.txt').is_file():
             raise ValueError('Stop the smoke run before reusing its request caches')
         native = {p: h for p, h in prior['sha256'].items() if p.startswith('.runtime/')}
-        if any(manifest['sha256'].get(p) != h for p, h in native.items()):
+        # This adapter never executes native retrieval/reranking/generation. Its
+        # B2 zero-probe handling cannot change an exact native request/cache hit.
+        adapters = {'.runtime/Question_generation/B2/run_mesec_matched.py'}
+        if any(manifest['sha256'].get(p) != h for p, h in native.items() if p not in adapters):
             raise ValueError('Native stage implementation changed; do not reuse its outputs')
         if (reuse_cache / '.request_cache').is_dir():
             shutil.copytree(reuse_cache / '.request_cache', output / '.request_cache')

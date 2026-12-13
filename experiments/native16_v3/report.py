@@ -34,7 +34,7 @@ def render(exp, progress=None):
                 for t in diagnostic.get('turns', []))
             checks = ''.join('<details><summary>'+escape(c['code']+' · '+names[c['code']]['name']+' · '+c['status'])
                 +'</summary><p>'+escape(c['reason'])+'</p><pre>'+escape(json.dumps(c, ensure_ascii=False, indent=2))+'</pre></details>'
-                for c in result['prediction']['checks']) if result else '<p>Failure classification pending.</p>'
+                for c in result['prediction'].get('checks', [])) if result else '<p>Failure classification pending.</p>'
             columns.append('<div class="arm"><h3>'+arm.upper()+' '+tag(row[arm] or [])+'</h3><p>Interview: '
                 +escape(diagnostic.get('status', 'waiting'))+' · '+str(len(diagnostic.get('turns', [])))+' answered probes</p>'
                 +'<p>Stop: '+escape(diagnostic.get('termination_reason', 'not finished'))

@@ -25,7 +25,7 @@ def next_question(case, intent, previous, observations, arm, model):
             if arm == 'b1' else 'Select the next question from previous diagnostic observations, whose factual claims remain fallible.')
         try:
             candidate = model.ask('planning', f'question_{len(previous)+1}_try_{attempt}',
-                pack(PLAN, packet), lambda value: validate_question(preserve_question_scope(value, intent), intent, case, previous), tokens=2500, repairs=0)
+                pack(PLAN, packet), lambda value: validate_question(preserve_question_scope(value, intent), intent, case, previous, allow_initial_stop=(arm == 'b2')), tokens=2500, repairs=0)
             if candidate.get('stop'):
                 return candidate
             review = model.ask('question_review', f'review_{len(previous)+1}_try_{attempt}',
@@ -135,6 +135,8 @@ def interview(case, native_meta, intent, arm, folder, model, answerer_factory, p
         require(record.get('input_sha256') == identity, 'Interview fingerprint changed')
         if record.get('status') == 'complete':
             validate_completed(record)
+            if record.get('original_evidence_only_stop'):
+                validate_question(record['original_evidence_only_stop'], intent, case, [], allow_initial_stop=(arm == 'b2'))
             if arm == 'b1':
                 plan = static_plan(case, intent, model, folder / 'static_plan.json')
                 require(record.get('static_plan_sha256') == plan['question_list_sha256'], 'Static plan changed after execution')
@@ -172,6 +174,9 @@ def interview(case, native_meta, intent, arm, folder, model, answerer_factory, p
                 candidate = next_question(case, intent, previous, compact_observations(record['turns']), arm, model)
                 if candidate.get('stop'):
                     record['termination_reason'] = candidate['reason']
+                    if not record['turns']:
+                        record['original_evidence_only_stop'] = copy.deepcopy(candidate)
+                        record['min_questions'] = 0
                     if candidate.get('coverage_complete') is False:
                         record.update(coverage_complete=False, unresolved_planning_feedback=candidate.get('unresolved_planning_feedback'))
                     break
@@ -203,7 +208,15 @@ def interview(case, native_meta, intent, arm, folder, model, answerer_factory, p
 
 
 def validate_completed(record):
-    require(1 <= len(record.get('turns', [])) <= 6 and not record.get('pending_question'), 'Interview minimum/maximum or pending answer invalid')
+    turns = record.get('turns', [])
+    initial_stop = record.get('original_evidence_only_stop')
+    if not turns and record.get('condition') == 'b2' and initial_stop:
+        require(initial_stop.get('stop_basis') == 'original_answer_fully_supported'
+                and initial_stop.get('requirement_support') and initial_stop.get('reason'),
+                'Initial stop needs saved original evidence support')
+        require(not record.get('pending_question'), 'Initial stop has a pending question')
+    else:
+        require(1 <= len(turns) <= 6 and not record.get('pending_question'), 'Interview minimum/maximum or pending answer invalid')
     for turn in record['turns']:
         require(turn.get('response', '').strip() and turn.get('question_review', {}).get('accepted') is True,
             'A counted probe needs an answer and accepted review')

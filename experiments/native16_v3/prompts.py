@@ -84,7 +84,14 @@ the competing factual interpretations. Do not just request generic "evidence".
 suspect_context_refs may name an actual original selected passage suspected of
 misleading the answer; leave [] if no text-grounded suspect exists. Never use
 reference-document counts to identify a suspect.
-Maximum six accepted answered probes, minimum one. Stop after the minimum when
+Maximum six accepted answered probes, normally minimum one. In ADAPTIVE mode,
+when original selected passages already support the original answer completely,
+stop before the first probe with {"stop":true,"reason":"...",
+"stop_basis":"original_answer_fully_supported","requirement_support":[
+{"requirement_id":"R1","citations":[{"ref":"context_1","quote":"exact selected passage substring"}]}]}.
+Cover EVERY intent requirement with exact supplied selected-passage refs/quotes.
+This is a proposal for independent MESEC assessment, not a failure-label verdict.
+Static precommitment still needs at least one question. Otherwise stop when
 all material targets are investigated or no distinct useful approach remains;
 preserve unresolved limitations. Do not ask quota-filling questions.
 One useful core question can be enough. In static precommitment, if another

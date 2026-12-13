@@ -34,7 +34,7 @@ def publish(exp, push=False):
             for folder in (exp/'arms'/arm/'cases').glob('case_*'):
                 paths += [folder/name for name in ('intent.json', 'static_plan.json', 'diagnostic_results.json',
                     'fairness_contract.json', 'controlled_replay.json', 'classification_input.json',
-                    'condition_packet.json', 'classification_result.json', 'classification_input_b0.json',
+                    'condition_packet.json', 'mesec_original_row.json', 'classification_result.json', 'classification_input_b0.json',
                     'classification_result_b0.json', 'model_usage.json')]
         hashes = {}
         for source in paths:
@@ -83,15 +83,21 @@ def publish(exp, push=False):
 
 
 def watch(exp, push):
-    previous = -1
+    manifest = read(exp/'experiment_manifest.json')
+    run_arms = manifest.get('run_arms') or ARMS
+    total = 16 * len(run_arms)
+    previous = None
     while True:
-        count = len(list((exp/'arms').glob('*/cases/*/classification_result.json')))
+        count = sum(len(list((exp/'arms'/arm/'cases').glob('*/classification_result.json')))
+                    for arm in run_arms)
         exited = (exp/'screen_exit_code.txt').exists()
-        if count != previous or exited:
+        progress = exp/'experiment_progress.json'
+        current = (count, progress.stat().st_mtime_ns if progress.exists() else 0, exited)
+        if current != previous:
             try:
                 publish(exp, push)
-                print(f'PUBLISHED {count}/32 V3 jobs; runner exited={exited}', flush=True)
-                previous = count
+                print(f'PUBLISHED {count}/{total} active jobs; runner exited={exited}', flush=True)
+                previous = current
                 if exited:
                     return
             except Exception as error:

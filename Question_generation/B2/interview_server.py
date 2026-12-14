@@ -344,11 +344,50 @@ def run_metrics(folder):
               'Unresolved Gold-positive labels count as missed labels.</p></section>')
 
 
-def case_page(folder, number, runs=None, run_key=None):
+def run_progress(folder):
+    path = folder / 'experiment_progress.json'
+    if not path.is_file():
+        return ''
+    progress = read_json(path)
+    completion_path = folder / 'completion.json'
+    completion = read_json(completion_path) if completion_path.is_file() else {}
+    status = completion.get('status', 'running')
+    completed = progress.get('completed_turns', 0)
+    total = progress.get('total_turns', 16)
+    running = progress.get('running_turns', 0)
+    errors = progress.get('error_turns', 0)
+    return ('<section class="run-progress"><h2>Run status · ' + h(status) + '</h2>'
+            + f'<p>{h(completed)}/{h(total)} turns classified · {h(running)} running · '
+            + f'{h(errors)} errors · {h(progress.get("workers", 4))} workers</p>'
+            + '<p class="note">Reload results to see saved progress. Scores cover completed pairs only until the run finishes.</p></section>')
+
+
+def run_picker(number, runs, run_key, arm=None):
+    if not runs or len(runs) < 2:
+        return ''
+    options = ''.join(
+        f'<option value="{h(key)}"{" selected" if key == run_key else ""}>{h(label)}</option>'
+        for key, (label, _) in runs.items())
+    condition = f'&arm={arm}' if arm in ('b0', 'b1', 'b2') else ''
+    return (f'<label class="run-picker">Question run<select data-case="{number}" '
+            f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}{condition}\'">'
+            f'{options}</select></label>')
+
+
+def paired_report(folder, number, runs, run_key, arm='b2'):
+    """Render one condition and case while retaining the complete saved evidence."""
+    from .paired_interview import paired_case_page
+    return paired_case_page(folder, number, runs, run_key, arm)
+
+
+def case_page(folder, number, runs=None, run_key=None, arm='b2'):
     manifest = read_json(folder / 'selection.json')
     selection = manifest['selection']
     if not 1 <= number <= len(selection):
         raise IndexError
+    protocol = folder / 'experiment_manifest.json'
+    if protocol.is_file() and read_json(protocol).get('arms') == ['b1', 'b2']:
+        return paired_report(folder, number, runs, run_key, arm)
     item = selection[number - 1]
     cases = {c['query_id']: c for c in read_json(folder / 'inputs.json')}
     case = cases[item['query_id']]
@@ -400,6 +439,8 @@ def case_page(folder, number, runs=None, run_key=None):
     reason = record.get('stop_reason') or record.get('termination_reason')
     if record.get('diagnostics_partial'):
         state = 'Partial interview'
+    if record.get('status') == 'generation_failed':
+        state = 'Question generation failed'
     if reason == 'draft_retries_exhausted':
         reason = 'The planner reached its retry limit for the next question.'
     budget = record.get('max_questions') or manifest.get('max_probes_per_failed_turn', 3)
@@ -415,21 +456,12 @@ def case_page(folder, number, runs=None, run_key=None):
         links += ' <a href="#ledger">3-Stage Ledger</a>'
     if comparison:
         links = '<a href="#classification">Gold / B0 / B2</a> ' + links
-    run_select = ''
-    if runs and len(runs) > 1:
-        options = ''.join(
-            f'<option value="{h(key)}"{" selected" if key == run_key else ""}>{h(label)}</option>'
-            for key, (label, _) in runs.items()
-        )
-        run_select = (
-            f'<label class="run-picker">Question run<select data-case="{number}" '
-            f'onchange="location.href=\'/?run=\'+encodeURIComponent(this.value)+\'&case={number}\'">'
-            f'{options}</select></label>')
+    run_select = run_picker(number, runs, run_key)
     return (f'<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">'
             f'<title>{title} | B2 interviews</title><link rel="stylesheet" href="/style.css">'
             f'<aside><strong>B2 interviews</strong>{run_select}<nav aria-label="Choose an interview">{"".join(nav)}</nav></aside>'
             f'<main><header><h1>{title}</h1><a href="/?run={h(run_key or "default")}&case={number}">Reload results</a></header>'
-            f'<p class="note">{h(scope_note)}</p>' + run_metrics(folder)
+            f'<p class="note">{h(scope_note)}</p>' + run_progress(folder) + run_metrics(folder)
             + f'<div class="jump">{links}</div>{"".join(blocks)}{end}</main></html>')
 
 
@@ -455,7 +487,8 @@ class InterviewHandler(BaseHTTPRequestHandler):
                 query = parse_qs(url.query)
                 key = query.get('run', ['default'])[0]
                 folder = runs.get(key, ('', self.folder))[1]
-                body = case_page(folder, number, runs, key).encode('utf-8')
+                arm = query.get('arm', ['b2'])[0]
+                body = case_page(folder, number, runs, key, arm).encode('utf-8')
             except (ValueError, IndexError) as exc:
                 if isinstance(exc, json.JSONDecodeError):
                     return self.send_error(503, 'Checkpoint is being updated. Please reload.')
@@ -475,9 +508,10 @@ class InterviewHandler(BaseHTTPRequestHandler):
 
 def discover_runs(folder):
     return {
-        path.name: (path.name.replace('b2_followup_', '').replace('_', ' '), path.resolve())
+        path.name: (('MESEC · ' if path.name.startswith('native16_mesec_') else '')
+                    + path.name.replace('b2_followup_', '').replace('_', ' '), path.resolve())
         for path in sorted(folder.glob('*'))
-        if path.name.startswith(('b2_followup_', 'native16')) and path.is_dir()
+        if path.name.startswith(('b2_followup_', 'native16', 'native100')) and path.is_dir()
         and (path / 'inputs.json').is_file() and (path / 'selection.json').is_file()
     }
 
@@ -486,7 +520,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--output-dir', type=Path, default=DEFAULT_RUN)
     parser.add_argument('--runs-dir', type=Path, default=Path('outputs/question_generation'))
-    parser.add_argument('--port', type=int, default=8772)
+    parser.add_argument('--port', type=int, default=8773)
     parser.add_argument('--open-browser', action='store_true')
     args = parser.parse_args()
     for name in ('inputs.json', 'selection.json'):

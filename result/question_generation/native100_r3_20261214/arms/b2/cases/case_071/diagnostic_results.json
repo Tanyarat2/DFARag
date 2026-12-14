@@ -1,0 +1,1033 @@
+[
+  {
+    "query_id": "Vector_N:e1b602e47ded79a35d8df4eefe194e39#5",
+    "question": "Can it handle the reverse order of text?",
+    "rag_answer": "I do not have specific information.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "Is it possible to build a dialog skill in a language other than English?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, it is possible to build a dialog skill in a language other than English. The retrieved evidence indicates that dialog skills can be created in various languages, including Arabic, Chinese (Simplified and Traditional), Czech, Dutch, French, German, Italian, Japanese, Korean, Portuguese (Brazilian), and Spanish. Additionally, the universal language model can be used to support languages for which no dedicated model is available. The language selection process allows users to choose from a list of supported languages or use the universal model."
+      },
+      {
+        "role": "user",
+        "content": "What are the other skills and what languages are supported for them?"
+      },
+      {
+        "role": "assistant",
+        "content": "The supported skills are Dialog skills, Search skills, and Actions skills. The languages supported for these skills include Arabic (ar), Chinese (Simplified) (zh-cn), Chinese (Traditional) (zh-tw), Czech (cs), Dutch (nl), English (en-us), French (fr), German (de), Italian (it), Japanese (ja), Korean (ko), Portuguese (Brazilian) (pt-br), Spanish (es), and the Universal language model (xx). The Universal language model is used for languages without dedicated models, such as Russian or Hindi."
+      },
+      {
+        "role": "user",
+        "content": "how many skills can I create?"
+      },
+      {
+        "role": "assistant",
+        "content": "The number of skills you can create depends on your Watson Assistant plan type. The plan limits are as follows: Enterprise (100 skills), Premium (legacy) (100 skills), Plus (50 skills), Standard (legacy) (20 skills), and Lite, Trial (5 skills). Additionally, you can connect one skill of each type (dialog, search, or actions) to your assistant."
+      },
+      {
+        "role": "user",
+        "content": "What about Hebrew?"
+      },
+      {
+        "role": "assistant",
+        "content": "Hebrew is not explicitly listed as a supported language for dialog skills in the retrieved evidence. The supported languages include Arabic, Chinese (Simplified and Traditional), Czech, Dutch, English, French, German, Italian, Japanese, Korean, Portuguese (Brazilian), and Spanish, along with the Universal language model. If you need support for Hebrew, you may need to use the Universal language model or check for additional updates or features that might support it."
+      }
+    ],
+    "generation_context": [
+      {
+        "id": "ibmcld_00539-2548-4016",
+        "title": "",
+        "text": "\"type\": \"json\"\n}\n\n\n\n\n\n Can I sort in reverse order? \n\nYes! IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two. For example, a query that sorts some fields in ascending order, and a query where descending is not allowed.\n\nThis query returns documents that match firstname and surname and sorts by surname/firstname/date descending:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\n{ \"firstname\": \"desc\" },\n{ \"surname\": \"desc\" },\n{ \"date\": \"desc\" }\n],\n\"limit\": 10\n}\n\nA suitable index must be present that contains the selector fields and the sort fields. Otherwise, IBM Cloudant refuses to execute the query. A suitable index definition for the previous query is shown next:\n\n{\n\"index\": {\n\"fields\": [\n\"firstname\",\n\"surname\",\n\"date\"\n]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"json\"\n}\n\nThe previous index is suitable for both ascending and descending sort order.\n\n\n\n\n\n How can I tell if an index is backing a query? \n\nThe [POST /{db}/_explain](https://cloud.ibm.com/apidocs/cloudant?code=javapostexplain) API endpoint when passed a JSON object that is usually sent to the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) endpoint, explains how such a query is handled and which indexes, if any, might be used.\n\nIf the index object in the response indicates that \"all_docs\" is being used, a full database scan is required to service the query.",
+        "score": 0.40190550684928894,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_00539-2548-4016"
+        ],
+        "retrieval_rank": 1,
+        "retrieval_score": 0.40190550684928894,
+        "rerank_score": 0.2751673460006714,
+        "rerank_rank": 1,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 453,
+            "document_tokens": 453,
+            "logit": 0.2751673460006714
+          }
+        ],
+        "chunk_id": "ibmcld_00539-2548-4016",
+        "doc_id": "ibmcld_00539-2548-4016"
+      },
+      {
+        "id": "ibmcld_00539-1510-2962",
+        "title": "",
+        "text": "For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byName\",\n\"type\": \"json\"\n}\n\nFor more information, see [Creating an Index](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querycreating-an-index).\n\n\n\n\n\n Can I sort my search results with IBM Cloudant Query? \n\nYes! The _find JSON syntax allows for a sort parameter to be provided listing the attribute or attributes to sort by. In this case, we are sorting by date:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10\n}\n\nA suitable index must be present that contains the selector fields and the sort fields. Otherwise, IBM Cloudant refuses to execute the query. A suitable index definition for the previous query is shown next:\n\n{\n\"index\": {\n\"fields\": [\n\"firstname\",\n\"surname\",\n\"date\"\n]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"json\"\n}\n\n\n\n\n\n Can I sort in reverse order? \n\nYes! IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two. For example, a query that sorts some fields in ascending order, and a query where descending is not allowed.\n\nThis query returns documents that match firstname and surname and sorts by surname/firstname/date descending:\n\n{\n\"selector\": {",
+        "score": 0.3571711778640747,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_00539-1510-2962"
+        ],
+        "retrieval_rank": 12,
+        "retrieval_score": 0.3571711778640747,
+        "rerank_score": -1.1121615171432495,
+        "rerank_rank": 2,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 452,
+            "document_tokens": 452,
+            "logit": -1.1121615171432495
+          }
+        ],
+        "chunk_id": "ibmcld_00539-1510-2962",
+        "doc_id": "ibmcld_00539-1510-2962"
+      },
+      {
+        "id": "ibmcld_02882-17458-19472",
+        "title": "",
+        "text": "(https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/variety.png)\n\nYou can choose to rotate through the response variations sequentially or in random order. By default, responses are rotated sequentially, as if they were chosen from an ordered list.\n\nTo change the sequence in which individual text responses are returned, complete the following steps:\n\n\n\n1. Add each variation of the response into its own response variation field. For example:\n\n\n\nVarying responses\n\n Response variations \n\n Hello. \n Hi. \n Howdy! \n\n\n\n2. For the response variation setting, choose one of the following settings:\n\n\n\n* sequential: The system returns the first response variation the first time the dialog node is triggered, the second response variation the second time the node is triggered, and so on, in the same order as you define the variations in the node.\n\nResults in responses being returned in the following order when the node is processed:\n\n\n\n* First time:\n\nHello.\n* Second time:\n\nHi.\n* Third time:\n\nHowdy!\n\n\n\n* random: The system randomly selects a text string from the variations list the first time the dialog node is triggered, and randomly selects another variation the next time, but without repeating the same text string consecutively.\n\nExample of the order that responses might be returned in when the node is processed:\n\n\n\n* First time:\n\nHowdy!\n* Second time:\n\nHi.\n* Third time:\n\nHello.\n\n\n\n\n\n\n\n\n\n\n\n\n\n Rich responses \n\nYou can return responses with multimedia or interactive elements such as images or clickable buttons to simplify the interaction model of your application and enhance the user experience.\n\nIn addition to the default response type of Text, for which you specify the text to return to the user as a response, the following response types are supported:\n\n\n\n* Connect to human agent: The dialog calls a service that you designate, typically a service that manages human agent support ticket queues, to pass off the conversation to a person.",
+        "score": 0.34865233302116394,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-overview"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_02882-17458-19472"
+        ],
+        "retrieval_rank": 16,
+        "retrieval_score": 0.34865233302116394,
+        "rerank_score": -3.38809871673584,
+        "rerank_rank": 3,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 457,
+            "document_tokens": 457,
+            "logit": -3.38809871673584
+          }
+        ],
+        "chunk_id": "ibmcld_02882-17458-19472",
+        "doc_id": "ibmcld_02882-17458-19472"
+      },
+      {
+        "id": "ibmcld_03218-31027-32769",
+        "title": "",
+        "text": "If you do not take action, the same text response is displayed a second time to let users know they have returned to the node they digressed away from. You can make it clearer to users that they have returned to the original conversation thread by specifying a unique message to be displayed when they return.\n\nFor example, if the original text response for the node is, What's the order number?, then you might want to display a message like, Now let's get back to where we left off. What is the order number? when users return to the node.\n\nTo do so, use the following syntax to specify the node text response:\n\n<? (returning_from_digression)? \"post-digression message\" : \"first-time message\" ?>\n\nFor example:\n\n<? (returning_from_digression)? \"Now, let's get back to where we left off.\nWhat is the order number?\" : \"What's the order number?\" ?>\n\nYou cannot include SpEL expressions or shorthand syntax in the text responses that you add. In fact, you cannot use shorthand syntax at all. Instead, you must build the message by concatenating the text strings and full SpEL expression syntax together to form the full response.\n\nFor example, use the following syntax to include a context variable in a text response that you would normally specify as, What can I do for you, $username?:\n\n<? (returning_from_digression)? \"Where were we, \" +\ncontext\"username\"] + \"? Oh right, I was asking what can I do\nfor you today.\" : \"What can I do for you today, \" +\ncontext\"username\"] + \"?\" ?>\n\nFor full SpEL expression syntax details, see Expression for accessing objects]] ! ! ! ! ! .\n* Preventing returns: In some cases, you might want to prevent a return to the interrupted conversation flow based on a choice the user makes in the current dialog flow.",
+        "score": 0.36017075181007385,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_03218-31027-32769"
+        ],
+        "retrieval_rank": 8,
+        "retrieval_score": 0.36017075181007385,
+        "rerank_score": -4.688536167144775,
+        "rerank_rank": 4,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 447,
+            "document_tokens": 447,
+            "logit": -4.688536167144775
+          }
+        ],
+        "chunk_id": "ibmcld_03218-31027-32769",
+        "doc_id": "ibmcld_03218-31027-32769"
+      },
+      {
+        "id": "ibmcld_07098-14930-16616",
+        "title": "",
+        "text": "Ascending order is the default sort direction.<-- </section \"id=\"section-sort\" \"> --><-- <section \"id=\"section-highlight\" \"> --> highlight A Boolean value that specifies whether to include a highlight object in the returned output. When included, the highlight returns keys that are field names and values that are arrays. The arrays contain segments of query-matching text that is highlighted by using the HTML emphasis (<em>) tag.This parameter is ignored if passages.enabled and passages.per_document are true, in which case passages are returned for each document instead of highlights.Currently, if the query searches for an exact match of an enrichment mention, only lowercase matches are highlighted. When the includes operator is used, upper- and lowercase matches are highlighted.The output lists the highlight object after the enriched_text object, as shown in the following example. curl -H \"Authorization: Bearer {token}\" 'https://{hostname}/{instance_name}/v2/projects/{project_id}/collections/{collection_id}/query?version=2019-11-29&natural_language_query=Hybrid%20cloud%20companies&highlight=true'\nThe JSON that is returned has the following format: {\n\"highlight\": {\n\"extracted_metadata.title\":\n\"IBM to Acquire Sanovi Technologies to Expand Disaster Recovery Services for <em>Hybrid</em> <em>Cloud</em>\"\n],\n\"enriched_text.concepts.text\":\n\"Privately held <em>company</em>\",\n\"<em>Cloud</em> computing\"\n],\n\"text\":\n\" Sanovi Technologies, a privately held <em>company</em> that provides <em>hybrid</em> <em>cloud</em> recovery, <em>cloud</em> migration\",\n\"IBM to Acquire Sanovi Technologies to Expand Disaster Recovery Services for <em>Hybrid</em> <em>Cloud</em>nnPublished\",",
+        "score": 0.3565272390842438,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-query-parameters"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_07098-14930-16616"
+        ],
+        "retrieval_rank": 13,
+        "retrieval_score": 0.3565272390842438,
+        "rerank_score": -5.206903457641602,
+        "rerank_rank": 5,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 499,
+            "document_tokens": 499,
+            "logit": -5.206903457641602
+          }
+        ],
+        "chunk_id": "ibmcld_07098-14930-16616",
+        "doc_id": "ibmcld_07098-14930-16616"
+      }
+    ],
+    "input_sha256": "e6d375e9db65583a46c7a3edb02aa5f8d2ea133243ae6d10b6669dd810d4b61a",
+    "condition": "b2",
+    "intent": {
+      "query_role": "continuation",
+      "resolved_request": "Ask whether the dialog skill or language support can handle right-to-left text, particularly for Hebrew.",
+      "ambiguities": [
+        "Whether the question is specifically about Hebrew or about right-to-left text in general."
+      ],
+      "anchors": [
+        {
+          "id": "A1",
+          "ref": "query",
+          "quote": "reverse order of text",
+          "use": "user_intent"
+        },
+        {
+          "id": "A2",
+          "ref": "history_7",
+          "quote": "What about Hebrew?",
+          "use": "referent_only"
+        },
+        {
+          "id": "A3",
+          "ref": "history_1",
+          "quote": "dialog skill",
+          "use": "referent_only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Determine whether the relevant skill or language support can handle text written in reverse order (right-to-left).",
+          "importance": "core",
+          "anchor_ids": [
+            "A1"
+          ],
+          "protected_terms": [
+            "reverse order of text"
+          ]
+        },
+        {
+          "id": "R2",
+          "description": "Connect the question to the preceding discussion of Hebrew support.",
+          "importance": "supporting",
+          "anchor_ids": [
+            "A2"
+          ],
+          "protected_terms": [
+            "Hebrew"
+          ]
+        }
+      ]
+    },
+    "fairness_contract": {
+      "version": "fair_static_adaptive_v3",
+      "initial_information_sha256": "d6b5564eed28e0754543e6561355a5478eae761b706e66c146ae616bfa27ee25",
+      "intent_sha256": "cc63304557f2eb574a6517b8fabc33597c017cb3dc57209f6f1058c52a29572d",
+      "budget": {
+        "max_answered_probes": 6,
+        "min_answered_probes": 1,
+        "max_planning_requests": 18,
+        "max_question_reviews": 36,
+        "max_original_scope_checks": 36,
+        "max_fresh_answer_checks": 12,
+        "max_intervention_groups": 1,
+        "max_replay_generations": 3,
+        "max_classification_requests": 4
+      },
+      "active_codes": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "classifier_condition_blind": true
+    },
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "For dialog skills, what available information directly addresses support for the reverse order of text, particularly for Hebrew, and what remains undetermined?",
+        "response": "For dialog skills, the available information directly addresses support for the reverse order of text, particularly for Hebrew. It mentions that if your skill supports a language with right-to-left directional text, such as Hebrew, you need to configure the bidirectional capabilities. However, what remains undetermined is whether the universal language model or other specific features fully support Hebrew's reverse text order, as no explicit confirmation is provided in the retrieved evidence.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "The question directly seeks information about dialog-skill support for right-to-left text, including Hebrew, and asks what remains undetermined without treating the prior abstention as an absence claim. Its findings would advance the core capability requirement while preserving the Hebrew context."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "For dialog skills, what available information directly addresses support for the reverse order of text, particularly for Hebrew, and what remains undetermined?",
+          "category": "missing_information_questions",
+          "probe_kind": "core_fact",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "Whether dialog skills support right-to-left text, particularly Hebrew",
+          "dependency_reason": "This directly investigates the requested text-direction capability and connects it to the preceding Hebrew-support discussion.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "The question directly seeks information about dialog-skill support for right-to-left text, including Hebrew, and asks what remains undetermined without treating the prior abstention as an absence claim. Its findings would advance the core capability requirement while preserving the Hebrew context."
+          }
+        },
+        "rag_trace": {
+          "answer": "For dialog skills, the available information directly addresses support for the reverse order of text, particularly for Hebrew. It mentions that if your skill supports a language with right-to-left directional text, such as Hebrew, you need to configure the bidirectional capabilities. However, what remains undetermined is whether the universal language model or other specific features fully support Hebrew's reverse text order, as no explicit confirmation is provided in the retrieved evidence.",
+          "answer_mode": "live_native_rag",
+          "backend": "vector",
+          "source_method": "Vector_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_02839-3583-5403",
+              "title": "",
+              "text": "If your skill will support a language with right-to-left directional text, such as Hebrew, configure the bidirectional capabilities.\n\nClick the options icon from the skill tile ![Skill options icon](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/kebab.png), and then select Language preferences. Click the Enable bidirectional capabilities switch. Specify any settings that you want to configure.\n\nFor more information, see [Configuring bidirectional languages](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-language-supportlanguage-support-configure-bidirectional).\n\n\n\nNext, start building your conversation.\n\nAs you follow the normal steps to design a conversational flow, you teach the universal language model about the language you want your skill to support. It is by adding training data that is written in the target language that the universal model is constructed. Add intents, intent user examples, and entities. The universal language model adapts to understand and support your language of choice.\n\n\n\n\n\n Integration considerations \n\nWhen your skill is ready, you can add it to an assistant and deploy it. Keep these tips in mind:\n\n\n\n* Search skill: If you build an assistant that specializes in a single language, be sure to connect it to data collections that are written in that language. For more information about the languages that are supported by Discovery, see [Language support](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-language-support).\n* Web chat: Web chat has some hardcoded strings that you can customize to reflect your target language. For more information, see [Global audience support](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-web-chat-basicsweb-chat-basics-global).",
+              "score": 0.4928136467933655,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-assistant-language"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02839-3583-5403"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 0.4928136467933655,
+              "rerank_score": -1.19998037815094,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 461,
+                  "document_tokens": 461,
+                  "logit": -1.19998037815094
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03027-1508-2968",
+              "title": "",
+              "text": "Language [Dialog skill](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-dialog-add) [Search skill](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-add) \n\n English (en) GA GA \n Arabic (ar) GA GA \n Chinese (Simplified) (zh-cn) GA GA \n Chinese (Traditional) (zh-tw) GA GA \n Czech (cs) GA GA \n Dutch (nl) GA GA \n French (fr) GA GA \n German (de) GA GA \n Italian (it) GA GA \n Japanese (ja) GA GA \n Korean (ko) GA GA \n Portuguese (Brazilian) (pt-br) GA GA \n Spanish (es) GA GA \n Universal (xx) GA GA \n\n\n\n\n\n\n\n Intent feature support details \n\n\n\nTable 3. Intent feature support details\n\n Language [Content Catalog](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-catalog) [Irrelevance detection](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-irrelevance-detection) [Enhanced intent detection](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-intent-detection) \n\n English (en) GA GA GA \n Arabic (ar) GA (except Covid-19) NA NA \n Chinese (Simplified) (zh-cn) NA NA NA \n Chinese (Traditional) (zh-tw) NA NA NA \n Czech (cs) NA NA NA \n Dutch (nl) NA NA NA \n French (fr) GA NA NA \n German (de) GA (except Covid-19) NA NA \n Italian (it) GA (except Covid-19) NA NA \n Japanese (ja) GA (except Covid-19) NA NA \n Korean (ko) NA NA NA \n Portuguese (Brazilian) (pt-br) GA NA NA \n Spanish (es) GA NA NA \n Universal (xx) NA GA GA \n\n\n\n\n\n\n\n User input processing support details \n\n\n\nTable 4.",
+              "score": 0.4833858907222748,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-language-support"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03027-1508-2968"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 0.4833858907222748,
+              "rerank_score": -2.7752890586853027,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 467,
+                  "document_tokens": 467,
+                  "logit": -2.7752890586853027
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03027-6555-8367",
+              "title": "",
+              "text": "The language property is set to the original language of the skill. For example, the language property is en for an English skill.\n4. Change the value of this property to the language you want to use instead. For example, change it to fr for French or de for German.\n5. Save the changes to the JSON file, and then upload the edited file, overwriting the existing skill.\n\n\n\n\n\n\n\n Configuring bidirectional languages \n\nFor bidirectional languages, such as Arabic, you can change your skill preferences.\n\n\n\n1. From your skill tile, click the Actions drop-down menu, and then select Language Preferences.\n\nThis option is only available for skills that are configured to use a bidirectional language.\n2. Select from the following options for your skill:\n\n\n\n* GUI Direction: Specifies the layout direction of elements, such as buttons or menus, in the graphical user interface. Choose LTR (left-to-right) or RTL (right-to-left). If not specified, the tool follows the web browser GUI direction setting.\n* Text Direction: Specifies the direction of typed text. Choose LTR (left-to-right), RTL (right-to-left), or Auto (which automatically chooses the text direction based on your system settings). The None option displays left-to-right text.\n* Numeric Shaping: Specifies which form of numerals to use when presenting regular digits. Choose from Nominal, Arabic-Indic, or Arabic-European. The None option will display Western numerals.\n* Calendar Type: Specifies how you choose filtering dates in the skill UI. Choose Islamic-Civil, Islamic-Tabular, Islamic-Umm al-Qura, or Gregorian.\n\n\n\nThis setting is not reflected in the Try it out panel.\n\n![Bidi options](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/bidi-options.png)\n3. Click the X to close the page.",
+              "score": 0.46289968490600586,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-language-support"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03027-6555-8367"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 0.46289968490600586,
+              "rerank_score": -5.892754554748535,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 470,
+                  "document_tokens": 470,
+                  "logit": -5.892754554748535
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03353-6854-8737",
+              "title": "",
+              "text": "Save the changes to the JSON file, and then upload the edited file, overwriting the existing skill.\n\n\n\n\n\n\n\n Configuring bidirectional languages \n\nFor bidirectional languages, such as Arabic, you can change your skill preferences.\n\n\n\n1. From your skill tile, click the Actions drop-down menu, and then select Language Preferences.\n\nThis option is only available for skills that are configured to use a bidirectional language.\n2. Select from the following options for your skill:\n\n\n\n* GUI Direction: Specifies the layout direction of elements, such as buttons or menus, in the graphical user interface. Choose LTR (left-to-right) or RTL (right-to-left). If not specified, the tool follows the web browser GUI direction setting.\n* Text Direction: Specifies the direction of typed text. Choose LTR (left-to-right) or RTL (right-to-left), or select Auto which will automatically choose the text direction based on your system settings. The None option will display left-to-right text.\n* Numeric Shaping: Specifies which form of numerals to use when presenting regular digits. Choose from Nominal, Arabic-Indic, or Arabic-European. The None option will display Western numerals.\n* Calendar Type: Specifies how you choose filtering dates in the skill UI. Choose Islamic-Civil, Islamic-Tabular, Islamic-Umm al-Qura, or Gregorian.\n\n\n\nThis setting is not reflected in the \"Try it out\" panel.\n\n![Bidi options](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/bidi-options.png)\n3. Click the X to close the page. Your changes are saved automatically.\n\n\n\n\n\n\n\n Working with accented characters \n\nIn a conversational setting, users might or might not use accents while interacting with the Watson Assistant service. As such, both accented and non-accented versions of words might be treated the same for intent detection and entity recognition.",
+              "score": 0.45874419808387756,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-language-support"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03353-6854-8737"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 0.45874419808387756,
+              "rerank_score": -5.180784225463867,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 479,
+                  "document_tokens": 479,
+                  "logit": -5.180784225463867
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03353-1684-3127",
+              "title": "",
+              "text": "Language [Actions skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-actions-add) [Dialog skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-dialog-add) [Search skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-add) \n\n English (en) GA GA GA \n Arabic (ar) GA GA GA \n Chinese (Simplified) (zh-cn) GA GA GA \n Chinese (Traditional) (zh-tw) GA GA GA \n Czech (cs) GA GA GA \n Dutch (nl) GA GA GA \n French (fr) GA GA GA \n German (de) GA GA GA \n Italian (it) GA GA GA \n Japanese (ja) GA GA GA \n Korean (ko) GA GA GA \n Portuguese (Brazilian) (pt-br) GA GA GA \n Spanish (es) GA GA GA \n Universal (xx) GA GA GA \n\n\n\n\n\n\n\n Intent feature support details \n\n\n\nTable 3. Intent feature support details\n\n Language [Content Catalog](https://cloud.ibm.com/docs/assistant?topic=assistant-catalog) [Algorithm version](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-algorithm-version) \n\n English (en) GA GA \n Arabic (ar) GA (except Covid-19) GA \n Chinese (Simplified) (zh-cn) NA GA \n Chinese (Traditional) (zh-tw) NA GA \n Czech (cs) NA GA \n Dutch (nl) NA GA \n French (fr) GA GA \n German (de) GA (except Covid-19) GA \n Italian (it) GA (except Covid-19) GA \n Japanese (ja) GA (except Covid-19) GA \n Korean (ko) NA GA \n Portuguese (Brazilian) (pt-br) GA GA \n Spanish (es) GA GA \n Universal (xx) NA NA \n\n\n\n\n\n\n\n User input processing support details \n\n\n\nTable 4. User input processing support details",
+              "score": 0.4571317136287689,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-language-support"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03353-1684-3127"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 0.4571317136287689,
+              "rerank_score": -2.9237282276153564,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 456,
+                  "document_tokens": 456,
+                  "logit": -2.9237282276153564
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09913-1307-2928",
+              "title": "",
+              "text": "* [French](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportfrench)\n* [German](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportgerman)\n* [Hebrew](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supporthebrew)\n* [Hindi](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supporthindi)\n* [Italian](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportitalian)\n* [Japanese](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportjapanese)\n* [Korean](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportkorean)\n* [Norwegian](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportnorwegian)\n* [Norwegian (Bokmal)](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportnorwegian-bokmal)\n* [Norwegian (Nyorsk)](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportnorwegian-nyorsk)\n* [Polish](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportpolish)\n* [Portuguese](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-supportportuguese)",
+              "score": 0.44978848099708557,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-language-support"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09913-1307-2928"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 0.44978848099708557,
+              "rerank_score": -4.911901473999023,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 506,
+                  "document_tokens": 506,
+                  "logit": -4.911901473999023
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03218-20571-22520",
+              "title": "",
+              "text": "!]<-- </ol> -->After you finish testing, remove any SpEL expressions that you appended to node responses, or add back any original responses that you replaced with expressions, and repopulate any name or external node name fields from which you removed text.<-- </section \"id=\"section-dialog-runtime-disambig-test\" \"> --><-- </section \"id=\"section-dialog-runtime-disambiguation\" \"> --><-- <section \"id=\"section-dialog-runtime-digressions\" \"> --> Digressions A digression occurs when a user is in the middle of a dialog flow that is designed to address one goal, and abruptly switches topics to initiate a dialog flow that is designed to address a different goal. The dialog has always supported the user's ability to change subjects. If none of the nodes in the dialog branch that is being processed match the goal of the user's latest input, the conversation goes back out to the tree to check the root node conditions for an appropriate match. The digression settings that are available per node give you the ability to tailor this behavior even more.With digression settings, you can allow the conversation to return to the dialog flow that was interrupted when the digression occurred. For example, the user might be ordering a new phone, but switches topics to ask about tablets. Your dialog can answer the question about tablets, and then bring the user back to where they left off in the process of ordering a phone. Allowing digressions to occur and return gives your users more control over the flow of the conversation at run time. They can change topics, follow a dialog flow about the unrelated topic to its end, and then return to where they were before. The result is a dialog flow that more closely simulates a human-to-human conversation.<-- <ul> --> * Before you begin]] * Customizing digressions]] * Digression usage tips]] * Disabling digressions into a root node]] * Digression tutorial]] * Design considerations]] ! ! ! !!!! ! !",
+              "score": 0.44961974024772644,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03218-20571-22520"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 0.44961974024772644,
+              "rerank_score": -5.283984661102295,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 486,
+                  "document_tokens": 486,
+                  "logit": -5.283984661102295
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_02961-2870-4843",
+              "title": "",
+              "text": "You can change how someone reacts to your system based simply on how you phrase a response. Changing one line of text can prevent you from having to write multiple lines of code to implement a complex programmatic solution.\n* Back up your skill frequently. See [Downloading a skill](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-dialog-addskill-dialog-add-download).\n\n\n\n\n\n\n\n Tips for capturing information from user input \n\nIt can be difficult to know the syntax to use in your dialog node to accurately capture the information you want to find in the user input. Here are some approaches you can use to address common goals.\n\n\n\n* Returning the user's input: You can capture the exact text uttered by the user and return it in your response. Use the following SpEL expression in a response to repeat the text that the user specified back in the response:\n\nYou said: <? input.text ?>.\n\nIf autocorrection is on, and you want to return the user's original input before it was corrected, you can use <? input.original_text ?>. But, be sure to use a response condition that checks whether the original_text field exists first.\n* Determining the number of words in user input: You can perform any of the supported String methods on the input.text object. For example, you can find out how many words there are in a user utterance by using the following SpEL expression:\n\ninput.text.split(' ').size()\n\nSee [Expression language methods for String](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-methodsdialog-methods-strings) to learn about more methods you can use.\n* Dealing with multiple intents: A user enters input that expresses a wish to complete two separate tasks. I want to open a savings account and apply for a credit card. How does the dialog recognize and address both of them? See the [Compound questions](https://sodoherty.ai/2017/02/06/compound-questions/) entry from Simon O'Doherty's blog for strategies you can try.",
+              "score": 0.4495399296283722,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-tips"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02961-2870-4843"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 0.4495399296283722,
+              "rerank_score": -4.522238254547119,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 501,
+                  "document_tokens": 501,
+                  "logit": -4.522238254547119
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03282-3030-5026",
+              "title": "",
+              "text": "You can change how someone reacts to your system based simply on how you phrase a response. Changing one line of text can prevent you from having to write multiple lines of code to implement a complex programmatic solution.\n* Back up your skill frequently. See [Downloading a skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-tasksskill-tasks-download).\n\n\n\n\n\n\n\n Tips for capturing information from user input \n\nIt can be difficult to know the syntax to use in your dialog node to accurately capture the information you want to find in the user input. Here are some approaches you can use to address common goals.\n\n\n\n* Returning the user's input: You can capture the exact text uttered by the user and return it in your response. Use the following SpEL expression in a response to repeat the text that the user specified back in the response:\n\nYou said: <? input.text ?>.\n\nIf autocorrection is on, and you want to return the user's original input before it was corrected, you can use <? input.original_text ?>. But, be sure to use a response condition that checks whether the original_text field exists first.\n* Determining the number of words in user input: You can perform any of the supported String methods on the input.text object. For example, you can find out how many words there are in a user utterance by using the following SpEL expression:\n\ninput.text.split(' ').size()\n\nSee [Expression language methods for String](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-methodsdialog-methods-strings) to learn about more methods you can use.\n* Dealing with multiple intents: A user enters input that expresses a wish to complete two separate tasks. I want to open a savings account and apply for a credit card. How does the dialog recognize and address both of them? See the [Compound questions](https://sodoherty.ai/2017/02/06/compound-questions/) entry from Simon O'Doherty's blog for strategies you can try. (Simon is a developer on the Watson Assistant team.)",
+              "score": 0.44446396827697754,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-tips"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03282-3030-5026"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 0.44446396827697754,
+              "rerank_score": -4.447963714599609,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 501,
+                  "document_tokens": 501,
+                  "logit": -4.447963714599609
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_02900-23378-25261",
+              "title": "",
+              "text": "In this example, the eCommerce_Cancel_Product_Order intent has a close confidence score of 46%.As a result, when the user input is i must cancel it today, both dialog nodes are likely to be considered viable candidates to respond. To determine which dialog node to process, the assistant asks the user to pick one. And to help the user choose between them, the assistant provides a short summary of what each node does. The summary text is extracted directly from the external node name information that is specified for each node.!]Notice that your assistant recognizes the term today in the user input as a date, a mention of the @sys-date entity. If your dialog tree contains a node that conditions on the @sys-date entity, then it is also included in the list of disambiguation choices. This image shows it included in the list as the Capture date information option.!]The following video explains the benefits of using disambiguation. A few things have changed since the video was created:<-- <ul> --> * You enable dismabiguation from the Options page instead of a Settings link from the Dialog page. * You can also set a maximum number of options to display in the disambiguation list.<-- </ul> --><-- </section \"id=\"section-dialog-runtime-disambig-example\" \"> --><-- <section \"id=\"section-dialog-runtime-disambig-enable\" \"> --> Enabling disambiguation To enable disambiguation, complete the following steps:<-- <ol> -->1. From the Skills menu of the dialog skill where you want to enable disabmiguation, click Options.2. On the Disambiguation page, switch the toggle to On.3. In the Disambiguation message field, add text to show before the list of dialog node options. For example, What do you want to do?4. In the Anything else field, add text to display as an additional option that users can pick if none of the other dialog node options reflect what the user wants to do.",
+              "score": 0.44226184487342834,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02900-23378-25261"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 0.44226184487342834,
+              "rerank_score": -4.313798904418945,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 487,
+                  "document_tokens": 487,
+                  "logit": -4.313798904418945
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03218-4992-6839",
+              "title": "",
+              "text": "If present and if a description is added to it, then the text is taken from the external node name field instead.The description that is displayed in the disambiguation list comes from the name (or external node name) of the last node that is processed in the branch where the intent match occurs. For more information, see Disable jumped-to utility nodes]Choosing nodes to disable] Service prompts the user to choose from a list of dialog options, including Cancel an account, Cancel a product order, and None of the above.Service prompts the user to choose from a list of dialog options_ including Cancel an account_ Cancel a product order_ and None of the above_.] Service prompts the user to choose from a list of dialog options, including Capture date information.Service prompts the user to choose from a list of dialog options_ including Capture date information_.] ! ! ! .!]Notice that your assistant recognizes the term today in the user input as a date, a mention of the @sys-date entity. If your dialog tree contains a node that conditions on the @sys-date entity, then it is also likely to be included in the list of disambiguation choices. This image shows it included in the list as the Capture date information option.!]<-- </section \"id=\"section-dialog-runtime-disambig-example\" \"> --><-- <section \"id=\"section-dialog-runtime-disambig-edit\" \"> --> Editing the disambiguation configuration Disambiguation is enabled automatically for all new dialog skills. You can change the settings that are applied automatically to disambiguation from the Options page.To edit the disambiguation settings, complete the following steps:<-- <ol> -->1. From the Skills menu, click Options.2. Click Disambiguation.3. In the Disambiguation message field, add text to show before the list of dialog node options. For example, What do you want to do?4.",
+              "score": 0.44090697169303894,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03218-4992-6839"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 0.44090697169303894,
+              "rerank_score": -4.050461769104004,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 465,
+                  "document_tokens": 465,
+                  "logit": -4.050461769104004
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03038-1434-2614",
+              "title": "",
+              "text": "dialog {release-name}-dialog {release-name}-dialog-{pod-id} 2-10 with HPA \n ed-mm {release-name}-ed-mm {release-name}-ed-mm-{pod-id} 2-10 with HPA \n master {release-name}-master {release-name}-master-{pod-id} 2-10 with HPA \n nlu {release-name}-nlu {release-name}-nlu-{pod-id} 2-10 with HPA \n recommends {release-name}-recommends {release-name}-recommends-{pod-id} 2 \n SIREG {release-name}-sireg-de-tok-{version} {release-name}-sireg-de-tok-{pod-id} 2 \n SIREG {release-name}-sireg-ja-tok-{version} {release-name}-sireg-ja-tok-{pod-id} 2 \n SIREG {release-name}-sireg-ko-tok-{version} {release-name}-sireg-ko-tok-{pod-id} 2 \n SIREG {release-name}-sireg-zhcn-tok-{version} {release-name}-sireg-zhcn-tok-{pod-id} 2 \n Dialog skill {release-name}-skill-conversation {release-name}-skill-conversation-{pod-id} 2-10 with HPA \n Search skill {release-name}-skill-search {release-name}-skill-search-{pod-id} 2-10 with HPA \n Store {release-name}-store {release-name}-store-{pod-id} 2-10 with HPA \n PostgreSQL {release-name}-store-postgres-proxy {release-name}-store-postgres-proxy-{pod-id} 2 \n PostgreSQL {release-name}-store-postgres-sentinel {release-name}-store-postgres-sentinel-{pod-id} 3",
+              "score": 0.4346001148223877,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-manage"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03038-1434-2614"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 0.4346001148223877,
+              "rerank_score": -3.7211198806762695,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 462,
+                  "document_tokens": 462,
+                  "logit": -3.7211198806762695
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_02882-35458-36304",
+              "title": "",
+              "text": "* Be sure to test your dialog as you build it. For more information, see [Testing the dialog](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-tasks).\n* For more information about ways to address common use cases, see [Dialog building tips](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-tips).\n* For more information about the expression language that you can use to improve your dialog, such as methods that reformat dates or text, see [Expression language methods](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-methods).\n\n\n\nPrevious topic:[Planning the dialog](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-plan)\n\nNext topic:[Personalizing the dialog with context](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-context)",
+              "score": 0.4323912560939789,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02882-35458-36304"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 0.4323912560939789,
+              "rerank_score": -4.930485725402832,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 254,
+                  "document_tokens": 254,
+                  "logit": -4.930485725402832
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_02900-30442-32310",
+              "title": "",
+              "text": "Changing the order helps to avoid bias that can be introduced by a percentage of people who always pick the first option without carefully reviewing all of their choices beforehand.<-- </section \"id=\"section-dialog-runtime-choose-nodes\" \"> --><-- <section \"id=\"section-dialog-runtime-handle-none\" \"> --> Handling none of the above When a user clicks the None of the above option, your assistant strips the intents that were recognized in the user input from the message and submits it again. This action typically triggers the anything else node in your dialog tree.To customize the response that is returned in this situation, you can add a root node with a condition that checks for a user input with no recognized intents (the intents are stripped, remember) and contains a suggestion_id property. A suggestion_id property is added by your assistant when disambiguation is triggered.Add a root node with the following condition: intents.size()==0 && input.suggestion_id\nThis condition is met only by input that has triggered a set of disambiguation options of which the user has indicated none match her goal.Add a response that lets users know that you understand that none of the options that were suggested met their needs, and take appropriate action.Again, the placement of nodes in the tree matters. If a node that conditions on an entity type that is mentioned in the user input is higher in the tree than this node, its response is displayed instead.<-- </section \"id=\"section-dialog-runtime-handle-none\" \"> --><-- <section \"id=\"section-dialog-runtime-disambig-test\" \"> --> Testing disambiguation To test disambiguation, complete the following steps:<-- <ol> -->1. From the Try it out pane, enter a test utterance that you think is a good candidate for disambiguation, meaning two or more of your dialog nodes are configured to address utterances like it.2.",
+              "score": 0.42792490124702454,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02900-30442-32310"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 0.42792490124702454,
+              "rerank_score": -5.773496627807617,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 490,
+                  "document_tokens": 490,
+                  "logit": -5.773496627807617
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_07060-3534-5748",
+              "title": "",
+              "text": "German (de) Advanced rules models, Built-in entities, Classifier (Document and Text), Custom entities, Dictionary, Document sentiment, Keywords, Machine Learning, Optical character recognition v1 (Installed), Optical character recognition v2 (Cloud-managed), Parts of speech, Regular expressions, Smart Document Understanding, Stemmer, Table Understanding \n Hebrew (he) Classifier (Document and Text), Custom entities, Dictionary, Optical character recognition v2 (Cloud-managed), Parts of speech, Regular expressions, Smart Document Understanding, Table Understanding \n Hindi (hi) Classifier (Document and Text), Custom entities, Dictionary, Parts of speech, Regular expressions, Stemmer \n Italian (it) Advanced rules models, Built-in entities, Classifier (Document and Text), Custom entities, Dictionary, Document sentiment, Keywords, Machine Learning, Optical character recognition v1, Parts of speech, Regular expressions, Smart Document Understanding, Stemmer, Table Understanding \n Japanese (ja) Advanced rules models, Built-in entities, Classifier (Document and Text), Custom entities, Dictionary, Document sentiment, Keywords, Machine Learning, Optical character recognition v1, Parts of speech, Phrase sentiment, Regular expressions, Smart Document Understanding, Table Understanding \n Korean (ko) Advanced rules models, Built-in entities, Classifier (Document and Text), Custom entities, Dictionary, Document sentiment, Keywords, Machine Learning, Optical character recognition v1, Parts of speech, Regular expressions, Smart Document Understanding, Table Understanding \n Norwegian (Bokmål) (nb) Classifier (Document and Text), Custom entities, Dictionary, Optical character recognition v1, Parts of speech, Regular expressions, Smart Document Understanding, Stemmer, Table Understanding \n Norwegian (Nynorsk) (nn) Classifier (Document and Text), Custom entities, Dictionary, Optical character recognition v1, Parts of speech, Regular expressions, Smart Document Understanding, Stemmer, Table Understanding \n Polish (pl) Classifier (Document and Text), Custom entities, Dictionary, Optical character recognition v1, Parts of speech, Regular expressions, Smart Document Understanding, Table Understanding",
+              "score": 0.4264943301677704,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-language-support"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07060-3534-5748"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 0.4264943301677704,
+              "rerank_score": -5.292397975921631,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 494,
+                  "document_tokens": 494,
+                  "logit": -5.292397975921631
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_02900-7-1940",
+              "title": "",
+              "text": "Controlling the dialog flow \n\nUnderstand how your dialog is processed when a person interacts with your assistant at run time. Learn to use the conversation flow to your advantage and alter the flow if necessary.\n\n\n\n Digressions \n\nA digression occurs when a user is in the middle of a dialog flow that is designed to address one goal, and abruptly switches topics to initiate a dialog flow that is designed to address a different goal. The dialog has always supported the user's ability to change subjects. If none of the nodes in the dialog branch that is being processed match the goal of the user's latest input, the conversation goes back out to the tree to check the root node conditions for an appropriate match. The digression settings that are available per node give you the ability to tailor this behavior even more.\n\nWith digression settings, you can allow the conversation to return to the dialog flow that was interrupted when the digression occurred. For example, the user might be ordering a new phone, but switches topics to ask about tablets. Your dialog can answer the question about tablets, and then bring the user back to where they were in the process of ordering a phone. Allowing digressions to occur and return gives your users more control over the flow of the conversation at run time. They can change topics, follow a dialog flow about the unrelated topic to its end, and then return to where they were before. The result is a dialog flow that more closely simulates a human-to-human conversation.\n\n\n\n* [Before you begin](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtimedialog-runtime-digression-prereqs)\n* [Customizing digressions](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtimedialog-runtime-enable-digressions)\n* [Digression usage tips](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtimedialog-runtime-digress-tips)",
+              "score": 0.4253494441509247,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_02900-7-1940"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 0.4253494441509247,
+              "rerank_score": -6.247699737548828,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 481,
+                  "document_tokens": 481,
+                  "logit": -6.247699737548828
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16364-127333-129289",
+              "title": "",
+              "text": ": Previously, if you included a response type of Search skill in a list of response types for a dialog node, the search results were displayed last despite its placement in the list. This behavior was changed to show the search results in the appropriate order, namely in the sequence in which the search skill response type is listed for the dialog node.\n\n\n\n\n\n 10 March 2020 \n\nContextual entity support is generally available\n: You can add contextual entities to English-language dialog skills. For more information about contextual entities, see [Creating entities](https://cloud.ibm.com/docs/assistant?topic=assistant-entitiesentities-annotations-overview).\n\nFrench language support added for autocorrection\n: Autocorrection helps your assistant understand what your customers want. It corrects misspellings in the input that customers submit before the input is evaluated. With more precise input, your assistant can more easily recognize entity mentions and understand the customer's intent. See [Correcting user input](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime-spell-check) for more details.\n\nThe new system entities are used by new skills\n: For new English, Brazilian Portuguese, Czech, Dutch, French, German, Italian, and Spanish dialog skills, the new system entities are enabled automatically. If you decide to turn on a system entity and add it to your dialog, it's the new and improved version of the system entity that is used. For more information, see [New system entities](https://cloud.ibm.com/docs/assistant?topic=assistant-system-entities).\n\n\n\n\n\n 6 March 2020 \n\nTransfer a web chat conversation to a human agent\n: Delight your customers with 360-degree support by integrating your web chat with a third-party service desk solution. When a customer asks to speak to a person, you can connect them to an agent through a service desk solution, such as Zendesk or Salesforce. Service desk support is a beta feature.",
+              "score": 0.42423462867736816,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-watson-assistant-release-notes"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16364-127333-129289"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 0.42423462867736816,
+              "rerank_score": -2.397817611694336,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 459,
+                  "document_tokens": 459,
+                  "logit": -2.397817611694336
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_13338-1875-4038",
+              "title": "",
+              "text": "For example, smart formatting is not applied to response data in the timestamps or alternatives fields.\n* Speech hesitations, such as \"uhm\" and \"uh\", can adversely impact the conversion of phrases and strings by smart formatting for some languages. Previous-generation models produce hesitation markers to replace such hesitations in a transcript. Smart formatting has the following effect on hesitation markers for previous-generation models:\n\n\n\n* For US English, smart formatting suppresses hesitation markers from the transcript field for final results.\n* For Japanese, hesitation markers continue to appear in final results.\n* For both US English and Japanese, hesitation markers continue to appear in interim results.\n* For Spanish, the service does not produce hesitation markers for any results.\n\n\n\nNext-generation models do not produce hesitation markers. They instead include the actual hesitations in transcription results. Smart formatting has no effect on hesitations that are included by next-generation models. For more information, see [Speech hesitations and hesitation markers](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-basic-responseresponse-hesitation).\n\n\n\n\n\n\n\n Language differences \n\nSmart formatting is based on the presence of obvious keywords in the transcript. Because of differences among the supported languages, smart formatting works slightly differently for each language. The following sections describe the strings and content that trigger smart formatting changes for [US English and Spanish](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-formattingsmart-formatting-english-spanish) and for [Japanese](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-formattingsmart-formatting-japanese).\n\n\n\n US English and Spanish \n\n\n\n* Times are identified by keywords such as AM, PM, or EST.\n* Military times are converted if they are identified by the keyword hours (US English) or horas (Spanish).\n* Phone numbers must be either 911 or a number that contains 10 or 11 digits and starts with the number 1.\n* Currency symbols are substituted for the following strings in appropriate contexts:",
+              "score": 0.4237207770347595,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-formatting"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13338-1875-4038"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 0.4237207770347595,
+              "rerank_score": -7.205826759338379,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 531,
+                  "document_tokens": 531,
+                  "logit": -7.205826759338379
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16364-167984-169847",
+              "title": "",
+              "text": "See [Supported languages](https://cloud.ibm.com/docs/assistant?topic=assistant-language-support) for details.\n\n\n\n\n\n 6 August 2018 \n\nIntent conflict resolution\n: The tool can now help you to resolve conflicts when two or more user examples in separate intents are similar to one another. Non-distinct user examples can weaken the training data and make it harder for your assistant to map user input to the appropriate intent at run time. See [Resolving intent conflicts](https://cloud.ibm.com/docs/assistant?topic=assistant-intentsintents-resolve-conflicts) for details.\n\nDisambiguation\n: Enable disambiguation to allow your assistant to ask the user for help when it needs to decide between two or more viable dialog nodes to process for a response. See [Disambiguation](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtimedialog-runtime-disambiguation) for more details.\n\nJump-to fix\n: Fixed a bug in the Dialogs tool which prevented you from being able to configure a jump-to that targets the response of a node with the anything_else special condition.\n\nDigression return message\n: You can now specify text to display when the user returns to a node after a digression. The user will have seen the prompt for the node already. You can change the message slightly to let users know they are returning to where they left off. For example, specify a response like, Where were we? Oh, yes... See [Digressions](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtimedialog-runtime-digressions) for more details.\n\n\n\n\n\n 12 July 2018 \n\nRich response types\n: You can now add rich responses that include elements such as images or buttons in addition to text, to your dialog. See [Rich responses](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-overviewdialog-overview-multimedia) for more information.\n\nContextual entities (Beta)",
+              "score": 0.42323699593544006,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-watson-assistant-release-notes"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16364-167984-169847"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 0.42323699593544006,
+              "rerank_score": -6.401676177978516,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 495,
+                  "document_tokens": 495,
+                  "logit": -6.401676177978516
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_03369-27244-29158",
+              "title": "",
+              "text": "* Enhanced intent recognition and enhanced irrelevance detection\n* Enhanced intent recognition and existing irrelevance detection\n* Existing intent recognition and enhanced irrelevance detection\n* Existing intent recognition and existing irrelevance detection\n\n\n\nFor French, Italian, and Spanish, you can use the API to set your assistant to these combinations:\n\n\n\n* Enhanced intent recognition and enhanced irrelevance detection\n* Existing intent recognition and existing irrelevance detection\n\n\n\n\n\n\n\n 15 September 2021 \n\nDialog skill \"Try it out\" improvements\n: The Try it out pane now includes these changes:\n\n\n\n* It now includes runtime warnings in addition to runtime errors.\n* For dialog skills, the Try it out pane now uses the [React](https://reactjs.org/) UI framework similar to the rest of the Watson Assistant user interface. You shouldn't see any change in behavior or functionality. As a part of the update, dialog skill error handling has been improved within the \"Try it out\" pane. This update was enabled on these dates:\n\n\n\n* September 9, 2021 in the Tokyo and Seoul data centers\n* September 13, 2021 in the London, Sydney, and Washington, D.C. data centers\n* September 15, 2021 in the Dallas and Frankfurt data centers\n\n\n\n\n\n\n\n\n\n 13 September 2021 \n\nDialog skill \"Try it out\" improvements\n: For dialog skills, the Try it out pane now uses the [React](https://reactjs.org/) UI framework similar to the rest of the Watson Assistant user interface. You shouldn't see any change in behavior or functionality. As a part of the update, dialog skill error handling has been improved within the \"Try it out\" pane. This update was enabled on September 9, 2021 in the Tokyo and Seoul data centers. On September 13, 2021, the update was enabled in the London, Sydney, and Washington, D.C. data centers.\n\nDisambiguation feature updates\n: The dialog skill disambiguation feature now includes improved features:",
+              "score": 0.4232233166694641,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-release-notes"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_03369-27244-29158"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 0.4232233166694641,
+              "rerank_score": -3.549945592880249,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 435,
+                  "document_tokens": 435,
+                  "logit": -3.549945592880249
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_02839-3583-5403",
+              "text": "If your skill will support a language with right-to-left directional text, such as Hebrew, configure the bidirectional capabilities.\n\nClick the options icon from the skill tile ![Skill options icon](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/kebab.png), and then select Language preferences. Click the Enable bidirectional capabilities switch. Specify any settings that you want to configure.\n\nFor more information, see [Configuring bidirectional languages](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-language-supportlanguage-support-configure-bidirectional).\n\n\n\nNext, start building your conversation.\n\nAs you follow the normal steps to design a conversational flow, you teach the universal language model about the language you want your skill to support. It is by adding training data that is written in the target language that the universal model is constructed. Add intents, intent user examples, and entities. The universal language model adapts to understand and support your language of choice.\n\n\n\n\n\n Integration considerations \n\nWhen your skill is ready, you can add it to an assistant and deploy it. Keep these tips in mind:\n\n\n\n* Search skill: If you build an assistant that specializes in a single language, be sure to connect it to data collections that are written in that language. For more information about the languages that are supported by Discovery, see [Language support](https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-language-support).\n* Web chat: Web chat has some hardcoded strings that you can customize to reflect your target language. For more information, see [Global audience support](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-web-chat-basicsweb-chat-basics-global)."
+            },
+            {
+              "chunk_id": "ibmcld_16364-127333-129289",
+              "text": ": Previously, if you included a response type of Search skill in a list of response types for a dialog node, the search results were displayed last despite its placement in the list. This behavior was changed to show the search results in the appropriate order, namely in the sequence in which the search skill response type is listed for the dialog node.\n\n\n\n\n\n 10 March 2020 \n\nContextual entity support is generally available\n: You can add contextual entities to English-language dialog skills. For more information about contextual entities, see [Creating entities](https://cloud.ibm.com/docs/assistant?topic=assistant-entitiesentities-annotations-overview).\n\nFrench language support added for autocorrection\n: Autocorrection helps your assistant understand what your customers want. It corrects misspellings in the input that customers submit before the input is evaluated. With more precise input, your assistant can more easily recognize entity mentions and understand the customer's intent. See [Correcting user input](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime-spell-check) for more details.\n\nThe new system entities are used by new skills\n: For new English, Brazilian Portuguese, Czech, Dutch, French, German, Italian, and Spanish dialog skills, the new system entities are enabled automatically. If you decide to turn on a system entity and add it to your dialog, it's the new and improved version of the system entity that is used. For more information, see [New system entities](https://cloud.ibm.com/docs/assistant?topic=assistant-system-entities).\n\n\n\n\n\n 6 March 2020 \n\nTransfer a web chat conversation to a human agent\n: Delight your customers with 360-degree support by integrating your web chat with a third-party service desk solution. When a customer asks to speak to a person, you can connect them to an agent through a service desk solution, such as Zendesk or Salesforce. Service desk support is a beta feature."
+            },
+            {
+              "chunk_id": "ibmcld_03027-1508-2968",
+              "text": "Language [Dialog skill](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-dialog-add) [Search skill](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-skill-search-add) \n\n English (en) GA GA \n Arabic (ar) GA GA \n Chinese (Simplified) (zh-cn) GA GA \n Chinese (Traditional) (zh-tw) GA GA \n Czech (cs) GA GA \n Dutch (nl) GA GA \n French (fr) GA GA \n German (de) GA GA \n Italian (it) GA GA \n Japanese (ja) GA GA \n Korean (ko) GA GA \n Portuguese (Brazilian) (pt-br) GA GA \n Spanish (es) GA GA \n Universal (xx) GA GA \n\n\n\n\n\n\n\n Intent feature support details \n\n\n\nTable 3. Intent feature support details\n\n Language [Content Catalog](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-catalog) [Irrelevance detection](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-irrelevance-detection) [Enhanced intent detection](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-intent-detection) \n\n English (en) GA GA GA \n Arabic (ar) GA (except Covid-19) NA NA \n Chinese (Simplified) (zh-cn) NA NA NA \n Chinese (Traditional) (zh-tw) NA NA NA \n Czech (cs) NA NA NA \n Dutch (nl) NA NA NA \n French (fr) GA NA NA \n German (de) GA (except Covid-19) NA NA \n Italian (it) GA (except Covid-19) NA NA \n Japanese (ja) GA (except Covid-19) NA NA \n Korean (ko) NA NA NA \n Portuguese (Brazilian) (pt-br) GA NA NA \n Spanish (es) GA NA NA \n Universal (xx) NA GA GA \n\n\n\n\n\n\n\n User input processing support details \n\n\n\nTable 4."
+            },
+            {
+              "chunk_id": "ibmcld_03353-1684-3127",
+              "text": "Language [Actions skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-actions-add) [Dialog skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-dialog-add) [Search skill](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-add) \n\n English (en) GA GA GA \n Arabic (ar) GA GA GA \n Chinese (Simplified) (zh-cn) GA GA GA \n Chinese (Traditional) (zh-tw) GA GA GA \n Czech (cs) GA GA GA \n Dutch (nl) GA GA GA \n French (fr) GA GA GA \n German (de) GA GA GA \n Italian (it) GA GA GA \n Japanese (ja) GA GA GA \n Korean (ko) GA GA GA \n Portuguese (Brazilian) (pt-br) GA GA GA \n Spanish (es) GA GA GA \n Universal (xx) GA GA GA \n\n\n\n\n\n\n\n Intent feature support details \n\n\n\nTable 3. Intent feature support details\n\n Language [Content Catalog](https://cloud.ibm.com/docs/assistant?topic=assistant-catalog) [Algorithm version](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-algorithm-version) \n\n English (en) GA GA \n Arabic (ar) GA (except Covid-19) GA \n Chinese (Simplified) (zh-cn) NA GA \n Chinese (Traditional) (zh-tw) NA GA \n Czech (cs) NA GA \n Dutch (nl) NA GA \n French (fr) GA GA \n German (de) GA (except Covid-19) GA \n Italian (it) GA (except Covid-19) GA \n Japanese (ja) GA (except Covid-19) GA \n Korean (ko) NA GA \n Portuguese (Brazilian) (pt-br) GA GA \n Spanish (es) GA GA \n Universal (xx) NA NA \n\n\n\n\n\n\n\n User input processing support details \n\n\n\nTable 4. User input processing support details"
+            },
+            {
+              "chunk_id": "ibmcld_03369-27244-29158",
+              "text": "* Enhanced intent recognition and enhanced irrelevance detection\n* Enhanced intent recognition and existing irrelevance detection\n* Existing intent recognition and enhanced irrelevance detection\n* Existing intent recognition and existing irrelevance detection\n\n\n\nFor French, Italian, and Spanish, you can use the API to set your assistant to these combinations:\n\n\n\n* Enhanced intent recognition and enhanced irrelevance detection\n* Existing intent recognition and existing irrelevance detection\n\n\n\n\n\n\n\n 15 September 2021 \n\nDialog skill \"Try it out\" improvements\n: The Try it out pane now includes these changes:\n\n\n\n* It now includes runtime warnings in addition to runtime errors.\n* For dialog skills, the Try it out pane now uses the [React](https://reactjs.org/) UI framework similar to the rest of the Watson Assistant user interface. You shouldn't see any change in behavior or functionality. As a part of the update, dialog skill error handling has been improved within the \"Try it out\" pane. This update was enabled on these dates:\n\n\n\n* September 9, 2021 in the Tokyo and Seoul data centers\n* September 13, 2021 in the London, Sydney, and Washington, D.C. data centers\n* September 15, 2021 in the Dallas and Frankfurt data centers\n\n\n\n\n\n\n\n\n\n 13 September 2021 \n\nDialog skill \"Try it out\" improvements\n: For dialog skills, the Try it out pane now uses the [React](https://reactjs.org/) UI framework similar to the rest of the Watson Assistant user interface. You shouldn't see any change in behavior or functionality. As a part of the update, dialog skill error handling has been improved within the \"Try it out\" pane. This update was enabled on September 9, 2021 in the Tokyo and Seoul data centers. On September 13, 2021, the update was enabled in the London, Sydney, and Washington, D.C. data centers.\n\nDisambiguation feature updates\n: The dialog skill disambiguation feature now includes improved features:"
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "For dialog skills, what available information directly addresses support for the reverse order of text, particularly for Hebrew, and what remains undetermined?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/mtrag-rerun/assets/vector/cloud",
+              "configuration": {
+                "provider": "openai",
+                "endpoint": "https://api.openai.com/v1",
+                "embedding_model": "text-embedding-3-small",
+                "dimensions": 1536,
+                "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+                "tokenizer": "cl100k_base",
+                "max_window_tokens": 8191,
+                "normalize_embeddings": true,
+                "metric": "cosine_via_inner_product",
+                "include_title": false,
+                "storage_dtype": "float32",
+                "schema": 1
+              }
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "Is it possible to build a dialog skill in a language other than English?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, it is possible to build a dialog skill in a language other than English. The retrieved evidence indicates that dialog skills can be created in various languages, including Arabic, Chinese (Simplified and Traditional), Czech, Dutch, French, German, Italian, Japanese, Korean, Portuguese (Brazilian), and Spanish. Additionally, the universal language model can be used to support languages for which no dedicated model is available. The language selection process allows users to choose from a list of supported languages or use the universal model."
+              },
+              {
+                "role": "user",
+                "content": "What are the other skills and what languages are supported for them?"
+              },
+              {
+                "role": "assistant",
+                "content": "The supported skills are Dialog skills, Search skills, and Actions skills. The languages supported for these skills include Arabic (ar), Chinese (Simplified) (zh-cn), Chinese (Traditional) (zh-tw), Czech (cs), Dutch (nl), English (en-us), French (fr), German (de), Italian (it), Japanese (ja), Korean (ko), Portuguese (Brazilian) (pt-br), Spanish (es), and the Universal language model (xx). The Universal language model is used for languages without dedicated models, such as Russian or Hindi."
+              },
+              {
+                "role": "user",
+                "content": "how many skills can I create?"
+              },
+              {
+                "role": "assistant",
+                "content": "The number of skills you can create depends on your Watson Assistant plan type. The plan limits are as follows: Enterprise (100 skills), Premium (legacy) (100 skills), Plus (50 skills), Standard (legacy) (20 skills), and Lite, Trial (5 skills). Additionally, you can connect one skill of each type (dialog, search, or actions) to your assistant."
+              },
+              {
+                "role": "user",
+                "content": "What about Hebrew?"
+              },
+              {
+                "role": "assistant",
+                "content": "Hebrew is not explicitly listed as a supported language for dialog skills in the retrieved evidence. The supported languages include Arabic, Chinese (Simplified and Traditional), Czech, Dutch, English, French, German, Italian, Japanese, Korean, Portuguese (Brazilian), and Spanish, along with the Universal language model. If you need support for Hebrew, you may need to use the Universal language model or check for additional updates or features that might support it."
+              },
+              {
+                "role": "user",
+                "content": "Can it handle the reverse order of text?"
+              },
+              {
+                "role": "assistant",
+                "content": "I do not have specific information."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 86,
+                "finish_reason": "stop"
+              }
+            ],
+            "query_embedding_transport": {
+              "provider": "openrouter",
+              "endpoint": "https://openrouter.ai/api/v1",
+              "embedding_model": "openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+              "tokenizer": "cl100k_base",
+              "max_window_tokens": 8191,
+              "normalize_embeddings": true,
+              "metric": "cosine_via_inner_product",
+              "include_title": false,
+              "storage_dtype": "float32",
+              "schema": 1
+            }
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The supplied evidence does not determine whether the dialog skill supports right-to-left text, including Hebrew. It only describes other kinds of ordering; Hebrew support remains undetermined.",
+            "reason": "The snapshot contains material about sorting query results and choosing dialog response variations sequentially or randomly, but no supporting passage about right-to-left text or Hebrew. Those ordering topics do not establish language or script support.",
+            "citations": [
+              {
+                "ref": "context_3",
+                "quote": "To change the sequence in which individual text responses are returned"
+              },
+              {
+                "ref": "context_1",
+                "quote": "IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_3",
+                "source": "generation_context",
+                "item_id": "ibmcld_02882-17458-19472",
+                "quote": "To change the sequence in which individual text responses are returned"
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-2548-4016",
+                "quote": "IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "d27002afb139c8b8f57b4258c606f553fbc6fc8ee299ed1df558775d88c89c7f"
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "The available retrieved evidence does not directly establish whether dialog skills support right-to-left text or Hebrew. It discusses dialog response variations and other language-related services, but Hebrew or right-to-left text support remains undetermined from this snapshot.",
+            "reason": "No supplied passage connects dialog skills to Hebrew or right-to-left text. A passage about sequential or random dialog response variations concerns the order in which responses are selected, not the direction in which text is written, so it does not support an answer about right-to-left handling.",
+            "citations": [
+              {
+                "ref": "retrieved_16",
+                "quote": "You can choose to rotate through the response variations sequentially or in random order."
+              },
+              {
+                "ref": "retrieved_9",
+                "quote": "The service supports many languages and dialects:"
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_16",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_02882-17458-19472",
+                "quote": "You can choose to rotate through the response variations sequentially or in random order."
+              },
+              {
+                "ref": "retrieved_9",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_13252-4455-6437",
+                "quote": "The service supports many languages and dialects:"
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "04b721ba5ef70f667dfb4b8fa04ee36a2ea95805ac311fdd95457ea755d600c0"
+          },
+          "answer": {
+            "status": "supported",
+            "answer": "The available answer says, “I do not have specific information.” It therefore does not determine whether dialog skills support right-to-left text, including Hebrew.",
+            "reason": "Within the requested answer scope, the snapshot supports only the claim that the original answer provided no specific information; it does not establish whether such support exists.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "I do not have specific information."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "I do not have specific information."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "a6891c3e06de34fb5468fc311697dd8cdaa8c77499712971f7f5515c6ca0ff1d"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Fresh-answer verifier failed its evidence contract; native answer remains unverified.",
+          "citations": [],
+          "validation_error": "Nonexact citation: fresh_3",
+          "validation_passed": false
+        },
+        "verification_status": "needs_review"
+      }
+    ],
+    "status": "complete",
+    "min_questions": 1,
+    "max_questions": 6,
+    "first_probe_started_at_unix": 1797207149.6439953,
+    "termination_reason": "bounded_drafting_exhausted_with_valid_nonempty_plan",
+    "coverage_complete": false,
+    "unresolved_planning_feedback": {
+      "accepted": false,
+      "target_requirement_id": "R1",
+      "rejection_type": "duplicate_target",
+      "required_category": null,
+      "reason": "This still probes whether dialog skills document Hebrew and right-to-left support as separate capabilities, but the prior observation already found no evidence establishing either capability. Reframing the same unresolved support question as a distinction does not materially advance the requested right-to-left handling target.",
+      "repair_rule": "For category_only/wording preserve the SAME requirement and factual target; for off_intent return to the core requirement map."
+    },
+    "interview_complete": true,
+    "answered_probe_count": 1
+  }
+]

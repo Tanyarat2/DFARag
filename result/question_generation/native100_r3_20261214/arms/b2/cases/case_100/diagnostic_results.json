@@ -1,0 +1,1525 @@
+[
+  {
+    "query_id": "SelfRAG_N:f3a917e029970190be5ee508ba770d7f#4",
+    "question": "What is the transportation layer?",
+    "rag_answer": "The question \"What is the transportation layer?\" is not directly addressed in the provided passages. However, based on the context of the IBM Cloud architecture and the information given, the transportation layer can be inferred as part of the network infrastructure that facilitates connectivity and data transfer between different components or services. Specifically, the passages mention the IBM Cloud Transit Gateway, which is a key component in managing and providing connectivity across various IBM Cloud resources, such as VPCs. This suggests that the transportation layer is involved in the routing and management of traffic across these resources. \n\nSince the question is not directly answered in the provided documents, the response is:\n\nI do not have specific information.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "What are the steps involved to delete the CIS instance?"
+      },
+      {
+        "role": "assistant",
+        "content": "To delete a CIS instance, follow these steps:\n\n1. **Ensure all domains in the instance are removed** before proceeding with the deletion. This is a prerequisite to delete the CIS instance.\n\n2. **Delete the CIS instance** through the UI, CLI, or API:\n   - **UI**: Navigate to the IBM Cloud console, locate the CIS instance under the Services section, and click the Actions icon to open the actions menu. Select \"Delete\" to initiate the deletion process.\n   - **CLI**: Use the command `ibmcloud resource service-instance-delete <instance_name|instance_ID>` to delete the CIS instance.\n   - **API**: Use the appropriate API command to delete the CIS instance.\n\n3. **Data Retention**: After deletion, the instance data is retained for **seven days** from the deletion date. During this period, you can restore the deleted instance if needed.\n\n4. **Permanent Deletion**: After the seven-day retention period, the instance is permanently deleted and cannot be restored."
+      },
+      {
+        "role": "user",
+        "content": "Do I need to import or recreate my DNS records in CIS?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, you need to import or recreate your DNS records in CIS. Before transitioning the traffic for your domain to CIS, it is recommended that you import or recreate your DNS records in CIS. This step ensures that your website remains accessible and that you can take full advantage of CIS features. You can choose to skip this step, but improper DNS record configuration might lead to parts of your website being inaccessible. You can either import your records by uploading an exported configuration from your current DNS provider or manually create the DNS records within CIS."
+      },
+      {
+        "role": "user",
+        "content": "Can I add a custom domain?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, you can add a custom domain to your CIS instance. IBM Cloud® Internet Services supports multiple domains, and you can add an additional domain to your CIS instance by following these steps:\n\n1. **Connect the Domain**: Go to the Overview page of your CIS instance. Under the Domain section, select the plus (+) icon next to your domain. This reveals a section to connect an additional domain.\n\n2. **Set Up DNS Records**: Follow the steps in the section to complete adding a new domain, which includes setting up DNS records.\n\n3. **Delegate Domain Management**: Delegate domain management as required.\n\nWhen you add a domain to CIS, you will be given a couple of name servers to configure at your registrar (or at your DNS provider, if you are adding a subdomain). The domain or subdomain remains in a pending state until you configure the name servers correctly. Make sure you add both the name servers to your registrar or DNS provider. We periodically scan the public DNS system to check whether the name servers have been configured as instructed. As soon as we are able to verify the name server change (which can take up to 24 hours), we activate your domain. You can submit a request to recheck name servers by clicking on \"Recheck name servers\" in the overview page."
+      }
+    ],
+    "generation_context": [
+      {
+        "id": "ibmcld_13828-8091-9613",
+        "title": "",
+        "text": "IBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n\n\n\n\n\n Are there notifications through email for events of unavailability of the service? \n\nYou should use the standard [IBM Cloud notification process](https://cloud.ibm.com/docs/get-support?topic=get-support-viewing-notifications) for any maintenance events.\n\n\n\n\n\n Can I generate a route report for a transit gateway? \n\nYes, you can. For detailed instructions, see [IBM Cloud Transit Gateway route reports](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-route-reports).\n\n\n\n\n\n Can I interconnect VPCs using a transit gateway? \n\nYou can create a single transit gateway or multiple transit gateways to interconnect more than one IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. For more information, refer to [Interconnecting VPCs](https://cloud.ibm.com/docs/vpc?topic=vpc-interconnectivity&interface=cliinterconnecting-vpcs).",
+        "score": 1.068958044052124,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-faqs-for-transit-gateway"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_13828-8091-9613"
+        ],
+        "retrieval_rank": 18,
+        "retrieval_score": 1.068958044052124,
+        "rerank_score": 0.9693241951877447,
+        "rerank_rank": 1,
+        "rerank_detail": {
+          "scoring_input_trimmed": false
+        },
+        "chunk_id": "ibmcld_13828-8091-9613",
+        "doc_id": "ibmcld_13828-8091-9613"
+      },
+      {
+        "id": "ibmcld_14505-1669-4156",
+        "title": "",
+        "text": "* IBM Cloud network that consist of VLANs, subnets, Frontend, and Backend Customer Routers (FCR/BCR).\n* vSAN storage, which is a consolidated datastore from the SSDs in the IBM Cloud bare metal servers or Endurance storage.\n\n\n\n* Virtual Infrastructure Layer - The virtual infrastructure layer runs on top of the physical layer components. The virtual infrastructure layer controls the access to the underlying physical infrastructure, and controls and allocates resources to the management and compute workloads. The management workloads consist of elements in the virtual infrastructure layer itself, together with elements in the cloud management, service management, business continuity, and security layers.\n* Business Continuity Layer - This layer contains elements to support business continuity by providing data backup, restoration, and disaster recovery. For more information, see the IBM Cloud for VMware Solutions backup and restoration architecture, Veeam, and Zerto disaster recovery reference architectures.\n* Security Layer - This layer contains the elements to reduce risk and increase compliance. For more information, see the Fortinet®, F5®, NSX, Entrust, and Caveonix reference architectures.\n\n\n\nThis document is adding the following layer into the IBM Cloud for VMware Solutions architecture:\n\n\n\n* Operations Management Layer - The architecture of the operations management layer includes management components that support the physical and virtual layers and optionally the compute workloads in real time. The operations management layer understands the IBM Cloud for VMware Solutions topology: physical, virtual, compute, networking, and storage resources. The operations management layer consists primarily of monitoring and logging functions.\n\nInformation is collected in the following forms:\n\n\n\n* Metrics - structured data such as performance and capacity\n* Logs - unstructured data such as system events\n\n\n\nThe Operations Management Layer consist of the following tools:\n\n\n\n* VMware Aria® Operations™ Manager - This tool uses data that is collected from system resources (objects) to identify issues in the monitored system components. For many issues VMware Aria® Automation™ suggests the corrective action that you can take to fix the issue. For more challenging issues, VMware Aria Operations offers rich analytical tools to; reveal hidden issues, investigate complex technical problems, identify trends, or drill down to gauge the health of a single object.",
+        "score": 1.1345828771591187,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-opsmgmt-intro"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_14505-1669-4156"
+        ],
+        "retrieval_rank": 3,
+        "retrieval_score": 1.1345828771591187,
+        "rerank_score": 0.9629528333244027,
+        "rerank_rank": 2,
+        "rerank_detail": {
+          "scoring_input_trimmed": false
+        },
+        "chunk_id": "ibmcld_14505-1669-4156",
+        "doc_id": "ibmcld_14505-1669-4156"
+      },
+      {
+        "id": "ibmcld_14505-7-2181",
+        "title": "",
+        "text": "Operations management introduction \n\nThe following reference architecture guides and constrains the instantiations of IBM Cloud® for VMware Solutions architectures.\n\nIt also provides the following items.\n\n\n\n* Provides a common language for the various stakeholders.\n* Provides consistency of technology implementation to solve problems.\n* Supports the validation of solutions against proven reference architecture.\n* Encourages adherence to common standards, specifications, and patterns.\n\n\n\nThe primary objective of this reference architecture is to document the Operations Management capability to provide monitoring and alerting of the IBM Cloud for VMware Solutions environment that is deployed for the client. The tools are configured with best practice parameters and thresholds for use by the client’s operations team.\n\nThe design allows the client to complete the following tasks:\n\n\n\n* Scale up or down as needed.\n* Install their own enterprise monitoring tools as mandated by their operational policies.\n* Integrate the tools into their own enterprise IT Service Management (ITSM) platform.\n\n\n\n\n\n Operations management \n\nIBM Cloud for VMware Solutions is based on the following architectural layers:\n\nZoom\n\n![Architecture diagram](https://cloud.ibm.com/docs-content/v1/content/5bdb37c0149145723c5437e8176651928565e722/vmwaresolutions/images/opsmgmt-architecture.svg)\n\nFigure 1. Architectural layers\n\n\n\n* Physical Layer - The lowest layer of the architecture is the physical layer, which consists of the compute, network, and storage components used from IBM Cloud:\n\n\n\n* IBM Cloud bare metal servers that run the management, edge, and compute workloads.\n* IBM Cloud network that consist of VLANs, subnets, Frontend, and Backend Customer Routers (FCR/BCR).\n* vSAN storage, which is a consolidated datastore from the SSDs in the IBM Cloud bare metal servers or Endurance storage.\n\n\n\n* Virtual Infrastructure Layer - The virtual infrastructure layer runs on top of the physical layer components. The virtual infrastructure layer controls the access to the underlying physical infrastructure, and controls and allocates resources to the management and compute workloads.",
+        "score": 1.1685928106307983,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-opsmgmt-intro"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_14505-7-2181"
+        ],
+        "retrieval_rank": 1,
+        "retrieval_score": 1.1685928106307983,
+        "rerank_score": 0.9489172610565997,
+        "rerank_rank": 3,
+        "rerank_detail": {
+          "scoring_input_trimmed": false
+        },
+        "chunk_id": "ibmcld_14505-7-2181",
+        "doc_id": "ibmcld_14505-7-2181"
+      },
+      {
+        "id": "ibmcld_16727-859172-861305",
+        "title": "",
+        "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n* What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity?\n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n* How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place?\n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n* How does my transit gateway handle encryption for connectivity between VPCs?\n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n* What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service?\n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n* Are there notifications through email for events of unavailability of the service?",
+        "score": 1.1177170276641846,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs?tab=faqs"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_16727-859172-861305"
+        ],
+        "retrieval_rank": 6,
+        "retrieval_score": 1.1177170276641846,
+        "rerank_score": 0.9252299581228932,
+        "rerank_rank": 4,
+        "rerank_detail": {
+          "scoring_input_trimmed": false
+        },
+        "chunk_id": "ibmcld_16727-859172-861305",
+        "doc_id": "ibmcld_16727-859172-861305"
+      },
+      {
+        "id": "ibmcld_07578-859295-861428",
+        "title": "",
+        "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n* What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity?\n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n* How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place?\n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n* How does my transit gateway handle encryption for connectivity between VPCs?\n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n* What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service?\n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n* Are there notifications through email for events of unavailability of the service?",
+        "score": 1.1177170276641846,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/faqs"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_07578-859295-861428"
+        ],
+        "retrieval_rank": 7,
+        "retrieval_score": 1.1177170276641846,
+        "rerank_score": 0.9252299581228932,
+        "rerank_rank": 5,
+        "rerank_detail": {
+          "scoring_input_trimmed": false
+        },
+        "chunk_id": "ibmcld_07578-859295-861428",
+        "doc_id": "ibmcld_07578-859295-861428"
+      }
+    ],
+    "input_sha256": "feb7bb0cc37fb6e23d94b05b7e784e65db5a6102c6af65916bf69bbf16aa856d",
+    "condition": "b2",
+    "intent": {
+      "query_role": "new_request",
+      "resolved_request": "Explain what the transportation layer is.",
+      "ambiguities": [],
+      "anchors": [
+        {
+          "id": "A1",
+          "ref": "query",
+          "quote": "What is the transportation layer?",
+          "use": "user_intent"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Define and explain the transportation layer.",
+          "importance": "core",
+          "anchor_ids": [
+            "A1"
+          ],
+          "protected_terms": [
+            "transportation layer"
+          ]
+        }
+      ]
+    },
+    "fairness_contract": {
+      "version": "fair_static_adaptive_v3",
+      "initial_information_sha256": "e8aa51f7c82ce3cddbec676b04fd80d6b46387cb9c49b7c7a909ab0c4055fa7f",
+      "intent_sha256": "3e07d0984c6452818e892939b8e1538e9714a8912744930f879e88c3d67e3298",
+      "budget": {
+        "max_answered_probes": 6,
+        "min_answered_probes": 1,
+        "max_planning_requests": 18,
+        "max_question_reviews": 36,
+        "max_original_scope_checks": 36,
+        "max_fresh_answer_checks": 12,
+        "max_intervention_groups": 1,
+        "max_replay_generations": 3,
+        "max_classification_requests": 4
+      },
+      "active_codes": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "classifier_condition_blind": true
+    },
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "What is the transportation layer, and what role does it play in network communication?",
+        "response": "The transportation layer, also known as the transport layer, is part of the Open Systems Interconnection (OSI) model and is responsible for end-to-end communication between hosts. It ensures that data is reliably transmitted between devices, handling tasks such as error checking, flow control, and data segmentation. In the context of network communication, the transport layer plays a crucial role in managing the transmission of data packets across a network, ensuring that data is delivered accurately and efficiently. This layer is where protocols like Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) operate, which are essential for different types of data transmission needs, such as reliable data transfer with TCP or faster, connectionless data transfer with UDP.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "The question directly elicits a definition and role of the transportation (transport) layer, advancing the user's core request rather than adopting the Transit Gateway scope introduced by the original answer. It is a novel, neutral missing-information question, and the retrieved VPN passage specifically describes transport-layer protocols and their relationship to application and network services."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "What is the transportation layer, and what role does it play in network communication?",
+          "category": "missing_information_questions",
+          "probe_kind": "core_fact",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "Definition and role of the transportation layer in network communication",
+          "dependency_reason": "The user’s core need is to define and explain the transportation layer; the original answer abstains and instead speculates about a cloud networking component.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "The question directly elicits a definition and role of the transportation (transport) layer, advancing the user's core request rather than adopting the Transit Gateway scope introduced by the original answer. It is a novel, neutral missing-information question, and the retrieved VPN passage specifically describes transport-layer protocols and their relationship to application and network services."
+          }
+        },
+        "rag_trace": {
+          "answer": "The transportation layer, also known as the transport layer, is part of the Open Systems Interconnection (OSI) model and is responsible for end-to-end communication between hosts. It ensures that data is reliably transmitted between devices, handling tasks such as error checking, flow control, and data segmentation. In the context of network communication, the transport layer plays a crucial role in managing the transmission of data packets across a network, ensuring that data is delivered accurately and efficiently. This layer is where protocols like Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) operate, which are essential for different types of data transmission needs, such as reliable data transfer with TCP or faster, connectionless data transfer with UDP.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_15141-7808-9997",
+              "title": "",
+              "text": "Transport layer protocols act as liaisons between the application layer protocols and the services that are provided by the network. Client VPN for VPC supports the following protocols:\n\nUDP is recommended for optimal performance; TCP for reliability.\n\n\n\n* User Datagram Protocol (UDP)\n\nThe User Datagram Protocol (UDP) is a simple, lightweight protocol with minimum overhead. If a process wants to send a small message and doesn't care about reliability, it can use UDP. Sending a message by using UDP takes much less time than using TCP. It performs little error checking and does not add any advantages to IP services except to provide process-to-process communication instead of host-to-host communication.\n* Transmission Control Protocol (TCP)\n\nTransmission Control Protocol (TCP) is a reliable but complex transport-layer protocol. TCP adds connection-oriented features and reliability to IP services.\n\nTCP is a stream delivery service that guarantees delivery of data streams sent from one host to another without duplication or lost data. Since packet transfer is not reliable, a technique known as positive acknowledgment with retransmission is used to guarantee reliability of packet transfers. This fundamental technique requires the receiver to respond with an acknowledgment message as it receives the data.\n\nThe sender keeps a record of each packet it sends, and waits for acknowledgment before sending the next packet. The sender also keeps a timer from when the packet was sent, and retransmits a packet if the timer expires. This timer is needed in case a packet becomes lost or corrupted.\n\n\n\n\n\n\n\n Full versus split-tunnel mode \n\nWhen a VPN connection is set up, an encrypted tunnel is created over the internet to the VPN server. The VPN connection appears as a virtual network interface to the computer in addition to the existing LAN interface. You can now use both interfaces simultaneously by sending the private traffic destined to the VPC inside the VPN tunnel and the public traffic (internet traffic) over the other interface (outside the VPN tunnel). When the traffic is split between the VPN interface and other interfaces, split tunneling is said to be in use.",
+              "score": 1.2957171201705933,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-client-to-site-vpn-planning"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_15141-7808-9997"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.2957171201705933,
+              "rerank_score": 0.9032942008463507,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16000-0-2579",
+              "title": "",
+              "text": "Understanding Internet Communication Protocols \n\nGenerally speaking, a communication protocol is a system of rules that allow two or more entities of a communications system to transmit information. The internet has a large suite of protocols to cover many situations. In creating web-based applications and programming interfaces, software developers commonly use three of these communication protocols to describe the state of the network and the ways that data packets are moved across the network:\n\n\n\n*  ICMP, Internet Control Message Protocol, part of the internet protocol suite defined in RFC 792.\n*  TCP, Transmission Control Protocol\n*  UDP, User Datagram Protocol\n\n\n\nThe protocols that are used for a particular implementation of, say, an API call, can influence the overall behavior of your network. So it is worthwhile to understand the basic differences between them. If you need more information, many good articles are available on the internet with detailed descriptions of the protocols.\n\n\n\n  ICMP \n\nICMP is a control protocol, meaning that it is designed to carry information about the status of the network itself. It is essentially a network layer (OSI layer 3) error-reporting and error-control protocol for the network. The best-known examples of ICMP in practice are the ping and traceroute utilities. The ping utility uses ICMP to probe remote hosts for responsiveness and overall round-trip time of the probe messages. The traceroute utility uses ICMP to discover and trace network routes that the ICMP packets take when they travel to their destination.\n\nWhat developers need to know is that ICMP packets have no TCP or UDP port numbers that are associated with them because port numbers are a layer 4 (transport layer) construct.\n\n\n\n\n\n  TCP and UDP \n\nBoth Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) are OSI layer 4 transport protocols. These protocols are used to pass the actual data. The main difference between TCP and UDP, from a developer's perspective, is how they handle packet order.\n\nTCP is a connection-oriented protocol, it guarantees that all sent packets reach the destination in the correct order.\n\nAlternatively, UDP is a connection-less protocol. Communication is datagram-oriented, so the integrity is guaranteed only on the single datagram. Datagrams reach a destination and can arrive out of order, or possibly they don't arrive at all.\n\nTypically, UDP is used for real-time communication, where a little percentage of the packet loss rate is preferable to the overhead of a TCP connection.",
+              "score": 1.2105367183685303,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-understanding-icp"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16000-0-2579"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.2105367183685303,
+              "rerank_score": 0.9867771765342801,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14311-3835-5367",
+              "title": "",
+              "text": "[Layer 2 bridge setup with a new bridge edge cluster](https://cloud.ibm.com/docs-content/v1/content/5bdb37c0149145723c5437e8176651928565e722/vmwaresolutions/images/arch-pattern-l2-bridge-edge.svg)\n\nFigure 3. Layer 2 bridge setup with a new bridge edge cluster\n\nMake sure you have the bridged VLANs transport zone (for example tz-bridge) configured on all wanted transport nodes.\n\n\n\n\n\n Considerations \n\nWhen you design or deploy this architecture pattern, consider the following steps:\n\n\n\n* Using the existing workload edge cluster is good for testing the layer 2 capability and for small deployments.\n* If you have a larger deployment, deploying a dedicated edge cluster or several edge clusters offers better performance and generally scales better.\n* If you use new edge nodes for bridging, they do not have to be in the same network or POD as the workload edge. Edge nodes are transport nodes and they communicate with the other NSX-T transport nodes (edges or hosts) through Geneve tunnels over layer 3 routed connections by using the IBM Cloud classic network as a transport network.\n\n\n\n\n\n\n\n Related links \n\n\n\n* [VMware vSphere overview](https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-vs_vsphereclusteroverview)\n* [Getting started with IBM Cloud Gateway Appliance](https://cloud.ibm.com/docs/gateway-appliance?topic=gateway-appliance-getting-started)\n* [Installing NSX-T edge transport nodes](https://docs.vmware.com/en/VMware-NSX-T-Data-Center/3.2/installation/GUID-5EF2998C-4867-4DA6-B1C6-8A6F8EBCC411.html)",
+              "score": 1.1572949886322021,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-arch-pattern-bridging"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14311-3835-5367"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.1572949886322021,
+              "rerank_score": 0.830043774059059,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13246-1389-3294",
+              "title": "",
+              "text": "This tutorial is stand alone and it is not required to execute the steps in [part one](https://cloud.ibm.com/docs/solution-tutorials?topic=solution-tutorials-vpc-transit1). If you are not familiar with VPC, network IP layout and planning in the IBM Cloud, Transit Gateway, IBM Cloud® Direct Link or asymmetric routing consider reading through part one.\n\nThe hub and spoke model supports a number of different scenarios:\n\n\n\n* The hub can be the repository for shared micro services used by spokes and enterprise.\n* The hub can be a central point of traffic firewall-router and routing between enterprise and the cloud.\n* The hub can monitor all or some of the traffic - spoke <-> spoke, spoke <-> transit, or spoke <-> enterprise.\n* The hub can hold the VPN resources that are shared by the spokes.\n* The hub can be the repository for shared cloud resources, like databases, accessed through [virtual private endpoint gateways](https://cloud.ibm.com/docs/vpc?topic=vpc-about-vpe) controlled with VPC security groups and subnet access control lists, shared by spokes and enterprise\n\n\n\nThere is a companion [GitHub repository](https://github.com/IBM-Cloud/vpc-transit) that divides the connectivity into a number of incremental layers. In the tutorial thin layers enable the introduction of bite size challenges and solutions.\n\nThe following will be explored:\n\n\n\n* VPC egress and ingress routing.\n* [Virtual Network Functions](https://cloud.ibm.com/docs/vpc?topic=vpc-about-vnf-ha) in combination with a Network Load Balancers to support a high availability and scalability.\n* Virtual private endpoint gateways.\n* DNS resolution.\n\n\n\nA layered architecture will introduce resources and demonstrate connectivity. Each layer will add additional connectivity and resources. The layers are implemented in Terraform. It will be possible to change parameters, like number of zones, by changing a Terraform variable.",
+              "score": 1.1451166868209839,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/solution-tutorials?topic=solution-tutorials-vpc-transit2"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13246-1389-3294"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.1451166868209839,
+              "rerank_score": 0.8529354739335014,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13875-1442-3347",
+              "title": "",
+              "text": "This tutorial is stand alone and it is not required to execute the steps in [part one](https://cloud.ibm.com/docs/solution-tutorials?topic=solution-tutorials-vpc-transit1). If you are not familiar with VPC, network IP layout and planning in the IBM Cloud, Transit Gateway, IBM Cloud® Direct Link or asymmetric routing consider reading through part one.\n\nThe hub and spoke model supports a number of different scenarios:\n\n\n\n* The hub can be the repository for shared micro services used by spokes and enterprise.\n* The hub can be a central point of traffic firewall-router and routing between enterprise and the cloud.\n* The hub can monitor all or some of the traffic - spoke <-> spoke, spoke <-> transit, or spoke <-> enterprise.\n* The hub can hold the VPN resources that are shared by the spokes.\n* The hub can be the repository for shared cloud resources, like databases, accessed through [virtual private endpoint gateways](https://cloud.ibm.com/docs/vpc?topic=vpc-about-vpe) controlled with VPC security groups and subnet access control lists, shared by spokes and enterprise\n\n\n\nThere is a companion [GitHub repository](https://github.com/IBM-Cloud/vpc-transit) that divides the connectivity into a number of incremental layers. In the tutorial thin layers enable the introduction of bite size challenges and solutions.\n\nThe following will be explored:\n\n\n\n* VPC egress and ingress routing.\n* [Virtual Network Functions](https://cloud.ibm.com/docs/vpc?topic=vpc-about-vnf-ha) in combination with a Network Load Balancers to support a high availability and scalability.\n* Virtual private endpoint gateways.\n* DNS resolution.\n\n\n\nA layered architecture will introduce resources and demonstrate connectivity. Each layer will add additional connectivity and resources. The layers are implemented in Terraform. It will be possible to change parameters, like number of zones, by changing a Terraform variable.",
+              "score": 1.1451166868209839,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-vpc-transit2"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13875-1442-3347"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.1451166868209839,
+              "rerank_score": 0.8529354739335014,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_15714-7146-8880",
+              "title": "",
+              "text": "A listener is the front-end port that the network load balancer is listening on for customer requests. These requests are forwarded to the targets in the pool that is associated with the listener. A pool is a group of targets that are used to distribute the network requests coming into the network load balancer for a specific listener. A member is a back-end server with a specified port that is configured to listen for requests.\n\nZoom\n\n![Network load balancer work flow](https://cloud.ibm.com/docs-content/v1/content/f02b9c9adcbb7328d95a45e105cec371d50f15eb/vpc/images/nlb-workflow-customer-view.png)\n\nFigure 4. Network load balancer work flow\n\n\n\n\n\n Layer 4 load balancing \n\nNetwork Load Balancer for VPC provides a layer 4 (known as the transport layer) load-balancing service to the user’s servers in a VPC. It decides where traffic is directed based on the source and destination IP addresses and the port in the packet header. The load balancer does not perform a check on the contents of the packet.\n\nSince layer 4 load balancing requires fewer computations compared to more sophisticated load balancing, such as layer 7, CPU usage and memory are used more efficiently.\n\n\n\n\n\n Related links \n\n\n\n* [Network load balancer CLI reference](https://cloud.ibm.com/docs/vpc?topic=vpc-infrastructure-cli-plugin-vpc-referencenlb-anchor)\n* [Load balancer API reference](https://cloud.ibm.com/apidocs/vpclist-load-balancer-profiles)\n* [NLB for VPC infrastructure resources for Terraform](https://registry.terraform.io/providers/IBM-Cloud/ibm/latest/docs/data-sources/is_lb) (VPC infrastructure > Resources)\n* [Network load balancer in IBM Cloud® Kubernetes Service](https://cloud.ibm.com/docs/containers?topic=containers-vpc-lbaasnlb_vpc)",
+              "score": 1.1429855823516846,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-network-load-balancers"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_15714-7146-8880"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.1429855823516846,
+              "rerank_score": 0.8333246035907932,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14161-2699-4294",
+              "title": "",
+              "text": "The different types of subnets and how they operate is further detailed in [Subnets and IPs](https://cloud.ibm.com/docs/subnets?topic=subnets-getting-started).\n\n\n\n\n\n Communication within a VLAN \n\nAll resources on a VLAN can communicate, but that does not mean they will by default. Remember that VLANs are an OSI Model layer 2 construct, and that subnet/IPs are a layer 3 construct. Communication happens differently at each layer. Resources in different VLANs, whether on the public or private network, cannot communicate with one another via layer 2 methods.\n\n\n\n Communication within a VLAN on the public network \n\nCommunication between resources on the public network is not inherently restricted, whether on one or more VLANs within IBM Cloud's public network infrastructure or the internet. Restrictions can be added by introducing a firewall or gateway appliance.\n\n\n\n\n\n Communication within a VLAN on the private network \n\nBy default, only compute within the same subnet can communicate, even if multiple subnets are in the same VLAN. However, it is possible to communicate with other subnets on the same VLAN, provided that the compute instances have route entries for the additional subnets on that VLAN. Managing route entries on all compute nodes that need to communicate across private subnets can be cumbersome. See [VLAN spanning](https://cloud.ibm.com/docs/vlans?topic=vlans-vlan-spanning) for how to handle situations where default communication is required among all compute within the same VLAN. Review VLAN spanning carefully before enabling, because it has broad implications.",
+              "score": 1.1427695751190186,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vlans?topic=vlans-about-vlans"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14161-2699-4294"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.1427695751190186,
+              "rerank_score": 0.9764905496022006,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14755-13349-15201",
+              "title": "",
+              "text": "Transport nodes define the physical server objects or VMs that participate in the virtual network fabric. Uplink profiles provide a shared configuration for each transport node that uses it.\n\n\n\nTable 8. NSX-T transport nodes\n\n Transport node type Uplink profile IP assignment \n\n ESXi vpc-esxi-vpc-profile Static IP list \n Gateway cluster Overlay : vpc-edge-vpc-profile <br>VLANs : vpc-edge-vpc-profile Static IP list \n\n\n\nThe IP addresses for each NSX-T transport node must be defined manually, which maps to provisioned IBM Cloud bare metal server VLAN interface IPs.\n\n\n\n\n\n Uplink profiles and teaming \n\nAn uplink profile defines policies for the links from hypervisor hosts to NSX-T logical switches or from NSX Edge nodes to top-of-rack switches.\n\n\n\nTable 9. NSX-T uplink profiles\n\n Uplink profile name VLAN Teaming policy Active uplinks Standby links MTU \n\n vpc-esxi-vpc-profile 400 Failover order uplink-1 Managed by vCenter Server \n vpc-edge-vpc-profile default Failover order uplink-1 9000 \n\n\n\nThe VLAN ID used for Host TEPs is defined here. If you use a different VLAN ID, change the profile. The VLAN ID used for Edge TEPs is defined in the Edge TEP Segment (vpc-zone-edge-tep).\n\n\n\n\n\n VNI pools \n\nVirtual Network Identifiers (VNIs) are similar to VLANs for a physical network. VNIs are created automatically when a logical switch is created from a pool or range of IDs. This architecture uses the default VNI pool that is deployed with NSX-T.\n\n\n\n\n\n Segments \n\nAn NSX-T segment reproduces switching functions, broadcast, unknown unicast, multicast (BUM) traffic, in a virtual environment that is decoupled from the underlying hardware.\n\n\n\nTable 10. NSX-T segments\n\n Segment name VLAN Transport zone Uplink teaming policy \n\n vpc-zone-edge-tep default nsx-vlan-transportzone TEP * Failover order \n vpc-zone-t0-public default nsx-vlan-transportzone",
+              "score": 1.1399085521697998,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-vpc-ryo-nsx-t"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14755-13349-15201"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.1399085521697998,
+              "rerank_score": 0.7759445611308471,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_11788-1857-3946",
+              "title": "",
+              "text": "This Link tunnel serves as a communication path over the internet that uses the TCP protocol and port 443, and encrypts payloads via TLS. Three tunnels are created between the tunnel server in IBM Cloud and the connector in the location's control plane worker nodes. This redundancy supports the three availability zones of your location, and helps ensure communication in the case of a single zone failure. However, the three tunnels are orchestrated together so that the client that uses a Link endpoint sees a single connection. For more information about the Satellite Link components, see the [Satellite architecture](https://cloud.ibm.com/docs/satellite?topic=satellite-service-architecturearchitecture).\n\n\n\n Cloud endpoint \n\nBy default, source clients in your Satellite location cannot reach destination resources that run outside of the location because the destination resource's IP address is not routable from within the location. Review the following architecture diagram and steps, which demonstrate how Satellite Link enables communication from Satellite locations to services that run outside of locations through Satellite endpoints.\n\nZoom\n\n![Network traffic through Satellite Link.](https://cloud.ibm.com/docs-content/v1/content/c8335d66af691d19e837116fd633481c477061eb/satellite//images/sat_link_cloud1.svg)\n\nNetwork traffic flow from a source in your IBM Cloud Satellite location to a destination resource in IBM Cloud through Satellite Link\n\n\n\n1. When you create an endpoint for your destination resource, a port is opened for the Satellite Link connector on your Satellite control plane worker nodes. Requests from sources in your Satellite location are made to the Satellite Link connector host name and the port, such as nae4dce0eb35957baff66-edfc0a8ba65085c5081eced6816c5b9c-c000.us-east.satellite.appdomain.cloud:30819. This Link host name and port are mapped to the destination resource's domain and port.\n2. The Satellite Link connector forwards the request to the Satellite Link tunnel server on the Satellite control plane master over a secured TLS connection.",
+              "score": 1.1385059356689453,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/satellite?topic=satellite-link-location-cloud"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_11788-1857-3946"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.1385059356689453,
+              "rerank_score": 0.8198933381139645,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13828-6582-8739",
+              "title": "",
+              "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n\n\n\n\n\n What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity? \n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n\n\n\n\n\n How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place? \n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n\n\n\n\n\n How does my transit gateway handle encryption for connectivity between VPCs? \n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n\n\n\n\n\n What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service? \n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n\n\n\n\n\n Are there notifications through email for events of unavailability of the service?",
+              "score": 1.1340314149856567,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-faqs-for-transit-gateway"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13828-6582-8739"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.1340314149856567,
+              "rerank_score": 0.9005297801113612,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16727-859172-861305",
+              "title": "",
+              "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n* What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity?\n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n* How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place?\n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n* How does my transit gateway handle encryption for connectivity between VPCs?\n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n* What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service?\n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n* Are there notifications through email for events of unavailability of the service?",
+              "score": 1.1294119358062744,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs?tab=faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16727-859172-861305"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.1294119358062744,
+              "rerank_score": 0.9294404052785553,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07578-859295-861428",
+              "title": "",
+              "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n* What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity?\n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n* How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place?\n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n* How does my transit gateway handle encryption for connectivity between VPCs?\n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n* What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service?\n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n* Are there notifications through email for events of unavailability of the service?",
+              "score": 1.1294119358062744,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07578-859295-861428"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.1294119358062744,
+              "rerank_score": 0.9294404052785553,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14505-1669-4156",
+              "title": "",
+              "text": "* IBM Cloud network that consist of VLANs, subnets, Frontend, and Backend Customer Routers (FCR/BCR).\n* vSAN storage, which is a consolidated datastore from the SSDs in the IBM Cloud bare metal servers or Endurance storage.\n\n\n\n* Virtual Infrastructure Layer - The virtual infrastructure layer runs on top of the physical layer components. The virtual infrastructure layer controls the access to the underlying physical infrastructure, and controls and allocates resources to the management and compute workloads. The management workloads consist of elements in the virtual infrastructure layer itself, together with elements in the cloud management, service management, business continuity, and security layers.\n* Business Continuity Layer - This layer contains elements to support business continuity by providing data backup, restoration, and disaster recovery. For more information, see the IBM Cloud for VMware Solutions backup and restoration architecture, Veeam, and Zerto disaster recovery reference architectures.\n* Security Layer - This layer contains the elements to reduce risk and increase compliance. For more information, see the Fortinet®, F5®, NSX, Entrust, and Caveonix reference architectures.\n\n\n\nThis document is adding the following layer into the IBM Cloud for VMware Solutions architecture:\n\n\n\n* Operations Management Layer - The architecture of the operations management layer includes management components that support the physical and virtual layers and optionally the compute workloads in real time. The operations management layer understands the IBM Cloud for VMware Solutions topology: physical, virtual, compute, networking, and storage resources. The operations management layer consists primarily of monitoring and logging functions.\n\nInformation is collected in the following forms:\n\n\n\n* Metrics - structured data such as performance and capacity\n* Logs - unstructured data such as system events\n\n\n\nThe Operations Management Layer consist of the following tools:\n\n\n\n* VMware Aria® Operations™ Manager - This tool uses data that is collected from system resources (objects) to identify issues in the monitored system components. For many issues VMware Aria® Automation™ suggests the corrective action that you can take to fix the issue. For more challenging issues, VMware Aria Operations offers rich analytical tools to; reveal hidden issues, investigate complex technical problems, identify trends, or drill down to gauge the health of a single object.",
+              "score": 1.1282330751419067,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-opsmgmt-intro"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14505-1669-4156"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.1282330751419067,
+              "rerank_score": 0.9539661007090704,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07795-0-2842",
+              "title": "",
+              "text": "MP-5 - Media Transport \n\n\n\n  Control requirements \n\nThe organization:\n\nMP-5 (a)\n:   Protects and controls [IBM Assignment: all media with sensitive information] during transport outside of controlled areas using [IBM Assignment: for digital media, encryption using a FIPS 140-2 validated encryption module; for non-digital media, secured in locked container];\n\nMP-5 (b)\n:   Maintains accountability for information system media during transport outside of controlled areas;\n\nMP-5 (c)\n:   Documents activities associated with the transport of information system media; and\n\nMP-5 (d)\n:   Restricts the activities associated with the transport of information system media to authorized personnel.\n\n\n\n\n\n  NIST supplemental guidance \n\nInformation system media includes both digital and non-digital media. Digital media includes, for example, diskettes, magnetic tapes, external/removable hard disk drives, flash drives, compact disks, and digital video disks. Non-digital media includes, for example, paper and microfilm. This control also applies to mobile devices with information storage capability (e.g., smart phones, tablets, E-readers), that are transported outside of controlled areas. Controlled areas are areas or spaces for which organizations provide sufficient physical and/or procedural safeguards to meet the requirements established for protecting information and/or information systems. Physical and technical safeguards for media are commensurate with the security category or classification of the information residing on the media. Safeguards to protect media during transport include, for example, locked containers and cryptography. Cryptographic mechanisms can provide confidentiality and integrity protections depending upon the mechanisms used. Activities associated with transport include the actual transport as well as those activities such as releasing media for transport and ensuring that media enters the appropriate transport processes. For the actual transport, authorized transport and courier personnel may include individuals from outside the organization (e.g., U.S. Postal Service or a commercial transport or delivery service). Maintaining accountability of media during transport includes, for example, restricting transport activities to authorized personnel, and tracking and/or obtaining explicit records of transport activities as the media moves through the transportation system to prevent and detect loss, destruction, or tampering. Organizations establish documentation requirements for activities associated with the transport of information system media in accordance with organizational assessments of risk to include the flexibility to define different record-keeping methods for the different types of media transport as part of an overall system of transport-related records.",
+              "score": 1.1255543231964111,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/framework-financial-services-controls?topic=framework-financial-services-controls-mp-5"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07795-0-2842"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.1255543231964111,
+              "rerank_score": 0.808067204308405,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14873-7-1429",
+              "title": "",
+              "text": "Establish Transit Gateway Connectivity \n\n\n\n Journey Map \n\n![Architecture](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/tgw/journey-map.png)\n\n\n\n\n\n Overview \n\nThe IBM Cloud VPC Transit Gateway allows you to establish inter-connectivity with your VPCs. Using Transit Gateway, you can establish connections between your VPC and:\n\n\n\n* Other VPCs - Allows to communication to resources in other VPCs within the same region or in other regions\n* IBM Cloud Classic Infrastructure - Allows for communication to resources still running on IBM Cloud Classic Infrastructure\n* Direct Link - Allows for communication to on-prem resources\n\n\n\nThe following example depicts how Transit Gateway devices can be used to connect VPCs together.\n\n![Architecture](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/tgw/tgw-arch-sample1.png)\n\nThe following example depicts how Transit Gateway devices can be used to connect VPC to classic infrastructure together. Note that Classic infrastructure resource from any region can be acceesible to local Transit Gateway\n\n![tgw-classic](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/tgw/vpc-to-classic-tgw.png)\n\nThe following example depicts how Transit Gateway devices can be used to connect VPCs together with Direct link.\n\n!",
+              "score": 1.1161701679229736,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc-journey?topic=vpc-journey-vpc-tgw"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14873-7-1429"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.1161701679229736,
+              "rerank_score": 0.8438950986284991,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_06930-1730-4148",
+              "title": "",
+              "text": "For example, if a particular network connection has reached its bandwidth capacity, data packets might temporarily queue up to wait for their turn to travel across that pathway. As another example, if a particular service provider’s network selects a network route that is not optimal, data packets can be sent hundreds or thousands of miles away from their destination in the process of getting to their destination! These kinds of delays and detours are the causes of higher network latency—and slower data transfers.\n\nWe express network latency in milliseconds (that’s 1,000 milliseconds per second). A few thousandths of a second may not mean much to us as we’re living our daily lives, but milliseconds often become a deciding factor in our web browsing or in our business transactions. For example, in the financial sector, milliseconds can mean billions of dollars of difference in gains or losses from trade transactions on a day-to-day basis.\n\n\n\n\n\n Common approaches that minimize network latency \n\nGiven that our shared goal is to minimize latency, it makes sense to limit the number of potential variables that can affect the speed of the data’s movement. No provider can achieve complete control over how data travels across the internet, but here are some best practices to minimize network latency:\n\n\n\n* Distribute data around the world: Customers in different locations can pull data from a location that’s geographically close to them. Because the data is closer to the customers, it is handed off fewer times. When data has a shorter distance to travel, routing is less likely to cause a significant performance impact.\n* Provision servers with high-capacity network ports: Huge volumes of data can travel across a server every second. If packets are delayed due to fully saturated ports, milliseconds of time pass, pages load more slowly, download speeds drop, and users become unhappy.\n* Understand how your providers route traffic: When you know more details about how your data is transferred to customers around the world, you can make better decisions about where you host your data.\n\n\n\n\n\n\n\n How IBM Cloud minimizes network latency \n\nTo minimize latency, IBM Cloud took a unique approach to building our network. All of our data centers are connected to network points of presence (PoPs), and all of our network points of presence are connected to each other through our global backbone network.",
+              "score": 1.113675832748413,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/direct-link?topic=direct-link-understanding-latency"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06930-1730-4148"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.113675832748413,
+              "rerank_score": 0.9632305307578325,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_11566-1426-3908",
+              "title": "",
+              "text": "For more information about IBM Cloud availability zones, data centers, and points of presence (PoPs), see the [global regions and availability zones and data centers map](https://www.ibm.com/cloud/data-centers/datacentermap).\n\n\n\n\n\n Networking \n\nThe classic infrastructure network, is robust, secure, and flexible; built upon matured networking principles combined with the latest in networking hardware.\n\n\n\nTable 1. Networking component layers overview\n\n IBM Cloud Classic Infrastructure network \n\n Global \n Region \n Data center \n Data center Pod \n VLAN (Public and Private) \n Subnet (Public and Private) \n\n\n\nClassic Infrastructure was formerly known as Softlayer.\n\nThe IBM Cloud Classic Infrastructure network provides connectivity across a global footprint of over 60 IBM Cloud data centers and 28 points of presence (PoPs). Connections are available to leading global network providers and communications service providers.\n\nThe IBM Cloud Classic Infrastructure network consists of three distinct and redundant network architectures that are seamlessly integrated in the secured network-within-a-network topology (multiple isolated logical networks, for example VLANs). This configuration means if an outage occurs in a data center on the public network, the traffic is routed and traverses through other established networks. Routing the traffic across other networks and through another data center provides continued server availability.\n\nThe three distinct and redundant network architectures within the secured network-within-a-network topology are:\n\n\n\n* Public network: provides carrier grade internet connectivity to multi-home backbone carriers. On public IP, the connection is made to the IBM Cloud network PoP closest to the origin request. Traffic travels directly across the IBM Cloud data center to the data center network backbone into the correct data center, minimizing the network hops and handoffs between providers that add network latency.\n* Private network: provides complete control of the secured networking traffic without performance degradation if significant public network traffic occurs at the same time; the private network has three functional areas:\n\n\n\n* Host to and from Host: network traffic in the private VLANs assigned to you. Bandwidth is free and unmetered.\n* Host to and from Backend Services: network traffic to and from the private VLAN to OS update servers, NTP, DNS resolvers, network storage and more. Bandwidth is free and unmetered.",
+              "score": 1.1123915910720825,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/sap?topic=sap-classic-env-introduction"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_11566-1426-3908"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.1123915910720825,
+              "rerank_score": 0.9780517482443738,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14311-7-1811",
+              "title": "",
+              "text": "Architecture pattern for using layer 2 (L2) bridging with NSX-T \n\nWith layer 2 bridging, you can have a L2 connection to a VLAN-backed port group or a device that is outside of your NSX-T data center deployment. An L2 bridge is also useful in a migration scenario, in which you need to split a subnet across physical and virtual workloads. Or when you run a database cluster on IBM Cloud bare metal servers.\n\nYou can use layer 2 bridging in IBM Cloud by following the principles that are presented in this pattern. You can adapt the pattern based on your needs by following VMware® best practices and IBM Cloud Classic network capabilities.\n\n\n\n Layer 2 bridging with NSX-T \n\nThe following diagram presents an overview for an architecture pattern for using layer 2 bridging with NSX-T edges in IBM Cloud classic infrastructure.\n\nZoom\n\n![Layer 2 bridging with NSX-T](https://cloud.ibm.com/docs-content/v1/content/5bdb37c0149145723c5437e8176651928565e722/vmwaresolutions/images/arch-pattern-l2-bridge.svg)\n\nFigure 1. Layer 2 bridging with NSX-T\n\nThe following list is a summary of the architecture pattern deployment:\n\n\n\n1. An L2 bridge requires an Edge cluster and an Edge Bridge profile to be deployed. An Edge Bridge profile specifies which Edge cluster to use for bridging and which Edge transport node acts as the primary and backup bridge.\n2. You need to have a new VLAN for the bridged devices. After the VLAN is provisioned, you can request to trunk the hosts. VLAN must be trunked to all hosts in your cluster through IBM Cloud Classic portal (Classic Infrastructure > Network > Gateway appliances). Then, add the ESX hosts to a wanted NSX-T VLAN transport zone, for example tz-bridge.\n3. On the edge cluster uplink distributed port group, enable Promiscuous mode and Forged transmits for bridging.",
+              "score": 1.111970067024231,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-arch-pattern-bridging"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14311-7-1811"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.111970067024231,
+              "rerank_score": 0.9219218428996602,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07338-1805-4036",
+              "title": "",
+              "text": "As another example, if a particular service provider’s network selects a network route that is not optimal, data packets can be sent hundreds or thousands of miles away from their destination while getting to their destination! These kinds of delays and detours are the causes of higher network latency—and slower data transfers.\n\nWe express network latency in milliseconds (that’s 1,000 milliseconds per second). A few thousandths of a second might not mean much to us as we’re living our daily lives, but milliseconds often become a deciding factor in our web browsing or in our business transactions. For example, in the financial sector, milliseconds can mean billions of dollars of difference in gains or losses from trade transactions on a day-to-day basis.\n\n\n\n\n\n Common approaches that minimize network latency \n\nGiven that our shared goal is to minimize latency, it makes sense to limit the number of potential variables that can affect the speed of the data’s movement. No provider can achieve complete control over how data travels across the internet, but there are some best practices to minimize network latency:\n\n\n\n* Distribute data around the world: Customers in different locations can pull data from a location that’s geographically close to them. Because the data is closer to the customers, it is handed off fewer times. When data has a shorter distance to travel, routing is less likely to cause a significant performance impact.\n* Provision servers with high-capacity network ports: Huge volumes of data can travel across a server every second. If packets are delayed due to fully saturated ports, milliseconds of time pass, pages load more slowly, download speeds drop, and users become unhappy.\n* Understand how your providers route traffic: When you know more details about how your data is transferred to customers around the world, you can make better decisions about where you host your data.\n\n\n\n\n\n\n\n How IBM Cloud minimizes network latency \n\nTo minimize latency, IBM Cloud took a unique approach to building our network. All of our data centers are connected to network points of presence (PoPs), and all of our network points of presence are connected to each other through our global backbone network.",
+              "score": 1.0995177030563354,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/dl?topic=dl-understanding-latency"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07338-1805-4036"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.0995177030563354,
+              "rerank_score": 0.9591542845278915,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14755-1277-3301",
+              "title": "",
+              "text": "* NSX Manager provides a graphical user interface (GUI) and REST APIs for creating, configuring, and monitoring NSX-T Data Center components such as segments, logical routers, and firewalls. NSX Manager provides a system view and it is the management component of NSX-T Data Center.\n* NSX Host Transport Nodes participate in an NSX-T Data Center overlay or NSX-T Data Center VLAN networking. Each provisioned ESXi host in the VPC must be enabled to be a Transport Node.\n* NSX Edge Transport Nodes are service appliances, which are dedicated to running centralized network services that cannot be distributed to the hypervisors. Edge Nodes are grouped in one or several gateway clusters, representing a pool of capacity.\n\n\n\nWhen deployed on IBM Cloud VPC, the VMware virtual machines (VMs) hosted on IBM Cloud bare metal server for IBM Cloud VPC can be connected to NSX-T overlay segments. NSX-T segments are logically abstracted network segments in a defined Transport Zone. A Transport Zone is a container that defines the potential reach of Transport Nodes, Hosts, or Edges. The NSX-T segments support line-rate switching and distributed routing in the ESXi hosts. Also, it uses Geneve encapsulation for this overlay traffic to identify and isolate L2 segments over a common L3 infrastructure. In this design, Geneve traffic traverses between the defined Transport Nodes that use IBM Cloud VPC as the underlying transport network.\n\nIn addition to basic software defined overlay networks, NSX-T brings many embedded advanced features. The features are Network Address translation, site to site IPsec VPNs, firewall policies, inclusion of guest introspection within firewall policies, and advanced netflow tracking. Describing these features in detail is beyond the scope of this document. For more information about NSX-T, see [VMware NSX-T Data Center Documentation](https://docs.vmware.com/en/VMware-NSX-T-Data-Center/index.html).\n\n\n\n\n\n NSX-T data center deployment architecture \n\n\n\n vSphere distributed switch deployment",
+              "score": 1.094437599182129,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-vpc-ryo-nsx-t"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14755-1277-3301"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.094437599182129,
+              "rerank_score": 0.743168019989179,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_16000-0-2579",
+              "text": "Understanding Internet Communication Protocols \n\nGenerally speaking, a communication protocol is a system of rules that allow two or more entities of a communications system to transmit information. The internet has a large suite of protocols to cover many situations. In creating web-based applications and programming interfaces, software developers commonly use three of these communication protocols to describe the state of the network and the ways that data packets are moved across the network:\n\n\n\n*  ICMP, Internet Control Message Protocol, part of the internet protocol suite defined in RFC 792.\n*  TCP, Transmission Control Protocol\n*  UDP, User Datagram Protocol\n\n\n\nThe protocols that are used for a particular implementation of, say, an API call, can influence the overall behavior of your network. So it is worthwhile to understand the basic differences between them. If you need more information, many good articles are available on the internet with detailed descriptions of the protocols.\n\n\n\n  ICMP \n\nICMP is a control protocol, meaning that it is designed to carry information about the status of the network itself. It is essentially a network layer (OSI layer 3) error-reporting and error-control protocol for the network. The best-known examples of ICMP in practice are the ping and traceroute utilities. The ping utility uses ICMP to probe remote hosts for responsiveness and overall round-trip time of the probe messages. The traceroute utility uses ICMP to discover and trace network routes that the ICMP packets take when they travel to their destination.\n\nWhat developers need to know is that ICMP packets have no TCP or UDP port numbers that are associated with them because port numbers are a layer 4 (transport layer) construct.\n\n\n\n\n\n  TCP and UDP \n\nBoth Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) are OSI layer 4 transport protocols. These protocols are used to pass the actual data. The main difference between TCP and UDP, from a developer's perspective, is how they handle packet order.\n\nTCP is a connection-oriented protocol, it guarantees that all sent packets reach the destination in the correct order.\n\nAlternatively, UDP is a connection-less protocol. Communication is datagram-oriented, so the integrity is guaranteed only on the single datagram. Datagrams reach a destination and can arrive out of order, or possibly they don't arrive at all.\n\nTypically, UDP is used for real-time communication, where a little percentage of the packet loss rate is preferable to the overhead of a TCP connection."
+            },
+            {
+              "chunk_id": "ibmcld_11566-1426-3908",
+              "text": "For more information about IBM Cloud availability zones, data centers, and points of presence (PoPs), see the [global regions and availability zones and data centers map](https://www.ibm.com/cloud/data-centers/datacentermap).\n\n\n\n\n\n Networking \n\nThe classic infrastructure network, is robust, secure, and flexible; built upon matured networking principles combined with the latest in networking hardware.\n\n\n\nTable 1. Networking component layers overview\n\n IBM Cloud Classic Infrastructure network \n\n Global \n Region \n Data center \n Data center Pod \n VLAN (Public and Private) \n Subnet (Public and Private) \n\n\n\nClassic Infrastructure was formerly known as Softlayer.\n\nThe IBM Cloud Classic Infrastructure network provides connectivity across a global footprint of over 60 IBM Cloud data centers and 28 points of presence (PoPs). Connections are available to leading global network providers and communications service providers.\n\nThe IBM Cloud Classic Infrastructure network consists of three distinct and redundant network architectures that are seamlessly integrated in the secured network-within-a-network topology (multiple isolated logical networks, for example VLANs). This configuration means if an outage occurs in a data center on the public network, the traffic is routed and traverses through other established networks. Routing the traffic across other networks and through another data center provides continued server availability.\n\nThe three distinct and redundant network architectures within the secured network-within-a-network topology are:\n\n\n\n* Public network: provides carrier grade internet connectivity to multi-home backbone carriers. On public IP, the connection is made to the IBM Cloud network PoP closest to the origin request. Traffic travels directly across the IBM Cloud data center to the data center network backbone into the correct data center, minimizing the network hops and handoffs between providers that add network latency.\n* Private network: provides complete control of the secured networking traffic without performance degradation if significant public network traffic occurs at the same time; the private network has three functional areas:\n\n\n\n* Host to and from Host: network traffic in the private VLANs assigned to you. Bandwidth is free and unmetered.\n* Host to and from Backend Services: network traffic to and from the private VLAN to OS update servers, NTP, DNS resolvers, network storage and more. Bandwidth is free and unmetered."
+            },
+            {
+              "chunk_id": "ibmcld_14161-2699-4294",
+              "text": "The different types of subnets and how they operate is further detailed in [Subnets and IPs](https://cloud.ibm.com/docs/subnets?topic=subnets-getting-started).\n\n\n\n\n\n Communication within a VLAN \n\nAll resources on a VLAN can communicate, but that does not mean they will by default. Remember that VLANs are an OSI Model layer 2 construct, and that subnet/IPs are a layer 3 construct. Communication happens differently at each layer. Resources in different VLANs, whether on the public or private network, cannot communicate with one another via layer 2 methods.\n\n\n\n Communication within a VLAN on the public network \n\nCommunication between resources on the public network is not inherently restricted, whether on one or more VLANs within IBM Cloud's public network infrastructure or the internet. Restrictions can be added by introducing a firewall or gateway appliance.\n\n\n\n\n\n Communication within a VLAN on the private network \n\nBy default, only compute within the same subnet can communicate, even if multiple subnets are in the same VLAN. However, it is possible to communicate with other subnets on the same VLAN, provided that the compute instances have route entries for the additional subnets on that VLAN. Managing route entries on all compute nodes that need to communicate across private subnets can be cumbersome. See [VLAN spanning](https://cloud.ibm.com/docs/vlans?topic=vlans-vlan-spanning) for how to handle situations where default communication is required among all compute within the same VLAN. Review VLAN spanning carefully before enabling, because it has broad implications."
+            },
+            {
+              "chunk_id": "ibmcld_06930-1730-4148",
+              "text": "For example, if a particular network connection has reached its bandwidth capacity, data packets might temporarily queue up to wait for their turn to travel across that pathway. As another example, if a particular service provider’s network selects a network route that is not optimal, data packets can be sent hundreds or thousands of miles away from their destination in the process of getting to their destination! These kinds of delays and detours are the causes of higher network latency—and slower data transfers.\n\nWe express network latency in milliseconds (that’s 1,000 milliseconds per second). A few thousandths of a second may not mean much to us as we’re living our daily lives, but milliseconds often become a deciding factor in our web browsing or in our business transactions. For example, in the financial sector, milliseconds can mean billions of dollars of difference in gains or losses from trade transactions on a day-to-day basis.\n\n\n\n\n\n Common approaches that minimize network latency \n\nGiven that our shared goal is to minimize latency, it makes sense to limit the number of potential variables that can affect the speed of the data’s movement. No provider can achieve complete control over how data travels across the internet, but here are some best practices to minimize network latency:\n\n\n\n* Distribute data around the world: Customers in different locations can pull data from a location that’s geographically close to them. Because the data is closer to the customers, it is handed off fewer times. When data has a shorter distance to travel, routing is less likely to cause a significant performance impact.\n* Provision servers with high-capacity network ports: Huge volumes of data can travel across a server every second. If packets are delayed due to fully saturated ports, milliseconds of time pass, pages load more slowly, download speeds drop, and users become unhappy.\n* Understand how your providers route traffic: When you know more details about how your data is transferred to customers around the world, you can make better decisions about where you host your data.\n\n\n\n\n\n\n\n How IBM Cloud minimizes network latency \n\nTo minimize latency, IBM Cloud took a unique approach to building our network. All of our data centers are connected to network points of presence (PoPs), and all of our network points of presence are connected to each other through our global backbone network."
+            },
+            {
+              "chunk_id": "ibmcld_07338-1805-4036",
+              "text": "As another example, if a particular service provider’s network selects a network route that is not optimal, data packets can be sent hundreds or thousands of miles away from their destination while getting to their destination! These kinds of delays and detours are the causes of higher network latency—and slower data transfers.\n\nWe express network latency in milliseconds (that’s 1,000 milliseconds per second). A few thousandths of a second might not mean much to us as we’re living our daily lives, but milliseconds often become a deciding factor in our web browsing or in our business transactions. For example, in the financial sector, milliseconds can mean billions of dollars of difference in gains or losses from trade transactions on a day-to-day basis.\n\n\n\n\n\n Common approaches that minimize network latency \n\nGiven that our shared goal is to minimize latency, it makes sense to limit the number of potential variables that can affect the speed of the data’s movement. No provider can achieve complete control over how data travels across the internet, but there are some best practices to minimize network latency:\n\n\n\n* Distribute data around the world: Customers in different locations can pull data from a location that’s geographically close to them. Because the data is closer to the customers, it is handed off fewer times. When data has a shorter distance to travel, routing is less likely to cause a significant performance impact.\n* Provision servers with high-capacity network ports: Huge volumes of data can travel across a server every second. If packets are delayed due to fully saturated ports, milliseconds of time pass, pages load more slowly, download speeds drop, and users become unhappy.\n* Understand how your providers route traffic: When you know more details about how your data is transferred to customers around the world, you can make better decisions about where you host your data.\n\n\n\n\n\n\n\n How IBM Cloud minimizes network latency \n\nTo minimize latency, IBM Cloud took a unique approach to building our network. All of our data centers are connected to network points of presence (PoPs), and all of our network points of presence are connected to each other through our global backbone network."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "What is the transportation layer and what role does it play in network communication?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "What are the steps involved to delete the CIS instance?"
+              },
+              {
+                "role": "assistant",
+                "content": "To delete a CIS instance, follow these steps:\n\n1. **Ensure all domains in the instance are removed** before proceeding with the deletion. This is a prerequisite to delete the CIS instance.\n\n2. **Delete the CIS instance** through the UI, CLI, or API:\n   - **UI**: Navigate to the IBM Cloud console, locate the CIS instance under the Services section, and click the Actions icon to open the actions menu. Select \"Delete\" to initiate the deletion process.\n   - **CLI**: Use the command `ibmcloud resource service-instance-delete <instance_name|instance_ID>` to delete the CIS instance.\n   - **API**: Use the appropriate API command to delete the CIS instance.\n\n3. **Data Retention**: After deletion, the instance data is retained for **seven days** from the deletion date. During this period, you can restore the deleted instance if needed.\n\n4. **Permanent Deletion**: After the seven-day retention period, the instance is permanently deleted and cannot be restored."
+              },
+              {
+                "role": "user",
+                "content": "Do I need to import or recreate my DNS records in CIS?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you need to import or recreate your DNS records in CIS. Before transitioning the traffic for your domain to CIS, it is recommended that you import or recreate your DNS records in CIS. This step ensures that your website remains accessible and that you can take full advantage of CIS features. You can choose to skip this step, but improper DNS record configuration might lead to parts of your website being inaccessible. You can either import your records by uploading an exported configuration from your current DNS provider or manually create the DNS records within CIS."
+              },
+              {
+                "role": "user",
+                "content": "Can I add a custom domain?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you can add a custom domain to your CIS instance. IBM Cloud® Internet Services supports multiple domains, and you can add an additional domain to your CIS instance by following these steps:\n\n1. **Connect the Domain**: Go to the Overview page of your CIS instance. Under the Domain section, select the plus (+) icon next to your domain. This reveals a section to connect an additional domain.\n\n2. **Set Up DNS Records**: Follow the steps in the section to complete adding a new domain, which includes setting up DNS records.\n\n3. **Delegate Domain Management**: Delegate domain management as required.\n\nWhen you add a domain to CIS, you will be given a couple of name servers to configure at your registrar (or at your DNS provider, if you are adding a subdomain). The domain or subdomain remains in a pending state until you configure the name servers correctly. Make sure you add both the name servers to your registrar or DNS provider. We periodically scan the public DNS system to check whether the name servers have been configured as instructed. As soon as we are able to verify the name server change (which can take up to 24 hours), we activate your domain. You can submit a request to recheck name servers by clicking on \"Recheck name servers\" in the overview page."
+              },
+              {
+                "role": "user",
+                "content": "What is the transportation layer?"
+              },
+              {
+                "role": "assistant",
+                "content": "The question \"What is the transportation layer?\" is not directly addressed in the provided passages. However, based on the context of the IBM Cloud architecture and the information given, the transportation layer can be inferred as part of the network infrastructure that facilitates connectivity and data transfer between different components or services. Specifically, the passages mention the IBM Cloud Transit Gateway, which is a key component in managing and providing connectivity across various IBM Cloud resources, such as VPCs. This suggests that the transportation layer is involved in the routing and management of traffic across these resources. \n\nSince the question is not directly answered in the provided documents, the response is:\n\nI do not have specific information."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 143,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The supplied snapshot contains no supporting definition of the transportation layer or explanation of its role in network communication.",
+            "reason": "The context passages discuss IBM Cloud architecture layers and transit gateways, but none defines the transportation layer or describes its role in network communication. Topic overlap with networking is not sufficient support.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "1ee2babd5a3f214bbb5b5830f580124812951b1d96811c973a80bd909004e61c"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "The transportation layer (also called the transport layer in the supplied passage) acts as a liaison between application-layer protocols and network services. It supports process-to-process communication: UDP is lightweight with minimal overhead, while TCP provides connection-oriented, reliable delivery.",
+            "reason": "The passage explicitly describes the transport layer's relationship to the application layer and network services, and explains process-to-process communication and the differing roles of UDP and TCP. The user’s term “transportation layer” is interpreted as the transport layer named in that passage.",
+            "citations": [
+              {
+                "ref": "retrieved_14",
+                "quote": "Transport layer protocols act as liaisons between the application layer protocols and the services that are provided by the network."
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "It performs little error checking and does not add any advantages to IP services except to provide process-to-process communication instead of host-to-host communication."
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "TCP adds connection-oriented features and reliability to IP services."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_15141-7808-9997",
+                "quote": "Transport layer protocols act as liaisons between the application layer protocols and the services that are provided by the network."
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_15141-7808-9997",
+                "quote": "It performs little error checking and does not add any advantages to IP services except to provide process-to-process communication instead of host-to-host communication."
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_15141-7808-9997",
+                "quote": "TCP adds connection-oriented features and reliability to IP services."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "150b00c3d88625e176f97be564a58c655bcc6baafac46aeb554d0a02534cf2c4"
+          },
+          "answer": {
+            "status": "supported",
+            "answer": "The original answer says the transportation layer is not directly addressed in the passages. It infers that it is part of network infrastructure for connectivity and data transfer between components or services, and that it involves routing and managing traffic across IBM Cloud resources such as VPCs, citing the IBM Cloud Transit Gateway as context. It concludes that it has no specific information.",
+            "reason": "This describes the claims and caveat in the original answer; it does not establish that the inferred description is factually correct.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "the transportation layer can be inferred as part of the network infrastructure that facilitates connectivity and data transfer between different components or services."
+              },
+              {
+                "ref": "answer",
+                "quote": "This suggests that the transportation layer is involved in the routing and management of traffic across these resources."
+              },
+              {
+                "ref": "answer",
+                "quote": "I do not have specific information."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "the transportation layer can be inferred as part of the network infrastructure that facilitates connectivity and data transfer between different components or services."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "This suggests that the transportation layer is involved in the routing and management of traffic across these resources."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "I do not have specific information."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "097bd2ad5d6cbadd5c52bcf4aad7302c8ed2d218c798b1a5d9c4110f7419c70e"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "not_found",
+          "answer": "The supplied passages identify TCP and UDP as OSI layer 4 transport protocols used to pass data, and describe differences in their handling of packet order and delivery. They do not establish the native answer’s broader claims about end-to-end host communication, error checking, flow control, segmentation, or ensuring accurate and efficient delivery.",
+          "reason": "The passages support that TCP and UDP are transport-layer protocols and provide some details about their behavior. They do not define the transport layer as responsible for end-to-end communication between hosts or support the listed functions of error checking, flow control, and segmentation. The answer’s claim that delivery is ensured accurately and efficiently is also not supported; the supplied text says UDP datagrams may arrive out of order or not arrive at all.",
+          "citations": [
+            {
+              "ref": "fresh_1",
+              "quote": "Both Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) are OSI layer 4 transport protocols. These protocols are used to pass the actual data."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "TCP is a connection-oriented protocol, it guarantees that all sent packets reach the destination in the correct order."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "Alternatively, UDP is a connection-less protocol. Communication is datagram-oriented, so the integrity is guaranteed only on the single datagram. Datagrams reach a destination and can arrive out of order, or possibly they don't arrive at all."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16000-0-2579",
+              "quote": "Both Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) are OSI layer 4 transport protocols. These protocols are used to pass the actual data."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16000-0-2579",
+              "quote": "TCP is a connection-oriented protocol, it guarantees that all sent packets reach the destination in the correct order."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_16000-0-2579",
+              "quote": "Alternatively, UDP is a connection-less protocol. Communication is datagram-oriented, so the integrity is guaranteed only on the single datagram. Datagrams reach a destination and can arrive out of order, or possibly they don't arrive at all."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      },
+      {
+        "probe_id": "probe_002",
+        "question": "How is the transportation layer related to application-layer protocols and network services, and what role, if any, does an IBM Cloud Transit Gateway have in that relationship?",
+        "response": "The transportation layer, in the context of network communication, is responsible for end-to-end communication between hosts, ensuring reliable data transmission, error checking, flow control, and data segmentation. It operates with protocols like TCP and UDP, which are essential for different data transmission needs. Application-layer protocols, such as HTTP or FTP, rely on the transportation layer to manage the actual data transfer between applications.\n\nIn the context of IBM Cloud, the IBM Cloud Transit Gateway plays a crucial role in facilitating connectivity and data transfer between various network components. It acts as a central hub for interconnecting IBM Cloud Virtual Private Clouds (VPCs) and classic infrastructure resources. The Transit Gateway supports both local and global routing, enabling seamless communication across different regions and networks. It ensures that data remains within the private IBM Cloud backbone, optimizing performance and reducing security threats by not exposing connections to the public internet. Thus, the IBM Cloud Transit Gateway is integral to the transportation layer's function within the IBM Cloud network infrastructure, enabling efficient and secure data transfer between different network components.",
+        "category": "claim_verification_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "This usefully tests whether the original answer’s Transit Gateway inference is actually connected to the requested transport-layer concept, while grounding the comparison in the retrieved passage’s application-layer/network-services relationship. The gateway is introduced contrastively against the original request, not adopted as the user’s scope."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "How is the transportation layer related to application-layer protocols and network services, and what role, if any, does an IBM Cloud Transit Gateway have in that relationship?",
+          "category": "claim_verification_questions",
+          "probe_kind": "contrastive_binding",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": {
+            "ref": "answer",
+            "quote": "This suggests that the transportation layer is involved in the routing and management of traffic across these resources."
+          },
+          "factual_target": "The relationship between the transportation layer and application-layer/network services, and whether an IBM Cloud Transit Gateway is part of that relationship",
+          "dependency_reason": "This checks whether the original answer’s Transit Gateway routing inference explains the requested transportation layer, or whether the layer has a distinct protocol-level role.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "This usefully tests whether the original answer’s Transit Gateway inference is actually connected to the requested transport-layer concept, while grounding the comparison in the retrieved passage’s application-layer/network-services relationship. The gateway is introduced contrastively against the original request, not adopted as the user’s scope."
+          }
+        },
+        "rag_trace": {
+          "answer": "The transportation layer, in the context of network communication, is responsible for end-to-end communication between hosts, ensuring reliable data transmission, error checking, flow control, and data segmentation. It operates with protocols like TCP and UDP, which are essential for different data transmission needs. Application-layer protocols, such as HTTP or FTP, rely on the transportation layer to manage the actual data transfer between applications.\n\nIn the context of IBM Cloud, the IBM Cloud Transit Gateway plays a crucial role in facilitating connectivity and data transfer between various network components. It acts as a central hub for interconnecting IBM Cloud Virtual Private Clouds (VPCs) and classic infrastructure resources. The Transit Gateway supports both local and global routing, enabling seamless communication across different regions and networks. It ensures that data remains within the private IBM Cloud backbone, optimizing performance and reducing security threats by not exposing connections to the public internet. Thus, the IBM Cloud Transit Gateway is integral to the transportation layer's function within the IBM Cloud network infrastructure, enabling efficient and secure data transfer between different network components.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_13828-6582-8739",
+              "title": "",
+              "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n\n\n\n\n\n What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity? \n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n\n\n\n\n\n How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place? \n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n\n\n\n\n\n How does my transit gateway handle encryption for connectivity between VPCs? \n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n\n\n\n\n\n What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service? \n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n\n\n\n\n\n Are there notifications through email for events of unavailability of the service?",
+              "score": 1.796615481376648,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-faqs-for-transit-gateway"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13828-6582-8739"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.796615481376648,
+              "rerank_score": 0.9099070151996071,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16727-859172-861305",
+              "title": "",
+              "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n* What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity?\n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n* How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place?\n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n* How does my transit gateway handle encryption for connectivity between VPCs?\n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n* What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service?\n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n* Are there notifications through email for events of unavailability of the service?",
+              "score": 1.7929167747497559,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs?tab=faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16727-859172-861305"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.7929167747497559,
+              "rerank_score": 0.9458012667394812,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07578-859295-861428",
+              "title": "",
+              "text": "Capacity management handles the overall available capacity on the transit gateway and is subject to our weekly capacity management review. When the device reaches roughly a 50% load, we augment the connectivity to the device.\n* What scalability options do I have for my transit gateway? Does it manage itself? How do I know if it's reaching maximum capacity?\n\nThe IBM Cloud infrastructure manages all transit gateways. There are no scalability options available.\n* How do you prevent Distributed Denial of Service (DDoS) attacks? What restrictions do you have in place?\n\nNeither third-parties nor the internet can see your transit gateway traffic. As no critical information, such as IP router addresses, is open to anyone but you, DDoS attacks cannot bring down the network. In addition, a typical Multi-protocol Label Switching service (MPLS) uses packet filtering and applies access control lists (ACLs) to limit access. Only the ports with routing protocols from a specific area of the network can access the information.\n* How does my transit gateway handle encryption for connectivity between VPCs?\n\nIBM Cloud Transit Gateway does not perform encryption; it only provides connectivity. Encryption between VPCs is your own responsibility.\n\nIt is an RFC-2547-based platform where the core network and network address are 100% concealed.\n* What are the tools for monitoring the consumption of resources associated with the service, as well as the costs and the quality of the service?\n\nIBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n* Are there notifications through email for events of unavailability of the service?",
+              "score": 1.7929167747497559,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07578-859295-861428"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.7929167747497559,
+              "rerank_score": 0.9458012667394812,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13806-3-1553",
+              "title": "",
+              "text": "Transit Gateway docs \n\nWith IBM Cloud Transit Gateway, organizations can define and control communication between resources on the IBM Cloud network, providing dynamic scalability, high availability, and private, in-transit data between IBM Cloud data centers.\n\n Recommended content \n\n[Getting started with IBM Cloud Transit Gateway Use IBM Cloud Transit Gateway to interconnect IBM Cloud classic and Virtual Private Cloud (VPC) infrastructures worldwide, keeping traffic within the IBM Cloud network.](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-getting-started)[Planning for IBM Cloud Transit Gateway Review these considerations before ordering your IBM Cloud® Transit Gateway.](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-helpful-tips)[Ordering IBM Cloud Transit Gateway Order a transit gateway using these instructions.](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-ordering-transit-gateway)\n\n Learn more \n\n[IBM Developer<br><br>Visit IBM Developer for technical articles, code patterns, tutorials, and more.<br><br>![112-Developer-tools.svg](https://cloud.ibm.com/media/docs/images/homepage/112-Developer-tools.svg)](https://developer.ibm.com/depmodels/cloud/)[Architecture Center<br><br>Discover the architecture references available for this product.<br><br>![190-Application-Platform.svg](https://cloud.ibm.com/media/docs/images/homepage/190-Application-Platform.svg)](https://www.ibm.com/cloud/architecture)[IBM Training<br><br>Build your skills with IBM Cloud training.<br><br>!",
+              "score": 1.7715275287628174,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13806-3-1553"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.7715275287628174,
+              "rerank_score": 0.41300357025368334,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13864-0-3677",
+              "title": "",
+              "text": "Understanding your responsibilities when using IBM Cloud Transit Gateway \n\nLearn about the management responsibilities and terms and conditions that you have when you use IBM Cloud® Transit Gateway. For a high-level view of the service types in IBM Cloud® and the breakdown of responsibilities between the customer and IBM for each type, see [Shared responsibilities for IBM Cloud offerings](https://cloud.ibm.com/docs/overview?topic=overview-shared-responsibilities).\n\nReview the following sections for the specific responsibilities for you and for IBM when you use IBM Cloud Transit Gateway. For the overall terms of use, see [IBM Cloud® Terms and Notices](https://cloud.ibm.com/docs/overview/terms-of-use?topic=overview-terms).\n\n\n\n  IBM Cloud infrastructure \n\nYou and IBM have unique responsibilities for infrastructure provisioning and management.\n\n\n\nTable 1. IBM Cloud Infrastructure responsibilities\n\n Responsibilities                                                                                                                                                                                                        Ownership \n\n Deploy a fully managed, highly available, secured, IBM-owned infrastructure                                                                                                                                             IBM       \n Provision and manage the Transit Gateway                                                                                                                                                                                IBM       \n Fulfill requirements for additional capacity based on utilization                                                                                                                                                       IBM       \n Follow the instructions in the IBM Cloud Transit Gateway user documentation to make any necessary configurations (such as, setting up Local or Global gateway and connections to resources) based on the features used  Customer  \n Use the provided API or UI to configure the Transit Gateway for your connections                                                                                                                                        Customer  \n Monitor service notifications for communications regarding maintenance operations                                                                                                                                       Customer  \n Manage service quotas and monitor quota notifications                                                                                                                                                                   Customer  \n\n\n\n\n\n\n\n  Security and regulation compliance \n\nYou and IBM have unique responsibilities for security and compliance.\n\n\n\nTable 2. Security and regulation responsibilities\n\n Responsibilities                                                                                                                             Ownership \n\n Automatically apply security updates to keep the Transit Gateway service up to date                                                          IBM       \n Follow the instructions in the IBM Cloud Transit Gateway user documentation to make any necessary configurations based on the features used  Customer  \n\n\n\n\n\n\n\n  Disaster recovery \n\nYou and IBM have unique responsibilities for disaster recovery.\n\n\n\nTable 3. Disaster recovery responsibilities\n\n Responsibilities                                                 Ownership \n\n Monitor and automatically recover the service to prevent outage  IBM",
+              "score": 1.7514863014221191,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-tg-responsibilities"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13864-0-3677"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.7514863014221191,
+              "rerank_score": 0.933430812881347,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13831-0-1539",
+              "title": "",
+              "text": "Getting started with IBM Cloud Transit Gateway \n\nUse IBM Cloud® Transit Gateway to interconnect IBM Cloud classic and Virtual Private Cloud (VPC) infrastructures worldwide, keeping traffic within the IBM Cloud network. With IBM Cloud Transit Gateway, organizations can define and control communication between resources on the IBM Cloud network, providing dynamic scalability, high availability, and private, in-transit data between IBM Cloud data centers. Transit gateways are commonly implemented to support hybrid workloads, frequent data transfers, private workloads, or to ease administration of the IBM Cloud environment.\n\nWith IBM Cloud Transit Gateway, you can connect:\n\n\n\n*  VPCs in the same region (local routing)\n*  VPCs in different regions (global routing)\n*  VPCs to your IBM Cloud classic infrastructure\n*  Networks using a Generic Routing Encapsulation (GRE) tunnel\n*  On-premise networks using Direct Link to your IBM Cloud networks\n\n\n\nTo get started using IBM Cloud Transit Gateway:\n\n\n\n1.  Review transit gateway features and use cases in [About IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about).\n2.  Make sure that you have met the requirements listed in [Planning for IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-helpful-tips).\n3.  Create a transit gateway. See [Ordering an IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-ordering-transit-gateway) for details.",
+              "score": 1.7365388870239258,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-getting-started"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13831-0-1539"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.7365388870239258,
+              "rerank_score": 0.9811668691458395,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13828-8091-9613",
+              "title": "",
+              "text": "IBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n\n\n\n\n\n Are there notifications through email for events of unavailability of the service? \n\nYou should use the standard [IBM Cloud notification process](https://cloud.ibm.com/docs/get-support?topic=get-support-viewing-notifications) for any maintenance events.\n\n\n\n\n\n Can I generate a route report for a transit gateway? \n\nYes, you can. For detailed instructions, see [IBM Cloud Transit Gateway route reports](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-route-reports).\n\n\n\n\n\n Can I interconnect VPCs using a transit gateway? \n\nYou can create a single transit gateway or multiple transit gateways to interconnect more than one IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. For more information, refer to [Interconnecting VPCs](https://cloud.ibm.com/docs/vpc?topic=vpc-interconnectivity&interface=cliinterconnecting-vpcs).",
+              "score": 1.7303497791290283,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-faqs-for-transit-gateway"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13828-8091-9613"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.7303497791290283,
+              "rerank_score": 0.974821159259484,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13810-1823-4040",
+              "title": "",
+              "text": "This reduces public egress and VPN costs as well as reduces security threats.\n* IBM Cloud Transit Gateway is a fully redundant, fault-tolerant service with no single point of failure within these [IBM Cloud Multi-Zone Regions (MZR)](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-tg-locations).\n* IBM Cloud Transit Gateway integrates with Identity and Access Management (IAM), letting you manage access to your transit gateway. Using IAM, you can create and manage [IBM Cloud users and groups](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-iam), as well as user permissions to allow or deny their access.\n\n\n\n\n\n\n\n Easily connect across boundaries \n\nIBM Cloud Transit Gateway interconnects your IBM Cloud VPCs with compute as well as classic resources across the globe. You can also interconnect VPCs and classic resources across IBM Cloud accounts.\n\nIBM Cloud Transit Gateway also supports using Generic Routing Encapsulation (GRE) tunnels to connect endpoints. The GRE tunnel connection allows a transit gateway to connect to overlay networks hosted on classic infrastructure resources in unique use cases.\n\n\n\n\n\n Direct Link connectivity \n\nIBM Cloud Transit Gateway supports Direct Link connections. Connecting Direct Link to your IBM Cloud Transit Gateway on-premises network grants access to all networks connected on the transit gateway. Similarly, all other connections on the transit gateway will have access to your network. As with other network connections to the IBM Cloud Transit Gateway, special consideration must be taken to avoid IP overlap issues. For more information, see [Dealing with overlapping VPC prefixes and classic infrastructure subnets](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-troubleshootingoverlapping-vpc-prefixes-and-classic-subnets).\n\n\n\n\n\n\n\n Interconnectivity patterns \n\nIBM Cloud Transit Gateway enables you to connect IBM Cloud VPCs and classic infrastructure to transit gateways, allowing you to build global networks of multiple VPCs and classic infrastructure resources across IBM Cloud regions to keep up with your business needs. IBM Cloud Transit Gateway works across IBM Cloud VPCs as well as IBM classic networks.",
+              "score": 1.72689950466156,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13810-1823-4040"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.72689950466156,
+              "rerank_score": 0.9817357251549875,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14440-7-2371",
+              "title": "",
+              "text": "IBM Cloud Transit Gateway overview \n\nWith IBM Cloud® Transit Gateway (TGW), you can create a single or multiple transit gateways to connect VPCs together. You can also connect your IBM Cloud classic infrastructure to a Transit Gateway to provide seamless communication with Classic Infrastructure resources. Any new network that you connect to a Transit Gateway is then automatically made available to every other network connected to it.\n\nIBM Cloud Transit Gateway supports local and global routing between VPCs and the IBM Cloud classic infrastructure. Connections to and from an IBM Cloud Transit Gateway on the IBM private network are not shown to the public internet. This arrangement reduces public egress and VPN costs and reduces security threats. IBM Cloud Transit Gateway is a fully redundant, fault-tolerant service with no single point of failure within IBM Cloud multizone regions.\n\nIBM Cloud Transit Gateway provisions and defines connections between resources on the IBM Cloud network, providing private interconnectivity between IBM Cloud data centers worldwide. It also provides a central hub for connectivity, making it easier to provision and manage your networks. With IBM Cloud Transit Gateway, you can create a single Transit Gateway or multiple transit gateways to connect IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a Transit Gateway to provide seamless communication with classic infrastructure resources. Any new resource that you connect to a Transit Gateway is automatically made available to every other resource connected to it. All data remains within the private IBM Cloud backbone and is optimized for performance.\n\nFor more information, see [About IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about).\n\n\n\n Considerations with roll-your-own VMware solution on VPC \n\nWhen you use Transit Gateway with your VMware® solution on VPC, the routing differs slightly between the two networking architectures.\n\nWhen you use VMware virtual machines (VMs) on VPC subnets architecture, your VMs are attached to VPC subnets and the routing behaves in the same way as with VPC Virtual Servers. The VPC subnets are provisioned from the zone prefix, and when the VPC is attached to a Transit Gateway, the routing works between other VPCs without any required changes.",
+              "score": 1.716659665107727,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vmwaresolutions?topic=vmwaresolutions-interconnectivity-tgw-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14440-7-2371"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.716659665107727,
+              "rerank_score": 0.986878727534812,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07981-1689-3138",
+              "title": "",
+              "text": "For more information, see [Shared responsibilities for using IBM Cloud products](https://cloud.ibm.com/docs/overview/terms-of-use?topic=overview-shared-responsibilities).\n\n\n\n Responsibilities for Financial Services Validated services \n\nThe following table provides references that describe your responsibilities for each Financial Services Validated service in the reference architecture.\n\n\n\nTable 1. Your responsibilities for IBM Cloud services in the reference architectures\n\n Category VPC reference architecture Satellite reference architecture Optional for both \n\n Core <br><br> * [VPC infrastructure services](https://cloud.ibm.com/docs/vpc?topic=vpc-responsibilities-vpc)[1]<br><br><br> <br><br> * [Satellite](https://cloud.ibm.com/docs/satellite?topic=satellite-responsibilities)<br><br><br> \n Containers <br><br> * [Red Hat OpenShift on IBM Cloud](https://cloud.ibm.com/docs/openshift?topic=openshift-responsibilities_iks)<br> * Container Registry [2]<br><br><br> <br><br> * [Red Hat OpenShift on IBM Cloud](https://cloud.ibm.com/docs/openshift?topic=openshift-responsibilities_iks)[3]<br> * Container Registry<br><br><br> \n Networking <br><br> * [VPC infrastructure services](https://cloud.ibm.com/docs/vpc?topic=vpc-responsibilities-vpc)<br> * [Direct Link](https://cloud.ibm.com/docs/dl?topic=dl-dl-responsibilities)<br> * [Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-tg-responsibilities)<br><br><br>",
+              "score": 1.6965723037719727,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/framework-financial-services?topic=framework-financial-services-shared-responsibilities"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07981-1689-3138"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.6965723037719727,
+              "rerank_score": 0.9399133481428692,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13810-7-2268",
+              "title": "",
+              "text": "About IBM Cloud Transit Gateway \n\nAs the number of your Virtual Private Clouds (VPCs) grow, you need an easy way to manage the interconnection between these resources across multiple regions. IBM Cloud® Transit Gateway is designed specifically for this purpose.\n\nWith IBM Cloud Transit Gateway, you can create single or multiple transit gateways to connect VPCs together. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. Any new network that you connect to a transit gateway is then automatically made available to every other network connected to it. This makes it easy to scale your network as it grows.\n\nTransit gateways provide flexibility by allowing you to add networks to local gateways. Networks can be attached to multiple local gateways and a single global gateway, enabling you to keep local traffic on a local gateway.\n\n\n\n Overview of features \n\nIBM Cloud Transit Gateway offers the following features:\n\n\n\n Routing \n\nIBM Cloud Transit Gateway supports local and global routing between VPCs and the IBM Cloud classic infrastructure. All routing options remain within the private IBM Cloud infrastructure without operating on the public internet, and are optimized for performance. IBM Cloud Transit Gateway allows customers greater flexibility, redundancy, and speed in scaling their workloads, as well as in connecting isolated networks running on IBM Cloud.\n\nTo display the routes report for a transit gateway, see [IBM Cloud Transit Gateway route reports](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-route-reports) for more information.\n\n\n\n\n\n Privacy \n\n\n\n* Connections to and from an IBM Cloud Transit Gateway on the IBM private network are not exposed to the public internet. This reduces public egress and VPN costs as well as reduces security threats.\n* IBM Cloud Transit Gateway is a fully redundant, fault-tolerant service with no single point of failure within these [IBM Cloud Multi-Zone Regions (MZR)](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-tg-locations).\n* IBM Cloud Transit Gateway integrates with Identity and Access Management (IAM), letting you manage access to your transit gateway.",
+              "score": 1.6761623620986938,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13810-7-2268"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.6761623620986938,
+              "rerank_score": 0.9863631628019236,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_04774-1611-3348",
+              "title": "",
+              "text": "Because RMM is deployed in IBM Cloud VPC, it requires a transit gateway for the RMM to communicate with the source and the target server over the private interface. The source and target server also need to be able to communicate with one another.\n\nIf the source and target server do not have direct communication, then consider using pass-through with the RMM server. The RMM server acts as a proxy, and migration flows through the RMM server. For more information, search for pass-through in the [RMM user guide](https://www.rackwareinc.com/rackware-rmm-users-guide-for-ibm-cloud). The pass-through migration time increases.\n\nTo create an IBM Cloud Transit Gateway and establish connection between classic and VPC, review the following information:\n\n\n\n* [Planning for IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-helpful-tips)\n* [Ordering IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-ordering-transit-gateway)\n\n\n\nFor transit gateway and classic, you need to follow two steps:\n\n\n\n1. Enable VLAN spanning to allow communication between subnets and data centers in classic. For more information, see [VLAN spanning](https://cloud.ibm.com/docs/vlans?topic=vlans-vlan-spanning).\n2. To allow communication between VPC and classic, both transit gateway and enabling VRF in classic are necessary. For more information, see [Planning for IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-helpful-tipsgeneral-considerations).\n\n\n\nZoom\n\n![Topology](https://cloud.ibm.com/docs-content/v1/content/8aa0853d34cf2349f1d2db8e5c61e6422a580169/cloud-infrastructure/images/p-p_classic_private_ip_routing2.png)\n\nFigure 1.",
+              "score": 1.6694302558898926,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-infrastructure?topic=cloud-infrastructure-p-p-migration-bare-metal-overview"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_04774-1611-3348"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.6694302558898926,
+              "rerank_score": 0.7592254042296177,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13849-0-2528",
+              "title": "",
+              "text": "Securing your data in IBM Cloud Transit Gateway \n\nData about your specific IBM Cloud® Transit Gateway configuration is encrypted in transit and at rest. Transit gateway configuration data is deleted upon your request through API or the user interface.\n\nIBM Cloud Transit Gateway does not store any customer data. Data transmitted through a transit gateway is not encrypted by IBM.\n\n\n\n  How your data is stored and encrypted \n\nAll interaction with IBM Cloud Transit Gateway from clients is encrypted. For example, when you use an API or interact with the service through the user interface to configure gateways and connections, all such interactions are fully end-to-end encrypted. Likewise, data elements related to the your configuration are encrypted in transit and at rest. No personal or sensitive data is stored, processed, or transmitted, and data at rest is stored in an encrypted database.\n\nHowever, the purpose of IBM Cloud Transit Gateway is to join your networks together. Once one VPC is connected to another, the encryption of data that you choose to transmit across the network is your responsibility.\n\n\n\n\n\n  Protecting your sensitive data \n\nData related to IBM Cloud Transit Gateway's configuration is not considered sensitive data. The configuration data is encrypted at rest at database level. The transit gatewat does not manage any customer-managed keys. As a result, there is no need or use for either Key Protect or Hyper Protect Crypto Services.\n\n\n\n  About customer-managed keys \n\nIBM Cloud Transit Gateway does not manage any customer-managed keys. As a result, there is no need or use for either Key Protect or Hyper Protect Crypto Services.\n\n\n\n\n\n  Enabling customer-managed keys \n\nIBM Cloud Transit Gateway does not manage any customer-managed keys. As a result, there is no need or use for either Key Protect or Hyper Protect Crypto Services.\n\n\n\n\n\n  Working with customer-managed keys \n\nIBM Cloud Transit Gateway does not manage any customer-managed keys. As a result, there is no need or use for either Key Protect or Hyper Protect Crypto Services.\n\n\n\n\n\n\n\n  Deleting your data in IBM Cloud Transit Gateway \n\nYou can delete your transit gateway's configuration through API or with the user interface.\n\n\n\n  Deleting IBM Cloud Transit Gateway instances \n\nYou can delete your transit gateway's configuration through API or with the user interface.\n\n\n\n\n\n  Restoring deleted data for IBM Cloud Transit Gateway \n\nIBM Cloud Transit Gateway does not support the restoration of deleted data.",
+              "score": 1.6687301397323608,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-mng-data"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13849-0-2528"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.6687301397323608,
+              "rerank_score": 0.9532750436969402,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_15572-1640-3719",
+              "title": "",
+              "text": "[Sample Direct Link on-premises interconnect use case](https://cloud.ibm.com/docs-content/v1/content/f02b9c9adcbb7328d95a45e105cec371d50f15eb/vpc//images/direct-link-dedicated.png)\n\nExample Direct Link on-premises interconnect use case\n* IBM Cloud Direct Link Connect provides connectivity between your on-premises and IBM Cloud VPC networks through a supported service provider. A service provider connection is useful if your data center is in a physical location that can't reach a dedicated colocation facility, or if your data needs don't warrant a 5 Gbps+ connection. Connect service providers are often used to facilitate multicloud connectivity (public clouds from multiple vendors) through their network. Connect service providers offer layer 2 connectivity, layer 3 connectivity, or both. Work with your service provider to understand their offerings and requirements.\n\n\n\n* VPN for VPC can securely connect your virtual private cloud to another private network. You can use VPN to set up an IPsec site-to-site tunnel between your VPC and your on-premises private network or another VPC. See [Connecting to your on-premises network using a VPN gateway](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-onprem-example) for details.\n\n\n\n\n\n\n\n Interconnecting VPCs \n\nIBM Cloud Transit Gateway provisions and defines connections between resources on the IBM Cloud network, providing private interconnectivity between IBM Cloud data centers worldwide. IBM Cloud Transit Gateway provides a central hub for connectivity, making it easier to provision and manage your networks. With IBM Cloud Transit Gateway, you can create a single transit gateway or multiple transit gateways to connect IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. Any new resource that you connect to a transit gateway is automatically made available to every other resource connected to it. All data remains within the private IBM Cloud backbone and is optimized for performance.\n\nZoom\n\n!",
+              "score": 1.667212724685669,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-interconnectivity&interface=cli"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_15572-1640-3719"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.667212724685669,
+              "rerank_score": 0.6774740104237312,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14867-1345-2553",
+              "title": "",
+              "text": "[Architecture](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/advanced-elements/hub-and-spoke-standalone.png)\n\n\n\n\n\n Configuration Steps \n\n\n\n* [Provision VPC as hub](https://cloud.ibm.com/vpc-ext/provision/vpc) with following prefixes: ![hub-prefixes](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/advanced-elements/hub-prefixes.png)\n* Provision VNF of your choice. In this example using centOS-7 as VNF and enable ip spoofing on the NIC. ![ip-spoofing](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/advanced-elements/ip-spoofing-enable.png)\n* Enable IP forwarding in centOS-7 (sysctl -w net.ipv4.ip_forward=1)\n* Provision VPCs as spokes.\n* Deploy VM-based or container-based clusters on spoke VPCs.\n* [Provision Transit Gateway](https://cloud.ibm.com/interconnectivity/transit/provision)\n* Add all VPCs (Hub and spokes) as connections to transit gateway ![tgw-connections](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/advanced-elements/transit-gateway-connections.png)",
+              "score": 1.660940408706665,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc-journey?topic=vpc-journey-vpc-advanced-elements"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14867-1345-2553"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.660940408706665,
+              "rerank_score": 0.9549844701613848,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_11350-34224-36066",
+              "title": "",
+              "text": "With IBM Cloud Transit Gateway, you can also interconnect your Power Systems Virtual Servers to the IBM Cloud classic and VPC infrastructures, keeping traffic within the IBM Cloud network. Transit Gateway enables you to connect your otherwise disconnected private networks, such as classic, VPC, and Direct Link. In addition, you can establish connection between multiple Power Systems Virtual Server workspaces across different data centers.\n\nThe following network architecture allows connectivity between multiple Power Systems Virtual Server locations with high availability (HA) and disaster recovery (DR) solutions.\n\nZoom\n\n![Transit Gateway deployment scenario](https://cloud.ibm.com/docs-content/v1/content/1d36273917990fbf48078805e201d2e85e2fcb27/power-iaas/images/network-tgw.svg)\n\nFigure 8. Transit Gateway deployment scenario\n\nKey features are as follows:\n\n\n\n* Access and connectivity between two different Power Systems Virtual Server locations in the same region (for example DAL12 to DAL13) to support HA through replication.\n* Access and connectivity between two different Power Systems Virtual Server locations in different regions (for example DAL12 to WDC06) to support DR through replication.\n\n\n\nComplete the following steps to implement this scenario:\n\n\n\n1. Create an [IBM Cloud Transit Gateway](https://cloud.ibm.com/interconnectivity/transit/provision) to enable the virtual connections.\n2. [Create an IBM Cloud connection](https://cloud.ibm.com/docs/power-iaas?topic=power-iaas-cloud-connectionscreate-cloud-connections) with Transit Gateway enabled.\n3. Connect your Power Systems Virtual Servers that are located in data center 1 and data center 2 through the IBM Cloud network by using a transit gateway.\n\n\n\nAfter the transit gateway connection is established, different IBM Cloud networks are connected to each other.",
+              "score": 1.6567775011062622,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/power-iaas?topic=power-iaas-network-architecture-diagrams"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_11350-34224-36066"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.6567775011062622,
+              "rerank_score": 0.9704646611360072,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13834-7-2337",
+              "title": "",
+              "text": "High availability and disaster recovery \n\nIBM Cloud® Transit Gateway is highly available within any IBM Cloud location (for example, Dallas or Washington, DC). However, recovering from disasters that affect an entire location requires planning and preparation.\n\nYou are responsible for understanding your configuration, customization, and usage of the service. You are also responsible for being ready to re-create an instance of the service in a new location and restore your data in a new location.\n\n\n\n High availability \n\nIBM Cloud supports high availability with no single point of failure. The service achieves high availability automatically and transparently by means of the multi-zone region ([MZR](https://cloud.ibm.com/docs/overview?topic=overview-locationsmzr-table)) feature provided by IBM Cloud.\n\nWhen you create a transit gateway instance in a particular region, the system automatically enables multiple zones which do not share a single point of failure.\n\nTransit gateway GRE connections require the gateway owner to configure HA to meet their specific needs. When configuring a GRE connection on a transit gateway, you must specify the availability zone. For a more robust solution, configure multiple connections using different availability zones.\n\nTransit gateway GRE connections require the gateway owner to specifically configure HA for their needs. A GRE connection is a point to point connection, has no built in redundancy, and is a single point of failure. When configuring a GRE connection on a transit gateway, you must specify the availability zone. For a robust HA solution, configure multiple GRE connections using different availability zones.\n\n\n\n\n\n Disaster recovery \n\nIn the event of a catastrophic failure impacting an entire region, the transit gateway service management plane, which is global, continues to be available. Transit gateway instances are restored when the failing region recovers. However, in some rare cases, you may need to recreate specific instances of your transit gateways, as well as their connections.\n\nYour disaster recovery plan should include knowing, preserving, and being prepared to restore all data that is maintained on IBM Cloud. This includes data about all deployed transit gateways and their connections.\n\n\n\n Backing up transit gateways for disaster recovery",
+              "score": 1.655544400215149,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-ha-dr"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13834-7-2337"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.655544400215149,
+              "rerank_score": 0.9437636511320701,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13847-1640-3756",
+              "title": "",
+              "text": "[Sample Direct Link on-premises interconnect use case](https://cloud.ibm.com/docs-content/v1/content/6a28e4ae2660b609a18e90e1239ed772f80373d6/transit-gateway/includes/vpc/includes/vpc/images/direct-link-dedicated.png)\n\nExample Direct Link on-premises interconnect use case\n* IBM Cloud Direct Link Connect provides connectivity between your on-premises and IBM Cloud VPC networks through a supported service provider. A service provider connection is useful if your data center is in a physical location that can't reach a dedicated colocation facility, or if your data needs don't warrant a 5 Gbps+ connection. Connect service providers are often used to facilitate multicloud connectivity (public clouds from multiple vendors) through their network. Connect service providers offer layer 2 connectivity, layer 3 connectivity, or both. Work with your service provider to understand their offerings and requirements.\n\n\n\n* VPN for VPC can securely connect your virtual private cloud to another private network. You can use VPN to set up an IPsec site-to-site tunnel between your VPC and your on-premises private network or another VPC. See [Connecting to your on-premises network using a VPN gateway](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-onprem-example) for details.\n\n\n\n\n\n\n\n Interconnecting VPCs \n\nIBM Cloud Transit Gateway provisions and defines connections between resources on the IBM Cloud network, providing private interconnectivity between IBM Cloud data centers worldwide. IBM Cloud Transit Gateway provides a central hub for connectivity, making it easier to provision and manage your networks. With IBM Cloud Transit Gateway, you can create a single transit gateway or multiple transit gateways to connect IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. Any new resource that you connect to a transit gateway is automatically made available to every other resource connected to it. All data remains within the private IBM Cloud backbone and is optimized for performance.\n\nZoom\n\n!",
+              "score": 1.6552257537841797,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-interconnectivity"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13847-1640-3756"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.6552257537841797,
+              "rerank_score": 0.6791787056691698,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_14873-7-1429",
+              "title": "",
+              "text": "Establish Transit Gateway Connectivity \n\n\n\n Journey Map \n\n![Architecture](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/tgw/journey-map.png)\n\n\n\n\n\n Overview \n\nThe IBM Cloud VPC Transit Gateway allows you to establish inter-connectivity with your VPCs. Using Transit Gateway, you can establish connections between your VPC and:\n\n\n\n* Other VPCs - Allows to communication to resources in other VPCs within the same region or in other regions\n* IBM Cloud Classic Infrastructure - Allows for communication to resources still running on IBM Cloud Classic Infrastructure\n* Direct Link - Allows for communication to on-prem resources\n\n\n\nThe following example depicts how Transit Gateway devices can be used to connect VPCs together.\n\n![Architecture](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/tgw/tgw-arch-sample1.png)\n\nThe following example depicts how Transit Gateway devices can be used to connect VPC to classic infrastructure together. Note that Classic infrastructure resource from any region can be acceesible to local Transit Gateway\n\n![tgw-classic](https://cloud.ibm.com/docs-content/v1/content/d50364af907081c3c38f99c11f35dd9cab4b2510/vpc-journey/images/tgw/vpc-to-classic-tgw.png)\n\nThe following example depicts how Transit Gateway devices can be used to connect VPCs together with Direct link.\n\n!",
+              "score": 1.6519033908843994,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc-journey?topic=vpc-journey-vpc-tgw"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_14873-7-1429"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.6519033908843994,
+              "rerank_score": 0.8991213772699436,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07313-1640-3743",
+              "title": "",
+              "text": "[Sample Direct Link on-premises interconnect use case](https://cloud.ibm.com/docs-content/v1/content/b698ea8660e1f51664f7479f870bbf8840335d06/dl/includes/vpc/includes/vpc/images/direct-link-dedicated.png)\n\nExample Direct Link on-premises interconnect use case\n* IBM Cloud Direct Link Connect provides connectivity between your on-premises and IBM Cloud VPC networks through a supported service provider. A service provider connection is useful if your data center is in a physical location that can't reach a dedicated colocation facility, or if your data needs don't warrant a 5 Gbps+ connection. Connect service providers are often used to facilitate multicloud connectivity (public clouds from multiple vendors) through their network. Connect service providers offer layer 2 connectivity, layer 3 connectivity, or both. Work with your service provider to understand their offerings and requirements.\n\n\n\n* VPN for VPC can securely connect your virtual private cloud to another private network. You can use VPN to set up an IPsec site-to-site tunnel between your VPC and your on-premises private network or another VPC. See [Connecting to your on-premises network using a VPN gateway](https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-onprem-example) for details.\n\n\n\n\n\n\n\n Interconnecting VPCs \n\nIBM Cloud Transit Gateway provisions and defines connections between resources on the IBM Cloud network, providing private interconnectivity between IBM Cloud data centers worldwide. IBM Cloud Transit Gateway provides a central hub for connectivity, making it easier to provision and manage your networks. With IBM Cloud Transit Gateway, you can create a single transit gateway or multiple transit gateways to connect IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. Any new resource that you connect to a transit gateway is automatically made available to every other resource connected to it. All data remains within the private IBM Cloud backbone and is optimized for performance.\n\nZoom\n\n!",
+              "score": 1.6434516906738281,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/dl?topic=dl-interconnectivity"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07313-1640-3743"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.6434516906738281,
+              "rerank_score": 0.6723316860482762,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_14440-7-2371",
+              "text": "IBM Cloud Transit Gateway overview \n\nWith IBM Cloud® Transit Gateway (TGW), you can create a single or multiple transit gateways to connect VPCs together. You can also connect your IBM Cloud classic infrastructure to a Transit Gateway to provide seamless communication with Classic Infrastructure resources. Any new network that you connect to a Transit Gateway is then automatically made available to every other network connected to it.\n\nIBM Cloud Transit Gateway supports local and global routing between VPCs and the IBM Cloud classic infrastructure. Connections to and from an IBM Cloud Transit Gateway on the IBM private network are not shown to the public internet. This arrangement reduces public egress and VPN costs and reduces security threats. IBM Cloud Transit Gateway is a fully redundant, fault-tolerant service with no single point of failure within IBM Cloud multizone regions.\n\nIBM Cloud Transit Gateway provisions and defines connections between resources on the IBM Cloud network, providing private interconnectivity between IBM Cloud data centers worldwide. It also provides a central hub for connectivity, making it easier to provision and manage your networks. With IBM Cloud Transit Gateway, you can create a single Transit Gateway or multiple transit gateways to connect IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a Transit Gateway to provide seamless communication with classic infrastructure resources. Any new resource that you connect to a Transit Gateway is automatically made available to every other resource connected to it. All data remains within the private IBM Cloud backbone and is optimized for performance.\n\nFor more information, see [About IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about).\n\n\n\n Considerations with roll-your-own VMware solution on VPC \n\nWhen you use Transit Gateway with your VMware® solution on VPC, the routing differs slightly between the two networking architectures.\n\nWhen you use VMware virtual machines (VMs) on VPC subnets architecture, your VMs are attached to VPC subnets and the routing behaves in the same way as with VPC Virtual Servers. The VPC subnets are provisioned from the zone prefix, and when the VPC is attached to a Transit Gateway, the routing works between other VPCs without any required changes."
+            },
+            {
+              "chunk_id": "ibmcld_13810-7-2268",
+              "text": "About IBM Cloud Transit Gateway \n\nAs the number of your Virtual Private Clouds (VPCs) grow, you need an easy way to manage the interconnection between these resources across multiple regions. IBM Cloud® Transit Gateway is designed specifically for this purpose.\n\nWith IBM Cloud Transit Gateway, you can create single or multiple transit gateways to connect VPCs together. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. Any new network that you connect to a transit gateway is then automatically made available to every other network connected to it. This makes it easy to scale your network as it grows.\n\nTransit gateways provide flexibility by allowing you to add networks to local gateways. Networks can be attached to multiple local gateways and a single global gateway, enabling you to keep local traffic on a local gateway.\n\n\n\n Overview of features \n\nIBM Cloud Transit Gateway offers the following features:\n\n\n\n Routing \n\nIBM Cloud Transit Gateway supports local and global routing between VPCs and the IBM Cloud classic infrastructure. All routing options remain within the private IBM Cloud infrastructure without operating on the public internet, and are optimized for performance. IBM Cloud Transit Gateway allows customers greater flexibility, redundancy, and speed in scaling their workloads, as well as in connecting isolated networks running on IBM Cloud.\n\nTo display the routes report for a transit gateway, see [IBM Cloud Transit Gateway route reports](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-route-reports) for more information.\n\n\n\n\n\n Privacy \n\n\n\n* Connections to and from an IBM Cloud Transit Gateway on the IBM private network are not exposed to the public internet. This reduces public egress and VPN costs as well as reduces security threats.\n* IBM Cloud Transit Gateway is a fully redundant, fault-tolerant service with no single point of failure within these [IBM Cloud Multi-Zone Regions (MZR)](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-tg-locations).\n* IBM Cloud Transit Gateway integrates with Identity and Access Management (IAM), letting you manage access to your transit gateway."
+            },
+            {
+              "chunk_id": "ibmcld_13810-1823-4040",
+              "text": "This reduces public egress and VPN costs as well as reduces security threats.\n* IBM Cloud Transit Gateway is a fully redundant, fault-tolerant service with no single point of failure within these [IBM Cloud Multi-Zone Regions (MZR)](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-tg-locations).\n* IBM Cloud Transit Gateway integrates with Identity and Access Management (IAM), letting you manage access to your transit gateway. Using IAM, you can create and manage [IBM Cloud users and groups](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-iam), as well as user permissions to allow or deny their access.\n\n\n\n\n\n\n\n Easily connect across boundaries \n\nIBM Cloud Transit Gateway interconnects your IBM Cloud VPCs with compute as well as classic resources across the globe. You can also interconnect VPCs and classic resources across IBM Cloud accounts.\n\nIBM Cloud Transit Gateway also supports using Generic Routing Encapsulation (GRE) tunnels to connect endpoints. The GRE tunnel connection allows a transit gateway to connect to overlay networks hosted on classic infrastructure resources in unique use cases.\n\n\n\n\n\n Direct Link connectivity \n\nIBM Cloud Transit Gateway supports Direct Link connections. Connecting Direct Link to your IBM Cloud Transit Gateway on-premises network grants access to all networks connected on the transit gateway. Similarly, all other connections on the transit gateway will have access to your network. As with other network connections to the IBM Cloud Transit Gateway, special consideration must be taken to avoid IP overlap issues. For more information, see [Dealing with overlapping VPC prefixes and classic infrastructure subnets](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-troubleshootingoverlapping-vpc-prefixes-and-classic-subnets).\n\n\n\n\n\n\n\n Interconnectivity patterns \n\nIBM Cloud Transit Gateway enables you to connect IBM Cloud VPCs and classic infrastructure to transit gateways, allowing you to build global networks of multiple VPCs and classic infrastructure resources across IBM Cloud regions to keep up with your business needs. IBM Cloud Transit Gateway works across IBM Cloud VPCs as well as IBM classic networks."
+            },
+            {
+              "chunk_id": "ibmcld_13831-0-1539",
+              "text": "Getting started with IBM Cloud Transit Gateway \n\nUse IBM Cloud® Transit Gateway to interconnect IBM Cloud classic and Virtual Private Cloud (VPC) infrastructures worldwide, keeping traffic within the IBM Cloud network. With IBM Cloud Transit Gateway, organizations can define and control communication between resources on the IBM Cloud network, providing dynamic scalability, high availability, and private, in-transit data between IBM Cloud data centers. Transit gateways are commonly implemented to support hybrid workloads, frequent data transfers, private workloads, or to ease administration of the IBM Cloud environment.\n\nWith IBM Cloud Transit Gateway, you can connect:\n\n\n\n*  VPCs in the same region (local routing)\n*  VPCs in different regions (global routing)\n*  VPCs to your IBM Cloud classic infrastructure\n*  Networks using a Generic Routing Encapsulation (GRE) tunnel\n*  On-premise networks using Direct Link to your IBM Cloud networks\n\n\n\nTo get started using IBM Cloud Transit Gateway:\n\n\n\n1.  Review transit gateway features and use cases in [About IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-about).\n2.  Make sure that you have met the requirements listed in [Planning for IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-helpful-tips).\n3.  Create a transit gateway. See [Ordering an IBM Cloud Transit Gateway](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-ordering-transit-gateway) for details."
+            },
+            {
+              "chunk_id": "ibmcld_13828-8091-9613",
+              "text": "IBM Cloud Transit Gateway is integrated into the [IBM Cloud usage dashboard](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-viewingusage), which provides a summary of estimated charges for all services and resources that are used per month in your organizations. This includes the number of connections and the amount of traffic flowing across your transit gateways. IBM Cloud Transit Gateway usage is billed and reported as part of the [IBM Cloud invoice process](https://cloud.ibm.com/docs/billing-usage?topic=billing-usage-managing-invoices).\n\n\n\n\n\n Are there notifications through email for events of unavailability of the service? \n\nYou should use the standard [IBM Cloud notification process](https://cloud.ibm.com/docs/get-support?topic=get-support-viewing-notifications) for any maintenance events.\n\n\n\n\n\n Can I generate a route report for a transit gateway? \n\nYes, you can. For detailed instructions, see [IBM Cloud Transit Gateway route reports](https://cloud.ibm.com/docs/transit-gateway?topic=transit-gateway-route-reports).\n\n\n\n\n\n Can I interconnect VPCs using a transit gateway? \n\nYou can create a single transit gateway or multiple transit gateways to interconnect more than one IBM Cloud VPCs. You can also connect your IBM Cloud classic infrastructure to a transit gateway to provide seamless communication with classic infrastructure resources. For more information, refer to [Interconnecting VPCs](https://cloud.ibm.com/docs/vpc?topic=vpc-interconnectivity&interface=cliinterconnecting-vpcs)."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "How is the transportation layer related to application-layer protocols and network services, and what role, if any, does an IBM Cloud Transit Gateway have in that relationship?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "What are the steps involved to delete the CIS instance?"
+              },
+              {
+                "role": "assistant",
+                "content": "To delete a CIS instance, follow these steps:\n\n1. **Ensure all domains in the instance are removed** before proceeding with the deletion. This is a prerequisite to delete the CIS instance.\n\n2. **Delete the CIS instance** through the UI, CLI, or API:\n   - **UI**: Navigate to the IBM Cloud console, locate the CIS instance under the Services section, and click the Actions icon to open the actions menu. Select \"Delete\" to initiate the deletion process.\n   - **CLI**: Use the command `ibmcloud resource service-instance-delete <instance_name|instance_ID>` to delete the CIS instance.\n   - **API**: Use the appropriate API command to delete the CIS instance.\n\n3. **Data Retention**: After deletion, the instance data is retained for **seven days** from the deletion date. During this period, you can restore the deleted instance if needed.\n\n4. **Permanent Deletion**: After the seven-day retention period, the instance is permanently deleted and cannot be restored."
+              },
+              {
+                "role": "user",
+                "content": "Do I need to import or recreate my DNS records in CIS?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you need to import or recreate your DNS records in CIS. Before transitioning the traffic for your domain to CIS, it is recommended that you import or recreate your DNS records in CIS. This step ensures that your website remains accessible and that you can take full advantage of CIS features. You can choose to skip this step, but improper DNS record configuration might lead to parts of your website being inaccessible. You can either import your records by uploading an exported configuration from your current DNS provider or manually create the DNS records within CIS."
+              },
+              {
+                "role": "user",
+                "content": "Can I add a custom domain?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you can add a custom domain to your CIS instance. IBM Cloud® Internet Services supports multiple domains, and you can add an additional domain to your CIS instance by following these steps:\n\n1. **Connect the Domain**: Go to the Overview page of your CIS instance. Under the Domain section, select the plus (+) icon next to your domain. This reveals a section to connect an additional domain.\n\n2. **Set Up DNS Records**: Follow the steps in the section to complete adding a new domain, which includes setting up DNS records.\n\n3. **Delegate Domain Management**: Delegate domain management as required.\n\nWhen you add a domain to CIS, you will be given a couple of name servers to configure at your registrar (or at your DNS provider, if you are adding a subdomain). The domain or subdomain remains in a pending state until you configure the name servers correctly. Make sure you add both the name servers to your registrar or DNS provider. We periodically scan the public DNS system to check whether the name servers have been configured as instructed. As soon as we are able to verify the name server change (which can take up to 24 hours), we activate your domain. You can submit a request to recheck name servers by clicking on \"Recheck name servers\" in the overview page."
+              },
+              {
+                "role": "user",
+                "content": "What is the transportation layer?"
+              },
+              {
+                "role": "assistant",
+                "content": "The question \"What is the transportation layer?\" is not directly addressed in the provided passages. However, based on the context of the IBM Cloud architecture and the information given, the transportation layer can be inferred as part of the network infrastructure that facilitates connectivity and data transfer between different components or services. Specifically, the passages mention the IBM Cloud Transit Gateway, which is a key component in managing and providing connectivity across various IBM Cloud resources, such as VPCs. This suggests that the transportation layer is involved in the routing and management of traffic across these resources. \n\nSince the question is not directly answered in the provided documents, the response is:\n\nI do not have specific information."
+              },
+              {
+                "role": "user",
+                "content": "What is the transportation layer, and what role does it play in network communication?"
+              },
+              {
+                "role": "assistant",
+                "content": "The transportation layer, also known as the transport layer, is part of the Open Systems Interconnection (OSI) model and is responsible for end-to-end communication between hosts. It ensures that data is reliably transmitted between devices, handling tasks such as error checking, flow control, and data segmentation. In the context of network communication, the transport layer plays a crucial role in managing the transmission of data packets across a network, ensuring that data is delivered accurately and efficiently. This layer is where protocols like Transmission Control Protocol (TCP) and User Datagram Protocol (UDP) operate, which are essential for different types of data transmission needs, such as reliable data transfer with TCP or faster, connectionless data transfer with UDP."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 210,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "unknown",
+            "answer": "The supplied snapshot does not define the transportation layer or explain how it relates to application-layer protocols and network services. It does say that IBM Cloud Transit Gateway provides connectivity and can interconnect IBM Cloud VPCs, but it does not establish a relationship between the gateway and the transportation layer or application-layer protocols.",
+            "reason": "The available passages concern IBM Cloud Transit Gateway connectivity and unrelated architecture layers; none supplies a definition of the transportation layer or the requested protocol/service relationship. The gateway’s general connectivity role is supported, but connecting that fact to the transportation layer would be an unsupported deduction.",
+            "citations": [
+              {
+                "ref": "context_4",
+                "quote": "IBM Cloud Transit Gateway does not perform encryption; it only provides connectivity."
+              },
+              {
+                "ref": "context_1",
+                "quote": "You can create a single transit gateway or multiple transit gateways to interconnect more than one IBM Cloud VPCs."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_4",
+                "source": "generation_context",
+                "item_id": "ibmcld_16727-859172-861305",
+                "quote": "IBM Cloud Transit Gateway does not perform encryption; it only provides connectivity."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_13828-8091-9613",
+                "quote": "You can create a single transit gateway or multiple transit gateways to interconnect more than one IBM Cloud VPCs."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "1ee2babd5a3f214bbb5b5830f580124812951b1d96811c973a80bd909004e61c"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "The transport layer protocols act as liaisons between application-layer protocols and services provided by the network. The snapshot says UDP and TCP are examples: UDP provides process-to-process communication with minimal overhead, while TCP adds connection-oriented features and reliability to IP services. An IBM Cloud Transit Gateway is not described as part of that protocol-layer relationship; the supplied evidence describes it as providing network connectivity between VPCs and other infrastructure.",
+            "reason": "The transport/application/network relationship is stated directly in the Client VPN passage. The Transit Gateway passage describes interconnectivity, not a role in mediating application-layer protocols, so its connection to the transport-layer relationship is limited to network connectivity; claiming a more specific role would be unsupported.",
+            "citations": [
+              {
+                "ref": "retrieved_14",
+                "quote": "Transport layer protocols act as liaisons between the application layer protocols and the services that are provided by the network."
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "It performs little error checking and does not add any advantages to IP services except to provide process-to-process communication instead of host-to-host communication."
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "TCP adds connection-oriented features and reliability to IP services."
+              },
+              {
+                "ref": "retrieved_11",
+                "quote": "The IBM Cloud VPC Transit Gateway allows you to establish inter-connectivity with your VPCs."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_15141-7808-9997",
+                "quote": "Transport layer protocols act as liaisons between the application layer protocols and the services that are provided by the network."
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_15141-7808-9997",
+                "quote": "It performs little error checking and does not add any advantages to IP services except to provide process-to-process communication instead of host-to-host communication."
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_15141-7808-9997",
+                "quote": "TCP adds connection-oriented features and reliability to IP services."
+              },
+              {
+                "ref": "retrieved_11",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_14873-7-1429",
+                "quote": "The IBM Cloud VPC Transit Gateway allows you to establish inter-connectivity with your VPCs."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "150b00c3d88625e176f97be564a58c655bcc6baafac46aeb554d0a02534cf2c4"
+          },
+          "answer": {
+            "status": "unknown",
+            "answer": "The original answer claims that the transportation layer can be inferred to be part of network infrastructure facilitating connectivity and data transfer, and that an IBM Cloud Transit Gateway manages connectivity and traffic across IBM Cloud resources such as VPCs. It also says the question is not directly answered and concludes, “I do not have specific information.”",
+            "reason": "This describes what the original answer claims, not whether the claim is true. The supplied snapshot contains no supporting passage reference (the answer’s item_id is null), so the claims cannot be tied to an actual cited ref. The answer itself presents the relationship as an inference, not as a directly supported explanation.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "097bd2ad5d6cbadd5c52bcf4aad7302c8ed2d218c798b1a5d9c4110f7419c70e"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Fresh-answer verifier failed its evidence contract; native answer remains unverified.",
+          "citations": [],
+          "validation_error": "Nonexact citation: fresh_2",
+          "validation_passed": false
+        },
+        "verification_status": "needs_review"
+      }
+    ],
+    "status": "complete",
+    "min_questions": 1,
+    "max_questions": 6,
+    "first_probe_started_at_unix": 1797206992.4046254,
+    "termination_reason": "The core request to define the transportation layer and explain its role has already been investigated, including its relation to application-layer protocols and network services. Further probing would repeat that target or pursue optional details not required by the user.",
+    "interview_complete": true,
+    "answered_probe_count": 2
+  }
+]

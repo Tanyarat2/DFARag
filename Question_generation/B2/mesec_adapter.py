@@ -185,6 +185,9 @@ def classify_with_mesec(
 
 def predicted_labels(prediction: dict[str, Any]) -> set[str]:
     """Read final predicted E-codes consistently across both MESEC and legacy outputs."""
+    final = prediction.get('final_detection')
+    if isinstance(final, dict) and isinstance(final.get('failures'), list):
+        return set(final['failures'])
     if isinstance(prediction.get('all_supported_failures'), list):
         return set(prediction['all_supported_failures'])
     codes = set(prediction.get('supported_failures') or [])

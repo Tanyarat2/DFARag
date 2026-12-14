@@ -1,0 +1,686 @@
+{
+  "engine": "mesec",
+  "condition": "b1",
+  "source": "main_b1",
+  "model": "openai/gpt-5.6-luna",
+  "case_id": "SelfRAG_N:4c86c8740c3d49e06b7aca9d308119fa#1",
+  "main_case_id": "SelfRAG:4c86c8740c3d49e06b7aca9d308119fa#1",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E4",
+        "E10",
+        "E12",
+        "E13",
+        "E15"
+      ],
+      "semantic_failures": [
+        "E10",
+        "E12",
+        "E13",
+        "E15"
+      ],
+      "pipeline_threshold_failures": [
+        "E4"
+      ],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": true,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {},
+      "technical_validation_passed": true,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": true,
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "pass",
+        "retrieved_gold": [],
+        "kept_gold": [],
+        "kept_ranks": [],
+        "engine_e8_before": false
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": false,
+        "changed": false
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "failure",
+        "engine_e12_before": true
+      }
+    },
+    "failures": [
+      "E4",
+      "E10",
+      "E12",
+      "E13",
+      "E15"
+    ],
+    "supported_failures": [
+      "E10",
+      "E12",
+      "E13",
+      "E15"
+    ],
+    "all_supported_failures": [
+      "E4",
+      "E10",
+      "E12",
+      "E13",
+      "E15"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E10": [
+        "The causal assurance is not established by the allowed generator input."
+      ],
+      "E12": [
+        "The answer gives an update command but omits the supplied version-sequencing requirement, including that upgrades must proceed to the next supported version rather than skipping versions. The answer omits the supplied worker-node alignment guidance: update the master first, then workers, with worker versions constrained relative to the master."
+      ],
+      "E13": [
+        "The answer changes the supplied procedural step number."
+      ],
+      "E15": [
+        "The answer changes the supplied procedure's ordering by labeling the master update as step 2, although the supplied procedure labels updating the cluster master as Step 1. The answer inserts an unsupported preliminary step and thereby misstates the documented order."
+      ]
+    },
+    "label_assessments": {
+      "E10": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Fabricated Content",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": null,
+            "quote": null,
+            "observation": "The causal assurance is not established by the allowed generator input."
+          },
+          {
+            "source": "generation_history",
+            "item_id": null,
+            "quote": null,
+            "observation": "The causal assurance is not established by the allowed generator input."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "This ensures that the cluster master is updated to the specified version.",
+            "observation": "The causal assurance is not established by the allowed generator input."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The causal assurance is not established by the allowed generator input."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E12": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Incomplete Answer",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06209-7-1817",
+            "quote": "You can update the Kubernetes API server only to the next version ahead of its current version (n+1).",
+            "observation": "The mapped answer-bearing span occurs exactly in this stage"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "To update the cluster master, follow these steps:\n\n1. **Check for Updates**: You are notified in the IBM Cloud console and CLI when updates are available. You can also check the [supported versions](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_versions) page.\n\n2. **Update the Cluster Master**: Use the `ibmcloud oc cluster master update` command. The syntax is as follows:\n   ```\n   ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n   ```\n   Example command:\n   ```\n   ibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n   ```\n\n3. **Wait for the Update to Finish**: After initiating the update, wait until the master update finishes. This ensures that the cluster master is updated to the specified version.\n\n4. **Verify the Update**: Once the update is complete, verify that the master version has been updated to the desired version. You can check the version using the IBM Cloud CLI or the IBM Cloud console.\n\nBy following these steps, you can successfully update the cluster master.",
+            "observation": "The essential requested aspect is absent from this answer"
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06209-7-1817",
+            "quote": "your worker nodes can be up to two versions behind the master version (n-2)",
+            "observation": "Generation context establishes the worker-node version relationship and indicates that worker nodes are updated after the master."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06209-7-1817",
+            "quote": "Next, you can update the worker nodes up to two version ahead",
+            "observation": "Generation context establishes the worker-node version relationship and indicates that worker nodes are updated after the master."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer gives an update command but omits the supplied version-sequencing requirement, including that upgrades must proceed to the next supported version rather than skipping versions. The answer omits the supplied worker-node alignment guidance: update the master first, then workers, with worker versions constrained relative to the master."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10395-7-1827",
+            "quote": "Step 1: Update the cluster master",
+            "observation": "The answer changes the supplied procedural step number."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10394-1469-2994",
+            "quote": "ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]",
+            "observation": "The answer changes the supplied procedural step number."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "2. **Update the Cluster Master**:",
+            "observation": "The answer changes the supplied procedural step number."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer changes the supplied procedural step number."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E15": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Chronological Inconsistency",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10394-1469-2994",
+            "quote": "If you are updating your worker nodes to a new major version, such as from 4.11 to 4.12, update the cluster master first.\n\nibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n\nExample command:\n\nibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n2. Wait until the master update finishes.\n\n\n\n\n\n\n\n Step 2: Determine which worker nodes you want to update \n\nMajor\n\nMinor\n\n\n\n1. List your worker nodes by using the oc get nodes command and determining which worker nodes you want to update.\n\noc get nodes\n\nExample output\n\nNAME STATUS ROLES AGE VERSION\n10.241.0.4 Ready master,worker 106s v1.21.6+4b61f94\n10.241.128.4 Ready master,worker 22d v1.21.6+bb8d50a\n10.241.64.4 Ready master,worker 22d v1.21.6+bb8d50a\n\n\n\n\n\n\n\n Step 3: Scale down OpenShift Data Foundation \n\nMajor\n\nMinor\n\n\n\n1. For each worker node that you found in the previous step, find the rook-ceph-mon and rook-ceph-osd deployments.\n\noc get pods -n openshift-storage -o wide | grep -i <node_name>\n2. Scale down the deployments that you found in the previous step.\n\noc scale deployment rook-ceph-mon-c --replicas=0 -n openshift-storage\noc scale deployment rook-ceph-osd-2 --replicas=0 -n openshift-storage\noc scale deployment --selector=app=rook-ceph-crashcollector,node_name=NODE-NAME --replicas=0 -n openshift-storage\n\n\n\n\n\n\n\n Step 4: Cordon and drain the worker node \n\nMajor\n\nMinor\n\n\n\n1. Cordon the node. Cordoning the node prevents any pods from being scheduled on this node.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "To update the cluster master, follow these steps:\n\n1. **Check for Updates**: You are notified in the IBM Cloud console and CLI when updates are available. You can also check the [supported versions](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_versions) page.\n\n2. **Update the Cluster Master**: Use the `ibmcloud oc cluster master update` command. The syntax is as follows:\n   ```\n   ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n   ```\n   Example command:\n   ```\n   ibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n   ```\n\n3. **Wait for the Update to Finish**: After initiating the update, wait until the master update finishes. This ensures that the cluster master is updated to the specified version.\n\n4. **Verify the Update**: Once the update is complete, verify that the master version has been updated to the desired version. You can check the version using the IBM Cloud CLI or the IBM Cloud console.\n\nBy following these steps, you can successfully update the cluster master.",
+            "observation": "Original answer being evaluated; not a source fact"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer changes the supplied procedure's ordering by labeling the master update as step 2, although the supplied procedure labels updating the cluster master as Step 1. The answer inserts an unsupported preliminary step and thereby misstates the documented order."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E10": [
+        {
+          "source": "generation_context",
+          "item_id": null,
+          "quote": null,
+          "observation": "The causal assurance is not established by the allowed generator input."
+        },
+        {
+          "source": "generation_history",
+          "item_id": null,
+          "quote": null,
+          "observation": "The causal assurance is not established by the allowed generator input."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "This ensures that the cluster master is updated to the specified version.",
+          "observation": "The causal assurance is not established by the allowed generator input."
+        }
+      ],
+      "E12": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06209-7-1817",
+          "quote": "You can update the Kubernetes API server only to the next version ahead of its current version (n+1).",
+          "observation": "The mapped answer-bearing span occurs exactly in this stage"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "To update the cluster master, follow these steps:\n\n1. **Check for Updates**: You are notified in the IBM Cloud console and CLI when updates are available. You can also check the [supported versions](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_versions) page.\n\n2. **Update the Cluster Master**: Use the `ibmcloud oc cluster master update` command. The syntax is as follows:\n   ```\n   ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n   ```\n   Example command:\n   ```\n   ibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n   ```\n\n3. **Wait for the Update to Finish**: After initiating the update, wait until the master update finishes. This ensures that the cluster master is updated to the specified version.\n\n4. **Verify the Update**: Once the update is complete, verify that the master version has been updated to the desired version. You can check the version using the IBM Cloud CLI or the IBM Cloud console.\n\nBy following these steps, you can successfully update the cluster master.",
+          "observation": "The essential requested aspect is absent from this answer"
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06209-7-1817",
+          "quote": "your worker nodes can be up to two versions behind the master version (n-2)",
+          "observation": "Generation context establishes the worker-node version relationship and indicates that worker nodes are updated after the master."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06209-7-1817",
+          "quote": "Next, you can update the worker nodes up to two version ahead",
+          "observation": "Generation context establishes the worker-node version relationship and indicates that worker nodes are updated after the master."
+        }
+      ],
+      "E13": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10395-7-1827",
+          "quote": "Step 1: Update the cluster master",
+          "observation": "The answer changes the supplied procedural step number."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10394-1469-2994",
+          "quote": "ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]",
+          "observation": "The answer changes the supplied procedural step number."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "2. **Update the Cluster Master**:",
+          "observation": "The answer changes the supplied procedural step number."
+        }
+      ],
+      "E15": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10394-1469-2994",
+          "quote": "If you are updating your worker nodes to a new major version, such as from 4.11 to 4.12, update the cluster master first.\n\nibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n\nExample command:\n\nibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n2. Wait until the master update finishes.\n\n\n\n\n\n\n\n Step 2: Determine which worker nodes you want to update \n\nMajor\n\nMinor\n\n\n\n1. List your worker nodes by using the oc get nodes command and determining which worker nodes you want to update.\n\noc get nodes\n\nExample output\n\nNAME STATUS ROLES AGE VERSION\n10.241.0.4 Ready master,worker 106s v1.21.6+4b61f94\n10.241.128.4 Ready master,worker 22d v1.21.6+bb8d50a\n10.241.64.4 Ready master,worker 22d v1.21.6+bb8d50a\n\n\n\n\n\n\n\n Step 3: Scale down OpenShift Data Foundation \n\nMajor\n\nMinor\n\n\n\n1. For each worker node that you found in the previous step, find the rook-ceph-mon and rook-ceph-osd deployments.\n\noc get pods -n openshift-storage -o wide | grep -i <node_name>\n2. Scale down the deployments that you found in the previous step.\n\noc scale deployment rook-ceph-mon-c --replicas=0 -n openshift-storage\noc scale deployment rook-ceph-osd-2 --replicas=0 -n openshift-storage\noc scale deployment --selector=app=rook-ceph-crashcollector,node_name=NODE-NAME --replicas=0 -n openshift-storage\n\n\n\n\n\n\n\n Step 4: Cordon and drain the worker node \n\nMajor\n\nMinor\n\n\n\n1. Cordon the node. Cordoning the node prevents any pods from being scheduled on this node.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "To update the cluster master, follow these steps:\n\n1. **Check for Updates**: You are notified in the IBM Cloud console and CLI when updates are available. You can also check the [supported versions](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_versions) page.\n\n2. **Update the Cluster Master**: Use the `ibmcloud oc cluster master update` command. The syntax is as follows:\n   ```\n   ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n   ```\n   Example command:\n   ```\n   ibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n   ```\n\n3. **Wait for the Update to Finish**: After initiating the update, wait until the master update finishes. This ensures that the cluster master is updated to the specified version.\n\n4. **Verify the Update**: Once the update is complete, verify that the master version has been updated to the desired version. You can check the version using the IBM Cloud CLI or the IBM Cloud console.\n\nBy following these steps, you can successfully update the cluster master.",
+          "observation": "Original answer being evaluated; not a source fact"
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_05597-10227-11923",
+            "ibmcld_05728-10229-11925",
+            "ibmcld_05728-12623-13559"
+          ],
+          "retrieved_gold_document_ids": [],
+          "retrieved_fraction": 0.0
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_05597-10227-11923",
+          "ibmcld_05728-10229-11925",
+          "ibmcld_05728-12623-13559"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "ibmcld_05597-10227-11923",
+          "ibmcld_05728-10229-11925",
+          "ibmcld_05728-12623-13559"
+        ],
+        "recall": 0.0
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "How to initiate a cluster master update",
+            "coverage": "present",
+            "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The selected source explicitly identifies the IBM Cloud console and CLI command for updating the cluster master.",
+            "supporting_fact": "Update your API server and associated master components by using the [IBM Cloud console](https://cloud.ibm.com/login) or running the CLI ibmcloud ks cluster master update[command](https://cloud.ibm.com/docs/containers?topic=containers-kubernetes-service-clics_cluster_update).",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06209-5528-7218",
+                "quote": "Update your API server and associated master components by using the [IBM Cloud console](https://cloud.ibm.com/login) or running the CLI ibmcloud ks cluster master update[command](https://cloud.ibm.com/docs/containers?topic=containers-kubernetes-service-clics_cluster_update).",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              }
+            ]
+          },
+          {
+            "requirement": "Master update command and version option",
+            "coverage": "present",
+            "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The source provides the exact command syntax and available options.",
+            "supporting_fact": "ibmcloud ks cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_04489-73641-75415",
+                "quote": "ibmcloud ks cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_05891-72911-74756",
+                "quote": "ibmcloud ks cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              }
+            ]
+          },
+          {
+            "requirement": "Version sequencing when updating the master",
+            "coverage": "present",
+            "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The source explicitly states the one-version-at-a-time update constraint.",
+            "supporting_fact": "You can update the Kubernetes API server only to the next version ahead of its current version (n+1).",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06209-7-1817",
+                "quote": "You can update the Kubernetes API server only to the next version ahead of its current version (n+1).",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              }
+            ]
+          },
+          {
+            "requirement": "Handling an unsupported or too-old cluster",
+            "coverage": "unknown",
+            "reason": "The supplied retrieved text does not establish the specified new-cluster replacement procedure. Source assessment: The supplied document text explicitly gives the required alternative when the cluster is too far behind to update. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "Instead, [create a new cluster](https://cloud.ibm.com/docs/containers?topic=containers-clustersclusters), [deploy your apps](https://cloud.ibm.com/docs/containers?topic=containers-appapp) to the new cluster, and [delete](https://cloud.ibm.com/docs/containers?topic=containers-remove) the unsupported cluster.",
+            "evidence": []
+          },
+          {
+            "requirement": "Worker-node version alignment after the master update",
+            "coverage": "present",
+            "reason": "Retrieved text establishes both the worker-node version relationship and the post-master update order. Source assessment: The source explicitly connects worker-node version lag with pod failures and instructs updating workers to the master version.",
+            "supporting_fact": "If the worker nodes run a version two or more behind the master, you might see your pods fail by entering a state such as MatchNodeSelector, CrashLoopBackOff, or ContainerCreating until you update the worker nodes to the same version as the master.",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06209-7-1817",
+                "quote": "your worker nodes can be up to two versions behind the master version (n-2)",
+                "observation": "Retrieved text establishes both the worker-node version relationship and the post-master update order."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06209-5528-7218",
+                "quote": "When the master update is complete, you can update your worker nodes",
+                "observation": "Retrieved text establishes both the worker-node version relationship and the post-master update order."
+              }
+            ]
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "unknown",
+        "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The selected source explicitly identifies the IBM Cloud console and CLI command for updating the cluster master. The mapped source answer span occurs in actual saved stage input. Source assessment: The source provides the exact command syntax and available options. The mapped source answer span occurs in actual saved stage input. Source assessment: The source explicitly states the one-version-at-a-time update constraint. The supplied retrieved text does not establish the specified new-cluster replacement procedure. Source assessment: The supplied document text explicitly gives the required alternative when the cluster is too far behind to update. Indexed availability of the required answer evidence is not established. Retrieved text establishes both the worker-node version relationship and the post-master update order. Source assessment: The source explicitly connects worker-node version lag with pod failures and instructs updating workers to the master version.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 0,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": false,
+        "frozen_e8_failure": false,
+        "e8_count_rule": false,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "unknown",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "failure",
+        "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The selected source explicitly identifies the IBM Cloud console and CLI command for updating the cluster master. The mapped source answer span occurs in actual saved stage input. Source assessment: The source provides the exact command syntax and available options. The mapped source answer span occurs in actual saved stage input. Source assessment: The source explicitly states the one-version-at-a-time update constraint. The supplied retrieved text does not establish the specified new-cluster replacement procedure. Source assessment: The supplied document text explicitly gives the required alternative when the cluster is too far behind to update. Indexed availability of the required answer evidence is not established. Retrieved text establishes both the worker-node version relationship and the post-master update order. Source assessment: The source explicitly connects worker-node version lag with pod failures and instructs updating workers to the master version.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: []; lost IDs: []; loss fraction: None.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "pass",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: []; required count: 0. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [
+      "E4"
+    ],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "no_failure",
+      "reason": "Verified applicable dataset/reference policy marks the request answerable; E9 does not apply."
+    },
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer covers the command and basic initiation steps, but omits supplied version-sequencing and worker-alignment guidance and misstates the documented step order."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "completed",
+      "gold_answer": "To update the cluster master, you should follow these steps:\n1. Check if your cluster is unsupported by reviewing the State field in the output of the `ibmcloud ks cluster ls` command or in the IBM Cloud Kubernetes Service console.\n2. If your cluster is unsupported, you need to create a new cluster and deploy your apps to the new cluster. Then, you can delete the unsupported cluster.\n3. Before updating to the latest version, make sure to update deprecated clusters to a supported version that is one or two behind the current version. For example, you can update to version 1.21 or 1.22 before updating to the latest version, 1.23.\n4. If the worker nodes run a version two or more behind the master, update them to the same version as the master to avoid issues with your pods.\n5. Finally, update the cluster using the instructions provided in the IBM Cloud documentation: <https://cloud.ibm.com/docs/containers?topic=containers-updateupdate>.\nKeep in mind that updating a cluster to a new version may impact deployed apps, so it's essential to prepare accordingly.",
+      "evaluated_rag_answer": "To update the cluster master, follow these steps:\n\n1. **Check for Updates**: You are notified in the IBM Cloud console and CLI when updates are available. You can also check the [supported versions](https://cloud.ibm.com/docs/openshift?topic=openshift-openshift_versions) page.\n\n2. **Update the Cluster Master**: Use the `ibmcloud oc cluster master update` command. The syntax is as follows:\n   ```\n   ibmcloud oc cluster master update --cluster CLUSTER [--version MAJOR.MINOR.PATCH] [--force-update] [-f] [-q]\n   ```\n   Example command:\n   ```\n   ibmcloud oc cluster master update --cluster mycluster --version 4.11.42 --force-update\n   ```\n\n3. **Wait for the Update to Finish**: After initiating the update, wait until the master update finishes. This ensures that the cluster master is updated to the specified version.\n\n4. **Verify the Update**: Once the update is complete, verify that the master version has been updated to the desired version. You can check the version using the IBM Cloud CLI or the IBM Cloud console.\n\nBy following these steps, you can successfully update the cluster master.",
+      "answerability": "answerable",
+      "response_behavior": "unknown",
+      "reason": "The applicable dataset answerability policy marks this request answerable, so E9 does not apply.",
+      "requirements": [
+        {
+          "requirement": "The request answered by the gold reference",
+          "answerability": "answerable",
+          "reason": "The applicable dataset answerability policy marks this request answerable, so E9 does not apply.",
+          "response_behavior": "unknown",
+          "acknowledged_limitation": false,
+          "answer_assertion": null,
+          "limitation_quote": null,
+          "evidence": [
+            {
+              "source": "gold_answer",
+              "item_id": null,
+              "quote": "To update the cluster master, you should follow these steps:\n1. Check if your cluster is unsupported by reviewing the State field in the output of the `ibmcloud ks cluster ls` command or in the IBM Cloud Kubernetes Service console.\n2. If your cluster is unsupported, you need to create a new cluster and deploy your apps to the new cluster. Then, you can delete the unsupported cluster.\n3. Before updating to the latest version, make sure to update deprecated clusters to a supported version that is one or two behind the current version. For example, you can update to version 1.21 or 1.22 before updating to the latest version, 1.23.\n4. If the worker nodes run a version two or more behind the master, update them to the same version as the master to avoid issues with your pods.\n5. Finally, update the cluster using the instructions provided in the IBM Cloud documentation: <https://cloud.ibm.com/docs/containers?topic=containers-updateupdate>.\nKeep in mind that updating a cluster to a new version may impact deployed apps, so it's essential to prepare accordingly.",
+              "observation": "Original reference retained; effective dataset answerability is recorded separately"
+            }
+          ]
+        }
+      ],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "faa8288a90fb20739308c82d98880461fc0817faec74f5799ecec1054295eb61",
+        "original_metadata": "ANSWERABLE",
+        "metadata_provenance": {
+          "policy": "mtrag_current_task_answerability_provenance_v1",
+          "binding": "fffdef04ef4a157de02dc9c09360d9ec5a11c7229cffa4a9ca91c59d7cdc7d38",
+          "status": "verified",
+          "sources": [
+            {
+              "path": "dataset/mtrag_reference/generation_tasks/reference.jsonl",
+              "sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+              "line": 708,
+              "record_sha256": "da036492bef1a867f1325acead80951ef97998bc94cd374d1ab88cac6f9c63c8",
+              "task_id": "4c86c8740c3d49e06b7aca9d308119fa<::>1",
+              "collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+              "dataset": "MT-RAG Authors (Internal)"
+            }
+          ],
+          "errors": []
+        },
+        "metadata_status": "verified",
+        "conflict": null,
+        "answerability": "answerable",
+        "source": "verified_dataset_metadata",
+        "fallback_policy": null,
+        "reason": "Exact current-task identity, user prefix, reference and explicit dataset metadata verified against local source exports."
+      },
+      "response_context_fingerprint": "38039479f7716f29c1026580a853d4dcc2e45c0741c1503ae7ae6393f7e330f9",
+      "response_prompt_policy": "e9_question_scope_v3",
+      "record_fingerprint": "0665bbc8aca50d8b88be7a9068c71974f4371568f119af6e1e5cf6027c0b4039"
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval",
+      "Generation"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E4"
+      ],
+      "Reranking": [],
+      "Generation": [
+        "E10",
+        "E12",
+        "E13",
+        "E15"
+      ]
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E6": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E10": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E13": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E14": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E15": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 5,
+        "no_failure": 5,
+        "unknown": 6
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "4c86c8740c3d49e06b7aca9d308119fa",
+      "target_turn": 1,
+      "dataset_turn": "1",
+      "task_id": "4c86c8740c3d49e06b7aca9d308119fa<::>1",
+      "method": "SelfRAG",
+      "run": "SelfRAG_N"
+    },
+    "classifier_engine": "mesec"
+  },
+  "question_model": "gpt-6-luna"
+}

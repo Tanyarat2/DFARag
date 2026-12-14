@@ -1,0 +1,163 @@
+{
+  "subquestions": [
+    {
+      "id": "probe_001",
+      "question": "For the conversations just discussed, what billing information explains whether usage is based on the number of turns or per conversation, including any plan-dependent distinction?",
+      "type": "missing_information_questions"
+    }
+  ],
+  "probe_observations": [
+    {
+      "probe_id": "probe_001",
+      "question": "For the conversations just discussed, what billing information explains whether usage is based on the number of turns or per conversation, including any plan-dependent distinction?",
+      "follow_up_answer": "I do not have specific information.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "context",
+          "ref": "context_3",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses"
+        },
+        {
+          "scope": "context",
+          "ref": "context_3",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "Billing is managed per monthly active user per service instance."
+        },
+        {
+          "scope": "context",
+          "ref": "context_2",
+          "item_id": "ibmcld_03363-1671-3630",
+          "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_12",
+          "item_id": "ibmcld_03166-23681-24372",
+          "quote": "For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with."
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "unknown",
+          "answer": "The supplied evidence does not establish a plan-dependent distinction. It does show that billing can be counted by monthly active user rather than by message turns: using a `user_id` makes the described three occasions “one use,” while using a `session_id` makes them “three uses.” A separate passage says an exchange is not a billable conversation until the customer submits a message. The evidence does not explain how these rules vary by plan.",
+          "reason": "The billing passages describe user/session-based usage and when an exchange becomes a billable conversation, but none of the supplied passages ties a turns-versus-conversations distinction to particular plans. The preceding conversations are referenced in history, but their billing terms are not otherwise available here.",
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses"
+            },
+            {
+              "ref": "context_3",
+              "quote": "Billing is managed per monthly active user per service instance."
+            },
+            {
+              "ref": "context_2",
+              "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "ibmcld_03107-5127-7134",
+              "quote": "If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses"
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "ibmcld_03107-5127-7134",
+              "quote": "Billing is managed per monthly active user per service instance."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_03363-1671-3630",
+              "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "e2d531d39233434791b433d2e3e41bb5266af70f66851dcdb6b095666f2706be"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "The snapshot does not describe billing as a charge per conversation or explicitly per turn. It says Lite plans measure web-chat usage by the number of `/message` API calls; all other plans measure it by monthly active users (MAUs). So the plan distinction is API-call-based for Lite versus MAU-based for other plans—not a stated per-conversation billing rule.",
+          "reason": "The plan-specific measurement rule is stated directly. `/message` calls should not be equated with turns or conversations beyond what the evidence says.",
+          "citations": [
+            {
+              "ref": "retrieved_12",
+              "quote": "For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_12",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_03166-23681-24372",
+              "quote": "For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "74ab78ec99297c0c4c74a580df69d6af053e351ff7fe850f4557e61da8f25b5a"
+        },
+        "answer": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Scoped verifier did not pass its evidence contract.",
+          "citations": [],
+          "validation_error": "Unknown citation ref: history_7",
+          "validation_passed": false,
+          "snapshot_sha256": "a6891c3e06de34fb5468fc311697dd8cdaa8c77499712971f7f5515c6ca0ff1d"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "not_found",
+        "answer": "The supplied passages do not establish a general billing rule of per turn versus per conversation. They do say that billing metrics depend on plan: for web chat, Lite usage is measured by `/message` API calls, while all other plans use monthly active users (MAUs). For API interactions, the supplied passage says repeated interactions count as one use when identified by `user_id`, but as separate uses when identified by `session_id`.",
+        "reason": "The native answer does not provide the billing information requested. The passages contain relevant plan-dependent billing details, but they do not give a general turns-versus-conversations rule; the answer above therefore limits the finding to what the passages explicitly say.",
+        "citations": [
+          {
+            "ref": "fresh_4",
+            "quote": "The usage is measured differently depending on the plan type. For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with."
+          },
+          {
+            "ref": "fresh_5",
+            "quote": "If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses (because there is a separate session that is created for each interaction)."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "The metrics that are used for billing purposes differ based on your plan type. You can be billed based on the number of API calls made to a service instance or on the number of active users who interact with the instance."
+          }
+        ],
+        "validated_citations": [
+          {
+            "ref": "fresh_4",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16365-15662-16934",
+            "quote": "The usage is measured differently depending on the plan type. For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with."
+          },
+          {
+            "ref": "fresh_5",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_03107-5127-7134",
+            "quote": "If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses (because there is a separate session that is created for each interaction)."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16252-7-1601",
+            "quote": "The metrics that are used for billing purposes differ based on your plan type. You can be billed based on the number of API calls made to a service instance or on the number of active users who interact with the instance."
+          }
+        ],
+        "semantic_correctness_verified": false,
+        "non_citable_lead": true
+      }
+    }
+  ],
+  "dynamic_diagnostic_state": {
+    "interview_status": "complete",
+    "termination_reason": "The core billing basis has already been probed, and the observations surfaced the relevant plan and user/session distinctions without resolving a general turns-versus-conversations rule. Another question would repeat the same target rather than investigate a distinct useful requirement."
+  },
+  "diagnostic_review_findings": []
+}

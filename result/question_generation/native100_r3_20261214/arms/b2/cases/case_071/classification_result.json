@@ -1,0 +1,451 @@
+{
+  "engine": "mesec",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Vector_N:e1b602e47ded79a35d8df4eefe194e39#5",
+  "base_input_sha256": "4d969f0961e0615b7c309548e4c51dadd22584c6edf83e5fe5c470df53a22674",
+  "evidence_sha256": "cd867752145e526f33abe9726cac2836ef563a8892575386487e1f7aaa04b29d",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "classifier_engine": "mesec",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E4",
+        "E5"
+      ],
+      "semantic_failures": [
+        "E5"
+      ],
+      "pipeline_threshold_failures": [
+        "E4"
+      ],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": true,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {},
+      "technical_validation_passed": true,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": true,
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "pass",
+        "retrieved_gold": [],
+        "kept_gold": [],
+        "kept_ranks": [],
+        "engine_e8_before": false
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": true,
+        "changed": false
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "engine_e12_before": false
+      }
+    },
+    "failures": [
+      "E4",
+      "E5"
+    ],
+    "supported_failures": [
+      "E5"
+    ],
+    "all_supported_failures": [
+      "E4",
+      "E5"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E5": [
+        "Most retrieved passages do not address whether Hebrew text can be handled right-to-left. The set ranges across speech-to-text formatting, redaction, transcription, and unrelated assistant topics; the few ordering passages concern database sorting or response sequencing. Overall, the retrieved set contributes little to the current need."
+      ]
+    },
+    "label_assessments": {
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_00539-2548-4016",
+            "quote": "\"type\": \"json\"\n}\n\n\n\n\n\n Can I sort in reverse order? \n\nYes! IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two. For example, a query that sorts some fields in ascending order, and a query where descending is not allowed.\n\nThis query returns documents that match firstname and surname and sorts by surname/firstname/date descending:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\n{ \"firstname\": \"desc\" },\n{ \"surname\": \"desc\" },\n{ \"date\": \"desc\" }\n],\n\"limit\": 10\n}\n\nA suitable index must be present that contains the selector fields and the sort fields. Otherwise, IBM Cloudant refuses to execute the query. A suitable index definition for the previous query is shown next:\n\n{\n\"index\": {\n\"fields\": [\n\"firstname\",\n\"surname\",\n\"date\"\n]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"json\"\n}\n\nThe previous index is suitable for both ascending and descending sort order.\n\n\n\n\n\n How can I tell if an index is backing a query? \n\nThe [POST /{db}/_explain](https://cloud.ibm.com/apidocs/cloudant?code=javapostexplain) API endpoint when passed a JSON object that is usually sent to the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) endpoint, explains how such a query is handled and which indexes, if any, might be used.\n\nIf the index object in the response indicates that \"all_docs\" is being used, a full database scan is required to service the query.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_00539-1510-2962",
+            "quote": "For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byName\",\n\"type\": \"json\"\n}\n\nFor more information, see [Creating an Index](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querycreating-an-index).\n\n\n\n\n\n Can I sort my search results with IBM Cloudant Query? \n\nYes! The _find JSON syntax allows for a sort parameter to be provided listing the attribute or attributes to sort by. In this case, we are sorting by date:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10\n}\n\nA suitable index must be present that contains the selector fields and the sort fields. Otherwise, IBM Cloudant refuses to execute the query. A suitable index definition for the previous query is shown next:\n\n{\n\"index\": {\n\"fields\": [\n\"firstname\",\n\"surname\",\n\"date\"\n]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"json\"\n}\n\n\n\n\n\n Can I sort in reverse order? \n\nYes! IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two. For example, a query that sorts some fields in ascending order, and a query where descending is not allowed.\n\nThis query returns documents that match firstname and surname and sorts by surname/firstname/date descending:\n\n{\n\"selector\": {",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02882-17458-19472",
+            "quote": "(https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/variety.png)\n\nYou can choose to rotate through the response variations sequentially or in random order. By default, responses are rotated sequentially, as if they were chosen from an ordered list.\n\nTo change the sequence in which individual text responses are returned, complete the following steps:\n\n\n\n1. Add each variation of the response into its own response variation field. For example:\n\n\n\nVarying responses\n\n Response variations \n\n Hello. \n Hi. \n Howdy! \n\n\n\n2. For the response variation setting, choose one of the following settings:\n\n\n\n* sequential: The system returns the first response variation the first time the dialog node is triggered, the second response variation the second time the node is triggered, and so on, in the same order as you define the variations in the node.\n\nResults in responses being returned in the following order when the node is processed:\n\n\n\n* First time:\n\nHello.\n* Second time:\n\nHi.\n* Third time:\n\nHowdy!\n\n\n\n* random: The system randomly selects a text string from the variations list the first time the dialog node is triggered, and randomly selects another variation the next time, but without repeating the same text string consecutively.\n\nExample of the order that responses might be returned in when the node is processed:\n\n\n\n* First time:\n\nHowdy!\n* Second time:\n\nHi.\n* Third time:\n\nHello.\n\n\n\n\n\n\n\n\n\n\n\n\n\n Rich responses \n\nYou can return responses with multimedia or interactive elements such as images or clickable buttons to simplify the interaction model of your application and enhance the user experience.\n\nIn addition to the default response type of Text, for which you specify the text to return to the user as a response, the following response types are supported:\n\n\n\n* Connect to human agent: The dialog calls a service that you designate, typically a service that manages human agent support ticket queues, to pass off the conversation to a person.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_13338-7-2431",
+            "quote": "Response formatting and filtering \n\nThe IBM Watson® Speech to Text service provides three features that you can use to parse transcription results. You can format a final transcript to include more conventional representations of certain strings and to include punctuation. You can redact sensitive numeric information from a final transcript, and you can filter profanity from most transcription results. All of these features are beta functionality and are restricted to certain languages.\n\n\n\n Smart formatting \n\nThe smart formatting feature is beta functionality that is available for US English, Japanese, and Spanish (all dialects). It also also available for the en-WW_Medical_Telephony model when US English audio is recognized.\n\nThe smart_formatting parameter directs the service to convert the following strings into more conventional representations:\n\n\n\n* Dates\n* Times\n* Series of digits and numbers\n* Phone numbers\n* Currency values (for US English and Spanish)\n* Internet email and web addresses (for US English and Spanish)\n\n\n\nYou set the smart_formatting parameter to true to enable smart formatting. By default, the service does not perform smart formatting. The service applies smart formatting just before it returns the final results to the client, when text normalization is complete. The conversion makes the transcript more readable and promotes better post-processing of transcription results by representing these artifacts as they would normally be written.\n\n\n\n What results does smart formatting affect? \n\nSmart formatting impacts some transcription results and not others:\n\n\n\n* Smart formatting affects only words in the transcript field of final results, those results for which the final field is true. It does not affect interim results, for which final is false.\n* Smart formatting does not affect words in other fields of the response. For example, smart formatting is not applied to response data in the timestamps or alternatives fields.\n* Speech hesitations, such as \"uhm\" and \"uh\", can adversely impact the conversion of phrases and strings by smart formatting for some languages. Previous-generation models produce hesitation markers to replace such hesitations in a transcript. Smart formatting has the following effect on hesitation markers for previous-generation models:\n\n\n\n* For US English, smart formatting suppresses hesitation markers from the transcript field for final results.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_13252-4455-6437",
+            "quote": "The service supports many languages and dialects:\n\n\n\n* Arabic (Modern Standard)\n* Chinese (Mandarin)\n* Czech\n* Dutch (Belgian and Netherlands)\n* English (Australian, Indian, United Kingdom, and United States)\n* French (Canadian and France)\n* German\n* Hindi (Indian)\n* Italian\n* Japanese\n* Korean\n* Portuguese (Brazilian)\n* Spanish (Castilian and Latin American)\n* Swedish\n\n\n\nFor more information about the supported languages and about using previous- and next-generation models for speech recognition, see [Using languages and models](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-service-featuresfeatures-languages).\n\n\n\n\n\n Audio support \n\nThe service accepts audio for transcription in many popular formats:\n\n\n\n* Ogg or Web Media (WebM) audio with the Opus or Vorbis codec\n* MP3 (or MPEG)\n* Waveform Audio File Format (WAV)\n* Free Lossless Audio Codec (FLAC)\n* Linear 16-bit Pulse-Code Modulation (PCM)\n* G.729\n* A-Law\n* Mu-law (or u-law)\n* Basic audio\n\n\n\nFor more information about the supported audio formats and their characteristics, see [Using audio formats](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-service-featuresfeatures-audio).\n\n\n\n\n\n Integrated use cases \n\nYou can use the Speech to Text service with other Watson services to create applications with even greater scope and functionality:\n\n\n\n* AI assistant on the phone - Eliminate hold times and improve customer satisfaction with IBM Watson® Assistant phone integration. Provide live support to your customers with the pre-built integration of Watson Assistant, Speech to Text, and IBM Watson® Text to Speech.\n* Analyze customer calls - Uncover patterns and conduct root-cause analysis on transcriptions of phone calls between your customers and call center agents. Transcribe audio by using Speech to Text, and then analyze the transcription with IBM Watson® Natural Language Understanding.\n* Support agents - Provide real-time information to improve agent efficiency and focus.",
+            "observation": "Selected saved evidence record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "Most retrieved passages do not address whether Hebrew text can be handled right-to-left. The set ranges across speech-to-text formatting, redaction, transcription, and unrelated assistant topics; the few ordering passages concern database sorting or response sequencing. Overall, the retrieved set contributes little to the current need."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_00539-2548-4016",
+          "quote": "\"type\": \"json\"\n}\n\n\n\n\n\n Can I sort in reverse order? \n\nYes! IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two. For example, a query that sorts some fields in ascending order, and a query where descending is not allowed.\n\nThis query returns documents that match firstname and surname and sorts by surname/firstname/date descending:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\n{ \"firstname\": \"desc\" },\n{ \"surname\": \"desc\" },\n{ \"date\": \"desc\" }\n],\n\"limit\": 10\n}\n\nA suitable index must be present that contains the selector fields and the sort fields. Otherwise, IBM Cloudant refuses to execute the query. A suitable index definition for the previous query is shown next:\n\n{\n\"index\": {\n\"fields\": [\n\"firstname\",\n\"surname\",\n\"date\"\n]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"json\"\n}\n\nThe previous index is suitable for both ascending and descending sort order.\n\n\n\n\n\n How can I tell if an index is backing a query? \n\nThe [POST /{db}/_explain](https://cloud.ibm.com/apidocs/cloudant?code=javapostexplain) API endpoint when passed a JSON object that is usually sent to the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) endpoint, explains how such a query is handled and which indexes, if any, might be used.\n\nIf the index object in the response indicates that \"all_docs\" is being used, a full database scan is required to service the query.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_00539-1510-2962",
+          "quote": "For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byName\",\n\"type\": \"json\"\n}\n\nFor more information, see [Creating an Index](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-querycreating-an-index).\n\n\n\n\n\n Can I sort my search results with IBM Cloudant Query? \n\nYes! The _find JSON syntax allows for a sort parameter to be provided listing the attribute or attributes to sort by. In this case, we are sorting by date:\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"sort\": [\"date\"],\n\"limit\": 10\n}\n\nA suitable index must be present that contains the selector fields and the sort fields. Otherwise, IBM Cloudant refuses to execute the query. A suitable index definition for the previous query is shown next:\n\n{\n\"index\": {\n\"fields\": [\n\"firstname\",\n\"surname\",\n\"date\"\n]\n},\n\"ddoc\": \"jsonindexes\",\n\"name\": \"byNameAndDate\",\n\"type\": \"json\"\n}\n\n\n\n\n\n Can I sort in reverse order? \n\nYes! IBM Cloudant Query supports sorting the result set in ascending or descending order, but not a combination of the two. For example, a query that sorts some fields in ascending order, and a query where descending is not allowed.\n\nThis query returns documents that match firstname and surname and sorts by surname/firstname/date descending:\n\n{\n\"selector\": {",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02882-17458-19472",
+          "quote": "(https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/variety.png)\n\nYou can choose to rotate through the response variations sequentially or in random order. By default, responses are rotated sequentially, as if they were chosen from an ordered list.\n\nTo change the sequence in which individual text responses are returned, complete the following steps:\n\n\n\n1. Add each variation of the response into its own response variation field. For example:\n\n\n\nVarying responses\n\n Response variations \n\n Hello. \n Hi. \n Howdy! \n\n\n\n2. For the response variation setting, choose one of the following settings:\n\n\n\n* sequential: The system returns the first response variation the first time the dialog node is triggered, the second response variation the second time the node is triggered, and so on, in the same order as you define the variations in the node.\n\nResults in responses being returned in the following order when the node is processed:\n\n\n\n* First time:\n\nHello.\n* Second time:\n\nHi.\n* Third time:\n\nHowdy!\n\n\n\n* random: The system randomly selects a text string from the variations list the first time the dialog node is triggered, and randomly selects another variation the next time, but without repeating the same text string consecutively.\n\nExample of the order that responses might be returned in when the node is processed:\n\n\n\n* First time:\n\nHowdy!\n* Second time:\n\nHi.\n* Third time:\n\nHello.\n\n\n\n\n\n\n\n\n\n\n\n\n\n Rich responses \n\nYou can return responses with multimedia or interactive elements such as images or clickable buttons to simplify the interaction model of your application and enhance the user experience.\n\nIn addition to the default response type of Text, for which you specify the text to return to the user as a response, the following response types are supported:\n\n\n\n* Connect to human agent: The dialog calls a service that you designate, typically a service that manages human agent support ticket queues, to pass off the conversation to a person.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_13338-7-2431",
+          "quote": "Response formatting and filtering \n\nThe IBM Watson® Speech to Text service provides three features that you can use to parse transcription results. You can format a final transcript to include more conventional representations of certain strings and to include punctuation. You can redact sensitive numeric information from a final transcript, and you can filter profanity from most transcription results. All of these features are beta functionality and are restricted to certain languages.\n\n\n\n Smart formatting \n\nThe smart formatting feature is beta functionality that is available for US English, Japanese, and Spanish (all dialects). It also also available for the en-WW_Medical_Telephony model when US English audio is recognized.\n\nThe smart_formatting parameter directs the service to convert the following strings into more conventional representations:\n\n\n\n* Dates\n* Times\n* Series of digits and numbers\n* Phone numbers\n* Currency values (for US English and Spanish)\n* Internet email and web addresses (for US English and Spanish)\n\n\n\nYou set the smart_formatting parameter to true to enable smart formatting. By default, the service does not perform smart formatting. The service applies smart formatting just before it returns the final results to the client, when text normalization is complete. The conversion makes the transcript more readable and promotes better post-processing of transcription results by representing these artifacts as they would normally be written.\n\n\n\n What results does smart formatting affect? \n\nSmart formatting impacts some transcription results and not others:\n\n\n\n* Smart formatting affects only words in the transcript field of final results, those results for which the final field is true. It does not affect interim results, for which final is false.\n* Smart formatting does not affect words in other fields of the response. For example, smart formatting is not applied to response data in the timestamps or alternatives fields.\n* Speech hesitations, such as \"uhm\" and \"uh\", can adversely impact the conversion of phrases and strings by smart formatting for some languages. Previous-generation models produce hesitation markers to replace such hesitations in a transcript. Smart formatting has the following effect on hesitation markers for previous-generation models:\n\n\n\n* For US English, smart formatting suppresses hesitation markers from the transcript field for final results.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_13252-4455-6437",
+          "quote": "The service supports many languages and dialects:\n\n\n\n* Arabic (Modern Standard)\n* Chinese (Mandarin)\n* Czech\n* Dutch (Belgian and Netherlands)\n* English (Australian, Indian, United Kingdom, and United States)\n* French (Canadian and France)\n* German\n* Hindi (Indian)\n* Italian\n* Japanese\n* Korean\n* Portuguese (Brazilian)\n* Spanish (Castilian and Latin American)\n* Swedish\n\n\n\nFor more information about the supported languages and about using previous- and next-generation models for speech recognition, see [Using languages and models](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-service-featuresfeatures-languages).\n\n\n\n\n\n Audio support \n\nThe service accepts audio for transcription in many popular formats:\n\n\n\n* Ogg or Web Media (WebM) audio with the Opus or Vorbis codec\n* MP3 (or MPEG)\n* Waveform Audio File Format (WAV)\n* Free Lossless Audio Codec (FLAC)\n* Linear 16-bit Pulse-Code Modulation (PCM)\n* G.729\n* A-Law\n* Mu-law (or u-law)\n* Basic audio\n\n\n\nFor more information about the supported audio formats and their characteristics, see [Using audio formats](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-service-featuresfeatures-audio).\n\n\n\n\n\n Integrated use cases \n\nYou can use the Speech to Text service with other Watson services to create applications with even greater scope and functionality:\n\n\n\n* AI assistant on the phone - Eliminate hold times and improve customer satisfaction with IBM Watson® Assistant phone integration. Provide live support to your customers with the pre-built integration of Watson Assistant, Speech to Text, and IBM Watson® Text to Speech.\n* Analyze customer calls - Uncover patterns and conduct root-cause analysis on transcriptions of phone calls between your customers and call center agents. Transcribe audio by using Speech to Text, and then analyze the transcription with IBM Watson® Natural Language Understanding.\n* Support agents - Provide real-time information to improve agent efficiency and focus.",
+          "observation": "Selected saved evidence record"
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_02839-3583-5403",
+            "ibmcld_03120-3469-5331",
+            "ibmcld_09229-1545-3258"
+          ],
+          "retrieved_gold_document_ids": [],
+          "retrieved_fraction": 0.0
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_02839-3583-5403",
+          "ibmcld_03120-3469-5331",
+          "ibmcld_09229-1545-3258"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "ibmcld_02839-3583-5403",
+          "ibmcld_03120-3469-5331",
+          "ibmcld_09229-1545-3258"
+        ],
+        "recall": 0.0
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "Whether the skill can handle Hebrew text in right-to-left order",
+            "coverage": "unknown",
+            "reason": "None of the retrieved candidate passages establishes Hebrew or right-to-left text handling; references to reverse order concern sorting or response sequencing. Source assessment: The source explicitly covers Hebrew as right-to-left text and instructs configuring bidirectional capabilities. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "If your skill will support a language with right-to-left directional text, such as Hebrew, configure the bidirectional capabilities.",
+            "evidence": []
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "unknown",
+        "reason": "None of the retrieved candidate passages establishes Hebrew or right-to-left text handling; references to reverse order concern sorting or response sequencing. Source assessment: The source explicitly covers Hebrew as right-to-left text and instructs configuring bidirectional capabilities. Indexed availability of the required answer evidence is not established.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 0,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": false,
+        "frozen_e8_failure": false,
+        "e8_count_rule": false,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "unknown",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "failure",
+        "reason": "None of the retrieved candidate passages establishes Hebrew or right-to-left text handling; references to reverse order concern sorting or response sequencing. Source assessment: The source explicitly covers Hebrew as right-to-left text and instructs configuring bidirectional capabilities. Indexed availability of the required answer evidence is not established.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: []; lost IDs: []; loss fraction: None.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "pass",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: []; required count: 0. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [
+      "E4"
+    ],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "unknown",
+      "reason": "A valid gold-answer E9 assessment is unavailable."
+    },
+    "answer_defect": {
+      "status": "uncertain",
+      "summary": "The supplied passages do not establish whether Hebrew text can be handled right-to-left, so the answer’s abstention is not an unnecessary omission."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "Dataset answerability is unresolved or partial; no whole-question E9 inference is made.",
+      "requirements": [],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "c2b7a2843cc2dcf50db70b8794d4ab614d5127ed13251e37e048402955dbbe51",
+        "original_metadata": "ANSWERABLE",
+        "metadata_provenance": null,
+        "metadata_status": "unverified",
+        "conflict": null,
+        "answerability": "unknown",
+        "source": "unresolved_dataset_answerability",
+        "fallback_policy": "mtrag_no_semantic_guess_v1",
+        "reason": "Missing or mismatched current-task answerability provenance; unfamiliar mtRAG gold wording is not assumed answerable."
+      }
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E4",
+        "E5"
+      ],
+      "Reranking": [],
+      "Generation": []
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E6": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E10": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E13": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E14": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E15": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 2,
+        "no_failure": 3,
+        "unknown": 11
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "e1b602e47ded79a35d8df4eefe194e39",
+      "target_turn": 5,
+      "dataset_turn": "5",
+      "task_id": "e1b602e47ded79a35d8df4eefe194e39<::>5",
+      "method": "Vector",
+      "run": "Vector_N"
+    }
+  },
+  "final_checks": {
+    "e9_partial": {},
+    "e12_coverage": {
+      "Vector_N:e1b602e47ded79a35d8df4eefe194e39#5": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "errors": [],
+        "raw": {
+          "missing_point": null,
+          "passage_id": null,
+          "passage_quote": null,
+          "decision": "no_failure",
+          "reason": "The selected passages do not provide information about right-to-left text, the universal language model, or bidirectional skill settings. The missing reference details are therefore not available in the passages, so the abstention is not an E12 omission."
+        }
+      }
+    }
+  },
+  "final_changes": {
+    "E9": [],
+    "E8": [],
+    "E13->E12": [],
+    "E12": []
+  },
+  "experiment_settings": {
+    "policy": "native16_b2_mesec_native16-v3_2-fair-diagnostics",
+    "engine_fingerprint": "76f58c4d2807393982f5062178694029ba882bcfd359b160611c6f68c08534fc",
+    "max_passes": 2,
+    "claim_batch_size": 4,
+    "original_evidence_only": false
+  },
+  "usage": {
+    "prompt_tokens": 95518,
+    "completion_tokens": 3904,
+    "total_tokens": 99422
+  },
+  "api_calls": 8,
+  "cache_hits": 0
+}

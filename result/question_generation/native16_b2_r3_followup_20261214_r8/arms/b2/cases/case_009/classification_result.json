@@ -1,0 +1,581 @@
+{
+  "engine": "mesec",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "Vector_N:81afaf82a0d9a5fad6eaa196f8d9641c#8",
+  "base_input_sha256": "d405c1f6b1fe6c9386ea4202fab7bf9f6f52b75d07070b1c11b1cd315b59ed65",
+  "evidence_sha256": "6f99a328d213a69810e5a8ad3d4c42210b58ebc6cab19c9dfe3896e7070a7af1",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "classifier_engine": "mesec",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E4",
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "semantic_failures": [
+        "E13",
+        "E14",
+        "E15"
+      ],
+      "pipeline_threshold_failures": [
+        "E4"
+      ],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": true,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {},
+      "technical_validation_passed": true,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": true,
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "pass",
+        "retrieved_gold": [],
+        "kept_gold": [],
+        "kept_ranks": [],
+        "engine_e8_before": false
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": false,
+        "changed": false
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "engine_e12_before": false
+      }
+    },
+    "failures": [
+      "E4",
+      "E13",
+      "E14",
+      "E15"
+    ],
+    "supported_failures": [
+      "E13",
+      "E14",
+      "E15"
+    ],
+    "all_supported_failures": [
+      "E4",
+      "E13",
+      "E14",
+      "E15"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E13": [
+        "The answer alters the timeframe stated or implied by the supplied passages. The answer changes the supplied instance-recovery fact into an exclusive claim about recovering data, and it addresses a recovery method rather than the requested effect on backups."
+      ],
+      "E14": [
+        "The claim is supported by the supplied passage but addresses a different need from the question."
+      ],
+      "E15": [
+        "The answer changes the supplied timing: the source says the key is purged after 90 days and its associated data becomes inaccessible, while the answer says the data becomes inaccessible within 90 days."
+      ]
+    },
+    "label_assessments": {
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_16727-1170818-1172766",
+            "quote": "After 90 days, the key is purged and permanently removed from your instance.",
+            "observation": "The answer alters the timeframe stated or implied by the supplied passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_16727-1170818-1172766",
+            "quote": "The data that is associated with the key becomes inaccessible.",
+            "observation": "The answer alters the timeframe stated or implied by the supplied passages."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "If a key is deleted, the data associated with it becomes inaccessible within 90 days.",
+            "observation": "The answer alters the timeframe stated or implied by the supplied passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06564-2541-3625",
+            "quote": "You can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:",
+            "observation": "The answer changes the supplied instance-recovery fact into an exclusive claim about recovering data, and it addresses a recovery method rather than the requested effect on backups."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+            "observation": "The answer changes the supplied instance-recovery fact into an exclusive claim about recovering data, and it addresses a recovery method rather than the requested effect on backups."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer alters the timeframe stated or implied by the supplied passages. The answer changes the supplied instance-recovery fact into an exclusive claim about recovering data, and it addresses a recovery method rather than the requested effect on backups."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E14": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Contextual Misalignment",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06564-2541-3625",
+            "quote": "You are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.",
+            "observation": "The claim is supported by the supplied passage but addresses a different need from the question."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_06564-2541-3625",
+            "quote": "You can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:",
+            "observation": "The claim is supported by the supplied passage but addresses a different need from the question."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "through the IBM Cloud CLI commands for soft-deleted instances.",
+            "observation": "The claim is supported by the supplied passage but addresses a different need from the question."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The claim is supported by the supplied passage but addresses a different need from the question."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E15": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Chronological Inconsistency",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_16727-1170818-1172766",
+            "quote": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted. If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+            "observation": "Original answer being evaluated; not a source fact"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer changes the supplied timing: the source says the key is purged after 90 days and its associated data becomes inaccessible, while the answer says the data becomes inaccessible within 90 days."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E13": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "After 90 days, the key is purged and permanently removed from your instance.",
+          "observation": "The answer alters the timeframe stated or implied by the supplied passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "The data that is associated with the key becomes inaccessible.",
+          "observation": "The answer alters the timeframe stated or implied by the supplied passages."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "If a key is deleted, the data associated with it becomes inaccessible within 90 days.",
+          "observation": "The answer alters the timeframe stated or implied by the supplied passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "You can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:",
+          "observation": "The answer changes the supplied instance-recovery fact into an exclusive claim about recovering data, and it addresses a recovery method rather than the requested effect on backups."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+          "observation": "The answer changes the supplied instance-recovery fact into an exclusive claim about recovering data, and it addresses a recovery method rather than the requested effect on backups."
+        }
+      ],
+      "E14": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "You are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.",
+          "observation": "The claim is supported by the supplied passage but addresses a different need from the question."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "You can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:",
+          "observation": "The claim is supported by the supplied passage but addresses a different need from the question."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "through the IBM Cloud CLI commands for soft-deleted instances.",
+          "observation": "The claim is supported by the supplied passage but addresses a different need from the question."
+        }
+      ],
+      "E15": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_16727-1170818-1172766",
+          "quote": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted. If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+          "observation": "Original answer being evaluated; not a source fact"
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_07578-1295308-1297427",
+            "ibmcld_13986-0-1805",
+            "ibmcld_15051-7-1984",
+            "ibmcld_16727-1297973-1300092"
+          ],
+          "retrieved_gold_document_ids": [],
+          "retrieved_fraction": 0.0
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_07578-1295308-1297427",
+          "ibmcld_13986-0-1805",
+          "ibmcld_15051-7-1984",
+          "ibmcld_16727-1297973-1300092"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "ibmcld_07578-1295308-1297427",
+          "ibmcld_13986-0-1805",
+          "ibmcld_15051-7-1984",
+          "ibmcld_16727-1297973-1300092"
+        ],
+        "recall": 0.0
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "What happens to backups when their key is cryptoshredded?",
+            "coverage": "present",
+            "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The supplied passage explicitly says deleting the key to shred backups makes the Cloud Object Storage unreadable and unwriteable.",
+            "supporting_fact": "Cloud Object Storage ensures that the storage is unreadable and unwriteable.",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06638-7607-9866",
+                "quote": "Cloud Object Storage ensures that the storage is unreadable and unwriteable.",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_09562-7597-9856",
+                "quote": "Cloud Object Storage ensures that the storage is unreadable and unwriteable.",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              }
+            ]
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "pass",
+        "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The supplied passage explicitly says deleting the key to shred backups makes the Cloud Object Storage unreadable and unwriteable.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 0,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": false,
+        "frozen_e8_failure": false,
+        "e8_count_rule": false,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "pass",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "failure",
+        "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The supplied passage explicitly says deleting the key to shred backups makes the Cloud Object Storage unreadable and unwriteable.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: []; lost IDs: []; loss fraction: None.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "pass",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: []; required count: 0. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [
+      "E4"
+    ],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "unknown",
+      "reason": "A valid gold-answer E9 assessment is unavailable."
+    },
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer addresses the backup-related question. Its statement about when associated data becomes inaccessible conflicts with the supplied timeline."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "Dataset answerability is unresolved or partial; no whole-question E9 inference is made.",
+      "requirements": [],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "bf11116d3e1d5589498d09ff2fccb434bd545b2ce366ae28898afe8995aee9e5",
+        "original_metadata": "ANSWERABLE",
+        "metadata_provenance": null,
+        "metadata_status": "unverified",
+        "conflict": null,
+        "answerability": "unknown",
+        "source": "unresolved_dataset_answerability",
+        "fallback_policy": "mtrag_no_semantic_guess_v1",
+        "reason": "Missing or mismatched current-task answerability provenance; unfamiliar mtRAG gold wording is not assumed answerable."
+      }
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval",
+      "Generation"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E4"
+      ],
+      "Reranking": [],
+      "Generation": [
+        "E13",
+        "E14",
+        "E15"
+      ]
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E6": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E10": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E13": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E14": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E15": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 4,
+        "no_failure": 4,
+        "unknown": 8
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "81afaf82a0d9a5fad6eaa196f8d9641c",
+      "target_turn": 8,
+      "dataset_turn": "8",
+      "task_id": "81afaf82a0d9a5fad6eaa196f8d9641c<::>8",
+      "method": "Vector",
+      "run": "Vector_N"
+    }
+  },
+  "final_checks": {
+    "e9_partial": {},
+    "e12_coverage": {
+      "Vector_N:81afaf82a0d9a5fad6eaa196f8d9641c#8": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "errors": [],
+        "raw": {
+          "missing_point": null,
+          "passage_id": null,
+          "passage_quote": null,
+          "decision": "no_failure",
+          "reason": "The answer discusses Key Protect/service-instance backups, while the reference addresses Block Storage volume backup planning. This is a topic mismatch rather than an omission in an otherwise on-target answer."
+        }
+      }
+    }
+  },
+  "final_changes": {
+    "E9": [],
+    "E8": [],
+    "E13->E12": [],
+    "E12": []
+  },
+  "experiment_settings": {
+    "policy": "native16_b2_mesec_native16-v3_2-fair-diagnostics",
+    "engine_fingerprint": "76f58c4d2807393982f5062178694029ba882bcfd359b160611c6f68c08534fc",
+    "max_passes": 2,
+    "claim_batch_size": 4,
+    "original_evidence_only": false
+  },
+  "usage": {
+    "prompt_tokens": 132226,
+    "completion_tokens": 12563,
+    "total_tokens": 144789
+  },
+  "api_calls": 7,
+  "cache_hits": 3
+}

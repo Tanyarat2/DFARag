@@ -1,0 +1,205 @@
+{
+  "subquestions": [
+    {
+      "id": "probe_001",
+      "question": "For Cloud Databases backups, what happens to their availability or recoverability when the encryption key is deleted through Cryptoshredding, and how does that differ from deleting the deployment?",
+      "type": "missing_information_questions"
+    }
+  ],
+  "probe_observations": [
+    {
+      "probe_id": "probe_001",
+      "question": "For Cloud Databases backups, what happens to their availability or recoverability when the encryption key is deleted through Cryptoshredding, and how does that differ from deleting the deployment?",
+      "follow_up_answer": "When the encryption key is deleted through cryptoshredding for Cloud Databases, the data becomes irrecoverable, even from a soft delete state. The deployment is disabled, and the disks containing the data are locked, making databases and data inaccessible. However, the UI, CLI, and API remain accessible for metadata. \n\nIn contrast, deleting the deployment automatically deletes the database, online data, logs, and backups, making the data unrecoverable. Backups are not manually deletable, and data is wiped from block storage and cloud object storage. If the deployment is deleted, backups are also deleted automatically.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "context",
+          "ref": "context_1",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+        },
+        {
+          "scope": "context",
+          "ref": "context_1",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_9",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_9",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_9",
+          "item_id": "ibmcld_06564-2541-3625",
+          "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_18",
+          "item_id": "ibmcld_06638-7607-9866",
+          "quote": "If you want to shred the backups, you can delete the key. Cloud Object Storage ensures that the storage is unreadable and unwriteable."
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "For Cloud Databases, cryptoshredding (force-deleting the key) makes the data unrecoverable even from a soft-delete state, so backups of that data are not recoverable either. This differs from deleting the deployment: that automatically deletes its backups. Backups cannot be manually deleted.",
+          "reason": "The snapshot explicitly says cryptoshredding makes the data unrecoverable even from a soft-delete state, and separately says that deleting the deployment automatically deletes its backups. Applying the first statement to backups of the encrypted data is a deduction: if the underlying data is unrecoverable, those backups cannot restore it. The text does not describe backups of the key itself.",
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+            },
+            {
+              "ref": "context_1",
+              "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "b4b04939ba23602a7707c6457af3ecadfa6da465319b28a18d5ce9d31e26c4f1"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "For Cloud Databases, cryptoshredding by deleting the in-use encryption key makes the data unrecoverable, including from a soft-delete state; backups encrypted with that key are therefore not recoverable. Deleting the deployment is different: its backups are deleted automatically. The named concept is “cryptoshredding,” a force deletion of a key in use by a Cloud Databases deployment.",
+          "reason": "The snapshot explicitly says that cryptoshredding makes the data unrecoverable even from a soft-delete state, and separately says deployment deletion automatically deletes its backups. A second passage says deleting the key shreds the backups by making their storage unreadable and unwriteable. The conclusion that those backups cannot be recovered follows from these statements; this distinguishes loss of recoverability through key deletion from automatic backup deletion with deployment deletion.",
+          "citations": [
+            {
+              "ref": "retrieved_9",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding."
+            },
+            {
+              "ref": "retrieved_9",
+              "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+            },
+            {
+              "ref": "retrieved_9",
+              "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+            },
+            {
+              "ref": "retrieved_18",
+              "quote": "If you want to shred the backups, you can delete the key. Cloud Object Storage ensures that the storage is unreadable and unwriteable."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding."
+            },
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+            },
+            {
+              "ref": "retrieved_9",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+            },
+            {
+              "ref": "retrieved_18",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_06638-7607-9866",
+              "quote": "If you want to shred the backups, you can delete the key. Cloud Object Storage ensures that the storage is unreadable and unwriteable."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "359c1afc0b9a46e1b49c41db28bbb4799bf5903e30ec2a8d878bd24a78ec9518"
+        },
+        "answer": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Scoped verifier did not pass its evidence contract.",
+          "citations": [],
+          "validation_error": "Unknown citation ref: original_answer",
+          "validation_passed": false,
+          "snapshot_sha256": "01b6c19ef62bfa6c9190384a61fec79b214006ad176ebb506d3906a4a0970ded"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "supported",
+        "answer": "Cryptoshredding makes the data unrecoverable, including from a soft-delete state; it locks the disks and disables the deployment, while leaving access to the UI and some metadata. Deleting the deployment instead automatically deletes its backups, as well as online data and logs, and the data is not recoverable. The supplied passages do not separately describe backup availability after cryptoshredding beyond stating that the data is unrecoverable.",
+        "reason": "The main claims in the native answer are supported by the supplied passages. The sources explicitly say cryptoshredding makes data unrecoverable, that it locks disks and disables the deployment, and that some UI and metadata remain accessible. They also explicitly say deployment deletion removes backups automatically and that the data is not recoverable. The backup-specific effect of cryptoshredding is not stated separately.",
+        "citations": [
+          {
+            "ref": "fresh_4",
+            "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them."
+          },
+          {
+            "ref": "fresh_4",
+            "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "When a service instance is deleted, the database that it provides is also removed. This will delete any online data and logs as well as database backups. The data will not be recoverable after this action."
+          }
+        ],
+        "validated_citations": [
+          {
+            "ref": "fresh_4",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_06564-2541-3625",
+            "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_01034-3831-4923",
+            "quote": "Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them."
+          },
+          {
+            "ref": "fresh_4",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_06564-2541-3625",
+            "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_01019-7-2103",
+            "quote": "When a service instance is deleted, the database that it provides is also removed. This will delete any online data and logs as well as database backups. The data will not be recoverable after this action."
+          }
+        ],
+        "semantic_correctness_verified": false,
+        "non_citable_lead": true
+      }
+    }
+  ],
+  "dynamic_diagnostic_state": {
+    "interview_status": "complete",
+    "termination_reason": "The prior probe tested the backup effect of Cryptoshredding against deployment deletion. The selected context supports the deployment-deletion comparison, and retrieved evidence directly states that deleting the key makes backup storage unreadable. No distinct unresolved factual distinction justifies another probe."
+  },
+  "diagnostic_review_findings": []
+}

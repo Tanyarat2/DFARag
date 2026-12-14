@@ -507,13 +507,20 @@ class InterviewHandler(BaseHTTPRequestHandler):
 
 
 def discover_runs(folder):
-    return {
-        path.name: (('MESEC · ' if path.name.startswith('native16_mesec_') else '')
+    folders = [folder]
+    if folder.name == 'question_generation' and folder.parent.name in ('result', 'outputs'):
+        other = 'outputs' if folder.parent.name == 'result' else 'result'
+        folders.insert(0, folder.parent.parent / other / 'question_generation')
+    runs = {}
+    # The explicitly requested directory wins when both contain the same run.
+    for base in folders:
+        for path in sorted(base.glob('*')):
+            if (path.name.startswith(('b2_followup_', 'native16', 'native100')) and path.is_dir()
+                    and (path / 'inputs.json').is_file() and (path / 'selection.json').is_file()):
+                runs[path.name] = (
+                    ('MESEC · ' if path.name.startswith('native16_mesec_') else '')
                     + path.name.replace('b2_followup_', '').replace('_', ' '), path.resolve())
-        for path in sorted(folder.glob('*'))
-        if path.name.startswith(('b2_followup_', 'native16', 'native100')) and path.is_dir()
-        and (path / 'inputs.json').is_file() and (path / 'selection.json').is_file()
-    }
+    return dict(sorted(runs.items()))
 
 
 def main():

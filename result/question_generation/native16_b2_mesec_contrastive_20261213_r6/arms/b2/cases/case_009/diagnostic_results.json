@@ -1,0 +1,1111 @@
+[
+  {
+    "query_id": "Vector_N:81afaf82a0d9a5fad6eaa196f8d9641c#8",
+    "question": "backups.",
+    "rag_answer": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted. If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "How can I delete a key?"
+      },
+      {
+        "role": "assistant",
+        "content": "To delete a key, you can use the IBM Cloud console or the API, depending on your service (Key Protect or Hyper Protect Crypto Services). Here are the steps:\n\n1. **Using the IBM Cloud Console**:\n   - Log in to the IBM Cloud console.\n   - Navigate to your Key Protect or Hyper Protect Crypto Services instance.\n   - Locate the key you want to delete in the Keys table.\n   - Click the ⋯ icon to open options, then select \"Delete key.\"\n   - Confirm the deletion by ensuring the key has no associated resources.\n\n2. **Using the API**:\n   - Retrieve the key ID and authentication credentials.\n   - Make a DELETE call to the endpoint: `https://api.<region>.hs-crypto.cloud.ibm.com:<port>/api/v2/keys/<key_ID>`.\n\nNote: Deleting a key moves it to the \"Destroyed\" state, and it cannot be restored after 30 days. Ensure the key is not protecting any resources before deletion."
+      },
+      {
+        "role": "user",
+        "content": "what happen when the first user authorizes a key for deletion?"
+      },
+      {
+        "role": "assistant",
+        "content": "When the first user authorizes a key for deletion, it remains in the Active state for seven days. During this period, all key operations are allowed on the key. The key is not immediately deleted but is scheduled for deletion. To complete the deletion, another user with a Manager role must use the Key Protect GUI or API to delete the key within the seven-day waiting period. At that point, the key will be moved to the Destroyed state. The key and its associated data will be inaccessible 90 days after being deleted."
+      },
+      {
+        "role": "user",
+        "content": "What could happen if no action is taken by the second user and the 7-day period experies?"
+      },
+      {
+        "role": "assistant",
+        "content": "If no action is taken by the second user and the 7-day period expires, you must restart the dual authorization process to delete the key. The key remains in the Active state during this period, and all key operations are allowed. After the 7-day waiting period, the key cannot be deleted without reauthorizing the deletion process."
+      },
+      {
+        "role": "user",
+        "content": "In case, the server expired, Could I remove the entry from the resource list?"
+      },
+      {
+        "role": "assistant",
+        "content": "If the server has expired, you can remove the entry from the resource list and either wait for the target time to trigger deletion or manually trigger the deletion from the resource reclamations."
+      },
+      {
+        "role": "user",
+        "content": "Why could not I delete keys?"
+      },
+      {
+        "role": "assistant",
+        "content": "There could be several reasons why you are unable to delete keys. One possible reason is that the key is protecting one or more cloud resources, such as a Cloud Object Storage bucket, and has a retention policy in place. Another reason could be that the key is enabled with a dual authorization policy, requiring a second approver to complete the deletion. Additionally, if the key has already been deleted, you will receive an error indicating that the key has already been deleted. To resolve these issues, you should review the associated resources, ensure dual authorization is completed, or check if the key has already been deleted."
+      },
+      {
+        "role": "user",
+        "content": "What could happen if I force a deletion on a key?"
+      },
+      {
+        "role": "assistant",
+        "content": "Forcing a deletion on a key will immediately deactivate its key material and make any data encrypted by the key inaccessible. The key moves to the \"Destroyed\" state, and it can be restored within 30 days. After 90 days, the key is permanently purged, and its associated data cannot be accessed. Force deletion is only possible if the key is not protecting a registered IBM Cloud resource with a retention policy. If such a policy exists, force deletion will fail, and you must contact the account owner to remove the policy before proceeding."
+      },
+      {
+        "role": "user",
+        "content": "Cryptoshredding ."
+      },
+      {
+        "role": "assistant",
+        "content": "Cryptoshredding is a destructive action that permanently deletes a key and makes its associated data irrecoverable. It is initiated through a force delete of a key that is in use by IBM Cloud services, such as Cloud Databases. This action locks the disks containing the data and disables the deployment. While the UI, CLI, and API remain accessible for metadata, the databases and data themselves become inaccessible. Key deletion is recorded in the Activity Tracker as either `hs-crypto.secrets.delete` or `kms.secrets.delete`, depending on the service used."
+      }
+    ],
+    "generation_context": [
+      {
+        "chunk_id": "ibmcld_06564-2541-3625",
+        "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+        "title": "",
+        "doc_id": "ibmcld_06564",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_06564"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_06564"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_06381-2433-3517",
+        "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+        "title": "",
+        "doc_id": "ibmcld_06381",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_06381"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_06381"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_09551-2545-3629",
+        "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+        "title": "",
+        "doc_id": "ibmcld_09551",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_09551"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_09551"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_16727-1170818-1172766",
+        "text": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+        "title": "",
+        "doc_id": "ibmcld_16727",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_16727"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_16727"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_07578-1168185-1170133",
+        "text": "* Can I back up my service instance manually?\n\nYou need to back up only your master key parts and signature keys for service initialization. Your data in Hyper Protect Crypto Services is backed up automatically by IBM Cloud daily.\n* What happens if my service instance fails?\n\nIBM Cloud has automatic in-region failover plan in place. Currently, your data is backed up daily by the service and you don't need to do anything to enable it. For [cross-region data restores](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-ha-dr), you need to open an IBM support ticket so that IBM can restore the service instance for you.\n* How can I restore the content from backups?\n\nFor cross-region data restores of Standard Plan instances, you can restore your data by using failover crypto units or open an IBM support ticket so that IBM can restore the service instance for you. For more information, see [Restoring your data from another region](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-data).\n\nFor the plan with Unified Key Orchestrator, currently you can only open an IBM support ticket so that IBM can restore the service instance.\n* What happens if I delete my service instances?\n\nIf you delete your service instance, your keys that are managed are not accessible.\n* Can I back up the keys before I delete a service instance?\n\nBacking up the keys manually is not supported.\n* What happens when I delete a key?\n\nWithin 30 days after you delete a key, you can still view the key and restore the key to reverse the deletion. After 90 days, the key is purged and permanently removed from your instance. The data that is associated with the key becomes inaccessible. Before you delete a key, make sure that the key is not actively protecting any resources. For more information, see [Restoring keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys).\n* What happens if I lose the signature key or the master key parts?",
+        "title": "",
+        "doc_id": "ibmcld_07578",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_07578"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_07578"
+          ],
+          "upper_bound_complete": true
+        }
+      }
+    ],
+    "input_sha256": "4549096b91f67ac0cc0551b898b5ce115619fd66683fec4ac776affbd436ae1c",
+    "condition": "b2",
+    "intent": {
+      "query_role": "continuation",
+      "resolved_request": "The user appears to be asking about backups in the context of the prior discussion, but the specific question about backups is unclear.",
+      "ambiguities": [
+        "It is unclear whether the user is asking what happens to backups after key deletion or cryptoshredding, or asking about another backup-related issue."
+      ],
+      "has_substantive_request": true,
+      "anchors": [
+        {
+          "id": "A1",
+          "ref": "query",
+          "quote": "backups.",
+          "use": "user_intent"
+        },
+        {
+          "id": "A2",
+          "ref": "history_14",
+          "quote": "Cryptoshredding is a destructive action that permanently deletes a key and makes its associated data irrecoverable.",
+          "use": "referent_only"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Address the user's backup-related information need in the context of the prior cryptoshredding discussion, while preserving uncertainty about the specific backup question.",
+          "importance": "core",
+          "anchor_ids": [
+            "A1",
+            "A2"
+          ],
+          "protected_terms": [
+            "backups."
+          ]
+        }
+      ]
+    },
+    "fairness_contract": {
+      "version": "fair_static_adaptive_v3",
+      "initial_information_sha256": "b4f44107e706e69e0b7d626fe3e4ce3226d07a11313202b628da20b17d55cdde",
+      "intent_sha256": "b6e78a4908022ce3e1dcb49e6fe1c871b16218b209e4efb6233baac7925c0471",
+      "budget": {
+        "max_answered_probes": 6,
+        "min_answered_probes": 1,
+        "max_planning_requests": 18,
+        "max_question_reviews": 36,
+        "max_original_scope_checks": 36,
+        "max_fresh_answer_checks": 12,
+        "max_intervention_groups": 1,
+        "max_replay_generations": 3,
+        "max_classification_requests": 4
+      },
+      "active_codes": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "classifier_condition_blind": true
+    },
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "In the prior cryptoshredding context, what does the documentation say happens to “backups.” when a key is force-deleted?",
+        "response": "In the context of cryptoshredding, the documentation states that backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "The question tests the directly relevant factual binding between cryptoshredding and backup behavior without treating the original answer’s deployment-deletion detail as the user’s scope. Its possible findings distinguish documentation that explicitly connects force-deletion to backups from documentation that addresses backup removal only under a different action.",
+          "diagnostic_checks": {
+            "scope_matches_user_need": true,
+            "distinguishes_hypotheses": true,
+            "new_factual_target": true,
+            "question_tests_outcomes": true
+          }
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "In the prior cryptoshredding context, what does the documentation say happens to “backups.” when a key is force-deleted?",
+          "category": "missing_information_questions",
+          "probe_kind": "core_fact",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "The effect of force-deleting a key through cryptoshredding on backups.",
+          "dependency_reason": "The user’s backup-related need follows a cryptoshredding discussion, but the specific requested fact is unclear; this tests the backup consequence in that context without assuming the answer’s separate deployment-deletion detail was the intended question.",
+          "suspect_context_refs": [],
+          "diagnostic_test": {
+            "axis": "requested_fact",
+            "target_key": "Effect of key force-deletion through cryptoshredding on backups",
+            "hypotheses": [
+              {
+                "id": "H1",
+                "explanation": "The answer’s backup-removal information was relevant to the cryptoshredding context and addressed the likely backup concern."
+              },
+              {
+                "id": "H2",
+                "explanation": "The answer discussed a separate backup-removal condition and did not resolve the backup consequence of cryptoshredding."
+              }
+            ],
+            "outcomes": [
+              {
+                "observation": "Documentation directly states what happens to backups when a key is force-deleted through cryptoshredding.",
+                "favors": "H1"
+              },
+              {
+                "observation": "Documentation addresses backup removal only under a different action, such as deleting the deployment, without stating the force-deletion consequence for backups.",
+                "favors": "H2"
+              },
+              {
+                "observation": "Documentation does not clearly connect cryptoshredding with backup behavior.",
+                "favors": "inconclusive"
+              }
+            ],
+            "evidence_anchors": [
+              {
+                "ref": "query",
+                "quote": "backups."
+              },
+              {
+                "ref": "history_14",
+                "quote": "Cryptoshredding is a destructive action that permanently deletes a key and makes its associated data irrecoverable."
+              }
+            ],
+            "depends_on_probe_ids": [],
+            "expected_information_gain": "Distinguish whether the original answer’s backup-deletion detail addresses the cryptoshredding context or shifts to a separate deployment-deletion condition."
+          },
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "The question tests the directly relevant factual binding between cryptoshredding and backup behavior without treating the original answer’s deployment-deletion detail as the user’s scope. Its possible findings distinguish documentation that explicitly connects force-deletion to backups from documentation that addresses backup removal only under a different action.",
+            "diagnostic_checks": {
+              "scope_matches_user_need": true,
+              "distinguishes_hypotheses": true,
+              "new_factual_target": true,
+              "question_tests_outcomes": true
+            }
+          }
+        },
+        "rag_trace": {
+          "answer": "In the context of cryptoshredding, the documentation states that backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.",
+          "answer_mode": "live_native_rag",
+          "backend": "vector",
+          "source_method": "Vector_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_01034-3831-4923",
+              "title": "",
+              "text": "After the soft-deletion period, the key can be deleted without the force. You can check the [association between the key and your deployment](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-view-key-details) to determine when you can delete the key.\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.\n\nHyper Protect Crypto Services enables [initiation of a force delete](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them. Key deletion is [sent to the Activity Tracker](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-at-events) as hs-crypto.secrets.delete.",
+              "score": 0.6466272473335266,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Db2onCloud?topic=Db2onCloud-hpcs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_01034-3831-4923"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 0.6466272473335266,
+              "rerank_score": 1.636470913887024,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 326,
+                  "document_tokens": 326,
+                  "logit": 1.636470913887024
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_01041-3464-4855",
+              "title": "",
+              "text": "After the soft-deletion period the key can be deleted without the force. You can check the [association between the key and your deployment](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources) to determine when you can delete the key.\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. Once the key is deleted your data is unrecoverable.\n\nKey Protect or Hyper Protect Crypto Services allows you to initiate a force delete of a key that is in use by IBM Cloud® services using [Key Protect](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) or [Hyper Protect Crypto Services](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys), including your Db2 on Cloud deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks containing your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data contained within them. Key deletion is sent to the Log Analysis Activity Tracker as kms.secrets.delete using [Key Protect](https://cloud.ibm.com/docs/key-protect?topic=key-protect-at-events) and as hs-crypto.secrets.delete using [Hyper Protect Crypto Services](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-at-events).",
+              "score": 0.6125204563140869,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Db2onCloud?topic=Db2onCloud-key-management-services"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_01041-3464-4855"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 0.6125204563140869,
+              "rerank_score": 1.262518286705017,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 425,
+                  "document_tokens": 425,
+                  "logit": 1.262518286705017
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06564-2541-3625",
+              "title": "",
+              "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "score": 0.6009402275085449,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/databases-for-mysql?topic=databases-for-mysql-deprovisioning"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06564-2541-3625"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 0.6009402275085449,
+              "rerank_score": 2.442523241043091,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 312,
+                  "document_tokens": 312,
+                  "logit": 2.442523241043091
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06381-2433-3517",
+              "title": "",
+              "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "score": 0.6009402275085449,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/databases-for-enterprisedb?topic=cloud-databases-deprovisioning"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06381-2433-3517"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 0.6009402275085449,
+              "rerank_score": 2.442523241043091,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 312,
+                  "document_tokens": 312,
+                  "logit": 2.442523241043091
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09551-2545-3629",
+              "title": "",
+              "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID",
+              "score": 0.6009402275085449,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/messages-for-rabbitmq?topic=messages-for-rabbitmq-deprovisioning"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09551-2545-3629"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 0.6009402275085449,
+              "rerank_score": 2.442523241043091,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 312,
+                  "document_tokens": 312,
+                  "logit": 2.442523241043091
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09559-3849-5260",
+              "title": "",
+              "text": "If you delete a deployment that is protected with an HPCS key, the deployment remains registered against the key during the soft-deletion period (up to 9 days). If you need to delete the key in the soft-deletion period, you must [force delete](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys) the key. After the soft-deletion period, the key can be deleted without the force. You can check the [association between the key and your deployment](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-view-key-details) to determine when you can delete the key.\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.\n\nHyper Protect Crypto Services enables [initiation of a force delete](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them. Key deletion is [sent to the Activity Tracker](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-at-events) as hs-crypto.secrets.delete.",
+              "score": 0.5993704795837402,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/messages-for-rabbitmq?topic=messages-for-rabbitmq-hpcs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09559-3849-5260"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 0.5993704795837402,
+              "rerank_score": 1.6085076332092285,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 424,
+                  "document_tokens": 424,
+                  "logit": 1.6085076332092285
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05045-6187-8076",
+              "title": "",
+              "text": "If a key is disabled, and then re-enabled quickly, requests made to that bucket may be rejected for up to an hour before cached key information is refreshed.\n\n\n\n\n\n Deleting keys and cryptographic erasure \n\nIt isn't possible to delete a root key associated with a bucket that has a [retention policy](https://cloud.ibm.com/docs/cloud-object-storage/basics?topic=cloud-object-storage-immutable) in place. The bucket must be first emptied and destroyed before the root key can be deleted. For more information, [see the Key Protect documentation](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-purge-keysdelete-purge-keys-considerations).\n\nCryptographic erasure (or crypto-shredding) is a method of rendering encrypted data unreadable by [deleting the encryption keys](https://cloud.ibm.com/docs/key-protect?topic=key-protect-security-and-compliancedata-deletion) rather than the data itself. When a [root key is deleted in Key Protect](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys), it will affect all objects in any buckets created using that root key, effectively \"shredding\" the data and preventing any further reading or writing to the buckets. This process is not instantaneous, but occurs within approximatedly 90 seconds after the key is deleted.\n\nAlthough objects in a crypto-shredded bucket can not be read, and new object can not be written, existing objects will continue to consume storage until they are deleted by a user.\n\n\n\n\n\n Restoring a deleted key \n\nAs an admin, you might need to [restore a root key that you imported](https://cloud.ibm.com/docs/key-protect?topic=key-protect-restore-keys) to Key Protect so that you can access data that the key previously protected. When you restore a key, you move the key from the Destroyed to the Active key state, and you restore access to any data that was previously encrypted with the key.",
+              "score": 0.5559114217758179,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-kp"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05045-6187-8076"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 0.5559114217758179,
+              "rerank_score": -0.08507227897644043,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 534,
+                  "document_tokens": 534,
+                  "logit": -0.08507227897644043
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06638-3770-5500",
+              "title": "",
+              "text": "When you rotate a key, the process initiates a syncing KMS state task, and your deployment is reencrypted with the new key. The task is displayed on the Tasks page on your deployment's Overview and the associated Key Protect and Cloud Databases events are sent to Activity Tracker.\n\nFor more information, see [Rotating manually or automatically](https://cloud.ibm.com/docs/key-protect?topic=key-protect-key-rotationcompare-key-rotation-options).\n\n\n\n\n\n Deleting the Deployment \n\nIf you delete a deployment that is protected with a Key Protect key, the deployment remains registered against the key during the soft-deletion period (up to 9 days). To delete the key in the soft-deletion period, [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) the key. After the soft-deletion period, the key can be deleted without the force. To determine when you can delete the key, check the [association between the key and your deployment](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources).\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.\n\nKey Protect allows you to [initiate a force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them.",
+              "score": 0.5488366484642029,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/databases-for-postgresql?topic=databases-for-postgresql-key-protect"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06638-3770-5500"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 0.5488366484642029,
+              "rerank_score": 0.5807340145111084,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 490,
+                  "document_tokens": 490,
+                  "logit": 0.5807340145111084
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09562-3760-5490",
+              "title": "",
+              "text": "When you rotate a key, the process initiates a syncing KMS state task, and your deployment is reencrypted with the new key. The task is displayed on the Tasks page on your deployment's Overview and the associated Key Protect and Cloud Databases events are sent to Activity Tracker.\n\nFor more information, see [Rotating manually or automatically](https://cloud.ibm.com/docs/key-protect?topic=key-protect-key-rotationcompare-key-rotation-options).\n\n\n\n\n\n Deleting the Deployment \n\nIf you delete a deployment that is protected with a Key Protect key, the deployment remains registered against the key during the soft-deletion period (up to 9 days). To delete the key in the soft-deletion period, [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) the key. After the soft-deletion period, the key can be deleted without the force. To determine when you can delete the key, check the [association between the key and your deployment](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources).\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.\n\nKey Protect allows you to [initiate a force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them.",
+              "score": 0.5488366484642029,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/messages-for-rabbitmq?topic=messages-for-rabbitmq-key-protect"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09562-3760-5490"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 0.5488366484642029,
+              "rerank_score": 0.5807340145111084,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 490,
+                  "document_tokens": 490,
+                  "logit": 0.5807340145111084
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05025-8130-9912",
+              "title": "",
+              "text": "As an admin, you might need to [temporarily disable a root key](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-disable-keys) if you suspect a possible security exposure, compromise, or breach with your data. When you disable a root key, you suspend its encrypt and decrypt operations. After confirming that a security risk is no longer active, you can reestablish access to your data by enabling the disabled root key.\n\n\n\n\n\n Deleting keys and cryptographic erasure \n\nCryptographic erasure (or crypto-shredding) is a method of rendering encrypted data unreadable by [deleting the encryption keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-security-and-compliancedata-deletion) rather than the data itself. When a [root key is deleted in Hyper Protect Crypto Services](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys), it will affect all objects in any buckets created using that root key, effectively \"shredding\" the data and preventing any further reading or writing to the buckets. This process is not instantaneous, but occurs within approximatedly 90 seconds after the key is deleted.\n\nAlthough objects in a crypto-shredded bucket can not be read, and new object can not be written, existing objects will continue to consume storage until they are deleted by a user.\n\n\n\n\n\n Restoring a deleted key \n\nAs an admin, you might need to [restore a root key that you imported](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-restore-keys) to Hyper Protect Crypto Services so that you can access data that the key previously protected. When you restore a key, you move the key from the Destroyed to the Active key state, and you restore access to any data that was previously encrypted with the key. This must occur within 30 days of deleting a key.",
+              "score": 0.548007071018219,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-hpcs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05025-8130-9912"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 0.548007071018219,
+              "rerank_score": 0.05011827126145363,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 494,
+                  "document_tokens": 494,
+                  "logit": 0.05011827126145363
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16059-9270-11112",
+              "title": "",
+              "text": "When you delete a root key, the key is no longer available to decrypt passphrases that are used to protect your resources. Deleting a root key places it in a destroyed or deleted state in the KMS. Volume, snapshot, and image resources that are protected by the deleted root key have an unusable status and can't be used for normal operations. File Storage for VPC shares show a suspended status. The storage system is offline, and data cannot be accessed.\n\nYour data still exists. You have a 30-day grace period to [restore the deleted key](https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-encryption-managing&interface=uibyok-restore-root-key). Otherwise, your encrypted resources become inaccessible. After 30 days, your root key can't be restored, and your resources are unrecoverable.\n\nBy default, the KMS prevents you from deleting a root key that's actively protecting a resource. You can force delete a root key in Key Protect and Hyper Protect Crypto Services. When you force delete a root key, the following actions happen automatically:\n\n\n\n* If the deleted root key is protecting boot volumes, the associated virtual server instance is stopped.\n* If the deleted root key is protecting data volumes, the associated virtual server instance is stopped.\n* If the deleted root key is protecting file shares, the file share is suspended.\n* Deleting a root key purges usage of the key for all resources in the VPC.\n* Events are logged in the Activity Tracker.\n\n\n\nTo force the deletion of a root key in Hyper Protect Crypto Services, use the API. Hyper Protect Crypto Services requires that you delete all resources before you delete a root key that is protecting those resources. If you can't delete the key, see [troubleshooting key management service](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-troubleshoot-unable-to-delete-keys).",
+              "score": 0.5463463664054871,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-encryption-managing&interface=ui"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16059-9270-11112"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 0.5463463664054871,
+              "rerank_score": -2.1502468585968018,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 472,
+                  "document_tokens": 472,
+                  "logit": -2.1502468585968018
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16727-1212381-1214315",
+              "title": "",
+              "text": "Deleting a key moves it into a Destroyed state, a \"soft\" deletion in which the key can still be seen and restored for 30 days. After 90 days, the key will be automatically purged, or \"hard deleted\", and its associated data will be permanently shredded and removed from the Key Protect service. If it is desirable that a key be purged sooner than 90 days, it is also possible to hard delete a key four hours after it has been moved into the Destroyed state.\n\nAfter a key has been deleted, any data that is encrypted by the key becomes inaccessible, though this can be reversed if the key is restored within the 30-day time frame. After 30 days, key metadata, registrations, and policies are available for up to 90 days, at which point the key becomes eligible to be purged. Note that once a key is no longer restorable and has been purged, its associated data can no longer be accessed. As a result, [destroying resources](https://cloud.ibm.com/docs/key-protect?topic=key-protect-security-and-compliancedata-deletion) is not recommended for production environments unless absolutely necessary.\n* What happens if I try to delete a key that's actively encrypting data?\n\nFor your protection, Key Protect prevents the deletion of a key that's actively encrypting data in the cloud. If you try to delete a key that's registered with a cloud resource, the action won't succeed.\n\nIf needed, you can [force deletion on a key](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keysdelete-keys-force-delete) by using the Key Protect APIs. [Review which resources are encrypted by the key](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources) and verify with the owner of the resources to ensure you no longer require access to that data.\n\nIf you can't delete a key because a retention policy exists on the associated resource, contact the account owner to remove the retention policy on that resource.",
+              "score": 0.5452760457992554,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs?tab=faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16727-1212381-1214315"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 0.5452760457992554,
+              "rerank_score": -0.5462784767150879,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 513,
+                  "document_tokens": 513,
+                  "logit": -0.5462784767150879
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_07578-1209748-1211682",
+              "title": "",
+              "text": "Deleting a key moves it into a Destroyed state, a \"soft\" deletion in which the key can still be seen and restored for 30 days. After 90 days, the key will be automatically purged, or \"hard deleted\", and its associated data will be permanently shredded and removed from the Key Protect service. If it is desirable that a key be purged sooner than 90 days, it is also possible to hard delete a key four hours after it has been moved into the Destroyed state.\n\nAfter a key has been deleted, any data that is encrypted by the key becomes inaccessible, though this can be reversed if the key is restored within the 30-day time frame. After 30 days, key metadata, registrations, and policies are available for up to 90 days, at which point the key becomes eligible to be purged. Note that once a key is no longer restorable and has been purged, its associated data can no longer be accessed. As a result, [destroying resources](https://cloud.ibm.com/docs/key-protect?topic=key-protect-security-and-compliancedata-deletion) is not recommended for production environments unless absolutely necessary.\n* What happens if I try to delete a key that's actively encrypting data?\n\nFor your protection, Key Protect prevents the deletion of a key that's actively encrypting data in the cloud. If you try to delete a key that's registered with a cloud resource, the action won't succeed.\n\nIf needed, you can [force deletion on a key](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keysdelete-keys-force-delete) by using the Key Protect APIs. [Review which resources are encrypted by the key](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources) and verify with the owner of the resources to ensure you no longer require access to that data.\n\nIf you can't delete a key because a retention policy exists on the associated resource, contact the account owner to remove the retention policy on that resource.",
+              "score": 0.5452760457992554,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07578-1209748-1211682"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 0.5452760457992554,
+              "rerank_score": -0.5462784767150879,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 513,
+                  "document_tokens": 513,
+                  "logit": -0.5462784767150879
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09064-8216-9792",
+              "title": "",
+              "text": "\"algorithmMode\": \"Deprecated\",\n\"lastUpdateDate\": \"2020-03-16T20:41:27Z\",\n\"dualAuthDelete\": {\n\"enabled\": false\n},\n\"deleted\": true,\n\"deletionDate\": \"2020-03-16T21:46:53Z\",\n\"deletedBy\": \"...\"\n}\n]\n}\n\nFor a detailed description of the available parameters, see the Key Protect [REST API reference doc](https://cloud.ibm.com/apidocs/key-protect).\n\n\n\n Using the force query parameter \n\nKey Protect blocks the deletion of a key that's protecting a cloud resource, such as a Cloud Object Storage bucket. You can force delete a key and its contents by making a DELETE call to the following endpoint.\n\nhttps://<region>.kms.cloud.ibm.com/api/v2/keys/<keyID_or_alias>?force=true\n\nWhen you delete a key that has registrations associated with it, you immediately deactivate its key material and the data encrypted by the key. Any data that is encrypted by the key becomes inaccessible. Thirty days after a key is deleted, the key can no longer be restored and the key material will be destroyed after 90 days.\n\nForce deletion on a key won't succeed if the key is protecting a registered IBM Cloud resource that's non-erasable due to a [retention policy](https://cloud.ibm.com/docs/cloud-object-storage?topic=cloud-object-storage-immutableimmutable-terminology-policy), which is a Write Once Read Many (WORM) policy set on the your IBM Cloud resource. You can verify whether a key is associated with a non-erasable resource by checking the 'preventKeyDeletion\" field in the [registration details](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources) for the key.",
+              "score": 0.5441792011260986,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09064-8216-9792"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 0.5441792011260986,
+              "rerank_score": -1.3734467029571533,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 468,
+                  "document_tokens": 468,
+                  "logit": -1.3734467029571533
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09088-9397-11338",
+              "title": "",
+              "text": "If it is desirable that a key be purged sooner than 90 days, it is also possible to hard delete a key four hours after it has been moved into the Destroyed state.\n\nAfter a key has been deleted, any data that is encrypted by the key becomes inaccessible, though this can be reversed if the key is restored within the 30-day time frame. After 30 days, key metadata, registrations, and policies are available for up to 90 days, at which point the key becomes eligible to be purged. Note that once a key is no longer restorable and has been purged, its associated data can no longer be accessed. As a result, [destroying resources](https://cloud.ibm.com/docs/key-protect?topic=key-protect-security-and-compliancedata-deletion) is not recommended for production environments unless absolutely necessary.\n\n\n\n\n\n What happens if I try to delete a key that's actively encrypting data? \n\nFor your protection, Key Protect prevents the deletion of a key that's actively encrypting data in the cloud. If you try to delete a key that's registered with a cloud resource, the action won't succeed.\n\nIf needed, you can [force deletion on a key](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keysdelete-keys-force-delete) by using the Key Protect APIs. [Review which resources are encrypted by the key](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources) and verify with the owner of the resources to ensure you no longer require access to that data.\n\nIf you can't delete a key because a retention policy exists on the associated resource, contact the account owner to remove the retention policy on that resource.\n\n\n\n\n\n What happens when I disable a key? \n\nWhen you disable a key, the key transitions to the Suspended state. Keys in this state are no longer available for encrypt or decrypt operations, and any data that's associated with the key becomes inaccessible.\n\nDisabling a key is a reversible action.",
+              "score": 0.5405188202857971,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/key-protect?topic=key-protect-faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09088-9397-11338"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 0.5405188202857971,
+              "rerank_score": -1.2004719972610474,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 508,
+                  "document_tokens": 508,
+                  "logit": -1.2004719972610474
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_08442-5855-6940",
+              "title": "",
+              "text": "\"crn\": \"crn:v1:bluemix:public:hs-crypto:us-south:a/f047b55a3362ac06afad8a3f2f5586ea:12e8c9c2-a162-472d-b7d6-8b9a86b815a6:key:02fd6835-6001-4482-a892-13bd2085f75d\",\n\"imported\": false,\n\"creationDate\": \"2020-03-10T20:41:27Z\",\n\"createdBy\": \"...\",\n\"algorithmType\": \"AES\",\n\"algorithmMetadata\": {\n\"bitLength\": \"256\",\n\"mode\": \"CBC_PAD\"\n},\n\"algorithmBitSize\": 256,\n\"algorithmMode\": \"CBC_PAD\",\n\"lastUpdateDate\": \"2020-03-16T20:41:27Z\",\n\"dualAuthDelete\": {\n\"enabled\": false\n},\n\"deleted\": true,\n\"deletionDate\": \"2020-03-16T21:46:53Z\",\n\"deletedBy\": \"...\"\n}\n]\n}\n\nFor a detailed description of the available parameters, see the Hyper Protect Crypto Services [key management service API reference doc](https://cloud.ibm.com/apidocs/hs-crypto).\n\n\n\n\n\n Using the force query parameter \n\nHyper Protect Crypto Services blocks the deletion of a key that's protecting a cloud resource, such as a IBM Cloud Object Storage bucket. You can force-delete a key and the contents by making a DELETE call to the following endpoint.\n\nhttps://api.<region>.hs-crypto.cloud.ibm.com:<port>/api/v2/keys/<key_ID>?force=true",
+              "score": 0.5388591289520264,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_08442-5855-6940"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 0.5388591289520264,
+              "rerank_score": -1.6946074962615967,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 419,
+                  "document_tokens": 419,
+                  "logit": -1.6946074962615967
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_09088-7841-9875",
+              "title": "",
+              "text": "For example, when you create, import, delete, or read a key in Key Protect, an Activity Tracker event is generated. These events are automatically forwarded to the Activity Tracker service in the same region where the Key Protect service is provisioned.\n\nTo find out more, check out [IBM Cloud® Activity Tracker events](https://cloud.ibm.com/docs/key-protect?topic=key-protect-at-events).\n\n\n\n\n\n How can I check what data is encrypted by which root key? \n\nWhen you use a root key to protect at rest data with envelope encryption, the cloud services that use the key can create a registration between the key and the resource that it protects. Registrations are associations between keys and cloud resources that help you get a full view of which encryption keys protect what data on IBM Cloud.\n\nYou can [browse the registrations](https://cloud.ibm.com/docs/key-protect?topic=key-protect-view-protected-resources) that are available for your keys and cloud resources by using the Key Protect APIs.\n\n\n\n\n\n What happens when I delete a key? \n\nIn the event that a key is no longer needed or should be removed, Key Protect allows you to delete and ultimately purge keys, an action that shreds the key material and makes any of the data encrypted with it inaccessible.\n\nDeleting a key moves it into a Destroyed state, a \"soft\" deletion in which the key can still be seen and restored for 30 days. After 90 days, the key will be automatically purged, or \"hard deleted\", and its associated data will be permanently shredded and removed from the Key Protect service. If it is desirable that a key be purged sooner than 90 days, it is also possible to hard delete a key four hours after it has been moved into the Destroyed state.\n\nAfter a key has been deleted, any data that is encrypted by the key becomes inaccessible, though this can be reversed if the key is restored within the 30-day time frame. After 30 days, key metadata, registrations, and policies are available for up to 90 days, at which point the key becomes eligible to be purged.",
+              "score": 0.538285493850708,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/key-protect?topic=key-protect-faqs"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09088-7841-9875"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 0.538285493850708,
+              "rerank_score": -3.197723388671875,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 509,
+                  "document_tokens": 509,
+                  "logit": -3.197723388671875
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16045-9337-11274",
+              "title": "",
+              "text": "Volume, snapshot, and image resources that are protected by the deleted root key have an unusable status and can't be used for normal operations. File Storage for VPC shares show a suspended status. The storage system is offline, and data cannot be accessed.\n\nYour data still exists. You have a 30-day grace period to [restore the deleted key](https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-encryption-managingbyok-restore-root-key). Otherwise, your encrypted resources become inaccessible. After 30 days, your root key can't be restored, and your resources are unrecoverable.\n\nBy default, the KMS prevents you from deleting a root key that's actively protecting a resource. You can force delete a root key in Key Protect and Hyper Protect Crypto Services. When you force delete a root key, the following actions happen automatically:\n\n\n\n* If the deleted root key is protecting boot volumes, the associated virtual server instance is stopped.\n* If the deleted root key is protecting data volumes, the associated virtual server instance is stopped.\n* If the deleted root key is protecting file shares, the file share is suspended.\n* Deleting a root key purges usage of the key for all resources in the VPC.\n* Events are logged in the Activity Tracker.\n\n\n\nTo force the deletion of a root key in Hyper Protect Crypto Services, use the API. Hyper Protect Crypto Services requires that you delete all resources before you delete a root key that is protecting those resources. If you can't delete the key, see [troubleshooting key management service](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-troubleshoot-unable-to-delete-keys).\n\nBlock Storage for VPC volumes, snapshots, and custom images with a deleted root key appear in the list of resources with an unusable status. File Storage for VPC shares show a suspended status. The API reason code is encryption_key_deleted.\n\nDeletion of the root key results in the following conditions.",
+              "score": 0.5340636372566223,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-encryption-managing"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16045-9337-11274"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 0.5340636372566223,
+              "rerank_score": -2.0390071868896484,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 493,
+                  "document_tokens": 493,
+                  "logit": -2.0390071868896484
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_16059-10732-12449",
+              "title": "",
+              "text": "To force the deletion of a root key in Hyper Protect Crypto Services, use the API. Hyper Protect Crypto Services requires that you delete all resources before you delete a root key that is protecting those resources. If you can't delete the key, see [troubleshooting key management service](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-troubleshoot-unable-to-delete-keys).\n\nBlock Storage for VPC volumes, snapshots, and custom images with a deleted root key appear in the list of resources with an unusable status. File Storage for VPC shares show a suspended status. The API reason code is encryption_key_deleted.\n\nDeletion of the root key results in the following conditions.\n\n\n\n* All instances with an unusable boot volume do not restart.\n* You can't attach unusable data volumes to an instance.\n* You can't restore a volume from a snapshot.\n* You can't access a file share.\n* You can't provision instances from unusable images.\n* Billing continues for unusable resources until you delete them.\n\n\n\nBefore you force delete a root key, it's best to review all resources that are associated with that root key. Consider [temporarily disabling the key](https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-encryption-managing&interface=uibyok-disable-root-keys) instead of deleting it to suspend the use of that root key. Root keys can be restored within 30 days, but only if they are imported root keys, not KMS generated.\n\nFor more information about deleting root keys, see the following topics.\n\n\n\n* [Key Protect - Deleting keys](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys)\n* [Hyper Protect Crypto Services - Deleting keys](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys)",
+              "score": 0.5247963070869446,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-vpc-encryption-managing&interface=ui"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16059-10732-12449"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 0.5247963070869446,
+              "rerank_score": -3.0300490856170654,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 493,
+                  "document_tokens": 493,
+                  "logit": -3.0300490856170654
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_08442-6623-8241",
+              "title": "",
+              "text": "Hyper Protect Crypto Services blocks the deletion of a key that's protecting a cloud resource, such as a IBM Cloud Object Storage bucket. You can force-delete a key and the contents by making a DELETE call to the following endpoint.\n\nhttps://api.<region>.hs-crypto.cloud.ibm.com:<port>/api/v2/keys/<key_ID>?force=true\n\nWhen you delete a key with registrations that are associated, you shred the key's contents and associated data. Any data that is encrypted by the key becomes inaccessible.\n\nThis action can't succeed if the key is protecting a resource that's non-erasable due to a retention policy. You can verify whether a key is associated with a non-erasable resource by [checking the registration details](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-view-protected-resources) for the key. Then, you must contact an account owner to remove the retention policy on each resource that is associated with the key before you can delete the key.\n\n\n\n1. [Retrieve your authentication credentials to work with keys in the service](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-set-up-kms-api).\n2. Retrieve the ID of the key that you want to force delete.\n\nYou can retrieve the ID for a specified key by making a GET /v2/keys/request, or by viewing your keys in the IBM Cloud console.\n3. Run the following cURL command to force-delete the key and the contents.\n\ncurl -X DELETE \"https://api.<region>.hs-crypto.cloud.ibm.com:<port>/api/v2/keys/<key_ID>?force=true\" -H 'authorization: Bearer <IAM_token>' -H 'bluemix-instance: <instance_ID>' -H \"x-kms-key-ring: <key_ring_ID>\" -H 'prefer: <return_preference>'",
+              "score": 0.5220937728881836,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_08442-6623-8241"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 0.5220937728881836,
+              "rerank_score": -1.0051299333572388,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 505,
+                  "document_tokens": 505,
+                  "logit": -1.0051299333572388
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_06564-2541-3625",
+              "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID"
+            },
+            {
+              "chunk_id": "ibmcld_06381-2433-3517",
+              "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID"
+            },
+            {
+              "chunk_id": "ibmcld_09551-2545-3629",
+              "text": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding.\n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state.\n\n\n\n\n\n Backups Removal \n\nBackups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically.\n\n\n\n\n\n Reenabling from a soft delete \n\nYou are able to discover available soft-deleted instances by using the IBM Cloud CLI [ibmcloud resource reclamations](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamations) command.\n\nYou can then \"undelete\", recover, or reclaim an available soft-deleted instance by using the IBM Cloud CLI [ibmcloud resource reclamation-restore](https://cloud.ibm.com/docs/cli?topic=cli-ibmcloud_commands_resourceibmcloud_resource_reclamation_restore) command:\n\nibmcloud resource reclamation-restore resource_ID"
+            },
+            {
+              "chunk_id": "ibmcld_01034-3831-4923",
+              "text": "After the soft-deletion period, the key can be deleted without the force. You can check the [association between the key and your deployment](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-view-key-details) to determine when you can delete the key.\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.\n\nHyper Protect Crypto Services enables [initiation of a force delete](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them. Key deletion is [sent to the Activity Tracker](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-at-events) as hs-crypto.secrets.delete."
+            },
+            {
+              "chunk_id": "ibmcld_09559-3849-5260",
+              "text": "If you delete a deployment that is protected with an HPCS key, the deployment remains registered against the key during the soft-deletion period (up to 9 days). If you need to delete the key in the soft-deletion period, you must [force delete](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys) the key. After the soft-deletion period, the key can be deleted without the force. You can check the [association between the key and your deployment](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-view-key-details) to determine when you can delete the key.\n\n\n\n\n\n Cryptoshredding \n\nCryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable.\n\nHyper Protect Crypto Services enables [initiation of a force delete](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding. Deleting a key that is in use on your deployment locks the disks that contain your data and disables your deployment. You are still able to access the UI and some metadata such as security settings in the UI, CLI, and API but you are not able to access any of the databases or data that is contained within them. Key deletion is [sent to the Activity Tracker](https://cloud.ibm.com/docs/hs-crypto?topic=hs-crypto-at-events) as hs-crypto.secrets.delete."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "In the context of cryptoshredding, what does the documentation say happens to backups when a key is force-deleted?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/mtrag-rerun/assets/vector/cloud",
+              "configuration": {
+                "provider": "openai",
+                "endpoint": "https://api.openai.com/v1",
+                "embedding_model": "text-embedding-3-small",
+                "dimensions": 1536,
+                "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+                "tokenizer": "cl100k_base",
+                "max_window_tokens": 8191,
+                "normalize_embeddings": true,
+                "metric": "cosine_via_inner_product",
+                "include_title": false,
+                "storage_dtype": "float32",
+                "schema": 1
+              }
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "How can I delete a key?"
+              },
+              {
+                "role": "assistant",
+                "content": "To delete a key, you can use the IBM Cloud console or the API, depending on your service (Key Protect or Hyper Protect Crypto Services). Here are the steps:\n\n1. **Using the IBM Cloud Console**:\n   - Log in to the IBM Cloud console.\n   - Navigate to your Key Protect or Hyper Protect Crypto Services instance.\n   - Locate the key you want to delete in the Keys table.\n   - Click the ⋯ icon to open options, then select \"Delete key.\"\n   - Confirm the deletion by ensuring the key has no associated resources.\n\n2. **Using the API**:\n   - Retrieve the key ID and authentication credentials.\n   - Make a DELETE call to the endpoint: `https://api.<region>.hs-crypto.cloud.ibm.com:<port>/api/v2/keys/<key_ID>`.\n\nNote: Deleting a key moves it to the \"Destroyed\" state, and it cannot be restored after 30 days. Ensure the key is not protecting any resources before deletion."
+              },
+              {
+                "role": "user",
+                "content": "what happen when the first user authorizes a key for deletion?"
+              },
+              {
+                "role": "assistant",
+                "content": "When the first user authorizes a key for deletion, it remains in the Active state for seven days. During this period, all key operations are allowed on the key. The key is not immediately deleted but is scheduled for deletion. To complete the deletion, another user with a Manager role must use the Key Protect GUI or API to delete the key within the seven-day waiting period. At that point, the key will be moved to the Destroyed state. The key and its associated data will be inaccessible 90 days after being deleted."
+              },
+              {
+                "role": "user",
+                "content": "What could happen if no action is taken by the second user and the 7-day period experies?"
+              },
+              {
+                "role": "assistant",
+                "content": "If no action is taken by the second user and the 7-day period expires, you must restart the dual authorization process to delete the key. The key remains in the Active state during this period, and all key operations are allowed. After the 7-day waiting period, the key cannot be deleted without reauthorizing the deletion process."
+              },
+              {
+                "role": "user",
+                "content": "In case, the server expired, Could I remove the entry from the resource list?"
+              },
+              {
+                "role": "assistant",
+                "content": "If the server has expired, you can remove the entry from the resource list and either wait for the target time to trigger deletion or manually trigger the deletion from the resource reclamations."
+              },
+              {
+                "role": "user",
+                "content": "Why could not I delete keys?"
+              },
+              {
+                "role": "assistant",
+                "content": "There could be several reasons why you are unable to delete keys. One possible reason is that the key is protecting one or more cloud resources, such as a Cloud Object Storage bucket, and has a retention policy in place. Another reason could be that the key is enabled with a dual authorization policy, requiring a second approver to complete the deletion. Additionally, if the key has already been deleted, you will receive an error indicating that the key has already been deleted. To resolve these issues, you should review the associated resources, ensure dual authorization is completed, or check if the key has already been deleted."
+              },
+              {
+                "role": "user",
+                "content": "What could happen if I force a deletion on a key?"
+              },
+              {
+                "role": "assistant",
+                "content": "Forcing a deletion on a key will immediately deactivate its key material and make any data encrypted by the key inaccessible. The key moves to the \"Destroyed\" state, and it can be restored within 30 days. After 90 days, the key is permanently purged, and its associated data cannot be accessed. Force deletion is only possible if the key is not protecting a registered IBM Cloud resource with a retention policy. If such a policy exists, force deletion will fail, and you must contact the account owner to remove the policy before proceeding."
+              },
+              {
+                "role": "user",
+                "content": "Cryptoshredding ."
+              },
+              {
+                "role": "assistant",
+                "content": "Cryptoshredding is a destructive action that permanently deletes a key and makes its associated data irrecoverable. It is initiated through a force delete of a key that is in use by IBM Cloud services, such as Cloud Databases. This action locks the disks containing the data and disables the deployment. While the UI, CLI, and API remain accessible for metadata, the databases and data themselves become inaccessible. Key deletion is recorded in the Activity Tracker as either `hs-crypto.secrets.delete` or `kms.secrets.delete`, depending on the service used."
+              },
+              {
+                "role": "user",
+                "content": "backups."
+              },
+              {
+                "role": "assistant",
+                "content": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted. If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 34,
+                "finish_reason": "stop"
+              }
+            ],
+            "query_embedding_transport": {
+              "provider": "openrouter",
+              "endpoint": "https://openrouter.ai/api/v1",
+              "embedding_model": "openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+              "tokenizer": "cl100k_base",
+              "max_window_tokens": 8191,
+              "normalize_embeddings": true,
+              "metric": "cosine_via_inner_product",
+              "include_title": false,
+              "storage_dtype": "float32",
+              "schema": 1
+            }
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The documentation says backups cannot be manually deleted and are deleted automatically if you delete the deployment; it does not state what happens to backups when a key is force-deleted.",
+            "reason": "The supplied passage connects cryptoshredding to data becoming unrecoverable, but its separate backup-removal statement concerns deleting the deployment, not force-deleting the key. That backup statement therefore does not establish the requested consequence for backups.",
+            "citations": [
+              {
+                "ref": "context_1",
+                "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+              },
+              {
+                "ref": "context_1",
+                "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_06564-2541-3625",
+                "quote": "Cryptoshredding is a destructive action. When the key is deleted, your data is unrecoverable even from a soft delete state."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_06564-2541-3625",
+                "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "b4b04939ba23602a7707c6457af3ecadfa6da465319b28a18d5ce9d31e26c4f1"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "The documentation says backups cannot be manually deleted; they are deleted automatically if the deployment is deleted. It does not state that force-deleting the key itself automatically deletes the backups.",
+            "reason": "The documentation directly links force-deleting a key in use to cryptoshredding and separately specifies that backups are automatically deleted upon deployment deletion. That backup-removal condition is a different event, so the snapshot does not establish a backup-deletion consequence specifically for force-deleting the key.",
+            "citations": [
+              {
+                "ref": "retrieved_9",
+                "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding."
+              },
+              {
+                "ref": "retrieved_9",
+                "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_9",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06564-2541-3625",
+                "quote": "Key Protect provides for a [force delete](https://cloud.ibm.com/docs/key-protect?topic=key-protect-delete-keys) of a key that is in use by IBM Cloud® services, including your Cloud Databases deployments. This action is called cryptoshredding."
+              },
+              {
+                "ref": "retrieved_9",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_06564-2541-3625",
+                "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "359c1afc0b9a46e1b49c41db28bbb4799bf5903e30ec2a8d878bd24a78ec9518"
+          },
+          "answer": {
+            "status": "not_found",
+            "answer": "The original answer says backups of the service instance are automatically deleted if the deployment is deleted. It does not state what happens to backups when a key is force-deleted; it separately says the associated data is then unrecoverable, even from a soft-delete state.",
+            "reason": "The backup-deletion statement is conditional on deleting the deployment, not on force-deleting the key. The separate force-deletion statement concerns data recoverability, so it does not establish a backup consequence.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "backups of the service instance are automatically deleted if the deployment is deleted."
+              },
+              {
+                "ref": "answer",
+                "quote": "if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "backups of the service instance are automatically deleted if the deployment is deleted."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "01b6c19ef62bfa6c9190384a61fec79b214006ad176ebb506d3906a4a0970ded"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "not_found",
+          "answer": "The supplied passages do not say what happens to backups specifically when a key is force-deleted. They say backups cannot be manually deleted and are deleted automatically if the deployment is deleted.",
+          "reason": "The native answer’s statements about manual backup deletion and deleting a deployment are supported, but they do not establish what force-deleting a key does to backups.",
+          "citations": [
+            {
+              "ref": "fresh_1",
+              "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "When the key is deleted, your data is unrecoverable even from a soft delete state."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "Backups cannot be manually deleted. However, if you delete your deployment, its backups are deleted automatically."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06564-2541-3625",
+              "quote": "When the key is deleted, your data is unrecoverable even from a soft delete state."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      }
+    ],
+    "status": "complete",
+    "min_questions": 1,
+    "max_questions": 6,
+    "qg_policy": "contrastive_v1",
+    "first_probe_started_at_unix": 1797175748.8188555,
+    "termination_reason": "The prior probe found no documentation connecting cryptoshredding to a specific backup outcome. The original selected passages distinguish key cryptoshredding from deployment deletion, but another question about backup consequences of key deletion would repeat the same factual target; no distinct useful probe remains.",
+    "interview_complete": true,
+    "answered_probe_count": 1,
+    "diagnostic_evidence_status": "unresolved",
+    "unresolved_diagnostic_checks": [
+      {
+        "probe_id": "probe_001",
+        "scope": "context",
+        "status": "not_found"
+      },
+      {
+        "probe_id": "probe_001",
+        "scope": "answer",
+        "status": "not_found"
+      },
+      {
+        "probe_id": "probe_001",
+        "scope": "fresh",
+        "status": "not_found"
+      }
+    ],
+    "classification_completeness": "not_assessed_by_question_generation"
+  }
+]

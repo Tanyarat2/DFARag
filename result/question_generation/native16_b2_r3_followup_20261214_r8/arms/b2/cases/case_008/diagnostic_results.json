@@ -1,0 +1,1832 @@
+[
+  {
+    "query_id": "HippoRag_N:1c041ce47a81941c26899fdf08bde961#8",
+    "question": "use IBM Cloudant Query",
+    "rag_answer": "1862.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "I cannot get select query to work, what steps should I take?"
+      },
+      {
+        "role": "assistant",
+        "content": "Ensure the correct IBM Cloud Object Storage identifiers are provided as a Data Engine alias, verify 'Reader' access to the buckets, check the table schema matches the data format, use DESCRIBE TABLE to verify the schema, and ensure the query is correctly formatted with the appropriate STORED AS clause if needed."
+      },
+      {
+        "role": "user",
+        "content": "query definition"
+      },
+      {
+        "role": "assistant",
+        "content": "A query is any operation that submits a POST request to the /query endpoint of the API, used to retrieve subsets of data from a database by using clauses that operate on data inside the document. It is counted only if the request is successful, returning a response with message code 200."
+      },
+      {
+        "role": "user",
+        "content": "how can I improve query"
+      },
+      {
+        "role": "assistant",
+        "content": "You can improve query results by expanding query meaning with synonyms, using the Performance dashboard to fix queries with no results or train data, adjusting query parameters like passage retrieval and return fields, and using relevancy training with example queries and ratings."
+      },
+      {
+        "role": "user",
+        "content": "can you give more details about the query API?"
+      },
+      {
+        "role": "assistant",
+        "content": "The query API allows users to retrieve subsets of data from a database using clauses that operate on data inside the document. It supports features like the 'passages' parameter, which returns relevant passages from documents, and the 'sort' parameter, which enables sorting of results. The API also supports Discovery Query Language (DQL) for more complex queries and natural language queries for simpler searches. The query is counted only if it is successful, returning a response with message code 200. The API is used to submit queries to the /query endpoint and is available for private collections."
+      },
+      {
+        "role": "user",
+        "content": "Can I address my storage space limits? how can I add or delete storage?"
+      },
+      {
+        "role": "assistant",
+        "content": "Yes, you can address storage space limits by deleting unnecessary models, upgrading your plan, or managing storage through the IBM Cloud interface. To add or delete storage, you can adjust NFS storage capacity in the VMware Solutions console by following the outlined steps."
+      },
+      {
+        "role": "user",
+        "content": "what is Data lakes"
+      },
+      {
+        "role": "assistant",
+        "content": "A data lake is an approach to storing data in its native format for organizational use, allowing data to be stored in Object Storage and queried using SQL via Data Engine."
+      },
+      {
+        "role": "user",
+        "content": "how to create schema or tables?"
+      },
+      {
+        "role": "assistant",
+        "content": "To create a schema, log into the IBM watsonx.data console, go to Data manager, select the engine, and create a schema by specifying a name and retention time. To create a table, use the Data manager to upload a file and define the table structure or manually create a table by specifying columns, data types, and other properties."
+      }
+    ],
+    "generation_context": [
+      {
+        "chunk_id": "ibmcld_00539-7-1755",
+        "text": "Using IBM Cloudant Query FAQ \n\n[IBM® Cloudant® for IBM Cloud® Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.\n\n\n\n How do I use IBM Cloudant Query? \n\nIBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body. For example, this query finds up to 10 documents where the firstname is \"Charles\" and the surname is \"Dickens\":\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"limit\": 10\n}\n\nFor more information, see [Selector Syntax](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n How do I create an index to support an IBM Cloudant Query? \n\nWithout a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time. For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index. A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents. For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",",
+        "title": "",
+        "doc_id": "ibmcld_00539",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_00539"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_00539"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_00580-36448-38370",
+        "text": "* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date? A book's title? An order's value?\n\nQuerying comes in here.\n\nIBM Cloudant has several methods for querying data. The first we look at is called IBM Cloudant Query.\n\nIBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query.\n\nThe simplest form of query is finding documents where an attribute has a fixed value, for example, where author == J Smith.\n\nThe second example shows two clauses in the query. Both clauses must be satisfied for a document to make it into the search results, for example, where isbn === 6725252 AND date = 2018-01-01.\n\nThe third example shows how logical operators can be added. The $gt operation means greater than (you can also use gte for greater than or equal to, and lt/lte for the equivalent less than comparators). The $or operator is an OR operation, so a matching document must have a date greater than the one in the query either an author of J Smith OR title of Murder.\n\nIf you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return.",
+        "title": "",
+        "doc_id": "ibmcld_00580",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_00580"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_00580"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_00522-1329-3028",
+        "text": "A query facility that allows a user to find a book by a known publisher and year.\n2. A general-purpose search engine that allows a user to find books by a combination of one or more of the following descriptors: author, title, year, and publisher.\n3. A report that details the number of books that are published by year.\n\n\n\n\n\n\n\n\n\n Step 2. Querying books by publisher and year - IBM Cloudant Query \n\nIBM Cloudant Query is a query language that allows small slices of a total database to be located. The following query finds 10 books that are published by Penguin in the year 2000:\n\n{\n\"selector\": {\n\"$and\": [\n{ \"publisher\": \"Penguin\" },\n{ \"year\": { \"$gt\": 2000 } }\n]\n},\n\"limit\": 10\n}\n\nThe query contains a selector object, which uses operators and text fields to define the slice of data you need:\n\n\n\n* $and means both of the query clauses must be satisfied for a document to make it to the result set.\n* { \"publisher\": \"Penguin\" }- the publisher must be \"Penguin\".\n* { \"year\": { \"$gt\": 2000 } } - the year must be greater than 2000. $gt means \"greater than\".\n\n\n\nWe can try the query by choosing \"Query\" when you view our books database in the IBM Cloudant Dashboard. You can paste in the query JSON and click Run Query.\n\n\n\n Running a query \n\nTo try the query, do the following steps:\n\n\n\n1. Go to IBM Cloudant Dashboard.\n2. Open the service instance that you created in the prerequisite section.\n3. Open the database that you created.\n4. Go to the Query tab.\n5. Paste the query JSON from the previous section into the Cloudant Query window.\n6. Click Run Query. See the results in the following screen capture:\n\nZoom\n\n![Run the query, and the results show the _id, author, pages, publisher, and year.]",
+        "title": "",
+        "doc_id": "ibmcld_00522",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_00522"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_00522"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_00623-7-1781",
+        "text": "Working with IBM Cloudant Query \n\nIBM® Cloudant® for IBM Cloud® Query is a declarative JSON querying syntax for IBM Cloudant databases. You can use a json or text type of index with IBM Cloudant.\n\nIn the following cases, you can specify how the index is created by making it of type json:\n\n\n\n* You know exactly what data you want to look for.\n* You want to keep storage and processing requirements to a minimum.\n\n\n\nBut for maximum flexibility when you search for data, you typically create an index of type text. Indexes of type text have a simple mechanism for automatically indexing all the fields in the documents.\n\nWhile more flexible, text indexes might take longer to create and require more storage resources than json indexes.\n\n\n\n Creating an index \n\nYou can create an index with one of the following types:\n\n\n\n* \"type\": \"json\"\n* \"type\": \"text\"\n\n\n\n\n\n Creating a type=json index \n\nTo create a JSON index in the database $DATABASE, make a POST request to /$DATABASE/_index with a JSON object that describes the index in the request body. The type field of the JSON object must be set to json. A JSON index can be partitioned or global; this option is set by using the partitioned field.\n\nSee the following example that uses HTTP to request an index of type JSON:\n\nPOST /$DATABASE/_index HTTP/1.1\nContent-Type: application/json\n\nSee the following example of a JSON object that creates a partitioned index that is called foo-partitioned-index for the field called foo:\n\n{\n\"index\": {\n\"fields\": [\"foo\"]\n},\n\"name\" : \"foo-partitioned-index\",\n\"type\" : \"json\",\n\"partitioned\": true\n}\n\nSee the following example of a JSON object that creates a global index that is called bar-global-index for the field called bar:\n\n{\n\"index\": {\n\"fields\": [\"bar\"]\n},\n\"name\" : \"bar-global-index\",",
+        "title": "",
+        "doc_id": "ibmcld_00623",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_00623"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_00623"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_00580-37889-39953",
+        "text": "If you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return.\n\nIf you are from a relational database background, this query is the equivalent SQL query to that last IBM Cloudant query example.\n\nThe WHERE clause is the equivalent of SELECTOR in IBM Cloudant Query. ORDER and LIMIT are exactly equivalent, and the IBM Cloudant Query FIELDS list is equivalent to the comma-separated list of attributes after the SELECT keyword.\n\nThe JSON syntax might take a bit of getting used to, but MongoDB users might find it familiar.\n\nIBM Cloudant queries can be executed in the IBM Cloudant Dashboard. Select the database that you are working with, for example, books then choose the Query tab.\n\nEnter your IBM Cloudant Query JSON in the box that is provided, and click Run Query when you're ready. The result set appears on the page.\n\nThe Explain button is used to provide an explanation on how the database interprets the supplied query. This explanation becomes more important when we get to Indexing in the next part.\n\nQueries can be triggered from curl too. The Query JSON, in this case, is stored in a file and we POST to the _find endpoint by using the -d@ command-line syntax.\n\nThe Node.js code is similar. The Query is a standard JavaScript object, which is passed to the db.find function which it POSTs to the _find endpoint on your behalf.\n\nNow, time for a practical exercise. Devise your own IBM Cloudant Query that finds the titles of books that are written in the 20th Century. The IBM Cloudant Query documentation is at the on-screen URL if you need it.\n\nPause the presentation here if you don't want to know the answer...\n\nSee one solution:",
+        "title": "",
+        "doc_id": "ibmcld_00580",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_00580"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_00580"
+          ],
+          "upper_bound_complete": true
+        }
+      }
+    ],
+    "input_sha256": "c0b1cd4a547d9bcf85be8c0cb3b614398306f240aa17acdc77b69682e7c13b11",
+    "condition": "b2",
+    "intent": {
+      "query_role": "continuation",
+      "resolved_request": "Explain how to create a schema or tables using IBM Cloudant Query.",
+      "ambiguities": [],
+      "anchors": [
+        {
+          "id": "A1",
+          "ref": "query",
+          "quote": "use IBM Cloudant Query",
+          "use": "user_intent"
+        },
+        {
+          "id": "A2",
+          "ref": "history_13",
+          "quote": "how to create schema or tables?",
+          "use": "user_intent"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Explain how to create a schema or tables in the context of IBM Cloudant Query.",
+          "importance": "core",
+          "anchor_ids": [
+            "A1",
+            "A2"
+          ],
+          "protected_terms": [
+            "IBM Cloudant Query",
+            "schema",
+            "tables"
+          ]
+        }
+      ]
+    },
+    "fairness_contract": {
+      "version": "fair_static_adaptive_v3",
+      "initial_information_sha256": "bad62b86168a97692cfa22c7fd9994ebc0cb6451f2d2dd9ef9b3ecac7bbe83e9",
+      "intent_sha256": "219543fce08eea9aa4a103ebf8cb88a050918dab9e3b1786ee8de778689c59fa",
+      "budget": {
+        "max_answered_probes": 6,
+        "min_answered_probes": 1,
+        "max_planning_requests": 18,
+        "max_question_reviews": 36,
+        "max_original_scope_checks": 36,
+        "max_fresh_answer_checks": 12,
+        "max_intervention_groups": 1,
+        "max_replay_generations": 3,
+        "max_classification_requests": 4
+      },
+      "active_codes": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "classifier_condition_blind": true
+    },
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "In IBM Cloudant Query, how are schema and tables represented, if at all, and what must be created to query documents?",
+        "response": "IBM Cloudant Query does not use traditional schemas or tables. Instead, it uses JSON documents stored in databases. To query documents, indexes must be created.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "The question directly addresses whether relational schemas and tables apply to IBM Cloudant Query and what Cloudant structures are needed to query documents, which advances the requested explanation without adopting the unrelated watsonx.data answer as scope. It asks for corpus-answerable product facts in neutral wording and preserves the user’s Cloudant context."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "In IBM Cloudant Query, how are schema and tables represented, if at all, and what must be created to query documents?",
+          "category": "missing_information_questions",
+          "probe_kind": "necessary_decomposition",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "How schema and tables map to Cloudant structures and what is needed to query documents",
+          "dependency_reason": "This addresses how to create a schema or tables in the requested IBM Cloudant Query context, distinguishing whether those concepts exist there and what setup supports querying.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "The question directly addresses whether relational schemas and tables apply to IBM Cloudant Query and what Cloudant structures are needed to query documents, which advances the requested explanation without adopting the unrelated watsonx.data answer as scope. It asks for corpus-answerable product facts in neutral wording and preserves the user’s Cloudant context."
+          }
+        },
+        "rag_trace": {
+          "answer": "IBM Cloudant Query does not use traditional schemas or tables. Instead, it uses JSON documents stored in databases. To query documents, indexes must be created.",
+          "answer_mode": "live_native_rag",
+          "backend": "hipporag2",
+          "source_method": "HippoRag_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query",
+              "id": "ibmcld_00491-1283-3050",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00491-1283-3050",
+              "text": "(Optional) [Create an acurl alias](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-curlencode-user-name-and-password).\n\n\n\nIf you decide not to set up acurl, use the following URL with curl instead of the one provided in the exercises, curl \"https://$USERNAME:$PASSWORD@$ACCOUNT.cloudant.com/databasedemo\".\n\nThe acurl alias is more secure. It prevents someone from reading your password over your shoulder as you type. It also makes sure that your password isn’t sent in plain text over the network by enforcing HTTPS.\n\nNow, we're ready to learn how to run queries against the database you created in step two of [Before you begin](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-querybefore-you-begin-qt).\n\n\n\n\n\n Step 1: Creating an index \n\nIBM Cloudant Query uses Mongo-style query syntax to search for documents by using logical operators. IBM Cloudant Query is a combination of a view and a search index.\n\nWhen you use IBM Cloudant Query, the query planner looks at the selector (your query) to determine the correct index to choose from. In memory, you filter out the documents by the selector, which is why, even without an index, you can still query with various fields.\n\nIf no available defined index matches the specified query, then IBM Cloudant uses the _all_docs index, which looks up documents by ID. In the worst case scenario, it returns all the documents by ID (full table scan). Full table scans are expensive to process. It is recommended that you create an index.\n\nTo create an index, follow these steps:\n\n\n\n1. Copy the following sample JSON data into a file named query-demo-index.json:\n\n{\n\"index\": {\n\"fields\": [\n\"descriptionField\",\n\"temperatureField\"\n],\n\"partial_filter_selector\": {\n\"descriptionField\": {",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00491-1283-3050"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 4.105386742840646e-05,
+              "rerank_score": 2.012312173843384,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 489,
+                  "document_tokens": 489,
+                  "logit": 2.012312173843384
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-7-1755",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-7-1755",
+              "text": "Using IBM Cloudant Query FAQ \n\n[IBM® Cloudant® for IBM Cloud® Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.\n\n\n\n How do I use IBM Cloudant Query? \n\nIBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body. For example, this query finds up to 10 documents where the firstname is \"Charles\" and the surname is \"Dickens\":\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"limit\": 10\n}\n\nFor more information, see [Selector Syntax](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n How do I create an index to support an IBM Cloudant Query? \n\nWithout a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time. For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index. A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents. For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-7-1755"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 2.5379989916659795e-05,
+              "rerank_score": 2.8037633895874023,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 500,
+                  "document_tokens": 500,
+                  "logit": 2.8037633895874023
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-indexing-and-querying",
+              "id": "ibmcld_00579-1483-3406",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00579-1483-3406",
+              "text": "Since the index does not store the document, you can access any field without thinking ahead about what to store in the index.\n* The disadvantage is that getting the document back is more costly than the alternative of emitting data into the index itself. First, the database has to look up the requested key in the index and then read the associated document. Also, if you’re reading the whole document, but need only a single field, you’re making the database read and transmit data that you don’t need.\n\n\n\nThis example also means that a potential race condition exists here. The document might change, or be deleted, between the index and document read (although unlikely in practice).\n\nEmitting data into the index (a so-called “projection” in relational algebra terms) means that you can fine-tune the exact subset of the document that you need. In other words, you don’t need to emit the whole document. Emit a value that represents only the data you need in the app that is a cut-down object with minimal details, for example:\n\nemit(doc.indexed_field, {name: doc.name, dob: doc.dob});\n\nIf you change your mind on what fields you want to emit, the index needs rebuilding.\n\nIBM Cloudant Query’s JSON indexes use views this way under the hood. IBM Cloudant Query can be a convenient replacement for some types of view queries, but not all. Do take the time to understand when to use one or the other.\n\n\n\n* IBM Cloudant Query [docs](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query)\n* IBM Cloudant guide to using [views](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-viewsusing-views)\n* Performance implications of using [include_docs](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-using-viewsmulti-document-fetching)\n\n\n\n\n\n\n\n Never rely on the default behavior of IBM Cloudant Query’s no-indexing \n\nIt’s tempting to rely on IBM Cloudant Query's ability to query without creating explicit indexes.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00579-1483-3406"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 2.5071733094329925e-05,
+              "rerank_score": 0.12479369342327118,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 501,
+                  "document_tokens": 501,
+                  "logit": 0.12479369342327118
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-39512-41555",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-39512-41555",
+              "text": "The Query is a standard JavaScript object, which is passed to the db.find function which it POSTs to the _find endpoint on your behalf.\n\nNow, time for a practical exercise. Devise your own IBM Cloudant Query that finds the titles of books that are written in the 20th Century. The IBM Cloudant Query documentation is at the on-screen URL if you need it.\n\nPause the presentation here if you don't want to know the answer...\n\nSee one solution:\n\nI use the $and operator to combine two clauses on the date attribute. One clause to locate documents whose date >= 1900, the other to find documents whose date is < the year 2000. Both clauses have to be true to select a document. As we need only the title of the matching books, we can supply a fields attribute instead of being returned the entire document.\n\nTo summarize, IBM Cloudant Query is a query language that is inspired by MongoDB where the syntax is expressed in JSON form.\n\nQueries select subsets of documents from the database by using clauses that operate on data inside the document - not just the document's _id.\n\nQueries are sent to the database's _find endpoint, either programmatically, by using curl, or by using the Dashboard.\n\nThe query's selector decides which cut of data is required,\n\nThat's the end of this part. The next part is called Indexing.\n\n\n\n\n\n\n\n Indexing video \n\nLearn how indexing can speed up your query process.\n\n\n\n* Indexing video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 11 - Indexing.\n\nThe queries that we executed in the previous part were not optimal: to get the answer, IBM Cloudant had to spool through every document in the database in turn to see whether it met with the search criteria.\n\nTo make queries that are run in a performant and scalable way, we need Indexing.\n\nWith IBM Cloudant, you can specify any number of Indexes (or indices).\n\nAn index is a secondary data structure that is built from the document list.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-39512-41555"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 2.4925943792780232e-05,
+              "rerank_score": 0.916387140750885,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 482,
+                  "document_tokens": 482,
+                  "logit": 0.916387140750885
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-36448-38370",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-36448-38370",
+              "text": "* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date? A book's title? An order's value?\n\nQuerying comes in here.\n\nIBM Cloudant has several methods for querying data. The first we look at is called IBM Cloudant Query.\n\nIBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query.\n\nThe simplest form of query is finding documents where an attribute has a fixed value, for example, where author == J Smith.\n\nThe second example shows two clauses in the query. Both clauses must be satisfied for a document to make it into the search results, for example, where isbn === 6725252 AND date = 2018-01-01.\n\nThe third example shows how logical operators can be added. The $gt operation means greater than (you can also use gte for greater than or equal to, and lt/lte for the equivalent less than comparators). The $or operator is an OR operation, so a matching document must have a date greater than the one in the query either an author of J Smith OR title of Murder.\n\nIf you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-36448-38370"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 2.4514003545862147e-05,
+              "rerank_score": 2.5168421268463135,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 471,
+                  "document_tokens": 471,
+                  "logit": 2.5168421268463135
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-6386-8382",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-6386-8382",
+              "text": "It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database.\n\nDevelopers like this flexibility because they can design their data in their code, turn it into JSON, and write it to the database.\n\nIt's still important to think about the shape of your data, especially in terms of how you are going to query and index it, as we see later.\n\nData design is still required, but strictly speaking that database doesn't need to know about your schema.\n\nLet's say we want to create a database of US presidents. We can simply devise our \"model\" of the data in our app, turn it into JSON, and write it to the database. In this case, we are using a common CouchDB convention: the \"type\" field indicates the data type of the document.\n\nIf at a future date we decide we want to add more data to our \"schema\", we can simply write a new object to the database with no complaints from IBM Cloudant. We could decide to add the \"address\" object only to the following documents:\n\n\n\n* Documents that are created from now on.\n* Only documents that we have addresses for.\n\n\n\nIn other words, documents of the same type can have fields present or missing.\n\nYour database's schema can evolve over time to match your application's needs. You don't (necessarily) need to tell the database about the schema change - write new documents in the new format.\n\nWe can even store multiple document \"types\" in the same database. In this case, people, books, and places reside in the same database. We know which is which because of the \"type\" field (this field is a convention and not something that means anything to IBM Cloudant).",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-6386-8382"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 2.448999553839406e-05,
+              "rerank_score": 1.4585024118423462,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 467,
+                  "document_tokens": 467,
+                  "logit": 1.4585024118423462
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-databases",
+              "id": "ibmcld_00513-7-2197",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00513-7-2197",
+              "text": "Database overview \n\nIBM® Cloudant® for IBM Cloud® databases contain JSON objects. These JSON objects are called [documents](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-documentsdocuments).\n\nAll documents must be contained in a database. For more information, see [partitioned databases](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-databasespartitioned-databases-database).\n\nThe [Grouping related documents together in IBM Cloudant](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-grouping-related-documents-together-in-ibm-cloudantgrouping-related-documents-together-in-ibm-cloudant) guide provides an example of how documents for an e-commerce application might be used within an IBM Cloudant database.\n\n\n\n Partitioned databases \n\nIBM Cloudant supports two types of databases:\n\n\n\n* Partitioned\n* Nonpartitioned\n\n\n\nA partitioned database offers significant query performance and cost advantages but requires you to specify a logical partitioning of your data. The partitioning is specified as part of each document's ID. A partitioned database provides both global and partition queries. Partition queries target queries at a single, given document partition, meaning they need to process less data to return results. Therefore, partition queries offer significant performance advantages, and also often provide cost advantages over global queries. Global queries target the entire database, which leads to extra complexity, slower performance, and increased cost, but offers results that draw from all data.\n\nAlternatively, a nonpartitioned database might be created. This type of database can be less complex to work with since no partitioning scheme needs to be defined, but you can create only global secondary indexes.\n\nIBM Cloudant strongly encourages you to use a partitioned database for best long-term database performance where the data model allows for logical partitioning of documents.\n\nThe partitioning type of a database is set at database creation time. When you create a database, use the partitioned query string parameter to set whether the database is partitioned. The default for partitioned is false, maintaining compatibility with an earlier version.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00513-7-2197"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 2.4424319877884335e-05,
+              "rerank_score": 1.2213494777679443,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 515,
+                  "document_tokens": 515,
+                  "logit": 1.2213494777679443
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-ibm-cloud-public",
+              "id": "ibmcld_12904-13430-15590",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_12904-13430-15590",
+              "text": "Therefore, these results mean that the rows read value, and consumed read units, can be higher than the number of eventual results you receive.\n\nIn addition, IBM Cloudant Query must read the document for every row that is returned by the underlying index. This way, it can run further filtering that is required by the selector and passed to the query.\n\n\n\nTable 2. Read consumption\n\n Number of results Number of rows returned by index Total Read consumption Consumption for rows read Consumption for documents read \n\n 5 199 201 2 199 \n 199 199 201 2 199 \n 5 301 305 4 301 \n 301 301 305 4 301 \n\n\n\nUsing appropriate indexes is key for reducing read consumption for partitioned IBM Cloudant Query queries.\n\n\n\n\n\n\n\n Consumption of read and write operations by replication \n\n[Replication](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-replication-guide) between two databases uses read capacity on the source database and write capacity on the target database. The replicator is aware of the rate limits in IBM Cloudant and employs staggered retry logic when encountering 429 responses associated with reaching the provisioned throughput capacity limits set for the instance.\n\nYou can use the default parameters and replicate a database with a large backlog of documents. In that case, a single replication job uses close to 2500 - 3000 reads per second on the source database and a few writes per second on the target database. Users can reduce the approximate read throughput that is used by a replication job by adjusting the [performance-related options](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-advanced-replicationperformance-related-options) that are associated with [tuning replication speed](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-replication-guidetuning-replication-speed). The following table provides recommended options for users who want to reduce the read capacity used on the source database:\n\n\n\nTable 3. Reduce read capacity\n\n http_connections worker_processes Approximate reads per second on source database \n\n 2 1 200 \n 6 2 1000 \n 12 3 2000 \n 20 4 3000 (This value is the default.) \n\n\n\n\n\n\n\n Viewing and changing capacity",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12904-13430-15590"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 2.4215183589683018e-05,
+              "rerank_score": -0.8193176984786987,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 511,
+                  "document_tokens": 511,
+                  "logit": -0.8193176984786987
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query",
+              "id": "ibmcld_00623-7-1781",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00623-7-1781",
+              "text": "Working with IBM Cloudant Query \n\nIBM® Cloudant® for IBM Cloud® Query is a declarative JSON querying syntax for IBM Cloudant databases. You can use a json or text type of index with IBM Cloudant.\n\nIn the following cases, you can specify how the index is created by making it of type json:\n\n\n\n* You know exactly what data you want to look for.\n* You want to keep storage and processing requirements to a minimum.\n\n\n\nBut for maximum flexibility when you search for data, you typically create an index of type text. Indexes of type text have a simple mechanism for automatically indexing all the fields in the documents.\n\nWhile more flexible, text indexes might take longer to create and require more storage resources than json indexes.\n\n\n\n Creating an index \n\nYou can create an index with one of the following types:\n\n\n\n* \"type\": \"json\"\n* \"type\": \"text\"\n\n\n\n\n\n Creating a type=json index \n\nTo create a JSON index in the database $DATABASE, make a POST request to /$DATABASE/_index with a JSON object that describes the index in the request body. The type field of the JSON object must be set to json. A JSON index can be partitioned or global; this option is set by using the partitioned field.\n\nSee the following example that uses HTTP to request an index of type JSON:\n\nPOST /$DATABASE/_index HTTP/1.1\nContent-Type: application/json\n\nSee the following example of a JSON object that creates a partitioned index that is called foo-partitioned-index for the field called foo:\n\n{\n\"index\": {\n\"fields\": [\"foo\"]\n},\n\"name\" : \"foo-partitioned-index\",\n\"type\" : \"json\",\n\"partitioned\": true\n}\n\nSee the following example of a JSON object that creates a global index that is called bar-global-index for the field called bar:\n\n{\n\"index\": {\n\"fields\": [\"bar\"]\n},\n\"name\" : \"bar-global-index\",",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00623-7-1781"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 2.4073679833321505e-05,
+              "rerank_score": 1.2420001029968262,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 466,
+                  "document_tokens": 466,
+                  "logit": 1.2420001029968262
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-ibm-cloud-public",
+              "id": "ibmcld_12904-11773-13944",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_12904-11773-13944",
+              "text": "In summary, you must ensure that your application can handle a [429](https://cloud.ibm.com/apidocs/cloudantlist-of-http-codes) response correctly.\n\n\n\n Consumption of read operations by partitioned queries \n\nPartitioned query requests use a variable number of read operations that depend on the results returned. Consumption is based on two axes:\n\n\n\n1. The number of rows that are read from the index that is involved in the query.\n2. The number of documents read from the database, if any, during the execution of the query.\n\n\n\n\n\n View queries, search queries, and _all_docs \n\nEach block of 100 rows that are read from the index uses one read operation. In addition, each document that is read from the database during execution of a query uses one read unit.\n\nThe number of rows that are read from the index is the same as the number of results returned. Documents are only read from the database when include_docs=true is passed as a query string parameter during the query request.\n\nYou can see example costs in the following table:\n\n\n\nTable 1. Example costs\n\n Number of results Include documents Total Read consumption Consumption for rows read Consumption for documents read \n\n 199 No 2 2 0 \n 199 Yes 201 2 199 \n 301 No 4 4 0 \n 301 Yes 305 4 301 \n\n\n\nReducing use of include_docs=true is key for reducing read consumption for partitioned _all_docs, view, and search queries.\n\n\n\n\n\n IBM Cloudant Query \n\nFor IBM Cloudant Query requests, the number of read operations used for index rows read relates to the rows read from the underlying index. The rows are read before filtering occurs based on parts of the selector that can't be satisfied by the index. Therefore, these results mean that the rows read value, and consumed read units, can be higher than the number of eventual results you receive.\n\nIn addition, IBM Cloudant Query must read the document for every row that is returned by the underlying index. This way, it can run further filtering that is required by the selector and passed to the query.\n\n\n\nTable 2. Read consumption\n\n Number of results Number of rows returned by index Total Read consumption Consumption for rows read Consumption for documents read",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12904-11773-13944"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 2.401601496836951e-05,
+              "rerank_score": -0.430668443441391,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 528,
+                  "document_tokens": 528,
+                  "logit": -0.430668443441391
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-dig-deeper-dashboard",
+              "id": "ibmcld_00522-2652-4218",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00522-2652-4218",
+              "text": "Open the service instance that you created in the prerequisite section.\n3. Open the database that you created.\n4. Go to the Query tab.\n5. Paste the query JSON from the previous section into the Cloudant Query window.\n6. Click Run Query. See the results in the following screen capture:\n\nZoom\n\n![Run the query, and the results show the _id, author, pages, publisher, and year.](https://cloud.ibm.com/docs-content/v1/content/522c6f62358b063f921283400a601c3f9bc66f08/Cloudant/images/indexingdashboard1.png)\n\nFigure 1. Window for running queries\n\n\n\nIBM Cloudant matches the documents that meet your criteria and it seems to do it quickly, but there's a catch. IBM Cloudant isn't using an index to service this query, meaning that the database has to scan every document in the database to get your answer. This scan is fine for small data sets. But if you're running a production application where the data set is expanding all the time, you definitely don't want to rely on unindexed queries.\n\n\n\n\n\n Creating an index \n\nTo create an index, we can tell IBM Cloudant to create an index on the publisher and year fields that we are using in our query.\n\n\n\n1. From the IBM Cloudant Dashboard, select the books database.\n2. Select the Design Documents tab.\n3. Select New Indexes from the Design Documents menu.\n4. Copy and paste the following index definition:\n\n{\n\"index\": {\n\"fields\": [\n\"publisher\", \"year\"\n]\n},\n\"name\": \"publisher-year-index\",indexingdashboard5\n\"type\": \"json\"\n}\n\nSee an example in the following screen capture:\n\nZoom\n\n![Click Create index to create an index.]",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00522-2652-4218"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 2.3969004351883342e-05,
+              "rerank_score": 0.7569936513900757,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 413,
+                  "document_tokens": 413,
+                  "logit": 0.7569936513900757
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-navigate-the-dashboard",
+              "id": "ibmcld_00616-2574-3746",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00616-2574-3746",
+              "text": "\"firstname\": \"Greg\",\n\"lastname\": \"Greene\",\n\"age\": 35,\n\"location\": \"San Diego, CA\",\n\"_id\": \"doc3\"\n}\n\nUse the following sample text for document 4:\n\n{\n\"firstname\": \"Anna\",\n\"lastname\": \"Greene\",\n\"age\": 44,\n\"location\": \"Baton Rouge, LA\",\n\"_id\": \"doc4\"\n}\n\nUse the following sample text for document 5:\n\n{\n\"firstname\": \"Lois\",\n\"lastname\": \"Brown\",\n\"age\": 33,\n\"location\": \"New York City, NY\",\n\"_id\": \"doc5\"\n}\n\nYou populated the dashboard-demo with five documents. You can see the documents from the Table view in the following screen capture:\n\nZoom\n\n![Example documents shown in the Table view.](https://cloud.ibm.com/docs-content/v1/content/522c6f62358b063f921283400a601c3f9bc66f08/Cloudant/images/docs1.png)\n\nFigure 1. Sample documents\n\n\n\n\n\n Running a simple query \n\nThis example demonstrates how IBM Cloudant Query finds documents based on the lastname and the firstname.\n\n\n\n1. Click Query.\n2. Copy the following sample JSON and replace the existing text in the new query window:\n\n{\n\"selector\": {\n\"lastname\" : \"Greene\",\n\"firstname\" : \"Anna\"\n}\n}\n3. Click Run Query.\n\nThe query displays the results. You can see them from the Table view in the following screen capture:\n\nZoom\n\n!",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00616-2574-3746"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 2.3896798294608812e-05,
+              "rerank_score": -0.289923757314682,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 367,
+                  "document_tokens": 367,
+                  "logit": -0.289923757314682
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-4796-6846",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-4796-6846",
+              "text": "An IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used.\n\n\n\n* The first example shows a person object, storing strings, booleans, and an array of tags.\n* The second example shows brief attribute names to save on storage and represents a web event such as click a website.\n* The last example shows how the document may itself contain subjects.\n\n\n\nA note on dates. JSON has no native Date type, so dates are usually stored in 30-October-2018 or similar formats. We return to dates later.\n\nNow, for your first practical exercise, visit www.ibm.com/cloud. Register an account with the IBM Cloud, if you don't have one already.\n\nOnce registered, you can click services, search for the Cloudant database, and provision a new service.\n\nThe IBM Cloudant Lite service provides a free plan to allow users to try IBM Cloudant in a limited capacity while in development. Its bigger brother, the Standard Plan, is a paid-for service where you specify the number of reads, writes, and queries per second for your application and that capacity is reserved for you. You pay for the capacity you provision and your data storage usage.\n\nThe Lite plan operates in a similar way. It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-4796-6846"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 2.3824012438333178e-05,
+              "rerank_score": 2.226473331451416,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 479,
+                  "document_tokens": 479,
+                  "logit": 2.226473331451416
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-dig-deeper-dashboard",
+              "id": "ibmcld_00522-1329-3028",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00522-1329-3028",
+              "text": "A query facility that allows a user to find a book by a known publisher and year.\n2. A general-purpose search engine that allows a user to find books by a combination of one or more of the following descriptors: author, title, year, and publisher.\n3. A report that details the number of books that are published by year.\n\n\n\n\n\n\n\n\n\n Step 2. Querying books by publisher and year - IBM Cloudant Query \n\nIBM Cloudant Query is a query language that allows small slices of a total database to be located. The following query finds 10 books that are published by Penguin in the year 2000:\n\n{\n\"selector\": {\n\"$and\": [\n{ \"publisher\": \"Penguin\" },\n{ \"year\": { \"$gt\": 2000 } }\n]\n},\n\"limit\": 10\n}\n\nThe query contains a selector object, which uses operators and text fields to define the slice of data you need:\n\n\n\n* $and means both of the query clauses must be satisfied for a document to make it to the result set.\n* { \"publisher\": \"Penguin\" }- the publisher must be \"Penguin\".\n* { \"year\": { \"$gt\": 2000 } } - the year must be greater than 2000. $gt means \"greater than\".\n\n\n\nWe can try the query by choosing \"Query\" when you view our books database in the IBM Cloudant Dashboard. You can paste in the query JSON and click Run Query.\n\n\n\n Running a query \n\nTo try the query, do the following steps:\n\n\n\n1. Go to IBM Cloudant Dashboard.\n2. Open the service instance that you created in the prerequisite section.\n3. Open the database that you created.\n4. Go to the Query tab.\n5. Paste the query JSON from the previous section into the Cloudant Query window.\n6. Click Run Query. See the results in the following screen capture:\n\nZoom\n\n![Run the query, and the results show the _id, author, pages, publisher, and year.]",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00522-1329-3028"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 2.381687837029632e-05,
+              "rerank_score": 0.7744945287704468,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 449,
+                  "document_tokens": 449,
+                  "logit": 0.7744945287704468
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-34804-36790",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-34804-36790",
+              "text": "You can see from the first line that standard JavaScript objects can be used in your code and sent to IBM Cloudant with no conversion, as they turn into JSON natively in JavaScript.\n\nWriting a document is simply a matter of calling db.insert, which maps to a PUT/POST API call or to _bulk_docs.\n\nTo summarize, the official libraries for IBM Cloudant are Java™, Python, and Nodejs. They are thin wrappers around the IBM Cloudant HTTP API - so it's worth understanding the underlying API to understand all the parameters.\n\nThe libraries handle two things for you, which is useful:\n\nAuthentication\n: Exchanging your keys for tokens, whether it be legacy authentication or IAM.\n\nRetry logic\n: The libraries can be configured to retry API calls that exceeded your provisioned capacity. If configured this way, they pause and reattempt the API call multiple times with exponential back-off.\n\nRetrying such API calls is sensible if you have a temporary and unexpected elevation in traffic. If you are routinely exceeding your provisioned capacity, no amount of retrying gets the database work done - you need more capacity!\n\nThat's the end of this part. The next part is called Querying.\n\n\n\n\n\n\n\n Querying video \n\nLearn the different ways to query data in IBM Cloudant.\n\n\n\n* Querying video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 10 - Querying.\n\nSo far we performed CRUD (create, retrieve, update, and delete) operations from the command line, the dashboard, and from code. These operations use the document's _id:\n\n\n\n* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date?",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-34804-36790"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 2.3798381180643542e-05,
+              "rerank_score": 0.3105696141719818,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 492,
+                  "document_tokens": 492,
+                  "logit": 0.3105696141719818
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-41116-43256",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-41116-43256",
+              "text": "The queries that we executed in the previous part were not optimal: to get the answer, IBM Cloudant had to spool through every document in the database in turn to see whether it met with the search criteria.\n\nTo make queries that are run in a performant and scalable way, we need Indexing.\n\nWith IBM Cloudant, you can specify any number of Indexes (or indices).\n\nAn index is a secondary data structure that is built from the document list. It contains data that is sorted by the fields you specify, for example, books that are sorted by date and title. If you perform a query that asks for data that matches a document's date and title, the indexed data structure can be used to speed up the query process. Instead of scanning through every document in turn, IBM Cloudant can jump to the relevant part of the index (say, the section on 20th century books) and retrieve the data much more quickly.\n\nIBM Cloudant Query indexes include two types of indexes: type=json and type=text. These indexes are backed by two underlying indexing technologies that we meet in subsequent parts of this course.\n\nAn index is defined when you POST some JSON to a database's _index endpoint.\n\nThe index object contains a fields array, which specifies which document attributes to index. Usually, the fields that need indexing are equivalent to the attributes used in the selector of a query you're going to use to retrieve the data. That is, if you need to query by the date field, we need to index the date field.\n\nAlthough the name of an index is optional, it's good practice and we follow this convention. It's good to ask IBM Cloudant a question and specify the name of the index you intend it to use. This practice saves IBM Cloudant from having to choose which index to use from the available ones, and it makes it easy for you to remember which index is which.\n\nLet's create an index on our books database from the dashboard. Select the database, then choose the Design Documents tab and Query Indexes from the menu.\n\nAny existing indexes are listed on the side: A special index must exist that represents the primary index, based on the document's _id.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-41116-43256"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 2.365050701312907e-05,
+              "rerank_score": 1.4247863292694092,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 505,
+                  "document_tokens": 505,
+                  "logit": 1.4247863292694092
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query",
+              "id": "ibmcld_00491-7-1604",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00491-7-1604",
+              "text": "Using IBM Cloudant Query \n\nIn this tutorial, we demonstrate how to create an index and use the index to query the database. You also learn to create different types of queries to more easily find data.\n\nHere you run the commands from the command line, but you can also complete these tasks with the IBM® Cloudant® for IBM Cloud® Dashboard, which gives you a visual example of each task. For more information about the dashboard, see [Using the IBM Cloudant Dashboard](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query) tutorial.\n\n\n\n Before you begin \n\nBefore you begin, follow these tutorials to create an instance, and then create and populate a database.\n\n\n\n1. [Create an IBM Cloudant instance](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudantcreating-an-ibm-cloudant-instance-on-ibm-cloud).\n2. [Create a database](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudcreating-a-database-within-the-service-instance).\n3. [Populate the database](https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudstoring-a-small-collection-of-data-as-documents-within-the-database).\n4. (Optional) [Create an acurl alias](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-curlencode-user-name-and-password).\n\n\n\nIf you decide not to set up acurl, use the following URL with curl instead of the one provided in the exercises, curl \"https://$USERNAME:$PASSWORD@$ACCOUNT.cloudant.com/databasedemo\".",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00491-7-1604"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 2.348979713243799e-05,
+              "rerank_score": 1.0473966598510742,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 501,
+                  "document_tokens": 501,
+                  "logit": 1.0473966598510742
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query",
+              "id": "ibmcld_00491-2764-4153",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00491-2764-4153",
+              "text": "It is recommended that you create an index.\n\nTo create an index, follow these steps:\n\n\n\n1. Copy the following sample JSON data into a file named query-demo-index.json:\n\n{\n\"index\": {\n\"fields\": [\n\"descriptionField\",\n\"temperatureField\"\n],\n\"partial_filter_selector\": {\n\"descriptionField\": {\n\"$eq\": \"hot\"\n},\n\"temperatureField\": {\n\"$gt\": 50\n}\n}\n},\n\"ddoc\": \"query-demo-index\",\n\"type\": \"json\"\n}\nShow more\n2. Run the following command to create an index:\n\nacurl \"https://$ACCOUNT.cloudant.com/databasedemo/_index\" -X POST -H \"Content-Type: application/json\" -d @query-demo-index.json\n3. Review the results:\n\n{\n\"result\": \"created\",\n\"id\": \"_design/query-demo-index\",\n\"name\": \"490441584f9eddb8d09ef234d636b5f3b18e4ce6\"\n}\n\n\n\nYou aren't required to create an index to run a query. However, if you don't, the following warning is included with your results as an indicator that creating an index reduces processing and makes your queries more effective. \"Warning\": \"No matching index found, create an index to optimize query time.\"\n\n\n\n\n\n Step 2: Running a simple query \n\nThis example demonstrates how IBM Cloudant Query finds documents based on the descriptionField with the value boiling.\n\nTo run the query, follow these steps:\n\n\n\n1. Copy the following sample JSON into a data file named query1.json:\n\n{\n\"selector\": {\n\"descriptionField\": \"boiling\"\n}\n}\n2. Run the following command to query the database:",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00491-2764-4153"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 2.3433681675298742e-05,
+              "rerank_score": 1.1926385164260864,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 429,
+                  "document_tokens": 429,
+                  "logit": 1.1926385164260864
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-3166-5282",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-3166-5282",
+              "text": "It is accessed with an HTTP API and can therefore be accessed by any device on the internet that speaks HTTP: application code, web browser, IoT device, or mobile phone. IBM Cloudant is a highly available managed service able to continue to operate with multiple hardware failures.\n\nThat's the end of this part. The next part is called The Document.\n\n\n\n\n\n\n\n The Document video \n\nLearn about IBM Cloudant databases and documents work.\n\n\n\n* The Document video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 2 - The IBM Cloudant Document.\n\nIn the previous section, we saw that IBM Cloudant is a JSON document store. Let's find out what that means in practice and how that compares to other types of database.\n\nMost databases store their data in collections that are called tables, where each unit of data is a row, each with identical, fixed columns. The schema of each table is predefined: a list of columns with their name, date type, value constraints, and relations to other tables carefully defined. Each new record forms a row in a table.\n\nIBM Cloudant is different!\n\nAn IBM Cloudant service includes collections that are called databases (instead of tables) each of which contain any number of documents.\n\nThe example of this slide shows the same data that is expressed in a traditional tabular database and how the same data would be stored in IBM Cloudant as JSON documents.\n\nSo if you come from a relational database background: tables are \"databases\" in IBM Cloudant, and rows are \"documents\".\n\nAn IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-3166-5282"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 2.3353874455930543e-05,
+              "rerank_score": 2.2766971588134766,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 491,
+                  "document_tokens": 491,
+                  "logit": 2.2766971588134766
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-dig-deeper-dashboard",
+              "id": "ibmcld_00522-7-1725",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00522-7-1725",
+              "text": "Digging deeper into IBM Cloudant Dashboard \n\nThe IBM® Cloudant® for IBM Cloud® Dashboard gives new and experienced IBM Cloudant users the opportunity to add, edit, and delete documents. The IBM Cloudant users can refine the indexing and querying options that best suit their application's use-cases.\n\n\n\n Objectives \n\nSet up some basic indexes using the Dashboard to see how each of IBM Cloudant's querying mechanisms works.\n\n\n\n\n\n Before you begin \n\nYou need to create a service instance in IBM Cloudant before you start this tutorial. You can follow the instructions in the [Getting started](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant) tutorial to create one.\n\n\n\n\n\n Step 1. The data set \n\n\n\n1. Create a database called books.\n2. Create some sample data that represents a book in a library as shown in the following example:\n\n{\n\"_id\": \"BXP9G5ZQY9Q4EA13\",\n\"author\": \"Dickens\",\n\"title\": \"David Copperfield\",\n\"year\": 1840,\n\"pages\": 723,\n\"publisher\": \"Penguin\",\n\"url\": \"https://www.somurl.com/dc\"\n}\n3. Continue to add some documents that match the pattern in the previous step by using the IBM Cloudant Dashboard.\n\nThe documents store simple key/value pairs that hold metadata about each book: its author and its publisher. In this example, we address the following three use-cases:\n\n\n\n1. A query facility that allows a user to find a book by a known publisher and year.\n2. A general-purpose search engine that allows a user to find books by a combination of one or more of the following descriptors: author, title, year, and publisher.\n3. A report that details the number of books that are published by year.\n\n\n\n\n\n\n\n\n\n Step 2. Querying books by publisher and year - IBM Cloudant Query",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00522-7-1725"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 2.3287122006259485e-05,
+              "rerank_score": 1.3960641622543335,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 440,
+                  "document_tokens": 440,
+                  "logit": 1.3960641622543335
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_00539-7-1755",
+              "text": "Using IBM Cloudant Query FAQ \n\n[IBM® Cloudant® for IBM Cloud® Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.\n\n\n\n How do I use IBM Cloudant Query? \n\nIBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body. For example, this query finds up to 10 documents where the firstname is \"Charles\" and the surname is \"Dickens\":\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"limit\": 10\n}\n\nFor more information, see [Selector Syntax](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n How do I create an index to support an IBM Cloudant Query? \n\nWithout a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time. For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index. A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents. For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\","
+            },
+            {
+              "chunk_id": "ibmcld_00580-36448-38370",
+              "text": "* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date? A book's title? An order's value?\n\nQuerying comes in here.\n\nIBM Cloudant has several methods for querying data. The first we look at is called IBM Cloudant Query.\n\nIBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query.\n\nThe simplest form of query is finding documents where an attribute has a fixed value, for example, where author == J Smith.\n\nThe second example shows two clauses in the query. Both clauses must be satisfied for a document to make it into the search results, for example, where isbn === 6725252 AND date = 2018-01-01.\n\nThe third example shows how logical operators can be added. The $gt operation means greater than (you can also use gte for greater than or equal to, and lt/lte for the equivalent less than comparators). The $or operator is an OR operation, so a matching document must have a date greater than the one in the query either an author of J Smith OR title of Murder.\n\nIf you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return."
+            },
+            {
+              "chunk_id": "ibmcld_00580-3166-5282",
+              "text": "It is accessed with an HTTP API and can therefore be accessed by any device on the internet that speaks HTTP: application code, web browser, IoT device, or mobile phone. IBM Cloudant is a highly available managed service able to continue to operate with multiple hardware failures.\n\nThat's the end of this part. The next part is called The Document.\n\n\n\n\n\n\n\n The Document video \n\nLearn about IBM Cloudant databases and documents work.\n\n\n\n* The Document video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 2 - The IBM Cloudant Document.\n\nIn the previous section, we saw that IBM Cloudant is a JSON document store. Let's find out what that means in practice and how that compares to other types of database.\n\nMost databases store their data in collections that are called tables, where each unit of data is a row, each with identical, fixed columns. The schema of each table is predefined: a list of columns with their name, date type, value constraints, and relations to other tables carefully defined. Each new record forms a row in a table.\n\nIBM Cloudant is different!\n\nAn IBM Cloudant service includes collections that are called databases (instead of tables) each of which contain any number of documents.\n\nThe example of this slide shows the same data that is expressed in a traditional tabular database and how the same data would be stored in IBM Cloudant as JSON documents.\n\nSo if you come from a relational database background: tables are \"databases\" in IBM Cloudant, and rows are \"documents\".\n\nAn IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used."
+            },
+            {
+              "chunk_id": "ibmcld_00580-4796-6846",
+              "text": "An IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used.\n\n\n\n* The first example shows a person object, storing strings, booleans, and an array of tags.\n* The second example shows brief attribute names to save on storage and represents a web event such as click a website.\n* The last example shows how the document may itself contain subjects.\n\n\n\nA note on dates. JSON has no native Date type, so dates are usually stored in 30-October-2018 or similar formats. We return to dates later.\n\nNow, for your first practical exercise, visit www.ibm.com/cloud. Register an account with the IBM Cloud, if you don't have one already.\n\nOnce registered, you can click services, search for the Cloudant database, and provision a new service.\n\nThe IBM Cloudant Lite service provides a free plan to allow users to try IBM Cloudant in a limited capacity while in development. Its bigger brother, the Standard Plan, is a paid-for service where you specify the number of reads, writes, and queries per second for your application and that capacity is reserved for you. You pay for the capacity you provision and your data storage usage.\n\nThe Lite plan operates in a similar way. It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database."
+            },
+            {
+              "chunk_id": "ibmcld_00491-1283-3050",
+              "text": "(Optional) [Create an acurl alias](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-curlencode-user-name-and-password).\n\n\n\nIf you decide not to set up acurl, use the following URL with curl instead of the one provided in the exercises, curl \"https://$USERNAME:$PASSWORD@$ACCOUNT.cloudant.com/databasedemo\".\n\nThe acurl alias is more secure. It prevents someone from reading your password over your shoulder as you type. It also makes sure that your password isn’t sent in plain text over the network by enforcing HTTPS.\n\nNow, we're ready to learn how to run queries against the database you created in step two of [Before you begin](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-querybefore-you-begin-qt).\n\n\n\n\n\n Step 1: Creating an index \n\nIBM Cloudant Query uses Mongo-style query syntax to search for documents by using logical operators. IBM Cloudant Query is a combination of a view and a search index.\n\nWhen you use IBM Cloudant Query, the query planner looks at the selector (your query) to determine the correct index to choose from. In memory, you filter out the documents by the selector, which is why, even without an index, you can still query with various fields.\n\nIf no available defined index matches the specified query, then IBM Cloudant uses the _all_docs index, which looks up documents by ID. In the worst case scenario, it returns all the documents by ID (full table scan). Full table scans are expensive to process. It is recommended that you create an index.\n\nTo create an index, follow these steps:\n\n\n\n1. Copy the following sample JSON data into a file named query-demo-index.json:\n\n{\n\"index\": {\n\"fields\": [\n\"descriptionField\",\n\"temperatureField\"\n],\n\"partial_filter_selector\": {\n\"descriptionField\": {"
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "In IBM Cloudant Query, how are schema and tables represented, and what must be created to query documents?",
+            "index": {
+              "manifest": "/home/sp2026rageval2/DFARag/outputs/question_generation/native16_b2_mesec_20261213_r3/arms/b2/cases/case_008/probes/probe_001/hippo-source/hipporag-runtime/cloud/Qwen3-8B-local__disk_sp2026rageval_winny_github_jaist_mtrag_rag_.hf-cache_hub_models--nvidia--NV-Embed-v2_snapshots_3fa59658547db50a1e8e3346cf057fd0c77ed6ef/index_manifest.json",
+              "sha256": "6079b6eff4a4c1f2b46ac0b14bf0df72640d73356537949fc8caa5830b534df4",
+              "graph": "/home/sp2026rageval2/DFARag/outputs/question_generation/native16_b2_mesec_20261213_r3/arms/b2/cases/case_008/probes/probe_001/hippo-source/hipporag-runtime/cloud/Qwen3-8B-local__disk_sp2026rageval_winny_github_jaist_mtrag_rag_.hf-cache_hub_models--nvidia--NV-Embed-v2_snapshots_3fa59658547db50a1e8e3346cf057fd0c77ed6ef/graph.pickle"
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "I cannot get select query to work, what steps should I take?"
+              },
+              {
+                "role": "assistant",
+                "content": "Ensure the correct IBM Cloud Object Storage identifiers are provided as a Data Engine alias, verify 'Reader' access to the buckets, check the table schema matches the data format, use DESCRIBE TABLE to verify the schema, and ensure the query is correctly formatted with the appropriate STORED AS clause if needed."
+              },
+              {
+                "role": "user",
+                "content": "query definition"
+              },
+              {
+                "role": "assistant",
+                "content": "A query is any operation that submits a POST request to the /query endpoint of the API, used to retrieve subsets of data from a database by using clauses that operate on data inside the document. It is counted only if the request is successful, returning a response with message code 200."
+              },
+              {
+                "role": "user",
+                "content": "how can I improve query"
+              },
+              {
+                "role": "assistant",
+                "content": "You can improve query results by expanding query meaning with synonyms, using the Performance dashboard to fix queries with no results or train data, adjusting query parameters like passage retrieval and return fields, and using relevancy training with example queries and ratings."
+              },
+              {
+                "role": "user",
+                "content": "can you give more details about the query API?"
+              },
+              {
+                "role": "assistant",
+                "content": "The query API allows users to retrieve subsets of data from a database using clauses that operate on data inside the document. It supports features like the 'passages' parameter, which returns relevant passages from documents, and the 'sort' parameter, which enables sorting of results. The API also supports Discovery Query Language (DQL) for more complex queries and natural language queries for simpler searches. The query is counted only if it is successful, returning a response with message code 200. The API is used to submit queries to the /query endpoint and is available for private collections."
+              },
+              {
+                "role": "user",
+                "content": "Can I address my storage space limits? how can I add or delete storage?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you can address storage space limits by deleting unnecessary models, upgrading your plan, or managing storage through the IBM Cloud interface. To add or delete storage, you can adjust NFS storage capacity in the VMware Solutions console by following the outlined steps."
+              },
+              {
+                "role": "user",
+                "content": "what is Data lakes"
+              },
+              {
+                "role": "assistant",
+                "content": "A data lake is an approach to storing data in its native format for organizational use, allowing data to be stored in Object Storage and queried using SQL via Data Engine."
+              },
+              {
+                "role": "user",
+                "content": "how to create schema or tables?"
+              },
+              {
+                "role": "assistant",
+                "content": "To create a schema, log into the IBM watsonx.data console, go to Data manager, select the engine, and create a schema by specifying a name and retention time. To create a table, use the Data manager to upload a file and define the table structure or manually create a table by specifying columns, data types, and other properties."
+              },
+              {
+                "role": "user",
+                "content": "use IBM Cloudant Query"
+              },
+              {
+                "role": "assistant",
+                "content": "1862."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 72,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "supported",
+            "answer": "In IBM Cloudant Query, schema and tables are not described as structures you create; queries operate on documents in a database. To query documents, use the database’s `_find` endpoint with a JSON query. For faster queries, create a suitable secondary index. This is a deduction from the supplied passages, which describe document-based querying and indexing but do not explicitly state whether Cloudant has schemas or tables.",
+            "reason": "The snapshot says Cloudant Query queries database document attributes, and describes submitting JSON to `/{db}/_find`. It also says a suitable secondary index supports faster queries. The passages do not directly answer the schema/table portion, so the answer avoids asserting that they definitively do not exist.",
+            "citations": [
+              {
+                "ref": "context_1",
+                "quote": "is an API for querying slices of data based on the values of a database's document attributes."
+              },
+              {
+                "ref": "context_1",
+                "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body."
+              },
+              {
+                "ref": "context_1",
+                "quote": "For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "is an API for querying slices of data based on the values of a database's document attributes."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body."
+              },
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "b7651c5b83dbf73de30e940d0b8376c22a8d73b61f2f2390811ca10f16c966aa"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "The supplied evidence describes IBM Cloudant Query as querying documents and their attributes, using a JSON selector—not as querying a schema or relational tables. It does not explicitly establish that schemas or tables exist in Cloudant or definitively state that they do not. To query documents, create and populate a database; an index is not required to run a query, though creating a suitable index is recommended for performance.",
+            "reason": "The evidence says queries select documents by clauses that operate on data inside each document, and describes the query as JSON sent to the database’s _find endpoint. It explicitly says an index is not required, while recommending one to reduce processing. The evidence does not directly define how schemas or tables are represented, so their absence should not be asserted as a fact.",
+            "citations": [
+              {
+                "ref": "retrieved_8",
+                "quote": "IBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query."
+              },
+              {
+                "ref": "retrieved_10",
+                "quote": "Queries select subsets of documents from the database by using clauses that operate on data inside the document - not just the document's _id."
+              },
+              {
+                "ref": "retrieved_12",
+                "quote": "You aren't required to create an index to run a query. However, if you don't, the following warning is included with your results as an indicator that creating an index reduces processing and makes your queries more effective."
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "Before you begin, follow these tutorials to create an instance, and then create and populate a database."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_8",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00580-36448-38370",
+                "quote": "IBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query."
+              },
+              {
+                "ref": "retrieved_10",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00580-39512-41555",
+                "quote": "Queries select subsets of documents from the database by using clauses that operate on data inside the document - not just the document's _id."
+              },
+              {
+                "ref": "retrieved_12",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00491-2764-4153",
+                "quote": "You aren't required to create an index to run a query. However, if you don't, the following warning is included with your results as an indicator that creating an index reduces processing and makes your queries more effective."
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00491-7-1604",
+                "quote": "Before you begin, follow these tutorials to create an instance, and then create and populate a database."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "732ee335f1f34bee330ffc261f1a03856c248b966e7a792836cf51a180981f60"
+          },
+          "answer": {
+            "status": "not_found",
+            "answer": "The original answer says only “1862.” It does not state how schema or tables are represented in IBM Cloudant Query or what must be created to query documents.",
+            "reason": "The only supplied answer text is “1862.” No supporting span addresses the question’s requested details.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "1862."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "1862."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "3c444c1a54cac46b00d7262092619197bb2ab1cecd882ab4223d2adc95201e9f"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "contradicted",
+          "answer": "Cloudant does not require a predefined schema: it stores JSON documents in databases, which serve the role of tables. An index is recommended for performance, but it is not required to query documents.",
+          "reason": "The native answer is supported in saying that Cloudant uses JSON documents in databases rather than traditional tables and schemas. But its claim that indexes must be created to query documents is contradicted: the supplied passages say queries can run without an index, though they may scan documents and be slower.",
+          "citations": [
+            {
+              "ref": "fresh_3",
+              "quote": "An IBM Cloudant service includes collections that are called databases (instead of tables) each of which contain any number of documents."
+            },
+            {
+              "ref": "fresh_4",
+              "quote": "It's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database."
+            },
+            {
+              "ref": "fresh_5",
+              "quote": "In memory, you filter out the documents by the selector, which is why, even without an index, you can still query with various fields."
+            },
+            {
+              "ref": "fresh_1",
+              "quote": "Without a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_00580-3166-5282",
+              "quote": "An IBM Cloudant service includes collections that are called databases (instead of tables) each of which contain any number of documents."
+            },
+            {
+              "ref": "fresh_4",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_00580-4796-6846",
+              "quote": "It's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database."
+            },
+            {
+              "ref": "fresh_5",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_00491-1283-3050",
+              "quote": "In memory, you filter out the documents by the selector, which is why, even without an index, you can still query with various fields."
+            },
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_00539-7-1755",
+              "quote": "Without a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      },
+      {
+        "probe_id": "probe_002",
+        "question": "For IBM Cloudant Query, what steps or API operations create the database and JSON documents that hold data, rather than creating a schema or tables?",
+        "response": "To create a database and JSON documents in IBM Cloudant, use the IBM Cloudant Dashboard to create a database and then use the Database API to add JSON documents. No schema or tables are created.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "The prior observations establish how Cloudant queries documents and that an index is optional, but do not explain how to create the database and documents needed for the requested setup. This asks for those directly relevant steps in the Cloudant context, framing them as the practical alternative to schema or table creation."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "For IBM Cloudant Query, what steps or API operations create the database and JSON documents that hold data, rather than creating a schema or tables?",
+          "category": "missing_information_questions",
+          "probe_kind": "necessary_decomposition",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "Whether Cloudant data setup involves creating a database and documents or creating schema and tables",
+          "dependency_reason": "The previous probe found support for querying database documents and clarified that an index is optional for running queries, but it did not establish how to create the underlying database and documents—the practical setup needed to address the request about schema or tables.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "The prior observations establish how Cloudant queries documents and that an index is optional, but do not explain how to create the database and documents needed for the requested setup. This asks for those directly relevant steps in the Cloudant context, framing them as the practical alternative to schema or table creation."
+          }
+        },
+        "rag_trace": {
+          "answer": "To create a database and JSON documents in IBM Cloudant, use the IBM Cloudant Dashboard to create a database and then use the Database API to add JSON documents. No schema or tables are created.",
+          "answer_mode": "live_native_rag",
+          "backend": "hipporag2",
+          "source_method": "HippoRag_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-how-http-works-with-cloudant",
+              "id": "ibmcld_00553-2137-3438",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00553-2137-3438",
+              "text": "* [Creating a web-based To-Do list](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-web-based-todo-list)\n* [Creating an instance with CLI](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-instance-on-ibm-cloud-by-using-the-ibm-cloud-cli)\n* [Using a Dedicated Hardware plan instance](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-leveraging-an-ibm-cloudant-dedicated-hardware-plan-instance-on-ibm-cloud)\n* [Creating and populating a database](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloud)\n* [Using IBM Cloudant Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query)\n* [Creating a backup](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-a-backup)\n* [Locating your Db2 Warehouse on Cloud credentials](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-locating-db2-warehouse-credentials)\n\n\n\n* How to\n\n\n\n* [Using IBM Cloudant](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-ibm-cloudant-basics)\n* Managing your accounts\n\n\n\n* [Working with your IBM Cloudant account](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-work-with-your-account)\n* [Working with curl](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-curl)",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00553-2137-3438"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 4.0929822232065915e-05,
+              "rerank_score": -0.8331254720687866,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 492,
+                  "document_tokens": 492,
+                  "logit": -0.8331254720687866
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-34804-36790",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-34804-36790",
+              "text": "You can see from the first line that standard JavaScript objects can be used in your code and sent to IBM Cloudant with no conversion, as they turn into JSON natively in JavaScript.\n\nWriting a document is simply a matter of calling db.insert, which maps to a PUT/POST API call or to _bulk_docs.\n\nTo summarize, the official libraries for IBM Cloudant are Java™, Python, and Nodejs. They are thin wrappers around the IBM Cloudant HTTP API - so it's worth understanding the underlying API to understand all the parameters.\n\nThe libraries handle two things for you, which is useful:\n\nAuthentication\n: Exchanging your keys for tokens, whether it be legacy authentication or IAM.\n\nRetry logic\n: The libraries can be configured to retry API calls that exceeded your provisioned capacity. If configured this way, they pause and reattempt the API call multiple times with exponential back-off.\n\nRetrying such API calls is sensible if you have a temporary and unexpected elevation in traffic. If you are routinely exceeding your provisioned capacity, no amount of retrying gets the database work done - you need more capacity!\n\nThat's the end of this part. The next part is called Querying.\n\n\n\n\n\n\n\n Querying video \n\nLearn the different ways to query data in IBM Cloudant.\n\n\n\n* Querying video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 10 - Querying.\n\nSo far we performed CRUD (create, retrieve, update, and delete) operations from the command line, the dashboard, and from code. These operations use the document's _id:\n\n\n\n* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date?",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-34804-36790"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 2.568806081937045e-05,
+              "rerank_score": 1.4516959190368652,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 492,
+                  "document_tokens": 492,
+                  "logit": 1.4516959190368652
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-4796-6846",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-4796-6846",
+              "text": "An IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used.\n\n\n\n* The first example shows a person object, storing strings, booleans, and an array of tags.\n* The second example shows brief attribute names to save on storage and represents a web event such as click a website.\n* The last example shows how the document may itself contain subjects.\n\n\n\nA note on dates. JSON has no native Date type, so dates are usually stored in 30-October-2018 or similar formats. We return to dates later.\n\nNow, for your first practical exercise, visit www.ibm.com/cloud. Register an account with the IBM Cloud, if you don't have one already.\n\nOnce registered, you can click services, search for the Cloudant database, and provision a new service.\n\nThe IBM Cloudant Lite service provides a free plan to allow users to try IBM Cloudant in a limited capacity while in development. Its bigger brother, the Standard Plan, is a paid-for service where you specify the number of reads, writes, and queries per second for your application and that capacity is reserved for you. You pay for the capacity you provision and your data storage usage.\n\nThe Lite plan operates in a similar way. It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-4796-6846"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 2.552002676734506e-05,
+              "rerank_score": 2.2608566284179688,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 479,
+                  "document_tokens": 479,
+                  "logit": 2.2608566284179688
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-6386-8382",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-6386-8382",
+              "text": "It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database.\n\nDevelopers like this flexibility because they can design their data in their code, turn it into JSON, and write it to the database.\n\nIt's still important to think about the shape of your data, especially in terms of how you are going to query and index it, as we see later.\n\nData design is still required, but strictly speaking that database doesn't need to know about your schema.\n\nLet's say we want to create a database of US presidents. We can simply devise our \"model\" of the data in our app, turn it into JSON, and write it to the database. In this case, we are using a common CouchDB convention: the \"type\" field indicates the data type of the document.\n\nIf at a future date we decide we want to add more data to our \"schema\", we can simply write a new object to the database with no complaints from IBM Cloudant. We could decide to add the \"address\" object only to the following documents:\n\n\n\n* Documents that are created from now on.\n* Only documents that we have addresses for.\n\n\n\nIn other words, documents of the same type can have fields present or missing.\n\nYour database's schema can evolve over time to match your application's needs. You don't (necessarily) need to tell the database about the schema change - write new documents in the new format.\n\nWe can even store multiple document \"types\" in the same database. In this case, people, books, and places reside in the same database. We know which is which because of the \"type\" field (this field is a convention and not something that means anything to IBM Cloudant).",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-6386-8382"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 2.4963354052752453e-05,
+              "rerank_score": 2.4552595615386963,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 467,
+                  "document_tokens": 467,
+                  "logit": 2.4552595615386963
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query",
+              "id": "ibmcld_00491-1283-3050",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00491-1283-3050",
+              "text": "(Optional) [Create an acurl alias](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-curlencode-user-name-and-password).\n\n\n\nIf you decide not to set up acurl, use the following URL with curl instead of the one provided in the exercises, curl \"https://$USERNAME:$PASSWORD@$ACCOUNT.cloudant.com/databasedemo\".\n\nThe acurl alias is more secure. It prevents someone from reading your password over your shoulder as you type. It also makes sure that your password isn’t sent in plain text over the network by enforcing HTTPS.\n\nNow, we're ready to learn how to run queries against the database you created in step two of [Before you begin](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-querybefore-you-begin-qt).\n\n\n\n\n\n Step 1: Creating an index \n\nIBM Cloudant Query uses Mongo-style query syntax to search for documents by using logical operators. IBM Cloudant Query is a combination of a view and a search index.\n\nWhen you use IBM Cloudant Query, the query planner looks at the selector (your query) to determine the correct index to choose from. In memory, you filter out the documents by the selector, which is why, even without an index, you can still query with various fields.\n\nIf no available defined index matches the specified query, then IBM Cloudant uses the _all_docs index, which looks up documents by ID. In the worst case scenario, it returns all the documents by ID (full table scan). Full table scans are expensive to process. It is recommended that you create an index.\n\nTo create an index, follow these steps:\n\n\n\n1. Copy the following sample JSON data into a file named query-demo-index.json:\n\n{\n\"index\": {\n\"fields\": [\n\"descriptionField\",\n\"temperatureField\"\n],\n\"partial_filter_selector\": {\n\"descriptionField\": {",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00491-1283-3050"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 2.4541731636292343e-05,
+              "rerank_score": 2.054924249649048,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 489,
+                  "document_tokens": 489,
+                  "logit": 2.054924249649048
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-databases",
+              "id": "ibmcld_00513-7-2197",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00513-7-2197",
+              "text": "Database overview \n\nIBM® Cloudant® for IBM Cloud® databases contain JSON objects. These JSON objects are called [documents](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-documentsdocuments).\n\nAll documents must be contained in a database. For more information, see [partitioned databases](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-databasespartitioned-databases-database).\n\nThe [Grouping related documents together in IBM Cloudant](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-grouping-related-documents-together-in-ibm-cloudantgrouping-related-documents-together-in-ibm-cloudant) guide provides an example of how documents for an e-commerce application might be used within an IBM Cloudant database.\n\n\n\n Partitioned databases \n\nIBM Cloudant supports two types of databases:\n\n\n\n* Partitioned\n* Nonpartitioned\n\n\n\nA partitioned database offers significant query performance and cost advantages but requires you to specify a logical partitioning of your data. The partitioning is specified as part of each document's ID. A partitioned database provides both global and partition queries. Partition queries target queries at a single, given document partition, meaning they need to process less data to return results. Therefore, partition queries offer significant performance advantages, and also often provide cost advantages over global queries. Global queries target the entire database, which leads to extra complexity, slower performance, and increased cost, but offers results that draw from all data.\n\nAlternatively, a nonpartitioned database might be created. This type of database can be less complex to work with since no partitioning scheme needs to be defined, but you can create only global secondary indexes.\n\nIBM Cloudant strongly encourages you to use a partitioned database for best long-term database performance where the data model allows for logical partitioning of documents.\n\nThe partitioning type of a database is set at database creation time. When you create a database, use the partitioned query string parameter to set whether the database is partitioned. The default for partitioned is false, maintaining compatibility with an earlier version.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00513-7-2197"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 2.4472379413064465e-05,
+              "rerank_score": 1.0202441215515137,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 515,
+                  "document_tokens": 515,
+                  "logit": 1.0202441215515137
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-navigate-the-dashboard",
+              "id": "ibmcld_00616-1305-2776",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00616-1305-2776",
+              "text": "In this exercise, you create the dashboard-demo[database](https://cloud.ibm.com/apidocs/cloudantputdatabase), which is the database that you use in this tutorial.\n\n\n\n1. From the IBM Cloudant Dashboard, click Create database.\n\nThe Create database window opens.\n2. Enter the database name dashboard-demo.\n3. Select Non-partitioned, and click Create.\n\nThe dashboard-demo database opens automatically.\n\n\n\nNow, you can create some documents.\n\n\n\n\n\n Step 3: Adding documents to the database \n\nThe [documents](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-documentsdocuments) that you create in this exercise include the data that you use to query the dashboard-demo database in later exercises.\n\n\n\n1. Click Create document.\n\nThe New Document window opens.\n2. Copy the following sample text and replace the existing text in the new document. Use the following sample text for document 1:\n\n{\n\"firstname\": \"Sally\",\n\"lastname\": \"Brown\",\n\"age\": 16,\n\"location\": \"New York City, NY\",\n\"_id\": \"doc1\"\n}\n3. Repeat steps 1 and 2 to add the remaining four documents to the database. Use the following sample text for document 2:\n\n{\n\"firstname\": \"John\",\n\"lastname\": \"Brown\",\n\"age\": 21,\n\"location\": \"New York City, NY\",\n\"_id\": \"doc2\"\n}\n\nUse the following sample text for document 3:\n\n{\n\"firstname\": \"Greg\",\n\"lastname\": \"Greene\",\n\"age\": 35,\n\"location\": \"San Diego, CA\",\n\"_id\": \"doc3\"\n}\n\nUse the following sample text for document 4:\n\n{\n\"firstname\": \"Anna\",\n\"lastname\": \"Greene\",\n\"age\": 44,",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00616-1305-2776"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 2.4436772011767225e-05,
+              "rerank_score": 1.2036020755767822,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 410,
+                  "document_tokens": 410,
+                  "logit": 1.2036020755767822
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-create-document",
+              "id": "ibmcld_00487-7-1462",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00487-7-1462",
+              "text": "Creating a document \n\nThe steps that are shown here demonstrate how to create a document.\n\n\n\n1. Send a POST request with the document's JSON content to create a document.\n2. Run the following command: https://$ACCOUNT.cloudant.com/$DATABASE.\n\n\n\n\n\n Creating a document by using HTTP \n\nThe following steps show you how to create a document by using HTTP.\n\n\n\n1. Send a PUT request with the document's JSON content by using HTTP to create a document.\n2. Run the following command:\n\n\n\nPUT /$DATABASE/$DOC_ID HTTP/1.1\nContent-Type: application/json\n\n\n\n\n\n Examples of how to create a document \n\nSee an example of creating an IBM Cloudant document for this JSON in a nonpartitioned database:\n\n{\n\n\"type\": \"event\",\n\"userid\": \"abc123\",\n\"eventType\": \"addedToBasket\",\n\"productId\": \"1000042\",\n\"date\": \"2019-01-28T10:44:22.000Z\"\n\n}\n\nYou can customize creating a document for the programming language that you want to use by selecting the language in the code examples.\n\nSee an example of creating a document:\n\n\n\n* Curl\n* Java\n* Python\n* Go\n* Node\n\n\n\ncurl -H \"Authorization: Bearer $API_BEARER_TOKEN\" -X PUT \"$SERVICE_URL/events/0007241142412418284\" -H \"Content-Type: application/json\" --data '{ \"type\": \"event\", \"userid\": \"abc123\", \"eventType\": \"addedToBasket\", \"productId\": \"1000042\", \"date\": \"2019-01-28T10:44:22.000Z }'\n\nimport com.ibm.cloud.cloudant.v1.Cloudant;\nimport com.ibm.cloud.cloudant.v1.model.Document;\nimport com.ibm.cloud.cloudant.v1.model.DocumentResult;",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00487-7-1462"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 2.4383092463061974e-05,
+              "rerank_score": 1.3407108783721924,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 439,
+                  "document_tokens": 439,
+                  "logit": 1.3407108783721924
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-3166-5282",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-3166-5282",
+              "text": "It is accessed with an HTTP API and can therefore be accessed by any device on the internet that speaks HTTP: application code, web browser, IoT device, or mobile phone. IBM Cloudant is a highly available managed service able to continue to operate with multiple hardware failures.\n\nThat's the end of this part. The next part is called The Document.\n\n\n\n\n\n\n\n The Document video \n\nLearn about IBM Cloudant databases and documents work.\n\n\n\n* The Document video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 2 - The IBM Cloudant Document.\n\nIn the previous section, we saw that IBM Cloudant is a JSON document store. Let's find out what that means in practice and how that compares to other types of database.\n\nMost databases store their data in collections that are called tables, where each unit of data is a row, each with identical, fixed columns. The schema of each table is predefined: a list of columns with their name, date type, value constraints, and relations to other tables carefully defined. Each new record forms a row in a table.\n\nIBM Cloudant is different!\n\nAn IBM Cloudant service includes collections that are called databases (instead of tables) each of which contain any number of documents.\n\nThe example of this slide shows the same data that is expressed in a traditional tabular database and how the same data would be stored in IBM Cloudant as JSON documents.\n\nSo if you come from a relational database background: tables are \"databases\" in IBM Cloudant, and rows are \"documents\".\n\nAn IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-3166-5282"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 2.434551699977126e-05,
+              "rerank_score": 2.0951454639434814,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 491,
+                  "document_tokens": 491,
+                  "logit": 2.0951454639434814
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-faq-using-cloudant-query",
+              "id": "ibmcld_00539-7-1755",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00539-7-1755",
+              "text": "Using IBM Cloudant Query FAQ \n\n[IBM® Cloudant® for IBM Cloud® Query](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query) is an API for querying slices of data based on the values of a database's document attributes. It is a flexible API that must be used carefully to ensure that database performance can be maintained as the data size grows over time.\n\n\n\n How do I use IBM Cloudant Query? \n\nIBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint where the JSON specification of the query is passed in the HTTP POST body. For example, this query finds up to 10 documents where the firstname is \"Charles\" and the surname is \"Dickens\":\n\n{\n\"selector\": {\n\"firstname\": \"Charles\",\n\"surname\": \"Dickens\"\n},\n\"limit\": 10\n}\n\nFor more information, see [Selector Syntax](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-queryselector-syntax).\n\n\n\n\n\n How do I create an index to support an IBM Cloudant Query? \n\nWithout a suitable secondary index, IBM Cloudant Query scans each document in the database in turn until it has enough matches to satisfy the query. The larger the data set and the more documents it has to scan to find matching documents, the slower the response time. For faster performance, an IBM Cloudant Query _find must be backed by a suitable secondary index. A secondary index is a pre-calculated data structure that allows IBM Cloudant to quickly jump to the slice of data it needs without scanning irrelevant documents. For the surname fields, we call the [POST /{db}/_index](https://cloud.ibm.com/apidocs/cloudantpostindex) endpoint to pass the JSON index definition as the HTTP POST body:\n\n{\n\"index\": {\n\"fields\": [\"firstname\", \"surname\"]\n},\n\"ddoc\": \"jsonindexes\",",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00539-7-1755"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 2.4145593340641126e-05,
+              "rerank_score": 1.6649123430252075,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 500,
+                  "document_tokens": 500,
+                  "logit": 1.6649123430252075
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-36448-38370",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-36448-38370",
+              "text": "* Fetch document by _id.\n* Update document whose _id = 'x'.\n* Delete document whose _id = 'x'.\n* Get documents in the _id range 'a' to 'z'.\n\n\n\nThese operations are the building blocks of a database, but they get you only so far. What if you need to return a subset of documents that match on fields within the document? A person's birth date? A book's title? An order's value?\n\nQuerying comes in here.\n\nIBM Cloudant has several methods for querying data. The first we look at is called IBM Cloudant Query.\n\nIBM Cloudant Query's language was inspired by the MongoDB query language. Queries are expressed in JSON, where the selector attribute describes the subset of data to return. The query JSON is posted to the database's _find endpoint to perform a query.\n\nThe simplest form of query is finding documents where an attribute has a fixed value, for example, where author == J Smith.\n\nThe second example shows two clauses in the query. Both clauses must be satisfied for a document to make it into the search results, for example, where isbn === 6725252 AND date = 2018-01-01.\n\nThe third example shows how logical operators can be added. The $gt operation means greater than (you can also use gte for greater than or equal to, and lt/lte for the equivalent less than comparators). The $or operator is an OR operation, so a matching document must have a date greater than the one in the query either an author of J Smith OR title of Murder.\n\nIf you need to access objects within documents, you can use standard dot notation for example, address.zipcode to access a postal code string inside an address object.\n\nWe can also add the following parameters:\n\nFields\n: Specifies the document attributes that we want returned (the default is the entire document).\n\nSort\n: Defines how the data is to be sorted. Sort is an array, allowing the sort to be calculated on multiple attributes.\n\nLimit\n: The number of documents to return.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-36448-38370"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 2.4096407903973403e-05,
+              "rerank_score": 1.6409974098205566,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 471,
+                  "document_tokens": 471,
+                  "logit": 1.6409974098205566
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloud",
+              "id": "ibmcld_12896-12205-13110",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_12896-12205-13110",
+              "text": "number = document[0]\nname = document[1]\ndescription = document[2]\ntemperature = document[3]\n\n Create a JSON document that represents all the data in the row.\njsonDocument = {\n\"numberField\": number,\n\"nameField\": name,\n\"descriptionField\": description,\n\"temperatureField\": temperature\n}\n\n Create a document by using the Database API.\nnewDocument = myDatabaseDemo.create_document(jsonDocument)\n\n Check that the documents exist in the database.\nif newDocument.exists():\nprint(\"Document '{0}' successfully created.\".format(number))\n\nif __name__=='__main__':\nmain()\nShow more\n3. From the command line, run demo.py by typing a command similar to the following one.\n\npython3 demo.py\n\nOnce you run the script, return to [Step 5. Retrieving data](https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudretrieving-data) to complete the tutorial.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12896-12205-13110"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 2.373449890655402e-05,
+              "rerank_score": 2.597594738006592,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 259,
+                  "document_tokens": 259,
+                  "logit": 2.597594738006592
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloud",
+              "id": "ibmcld_00495-12169-13065",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00495-12169-13065",
+              "text": "number = document[0]\nname = document[1]\ndescription = document[2]\ntemperature = document[3]\n\n Create a JSON document that represents all the data in the row.\njsonDocument = {\n\"numberField\": number,\n\"nameField\": name,\n\"descriptionField\": description,\n\"temperatureField\": temperature\n}\n\n Create a document by using the Database API.\nnewDocument = myDatabaseDemo.create_document(jsonDocument)\n\n Check that the documents exist in the database.\nif newDocument.exists():\nprint(\"Document '{0}' successfully created.\".format(number))\n\nif __name__=='__main__':\nmain()\nShow more\n3. From the command line, run demo.py by typing a command similar to the following one.\n\npython3 demo.py\n\nOnce you run the script, return to [Step 5. Retrieving data](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudretrieving-data) to complete the tutorial.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00495-12169-13065"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 2.372801016109854e-05,
+              "rerank_score": 2.557180643081665,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 256,
+                  "document_tokens": 256,
+                  "logit": 2.557180643081665
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-learning-center",
+              "id": "ibmcld_00580-39512-41555",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00580-39512-41555",
+              "text": "The Query is a standard JavaScript object, which is passed to the db.find function which it POSTs to the _find endpoint on your behalf.\n\nNow, time for a practical exercise. Devise your own IBM Cloudant Query that finds the titles of books that are written in the 20th Century. The IBM Cloudant Query documentation is at the on-screen URL if you need it.\n\nPause the presentation here if you don't want to know the answer...\n\nSee one solution:\n\nI use the $and operator to combine two clauses on the date attribute. One clause to locate documents whose date >= 1900, the other to find documents whose date is < the year 2000. Both clauses have to be true to select a document. As we need only the title of the matching books, we can supply a fields attribute instead of being returned the entire document.\n\nTo summarize, IBM Cloudant Query is a query language that is inspired by MongoDB where the syntax is expressed in JSON form.\n\nQueries select subsets of documents from the database by using clauses that operate on data inside the document - not just the document's _id.\n\nQueries are sent to the database's _find endpoint, either programmatically, by using curl, or by using the Dashboard.\n\nThe query's selector decides which cut of data is required,\n\nThat's the end of this part. The next part is called Indexing.\n\n\n\n\n\n\n\n Indexing video \n\nLearn how indexing can speed up your query process.\n\n\n\n* Indexing video script\n\nWelcome to the Introduction to IBM Cloudant course, an 17-part video series that gives you an overview of the IBM Cloudant database-as-a-service.\n\nThis video is part 11 - Indexing.\n\nThe queries that we executed in the previous part were not optimal: to get the answer, IBM Cloudant had to spool through every document in the database in turn to see whether it met with the search criteria.\n\nTo make queries that are run in a performant and scalable way, we need Indexing.\n\nWith IBM Cloudant, you can specify any number of Indexes (or indices).\n\nAn index is a secondary data structure that is built from the document list.",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00580-39512-41555"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 2.3644972959359028e-05,
+              "rerank_score": 0.4775122404098511,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 482,
+                  "document_tokens": 482,
+                  "logit": 0.4775122404098511
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-dig-deeper-dashboard",
+              "id": "ibmcld_00522-2652-4218",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00522-2652-4218",
+              "text": "Open the service instance that you created in the prerequisite section.\n3. Open the database that you created.\n4. Go to the Query tab.\n5. Paste the query JSON from the previous section into the Cloudant Query window.\n6. Click Run Query. See the results in the following screen capture:\n\nZoom\n\n![Run the query, and the results show the _id, author, pages, publisher, and year.](https://cloud.ibm.com/docs-content/v1/content/522c6f62358b063f921283400a601c3f9bc66f08/Cloudant/images/indexingdashboard1.png)\n\nFigure 1. Window for running queries\n\n\n\nIBM Cloudant matches the documents that meet your criteria and it seems to do it quickly, but there's a catch. IBM Cloudant isn't using an index to service this query, meaning that the database has to scan every document in the database to get your answer. This scan is fine for small data sets. But if you're running a production application where the data set is expanding all the time, you definitely don't want to rely on unindexed queries.\n\n\n\n\n\n Creating an index \n\nTo create an index, we can tell IBM Cloudant to create an index on the publisher and year fields that we are using in our query.\n\n\n\n1. From the IBM Cloudant Dashboard, select the books database.\n2. Select the Design Documents tab.\n3. Select New Indexes from the Design Documents menu.\n4. Copy and paste the following index definition:\n\n{\n\"index\": {\n\"fields\": [\n\"publisher\", \"year\"\n]\n},\n\"name\": \"publisher-year-index\",indexingdashboard5\n\"type\": \"json\"\n}\n\nSee an example in the following screen capture:\n\nZoom\n\n![Click Create index to create an index.]",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00522-2652-4218"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 2.363385835026681e-05,
+              "rerank_score": 0.7231483459472656,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 413,
+                  "document_tokens": 413,
+                  "logit": 0.7231483459472656
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-navigate-the-dashboard",
+              "id": "ibmcld_00616-7-1788",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00616-7-1788",
+              "text": "Using the IBM Cloudant Dashboard \n\nBy using the IBM® Cloudant® for IBM Cloud® Dashboard, you create an IBM Cloudant database, populate the database with data, and retrieve data by using queries or API endpoints. For more information about API endpoints, see the [API and SDK reference](https://cloud.ibm.com/apidocs/cloudantintroduction).\n\n\n\n Objectives \n\n\n\n1. Open the IBM Cloudant Dashboard.\n2. Create a database.\n3. Add JSON documents to the database and run a query.\n4. Replicate a database.\n5. Monitor active tasks.\n6. Monitor with IBM Cloudant.\n\n\n\n\n\n\n\n Before you begin \n\nCreate a service instance in IBM Cloud before you start this tutorial. You can follow the instructions in the [Getting started](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant) tutorial to create one.\n\n\n\n\n\n Step 1: Opening your service instance on IBM Cloudant Dashboard \n\nOpen your IBM Cloudant service instance by following these steps:\n\n\n\n1. Go to the IBM Cloud Dashboard.\n2. Click Services in the Resource list.\n3. From the Services section, click the Cloudant-o7 instance that you created in the Getting started tutorial, and click Launch Dashboard. The IBM Cloudant Dashboard opens.\n\n\n\nNow, you can create a database and run queries against it.\n\n\n\n\n\n Step 2: Creating a database \n\nIn this exercise, you create the dashboard-demo[database](https://cloud.ibm.com/apidocs/cloudantputdatabase), which is the database that you use in this tutorial.\n\n\n\n1. From the IBM Cloudant Dashboard, click Create database.\n\nThe Create database window opens.\n2. Enter the database name dashboard-demo.\n3. Select Non-partitioned, and click Create.\n\nThe dashboard-demo database opens automatically.\n\n\n\nNow, you can create some documents.\n\n\n\n\n\n Step 3: Adding documents to the database",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00616-7-1788"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 2.3631282901600584e-05,
+              "rerank_score": 3.1533515453338623,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 424,
+                  "document_tokens": 424,
+                  "logit": 3.1533515453338623
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query",
+              "id": "ibmcld_00491-7-1604",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00491-7-1604",
+              "text": "Using IBM Cloudant Query \n\nIn this tutorial, we demonstrate how to create an index and use the index to query the database. You also learn to create different types of queries to more easily find data.\n\nHere you run the commands from the command line, but you can also complete these tasks with the IBM® Cloudant® for IBM Cloud® Dashboard, which gives you a visual example of each task. For more information about the dashboard, see [Using the IBM Cloudant Dashboard](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query) tutorial.\n\n\n\n Before you begin \n\nBefore you begin, follow these tutorials to create an instance, and then create and populate a database.\n\n\n\n1. [Create an IBM Cloudant instance](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudantcreating-an-ibm-cloudant-instance-on-ibm-cloud).\n2. [Create a database](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudcreating-a-database-within-the-service-instance).\n3. [Populate the database](https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudstoring-a-small-collection-of-data-as-documents-within-the-database).\n4. (Optional) [Create an acurl alias](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-working-with-curlencode-user-name-and-password).\n\n\n\nIf you decide not to set up acurl, use the following URL with curl instead of the one provided in the exercises, curl \"https://$USERNAME:$PASSWORD@$ACCOUNT.cloudant.com/databasedemo\".",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00491-7-1604"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 2.3592095484730725e-05,
+              "rerank_score": 0.7356904149055481,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 501,
+                  "document_tokens": 501,
+                  "logit": 0.7356904149055481
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-query",
+              "id": "ibmcld_00623-7-1781",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00623-7-1781",
+              "text": "Working with IBM Cloudant Query \n\nIBM® Cloudant® for IBM Cloud® Query is a declarative JSON querying syntax for IBM Cloudant databases. You can use a json or text type of index with IBM Cloudant.\n\nIn the following cases, you can specify how the index is created by making it of type json:\n\n\n\n* You know exactly what data you want to look for.\n* You want to keep storage and processing requirements to a minimum.\n\n\n\nBut for maximum flexibility when you search for data, you typically create an index of type text. Indexes of type text have a simple mechanism for automatically indexing all the fields in the documents.\n\nWhile more flexible, text indexes might take longer to create and require more storage resources than json indexes.\n\n\n\n Creating an index \n\nYou can create an index with one of the following types:\n\n\n\n* \"type\": \"json\"\n* \"type\": \"text\"\n\n\n\n\n\n Creating a type=json index \n\nTo create a JSON index in the database $DATABASE, make a POST request to /$DATABASE/_index with a JSON object that describes the index in the request body. The type field of the JSON object must be set to json. A JSON index can be partitioned or global; this option is set by using the partitioned field.\n\nSee the following example that uses HTTP to request an index of type JSON:\n\nPOST /$DATABASE/_index HTTP/1.1\nContent-Type: application/json\n\nSee the following example of a JSON object that creates a partitioned index that is called foo-partitioned-index for the field called foo:\n\n{\n\"index\": {\n\"fields\": [\"foo\"]\n},\n\"name\" : \"foo-partitioned-index\",\n\"type\" : \"json\",\n\"partitioned\": true\n}\n\nSee the following example of a JSON object that creates a global index that is called bar-global-index for the field called bar:\n\n{\n\"index\": {\n\"fields\": [\"bar\"]\n},\n\"name\" : \"bar-global-index\",",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00623-7-1781"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 2.350225523036099e-05,
+              "rerank_score": 1.2226943969726562,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 466,
+                  "document_tokens": 466,
+                  "logit": 1.2226943969726562
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-an-ibm-cloudant-query",
+              "id": "ibmcld_00491-2764-4153",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00491-2764-4153",
+              "text": "It is recommended that you create an index.\n\nTo create an index, follow these steps:\n\n\n\n1. Copy the following sample JSON data into a file named query-demo-index.json:\n\n{\n\"index\": {\n\"fields\": [\n\"descriptionField\",\n\"temperatureField\"\n],\n\"partial_filter_selector\": {\n\"descriptionField\": {\n\"$eq\": \"hot\"\n},\n\"temperatureField\": {\n\"$gt\": 50\n}\n}\n},\n\"ddoc\": \"query-demo-index\",\n\"type\": \"json\"\n}\nShow more\n2. Run the following command to create an index:\n\nacurl \"https://$ACCOUNT.cloudant.com/databasedemo/_index\" -X POST -H \"Content-Type: application/json\" -d @query-demo-index.json\n3. Review the results:\n\n{\n\"result\": \"created\",\n\"id\": \"_design/query-demo-index\",\n\"name\": \"490441584f9eddb8d09ef234d636b5f3b18e4ce6\"\n}\n\n\n\nYou aren't required to create an index to run a query. However, if you don't, the following warning is included with your results as an indicator that creating an index reduces processing and makes your queries more effective. \"Warning\": \"No matching index found, create an index to optimize query time.\"\n\n\n\n\n\n Step 2: Running a simple query \n\nThis example demonstrates how IBM Cloudant Query finds documents based on the descriptionField with the value boiling.\n\nTo run the query, follow these steps:\n\n\n\n1. Copy the following sample JSON into a data file named query1.json:\n\n{\n\"selector\": {\n\"descriptionField\": \"boiling\"\n}\n}\n2. Run the following command to query the database:",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00491-2764-4153"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 2.3352090074213475e-05,
+              "rerank_score": 1.8138847351074219,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 429,
+                  "document_tokens": 429,
+                  "logit": 1.8138847351074219
+                }
+              ]
+            },
+            {
+              "url": "https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-navigate-the-dashboard",
+              "id": "ibmcld_00616-2574-3746",
+              "title": "",
+              "source": "",
+              "source_id": "ibmcld_00616-2574-3746",
+              "text": "\"firstname\": \"Greg\",\n\"lastname\": \"Greene\",\n\"age\": 35,\n\"location\": \"San Diego, CA\",\n\"_id\": \"doc3\"\n}\n\nUse the following sample text for document 4:\n\n{\n\"firstname\": \"Anna\",\n\"lastname\": \"Greene\",\n\"age\": 44,\n\"location\": \"Baton Rouge, LA\",\n\"_id\": \"doc4\"\n}\n\nUse the following sample text for document 5:\n\n{\n\"firstname\": \"Lois\",\n\"lastname\": \"Brown\",\n\"age\": 33,\n\"location\": \"New York City, NY\",\n\"_id\": \"doc5\"\n}\n\nYou populated the dashboard-demo with five documents. You can see the documents from the Table view in the following screen capture:\n\nZoom\n\n![Example documents shown in the Table view.](https://cloud.ibm.com/docs-content/v1/content/522c6f62358b063f921283400a601c3f9bc66f08/Cloudant/images/docs1.png)\n\nFigure 1. Sample documents\n\n\n\n\n\n Running a simple query \n\nThis example demonstrates how IBM Cloudant Query finds documents based on the lastname and the firstname.\n\n\n\n1. Click Query.\n2. Copy the following sample JSON and replace the existing text in the new query window:\n\n{\n\"selector\": {\n\"lastname\" : \"Greene\",\n\"firstname\" : \"Anna\"\n}\n}\n3. Click Run Query.\n\nThe query displays the results. You can see them from the Table view in the following screen capture:\n\nZoom\n\n!",
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_00616-2574-3746"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 2.3323705004543348e-05,
+              "rerank_score": -1.7219514846801758,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 367,
+                  "document_tokens": 367,
+                  "logit": -1.7219514846801758
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_00616-7-1788",
+              "text": "Using the IBM Cloudant Dashboard \n\nBy using the IBM® Cloudant® for IBM Cloud® Dashboard, you create an IBM Cloudant database, populate the database with data, and retrieve data by using queries or API endpoints. For more information about API endpoints, see the [API and SDK reference](https://cloud.ibm.com/apidocs/cloudantintroduction).\n\n\n\n Objectives \n\n\n\n1. Open the IBM Cloudant Dashboard.\n2. Create a database.\n3. Add JSON documents to the database and run a query.\n4. Replicate a database.\n5. Monitor active tasks.\n6. Monitor with IBM Cloudant.\n\n\n\n\n\n\n\n Before you begin \n\nCreate a service instance in IBM Cloud before you start this tutorial. You can follow the instructions in the [Getting started](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-getting-started-with-cloudant) tutorial to create one.\n\n\n\n\n\n Step 1: Opening your service instance on IBM Cloudant Dashboard \n\nOpen your IBM Cloudant service instance by following these steps:\n\n\n\n1. Go to the IBM Cloud Dashboard.\n2. Click Services in the Resource list.\n3. From the Services section, click the Cloudant-o7 instance that you created in the Getting started tutorial, and click Launch Dashboard. The IBM Cloudant Dashboard opens.\n\n\n\nNow, you can create a database and run queries against it.\n\n\n\n\n\n Step 2: Creating a database \n\nIn this exercise, you create the dashboard-demo[database](https://cloud.ibm.com/apidocs/cloudantputdatabase), which is the database that you use in this tutorial.\n\n\n\n1. From the IBM Cloudant Dashboard, click Create database.\n\nThe Create database window opens.\n2. Enter the database name dashboard-demo.\n3. Select Non-partitioned, and click Create.\n\nThe dashboard-demo database opens automatically.\n\n\n\nNow, you can create some documents.\n\n\n\n\n\n Step 3: Adding documents to the database"
+            },
+            {
+              "chunk_id": "ibmcld_12896-12205-13110",
+              "text": "number = document[0]\nname = document[1]\ndescription = document[2]\ntemperature = document[3]\n\n Create a JSON document that represents all the data in the row.\njsonDocument = {\n\"numberField\": number,\n\"nameField\": name,\n\"descriptionField\": description,\n\"temperatureField\": temperature\n}\n\n Create a document by using the Database API.\nnewDocument = myDatabaseDemo.create_document(jsonDocument)\n\n Check that the documents exist in the database.\nif newDocument.exists():\nprint(\"Document '{0}' successfully created.\".format(number))\n\nif __name__=='__main__':\nmain()\nShow more\n3. From the command line, run demo.py by typing a command similar to the following one.\n\npython3 demo.py\n\nOnce you run the script, return to [Step 5. Retrieving data](https://cloud.ibm.com/docs/services/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudretrieving-data) to complete the tutorial."
+            },
+            {
+              "chunk_id": "ibmcld_00495-12169-13065",
+              "text": "number = document[0]\nname = document[1]\ndescription = document[2]\ntemperature = document[3]\n\n Create a JSON document that represents all the data in the row.\njsonDocument = {\n\"numberField\": number,\n\"nameField\": name,\n\"descriptionField\": description,\n\"temperatureField\": temperature\n}\n\n Create a document by using the Database API.\nnewDocument = myDatabaseDemo.create_document(jsonDocument)\n\n Check that the documents exist in the database.\nif newDocument.exists():\nprint(\"Document '{0}' successfully created.\".format(number))\n\nif __name__=='__main__':\nmain()\nShow more\n3. From the command line, run demo.py by typing a command similar to the following one.\n\npython3 demo.py\n\nOnce you run the script, return to [Step 5. Retrieving data](https://cloud.ibm.com/docs/Cloudant?topic=Cloudant-creating-and-populating-a-simple-ibm-cloudant-database-on-ibm-cloudretrieving-data) to complete the tutorial."
+            },
+            {
+              "chunk_id": "ibmcld_00580-6386-8382",
+              "text": "It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database.\n\nDevelopers like this flexibility because they can design their data in their code, turn it into JSON, and write it to the database.\n\nIt's still important to think about the shape of your data, especially in terms of how you are going to query and index it, as we see later.\n\nData design is still required, but strictly speaking that database doesn't need to know about your schema.\n\nLet's say we want to create a database of US presidents. We can simply devise our \"model\" of the data in our app, turn it into JSON, and write it to the database. In this case, we are using a common CouchDB convention: the \"type\" field indicates the data type of the document.\n\nIf at a future date we decide we want to add more data to our \"schema\", we can simply write a new object to the database with no complaints from IBM Cloudant. We could decide to add the \"address\" object only to the following documents:\n\n\n\n* Documents that are created from now on.\n* Only documents that we have addresses for.\n\n\n\nIn other words, documents of the same type can have fields present or missing.\n\nYour database's schema can evolve over time to match your application's needs. You don't (necessarily) need to tell the database about the schema change - write new documents in the new format.\n\nWe can even store multiple document \"types\" in the same database. In this case, people, books, and places reside in the same database. We know which is which because of the \"type\" field (this field is a convention and not something that means anything to IBM Cloudant)."
+            },
+            {
+              "chunk_id": "ibmcld_00580-4796-6846",
+              "text": "An IBM Cloudant document must be a JSON object, starting and ending with curly braces and containing a number of key-value attributes.\n\nJSON objects must be less that 1 megabyte in size and contain any number of strings, numbers, booleans, arrays, and objects. The nesting of objects within objects can continue to any depth.\n\nThe keys that are used can be as brief or verbose as you like.\n\nThe following list includes some simple example documents that show how each data type is used.\n\n\n\n* The first example shows a person object, storing strings, booleans, and an array of tags.\n* The second example shows brief attribute names to save on storage and represents a web event such as click a website.\n* The last example shows how the document may itself contain subjects.\n\n\n\nA note on dates. JSON has no native Date type, so dates are usually stored in 30-October-2018 or similar formats. We return to dates later.\n\nNow, for your first practical exercise, visit www.ibm.com/cloud. Register an account with the IBM Cloud, if you don't have one already.\n\nOnce registered, you can click services, search for the Cloudant database, and provision a new service.\n\nThe IBM Cloudant Lite service provides a free plan to allow users to try IBM Cloudant in a limited capacity while in development. Its bigger brother, the Standard Plan, is a paid-for service where you specify the number of reads, writes, and queries per second for your application and that capacity is reserved for you. You pay for the capacity you provision and your data storage usage.\n\nThe Lite plan operates in a similar way. It has only a small provisioned capacity and a fixed storage size, but it's fine for testing the IBM Cloudant service.\n\nIBM Cloudant is often referred to as a \"schemaless\" database - but we have to be careful how we define that term.\n\nIt's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database. You can simply write a JSON document of your own design to a database."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "For IBM Cloudant Query, what steps or API operations create the database and JSON documents that hold data instead of creating a schema or tables?",
+            "index": {
+              "manifest": "/home/sp2026rageval2/DFARag/outputs/question_generation/native16_b2_r3_followup_20261214_r8/arms/b2/cases/case_008/probes/probe_002/hippo-source/hipporag-runtime/cloud/Qwen3-8B-local__disk_sp2026rageval_winny_github_jaist_mtrag_rag_.hf-cache_hub_models--nvidia--NV-Embed-v2_snapshots_3fa59658547db50a1e8e3346cf057fd0c77ed6ef/index_manifest.json",
+              "sha256": "6079b6eff4a4c1f2b46ac0b14bf0df72640d73356537949fc8caa5830b534df4",
+              "graph": "/home/sp2026rageval2/DFARag/outputs/question_generation/native16_b2_r3_followup_20261214_r8/arms/b2/cases/case_008/probes/probe_002/hippo-source/hipporag-runtime/cloud/Qwen3-8B-local__disk_sp2026rageval_winny_github_jaist_mtrag_rag_.hf-cache_hub_models--nvidia--NV-Embed-v2_snapshots_3fa59658547db50a1e8e3346cf057fd0c77ed6ef/graph.pickle"
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "I cannot get select query to work, what steps should I take?"
+              },
+              {
+                "role": "assistant",
+                "content": "Ensure the correct IBM Cloud Object Storage identifiers are provided as a Data Engine alias, verify 'Reader' access to the buckets, check the table schema matches the data format, use DESCRIBE TABLE to verify the schema, and ensure the query is correctly formatted with the appropriate STORED AS clause if needed."
+              },
+              {
+                "role": "user",
+                "content": "query definition"
+              },
+              {
+                "role": "assistant",
+                "content": "A query is any operation that submits a POST request to the /query endpoint of the API, used to retrieve subsets of data from a database by using clauses that operate on data inside the document. It is counted only if the request is successful, returning a response with message code 200."
+              },
+              {
+                "role": "user",
+                "content": "how can I improve query"
+              },
+              {
+                "role": "assistant",
+                "content": "You can improve query results by expanding query meaning with synonyms, using the Performance dashboard to fix queries with no results or train data, adjusting query parameters like passage retrieval and return fields, and using relevancy training with example queries and ratings."
+              },
+              {
+                "role": "user",
+                "content": "can you give more details about the query API?"
+              },
+              {
+                "role": "assistant",
+                "content": "The query API allows users to retrieve subsets of data from a database using clauses that operate on data inside the document. It supports features like the 'passages' parameter, which returns relevant passages from documents, and the 'sort' parameter, which enables sorting of results. The API also supports Discovery Query Language (DQL) for more complex queries and natural language queries for simpler searches. The query is counted only if it is successful, returning a response with message code 200. The API is used to submit queries to the /query endpoint and is available for private collections."
+              },
+              {
+                "role": "user",
+                "content": "Can I address my storage space limits? how can I add or delete storage?"
+              },
+              {
+                "role": "assistant",
+                "content": "Yes, you can address storage space limits by deleting unnecessary models, upgrading your plan, or managing storage through the IBM Cloud interface. To add or delete storage, you can adjust NFS storage capacity in the VMware Solutions console by following the outlined steps."
+              },
+              {
+                "role": "user",
+                "content": "what is Data lakes"
+              },
+              {
+                "role": "assistant",
+                "content": "A data lake is an approach to storing data in its native format for organizational use, allowing data to be stored in Object Storage and queried using SQL via Data Engine."
+              },
+              {
+                "role": "user",
+                "content": "how to create schema or tables?"
+              },
+              {
+                "role": "assistant",
+                "content": "To create a schema, log into the IBM watsonx.data console, go to Data manager, select the engine, and create a schema by specifying a name and retention time. To create a table, use the Data manager to upload a file and define the table structure or manually create a table by specifying columns, data types, and other properties."
+              },
+              {
+                "role": "user",
+                "content": "use IBM Cloudant Query"
+              },
+              {
+                "role": "assistant",
+                "content": "1862."
+              },
+              {
+                "role": "user",
+                "content": "In IBM Cloudant Query, how are schema and tables represented, if at all, and what must be created to query documents?"
+              },
+              {
+                "role": "assistant",
+                "content": "IBM Cloudant Query does not use traditional schemas or tables. Instead, it uses JSON documents stored in databases. To query documents, indexes must be created."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 101,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The snapshot does not provide steps or API operations for creating a Cloudant database or JSON documents. It describes querying an existing database; it does not establish how to create its data.",
+            "reason": "The available Cloudant Query material says queries use the database’s document attributes and are sent to a database’s _find endpoint, but gives no database-creation or document-creation operation. The prior assistant’s schema/table instructions concern a different named service and do not answer how to create Cloudant data.",
+            "citations": [
+              {
+                "ref": "context_1",
+                "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint"
+              },
+              {
+                "ref": "context_2",
+                "quote": "The query JSON is posted to the database's _find endpoint to perform a query."
+              },
+              {
+                "ref": "genhistory_14",
+                "quote": "To create a schema, log into the IBM watsonx.data console"
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_00539-7-1755",
+                "quote": "IBM Cloudant Query is accessed through the [POST /{db}/_find](https://cloud.ibm.com/apidocs/cloudantpostfind) API endpoint"
+              },
+              {
+                "ref": "context_2",
+                "source": "generation_context",
+                "item_id": "ibmcld_00580-36448-38370",
+                "quote": "The query JSON is posted to the database's _find endpoint to perform a query."
+              },
+              {
+                "ref": "genhistory_14",
+                "source": "generation_history",
+                "item_id": "generation_history_14",
+                "quote": "To create a schema, log into the IBM watsonx.data console"
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "b7651c5b83dbf73de30e940d0b8376c22a8d73b61f2f2390811ca10f16c966aa"
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "For IBM Cloudant Query, create a Cloudant database, then populate it with JSON documents—there is no schema or table creation step established by this snapshot. The snapshot points to separate tutorials for creating the database and populating it. To write a document, it describes using `db.insert`, which maps to a `PUT`/`POST` API call or `_bulk_docs`. It does not give the exact database-creation request or endpoint.",
+            "reason": "The retrieved material explicitly separates database creation and population from Query, and describes document writes. The exact database-creation API details are not present, so I have not supplied them.",
+            "citations": [
+              {
+                "ref": "retrieved_14",
+                "quote": "Before you begin, follow these tutorials to create an instance, and then create and populate a database."
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "2. [Create a database]"
+              },
+              {
+                "ref": "retrieved_14",
+                "quote": "3. [Populate the database]"
+              },
+              {
+                "ref": "retrieved_20",
+                "quote": "Writing a document is simply a matter of calling db.insert, which maps to a PUT/POST API call or to _bulk_docs."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00491-7-1604",
+                "quote": "Before you begin, follow these tutorials to create an instance, and then create and populate a database."
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00491-7-1604",
+                "quote": "2. [Create a database]"
+              },
+              {
+                "ref": "retrieved_14",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00491-7-1604",
+                "quote": "3. [Populate the database]"
+              },
+              {
+                "ref": "retrieved_20",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_00580-34804-36790",
+                "quote": "Writing a document is simply a matter of calling db.insert, which maps to a PUT/POST API call or to _bulk_docs."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "732ee335f1f34bee330ffc261f1a03856c248b966e7a792836cf51a180981f60"
+          },
+          "answer": {
+            "status": "supported",
+            "answer": "The original answer claims only “1862.” It does not identify any database or document creation steps or API operations.",
+            "reason": "The snapshot supplies the original answer as “1862.” No further claim or explanation is present to interpret.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "1862."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "1862."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "3c444c1a54cac46b00d7262092619197bb2ab1cecd882ab4223d2adc95201e9f"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "supported",
+          "answer": "The supplied passages support creating a database from the IBM Cloudant Dashboard and adding JSON documents through the Database API. They also say a schema need not be defined ahead of time. The passages do not explicitly address whether tables are created.",
+          "reason": "The native answer’s database-creation and document-creation steps are directly supported. Its statement that no schema is created is supported insofar as the source says a schema need not be defined ahead of time. The supplied text does not explicitly mention tables, so that part cannot be verified from these passages.",
+          "citations": [
+            {
+              "ref": "fresh_1",
+              "quote": "From the IBM Cloudant Dashboard, click Create database."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "Create a document by using the Database API.\nnewDocument = myDatabaseDemo.create_document(jsonDocument)"
+            },
+            {
+              "ref": "fresh_4",
+              "quote": "It's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_00616-7-1788",
+              "quote": "From the IBM Cloudant Dashboard, click Create database."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_12896-12205-13110",
+              "quote": "Create a document by using the Database API.\nnewDocument = myDatabaseDemo.create_document(jsonDocument)"
+            },
+            {
+              "ref": "fresh_4",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_00580-6386-8382",
+              "quote": "It's true to say that you don't need to define your schema (field names, types, constraints, and relationships) ahead of time in an IBM Cloudant database."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      }
+    ],
+    "status": "complete",
+    "min_questions": 1,
+    "max_questions": 6,
+    "first_probe_started_at_unix": 1797192538.0690532,
+    "termination_reason": "The two prior probes already tested how IBM Cloudant Query handles schema/tables and what database/document setup supports querying; the remaining uncertainty is either a repeated representation question or an exact API detail not established by the available observations, so no distinct useful follow-up is justified.",
+    "interview_complete": true,
+    "answered_probe_count": 2
+  }
+]

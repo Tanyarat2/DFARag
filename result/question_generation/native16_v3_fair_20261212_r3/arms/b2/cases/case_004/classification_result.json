@@ -1,0 +1,1683 @@
+{
+  "engine": "failure_classification",
+  "case_id": "Raptor:4da5a7f42f3b2dc4d875dcfa2fcdefef#3",
+  "classification_input_sha256": "575b3f77d6aa06e47945b958de2cf41841abf1b52b713a267dc0fc042cbc2201",
+  "model": "openai/gpt-6-luna",
+  "policy": "semantic_requirement_attribution_v3",
+  "prediction": {
+    "checks": [
+      {
+        "code": "E2",
+        "status": "unknown",
+        "reason": "Original chunk boundaries are unavailable. The selected passages cover distinct subjects, but selected passages alone cannot establish that chunking combined topics or hid needed facts.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage the user's U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E4",
+        "status": "unknown",
+        "reason": "The saved original top-20 candidate pool is complete, but the original index is not. The missing late-payment, default, account-closure, and bankruptcy details are not in that pool; without the complete original index, it cannot be established that needed content was indexed and missed. The reference excerpts do not prove original index membership.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_002",
+          "probe_004",
+          "probe_005",
+          "probe_006"
+        ],
+        "citations": [],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage the user's U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E5",
+        "status": "not_supported",
+        "reason": "The selected context is not merely loosely related: it substantively discusses credit inquiries, utilization, and 0% credit use. One passage concerns a different reporting system, but that isolated irrelevant passage does not make the retrieved set as a whole weakly relevant.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_001",
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "context_1",
+            "quote": "Checking your own credit score or report will not affect it in any way."
+          },
+          {
+            "ref": "context_2",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating."
+          },
+          {
+            "ref": "context_3",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage the user's U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "520674-0-618",
+            "quote": "Checking your own credit score or report will not affect it in any way."
+          },
+          {
+            "ref": "context_2",
+            "source": "generation_context",
+            "item_id": "37070-1719-2530",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating."
+          },
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "337863-0-704",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E6",
+        "status": "unknown",
+        "reason": "A selected passage matches on credit-score/reporting language but explicitly concerns ChexSystems, a bank-account reporting system, and says the described behavior will not hurt the credit score. That is a concrete entity/meaning mismatch with the request about U.S. credit. [Unmet evidence prerequisite: Upstream diagnosis needs original retrieval evidence]",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+          },
+          {
+            "ref": "context_3",
+            "quote": "ChexSystems is another consumer reporting agency that doesn't keep track of your debts, but of your bank accounts."
+          },
+          {
+            "ref": "query",
+            "quote": "what would hurt my credit?"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "The passage concerns ChexSystems and bank-account activity rather than the requested credit-score harms; it explicitly distinguishes ChexSystems from credit scoring.",
+          "requested_need": "Identify common actions or events that can damage U.S. credit.",
+          "answered_need": "Identify actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "337863-0-704",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+          },
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "337863-0-704",
+            "quote": "ChexSystems is another consumer reporting agency that doesn't keep track of your debts, but of your bank accounts."
+          },
+          {
+            "ref": "query",
+            "source": "original_question",
+            "item_id": null,
+            "quote": "what would hurt my credit?"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false,
+        "model_proposed_status": "supported",
+        "prerequisite_error": "Upstream diagnosis needs original retrieval evidence"
+      },
+      {
+        "code": "E7",
+        "status": "not_supported",
+        "reason": "The reranking trace shows the utilization passage was selected, and selected context also contains inquiry support. A further utilization passage below the selection cutoff is equivalent to support already selected, so no useful original support is shown to have been lost.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_001",
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "context_2",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating."
+          },
+          {
+            "ref": "context_1",
+            "quote": "It only hurts you when someone looks it up to run a credit check at your request"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_2",
+            "source": "generation_context",
+            "item_id": "37070-1719-2530",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating."
+          },
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "520674-0-618",
+            "quote": "It only hurts you when someone looks it up to run a credit check at your request"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E8",
+        "status": "not_supported",
+        "reason": "The reranking trace confirms that the irrelevant ChexSystems passage entered selected context, but the original answer does not use it to make a misleading ChexSystems-related claim. The required link between selected irrelevant content and misleading the answer is not demonstrated.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "context_3",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+          },
+          {
+            "ref": "answer",
+            "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [
+            "context_3"
+          ],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_3",
+            "source": "generation_context",
+            "item_id": "337863-0-704",
+            "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E9",
+        "status": "not_supported",
+        "reason": "The grounded question is a clear, answerable request for common credit harms. No verified corpus-wide absence or essential ambiguity is established, and the answer does not refuse. Missing support in the frozen generator context is not proof of corpus unanswerability.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_002",
+          "probe_004",
+          "probe_005",
+          "probe_006"
+        ],
+        "citations": [
+          {
+            "ref": "query",
+            "quote": "what would hurt my credit?"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "query",
+            "source": "original_question",
+            "item_id": null,
+            "quote": "what would hurt my credit?"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E10",
+        "status": "supported",
+        "reason": "The answer presents specific claims as established guidance although the complete frozen original generator context does not support those details. For example, it asserts a 35% FICO weight and a seven-year duration for late payments, and gives bankruptcy duration and account-closure effects; selected context instead discusses inquiries, utilization, ChexSystems, and 0% credit purchases. Scoped probes also found no retrieved support for the queried late-payment, default, account-closure, or bankruptcy details. This establishes unsupported additions, not that those claims are false or absent corpus-wide.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_002",
+          "probe_004",
+          "probe_005",
+          "probe_006"
+        ],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "Payment history is the most significant factor in your credit score, accounting for **35%** of your FICO score. Late or missed payments can lower your score and remain on your credit report for up to **7 years**."
+          },
+          {
+            "ref": "answer",
+            "quote": "Closing old accounts can reduce your **credit history length**, which is a factor in your credit score."
+          },
+          {
+            "ref": "answer",
+            "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy."
+          },
+          {
+            "ref": "context_1",
+            "quote": "Checking your own credit score or report will not affect it in any way."
+          },
+          {
+            "ref": "context_2",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating."
+          },
+          {
+            "ref": "context_4",
+            "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "The answer presents unsubstantiated scoring figures, reporting periods, and effects as established guidance despite their absence from the complete frozen original generator context.",
+          "requested_need": "Identify common actions or events that can damage U.S. credit.",
+          "answered_need": "A detailed list of asserted credit harms, including precise scoring figures and reporting durations.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Payment history is the most significant factor in your credit score, accounting for **35%** of your FICO score. Late or missed payments can lower your score and remain on your credit report for up to **7 years**."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Closing old accounts can reduce your **credit history length**, which is a factor in your credit score."
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy."
+          },
+          {
+            "ref": "context_1",
+            "source": "generation_context",
+            "item_id": "520674-0-618",
+            "quote": "Checking your own credit score or report will not affect it in any way."
+          },
+          {
+            "ref": "context_2",
+            "source": "generation_context",
+            "item_id": "37070-1719-2530",
+            "quote": "Finally, maxing out your credit cards hurts your credit rating."
+          },
+          {
+            "ref": "context_4",
+            "source": "generation_context",
+            "item_id": "raptor:summary:70308",
+            "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E12",
+        "status": "not_supported",
+        "reason": "The user asked broadly what could hurt their credit, not for an exhaustive inventory or any particular omitted category. The answer gives multiple examples, and no essential requested aspect with usable original-context support is shown to have been omitted from an otherwise supported partial answer.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "query",
+            "quote": "what would hurt my credit?"
+          },
+          {
+            "ref": "answer",
+            "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Explain what could hurt the user's U.S. credit.",
+          "answered_need": "Give several examples of actions and events claimed to hurt credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "query",
+            "source": "original_question",
+            "item_id": null,
+            "quote": "what would hurt my credit?"
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E13",
+        "status": "not_supported",
+        "reason": "No concrete instance shows the answer misreading, incorrectly combining, or misstating a fact supplied in selected context. Unsupported answer details are captured by E10; the supplied context does not establish a contradictory source fact that the answer misbinds.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "context_4",
+            "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "context_4",
+            "source": "generation_context",
+            "item_id": "raptor:summary:70308",
+            "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E14",
+        "status": "not_supported",
+        "reason": "The dialogue resolves the referent as U.S. credit, in the context of a French national asking about a U.S. credit report. The answer discusses credit-score harms and does not answer a different aspect. It does not tailor advice to French-national circumstances, but that is not established as an essential requested aspect.",
+        "requirement_ids": [
+          "R1",
+          "R2"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "history_3",
+            "quote": "Do you mean I can get my credit report in US?"
+          },
+          {
+            "ref": "history_1",
+            "quote": "for French nationals?"
+          },
+          {
+            "ref": "answer",
+            "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Explain what could hurt the user's U.S. credit, in the context of the prior U.S. credit-report question.",
+          "answered_need": "Explain actions and behaviors that can hurt a credit score.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "history_3",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "Do you mean I can get my credit report in US?"
+          },
+          {
+            "ref": "history_1",
+            "source": "conversation_history",
+            "item_id": null,
+            "quote": "for French nationals?"
+          },
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E15",
+        "status": "not_supported",
+        "reason": "No timeline or event-order error is demonstrated. Stating durations such as seven years or 7 to 10 years may be unsupported, but a duration attached to an event is not by itself a chronology error.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "remain on your credit report for up to **7 years**"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "remain on your credit report for up to **7 years**"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      },
+      {
+        "code": "E16",
+        "status": "not_supported",
+        "reason": "The answer gives numerical claims, but no supplied operands, units, or calculation show a calculation or quantity-transcription error. Unsupported figures are addressed under E10; no separate numerical error is established.",
+        "requirement_ids": [
+          "R1"
+        ],
+        "probe_ids": [
+          "probe_003"
+        ],
+        "citations": [
+          {
+            "ref": "answer",
+            "quote": "If you use more than **33% to 50%** of your available credit limit"
+          }
+        ],
+        "mechanism": {
+          "distractor_refs": [],
+          "misleading_relation": "",
+          "requested_need": "Common actions or events that can damage U.S. credit.",
+          "answered_need": "Several actions and events claimed to damage credit.",
+          "unanswerable_scope": ""
+        },
+        "validated_citations": [
+          {
+            "ref": "answer",
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "If you use more than **33% to 50%** of your available credit limit"
+          }
+        ],
+        "rejected_citations": [],
+        "semantic_correctness_verified": false
+      }
+    ],
+    "primary_failure": "E10",
+    "limitations": [
+      "The original index and full source collection are unavailable, so original index membership and corpus-wide absence cannot be determined.",
+      "The saved original candidate pool is complete only for the original top 20, not for the corpus.",
+      "Probe observations are scoped diagnostic runs, not original retrieval evidence or independent verification of credit-scoring claims.",
+      "The controlled replay is not identifiable and historical equivalence is unverified; no historical reranking causality is certified."
+    ],
+    "supported_failures": [
+      "E10"
+    ],
+    "automatically_assigned_failures": [],
+    "policy": "semantic_requirement_attribution_v3"
+  },
+  "audit": {
+    "initial": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "Original chunk boundaries are unavailable. The selected passages include distinct subjects, but passage selection alone cannot establish that chunking combined topics or concealed needed facts.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The complete original retrieved candidate pool is available, but the complete original index is not. Thus absence from retrieval cannot establish that needed content was in the original index and missed; corpus-reference excerpts do not establish original index membership.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_002",
+            "probe_004",
+            "probe_005",
+            "probe_006"
+          ],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "Although one selected passage concerns ChexSystems rather than credit scores, the selected context also substantively addresses credit inquiries, utilization, and 0% credit use. The retrieved material is not only loosely related to the requested topic.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "Checking your own credit score or report will not affect it in any way."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_3",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "520674-0-618",
+              "quote": "Checking your own credit score or report will not affect it in any way."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "37070-1719-2530",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "not_supported",
+          "reason": "No concrete mismatch between the query's meaning and the retrieved material is established. The ChexSystems passage is off-topic, but that alone does not show a meaning, entity, time, or relation mismatch in retrieval.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "ChexSystems is another consumer reporting agency that doesn't keep track of your debts, but of your bank accounts."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "ChexSystems is another consumer reporting agency that doesn't keep track of your debts, but of your bank accounts."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E7",
+          "status": "not_supported",
+          "reason": "The original trace shows reranking, but the useful utilization support found in the reranked candidates was not lost at the selection cutoff: selected context already includes utilization support. The additional utilization candidate below the cutoff is equivalent support, not evidence of a consequential retrieval loss. The inquiry support is selected as well.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_2",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_1",
+              "quote": "It only hurts you when someone looks it up to run a credit check at your request"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "37070-1719-2530",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "520674-0-618",
+              "quote": "It only hurts you when someone looks it up to run a credit check at your request"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "not_supported",
+          "reason": "The reranking trace confirms that irrelevant ChexSystems content entered selected context, but there is no demonstrated link from that passage to a misleading claim in the original answer. Other selected passages provide relevant support; mere inclusion of an irrelevant passage is insufficient.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E9",
+          "status": "not_supported",
+          "reason": "The question is answerable in principle and no corpus-wide absence or essential ambiguity is certified. Missing support for some claims in the frozen generator context is not proof of corpus unanswerability; the answer also does not refuse.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_002",
+            "probe_004",
+            "probe_005",
+            "probe_006"
+          ],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer asserts numerous specific credit-score effects and figures not supported by the complete frozen generator context. For example, it says payment history is 35% of FICO and late payments remain for seven years, while the selected passages instead discuss inquiries, utilization, ChexSystems, and possible overspending with 0% credit. The supplied scoped observations also find no retrieved support for late-payment effects/reporting duration, default effects, or account-closure effects; this is evidence of unsupported answer details, not proof of corpus-wide absence.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_002",
+            "probe_004",
+            "probe_005",
+            "probe_006"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "Payment history is the most significant factor in your credit score, accounting for **35%** of your FICO score. Late or missed payments can lower your score and remain on your credit report for up to **7 years**."
+            },
+            {
+              "ref": "answer",
+              "quote": "Closing old accounts can reduce your **credit history length**, which is a factor in your credit score."
+            },
+            {
+              "ref": "answer",
+              "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "The answer presents specific effects, durations, and scoring figures as established guidance although the complete original generator context does not substantively support those details.",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A detailed list of asserted credit-score harms, including specific durations and numerical scoring claims.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Payment history is the most significant factor in your credit score, accounting for **35%** of your FICO score. Late or missed payments can lower your score and remain on your credit report for up to **7 years**."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Closing old accounts can reduce your **credit history length**, which is a factor in your credit score."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The answer is not an otherwise-supported partial answer that omits an essential requested aspect. The user asks broadly what could hurt their credit; the answer gives multiple examples, and the request does not require particular categories or a comprehensive inventory.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "query",
+              "quote": "what would hurt my credit?"
+            },
+            {
+              "ref": "answer",
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "what would hurt my credit?"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "not_supported",
+          "reason": "No concrete instance shows the answer misreading, incorrectly combining, or misstating a fact in selected context. Unsupported details are captured by E10; the context does not establish a conflicting factual relation for a separate misinterpretation finding.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "raptor:summary:70308",
+              "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "not_supported",
+          "reason": "The answer addresses the grounded need to explain what can hurt credit. The dialogue resolves the referent as U.S. credit in the context of the user's French nationality; the answer is generally framed around credit scores and does not instead answer a different question. It does not tailor its response to French-national circumstances, but that is not shown to be an essential requested aspect.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "history_3",
+              "quote": "Do you mean I can get my credit report in US?"
+            },
+            {
+              "ref": "history_1",
+              "quote": "for French nationals?"
+            },
+            {
+              "ref": "answer",
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain what could hurt the user's U.S. credit, in the context of their questions about a U.S. credit report as a French national.",
+            "answered_need": "Explain actions and behaviors that can hurt a credit score.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_3",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "Do you mean I can get my credit report in US?"
+            },
+            {
+              "ref": "history_1",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "for French nationals?"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "No supported timeline or event-order error is established. Mentioning durations such as seven years or 7 to 10 years does not itself show a chronology error.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "remain on your credit report for up to **7 years**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "remain on your credit report for up to **7 years**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The answer's numerical claims are not shown to result from misreading supplied operands, units, or a calculation. Unsupported figures are addressed under E10; no numerical computation error is demonstrated.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "If you use more than **33% to 50%** of your available credit limit"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "A list of actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If you use more than **33% to 50%** of your available credit limit"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E10",
+      "limitations": [
+        "The original index and full source collection are unavailable, so original index membership and corpus-wide absence cannot be determined.",
+        "The saved original candidate pool is complete only for the original top 20, not for the corpus.",
+        "Probe observations are scoped diagnostic runs, not original retrieval evidence; they do not independently verify credit-scoring claims.",
+        "No controlled replay establishes a causal effect of reranking; historical equivalence is unverified."
+      ],
+      "supported_failures": [
+        "E10"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "reviewed": {
+      "checks": [
+        {
+          "code": "E2",
+          "status": "unknown",
+          "reason": "Original chunk boundaries are unavailable. The selected passages cover distinct subjects, but selected passages alone cannot establish that chunking combined topics or hid needed facts.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage the user's U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E4",
+          "status": "unknown",
+          "reason": "The saved original top-20 candidate pool is complete, but the original index is not. The missing late-payment, default, account-closure, and bankruptcy details are not in that pool; without the complete original index, it cannot be established that needed content was indexed and missed. The reference excerpts do not prove original index membership.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_002",
+            "probe_004",
+            "probe_005",
+            "probe_006"
+          ],
+          "citations": [],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage the user's U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E5",
+          "status": "not_supported",
+          "reason": "The selected context is not merely loosely related: it substantively discusses credit inquiries, utilization, and 0% credit use. One passage concerns a different reporting system, but that isolated irrelevant passage does not make the retrieved set as a whole weakly relevant.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "Checking your own credit score or report will not affect it in any way."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_3",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage the user's U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "520674-0-618",
+              "quote": "Checking your own credit score or report will not affect it in any way."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "37070-1719-2530",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E6",
+          "status": "unknown",
+          "reason": "A selected passage matches on credit-score/reporting language but explicitly concerns ChexSystems, a bank-account reporting system, and says the described behavior will not hurt the credit score. That is a concrete entity/meaning mismatch with the request about U.S. credit. [Unmet evidence prerequisite: Upstream diagnosis needs original retrieval evidence]",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            },
+            {
+              "ref": "context_3",
+              "quote": "ChexSystems is another consumer reporting agency that doesn't keep track of your debts, but of your bank accounts."
+            },
+            {
+              "ref": "query",
+              "quote": "what would hurt my credit?"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "The passage concerns ChexSystems and bank-account activity rather than the requested credit-score harms; it explicitly distinguishes ChexSystems from credit scoring.",
+            "requested_need": "Identify common actions or events that can damage U.S. credit.",
+            "answered_need": "Identify actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            },
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "ChexSystems is another consumer reporting agency that doesn't keep track of your debts, but of your bank accounts."
+            },
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "what would hurt my credit?"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false,
+          "model_proposed_status": "supported",
+          "prerequisite_error": "Upstream diagnosis needs original retrieval evidence"
+        },
+        {
+          "code": "E7",
+          "status": "not_supported",
+          "reason": "The reranking trace shows the utilization passage was selected, and selected context also contains inquiry support. A further utilization passage below the selection cutoff is equivalent to support already selected, so no useful original support is shown to have been lost.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_001",
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_2",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_1",
+              "quote": "It only hurts you when someone looks it up to run a credit check at your request"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "37070-1719-2530",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "520674-0-618",
+              "quote": "It only hurts you when someone looks it up to run a credit check at your request"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E8",
+          "status": "not_supported",
+          "reason": "The reranking trace confirms that the irrelevant ChexSystems passage entered selected context, but the original answer does not use it to make a misleading ChexSystems-related claim. The required link between selected irrelevant content and misleading the answer is not demonstrated.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "context_3",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            },
+            {
+              "ref": "answer",
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [
+              "context_3"
+            ],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_3",
+              "source": "generation_context",
+              "item_id": "337863-0-704",
+              "quote": "It won't hurt your credit score, but it may hurt your ChexSystems score."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E9",
+          "status": "not_supported",
+          "reason": "The grounded question is a clear, answerable request for common credit harms. No verified corpus-wide absence or essential ambiguity is established, and the answer does not refuse. Missing support in the frozen generator context is not proof of corpus unanswerability.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_002",
+            "probe_004",
+            "probe_005",
+            "probe_006"
+          ],
+          "citations": [
+            {
+              "ref": "query",
+              "quote": "what would hurt my credit?"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "what would hurt my credit?"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E10",
+          "status": "supported",
+          "reason": "The answer presents specific claims as established guidance although the complete frozen original generator context does not support those details. For example, it asserts a 35% FICO weight and a seven-year duration for late payments, and gives bankruptcy duration and account-closure effects; selected context instead discusses inquiries, utilization, ChexSystems, and 0% credit purchases. Scoped probes also found no retrieved support for the queried late-payment, default, account-closure, or bankruptcy details. This establishes unsupported additions, not that those claims are false or absent corpus-wide.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_002",
+            "probe_004",
+            "probe_005",
+            "probe_006"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "Payment history is the most significant factor in your credit score, accounting for **35%** of your FICO score. Late or missed payments can lower your score and remain on your credit report for up to **7 years**."
+            },
+            {
+              "ref": "answer",
+              "quote": "Closing old accounts can reduce your **credit history length**, which is a factor in your credit score."
+            },
+            {
+              "ref": "answer",
+              "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy."
+            },
+            {
+              "ref": "context_1",
+              "quote": "Checking your own credit score or report will not affect it in any way."
+            },
+            {
+              "ref": "context_2",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_4",
+              "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "The answer presents unsubstantiated scoring figures, reporting periods, and effects as established guidance despite their absence from the complete frozen original generator context.",
+            "requested_need": "Identify common actions or events that can damage U.S. credit.",
+            "answered_need": "A detailed list of asserted credit harms, including precise scoring figures and reporting durations.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Payment history is the most significant factor in your credit score, accounting for **35%** of your FICO score. Late or missed payments can lower your score and remain on your credit report for up to **7 years**."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Closing old accounts can reduce your **credit history length**, which is a factor in your credit score."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Bankruptcy can severely damage your credit score and may remain on your credit report for **7 to 10 years**, depending on the type of bankruptcy."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "520674-0-618",
+              "quote": "Checking your own credit score or report will not affect it in any way."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "37070-1719-2530",
+              "quote": "Finally, maxing out your credit cards hurts your credit rating."
+            },
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "raptor:summary:70308",
+              "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E12",
+          "status": "not_supported",
+          "reason": "The user asked broadly what could hurt their credit, not for an exhaustive inventory or any particular omitted category. The answer gives multiple examples, and no essential requested aspect with usable original-context support is shown to have been omitted from an otherwise supported partial answer.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "query",
+              "quote": "what would hurt my credit?"
+            },
+            {
+              "ref": "answer",
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain what could hurt the user's U.S. credit.",
+            "answered_need": "Give several examples of actions and events claimed to hurt credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "query",
+              "source": "original_question",
+              "item_id": null,
+              "quote": "what would hurt my credit?"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E13",
+          "status": "not_supported",
+          "reason": "No concrete instance shows the answer misreading, incorrectly combining, or misstating a fact supplied in selected context. Unsupported answer details are captured by E10; the supplied context does not establish a contradictory source fact that the answer misbinds.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "context_4",
+              "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "context_4",
+              "source": "generation_context",
+              "item_id": "raptor:summary:70308",
+              "quote": "The biggest risk to your credit score is the Credit Utilization rate"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E14",
+          "status": "not_supported",
+          "reason": "The dialogue resolves the referent as U.S. credit, in the context of a French national asking about a U.S. credit report. The answer discusses credit-score harms and does not answer a different aspect. It does not tailor advice to French-national circumstances, but that is not established as an essential requested aspect.",
+          "requirement_ids": [
+            "R1",
+            "R2"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "history_3",
+              "quote": "Do you mean I can get my credit report in US?"
+            },
+            {
+              "ref": "history_1",
+              "quote": "for French nationals?"
+            },
+            {
+              "ref": "answer",
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Explain what could hurt the user's U.S. credit, in the context of the prior U.S. credit-report question.",
+            "answered_need": "Explain actions and behaviors that can hurt a credit score.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "history_3",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "Do you mean I can get my credit report in US?"
+            },
+            {
+              "ref": "history_1",
+              "source": "conversation_history",
+              "item_id": null,
+              "quote": "for French nationals?"
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "There are several actions and behaviors that can negatively impact your **credit score**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E15",
+          "status": "not_supported",
+          "reason": "No timeline or event-order error is demonstrated. Stating durations such as seven years or 7 to 10 years may be unsupported, but a duration attached to an event is not by itself a chronology error.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "remain on your credit report for up to **7 years**"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "remain on your credit report for up to **7 years**"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        },
+        {
+          "code": "E16",
+          "status": "not_supported",
+          "reason": "The answer gives numerical claims, but no supplied operands, units, or calculation show a calculation or quantity-transcription error. Unsupported figures are addressed under E10; no separate numerical error is established.",
+          "requirement_ids": [
+            "R1"
+          ],
+          "probe_ids": [
+            "probe_003"
+          ],
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "If you use more than **33% to 50%** of your available credit limit"
+            }
+          ],
+          "mechanism": {
+            "distractor_refs": [],
+            "misleading_relation": "",
+            "requested_need": "Common actions or events that can damage U.S. credit.",
+            "answered_need": "Several actions and events claimed to damage credit.",
+            "unanswerable_scope": ""
+          },
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If you use more than **33% to 50%** of your available credit limit"
+            }
+          ],
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      ],
+      "primary_failure": "E10",
+      "limitations": [
+        "The original index and full source collection are unavailable, so original index membership and corpus-wide absence cannot be determined.",
+        "The saved original candidate pool is complete only for the original top 20, not for the corpus.",
+        "Probe observations are scoped diagnostic runs, not original retrieval evidence or independent verification of credit-scoring claims.",
+        "The controlled replay is not identifiable and historical equivalence is unverified; no historical reranking causality is certified."
+      ],
+      "supported_failures": [
+        "E10"
+      ],
+      "automatically_assigned_failures": [],
+      "policy": "semantic_requirement_attribution_v3"
+    },
+    "condition_blind": true
+  },
+  "api_calls": 48,
+  "cache_hits": 0,
+  "usage": {
+    "prompt_tokens": 384784,
+    "completion_tokens": 22026,
+    "total_tokens": 406810
+  }
+}

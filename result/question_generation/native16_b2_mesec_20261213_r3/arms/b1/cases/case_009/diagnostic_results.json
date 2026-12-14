@@ -1,0 +1,816 @@
+[
+  {
+    "query_id": "Vector_N:81afaf82a0d9a5fad6eaa196f8d9641c#8",
+    "main_case_id": "Vector:81afaf82a0d9a5fad6eaa196f8d9641c#8",
+    "question": "backups.",
+    "rag_answer": "When a key is deleted, backups of the service instance are automatically deleted if the deployment is deleted. However, backups cannot be manually deleted. If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "How can I delete a key?"
+      },
+      {
+        "role": "assistant",
+        "content": "To delete a key, you can use the IBM Cloud console or the API, depending on your service (Key Protect or Hyper Protect Crypto Services). Here are the steps:\n\n1. **Using the IBM Cloud Console**:\n   - Log in to the IBM Cloud console.\n   - Navigate to your Key Protect or Hyper Protect Crypto Services instance.\n   - Locate the key you want to delete in the Keys table.\n   - Click the ⋯ icon to open options, then select \"Delete key.\"\n   - Confirm the deletion by ensuring the key has no associated resources.\n\n2. **Using the API**:\n   - Retrieve the key ID and authentication credentials.\n   - Make a DELETE call to the endpoint: `https://api.<region>.hs-crypto.cloud.ibm.com:<port>/api/v2/keys/<key_ID>`.\n\nNote: Deleting a key moves it to the \"Destroyed\" state, and it cannot be restored after 30 days. Ensure the key is not protecting any resources before deletion."
+      },
+      {
+        "role": "user",
+        "content": "what happen when the first user authorizes a key for deletion?"
+      },
+      {
+        "role": "assistant",
+        "content": "When the first user authorizes a key for deletion, it remains in the Active state for seven days. During this period, all key operations are allowed on the key. The key is not immediately deleted but is scheduled for deletion. To complete the deletion, another user with a Manager role must use the Key Protect GUI or API to delete the key within the seven-day waiting period. At that point, the key will be moved to the Destroyed state. The key and its associated data will be inaccessible 90 days after being deleted."
+      },
+      {
+        "role": "user",
+        "content": "What could happen if no action is taken by the second user and the 7-day period experies?"
+      },
+      {
+        "role": "assistant",
+        "content": "If no action is taken by the second user and the 7-day period expires, you must restart the dual authorization process to delete the key. The key remains in the Active state during this period, and all key operations are allowed. After the 7-day waiting period, the key cannot be deleted without reauthorizing the deletion process."
+      },
+      {
+        "role": "user",
+        "content": "In case, the server expired, Could I remove the entry from the resource list?"
+      },
+      {
+        "role": "assistant",
+        "content": "If the server has expired, you can remove the entry from the resource list and either wait for the target time to trigger deletion or manually trigger the deletion from the resource reclamations."
+      },
+      {
+        "role": "user",
+        "content": "Why could not I delete keys?"
+      },
+      {
+        "role": "assistant",
+        "content": "There could be several reasons why you are unable to delete keys. One possible reason is that the key is protecting one or more cloud resources, such as a Cloud Object Storage bucket, and has a retention policy in place. Another reason could be that the key is enabled with a dual authorization policy, requiring a second approver to complete the deletion. Additionally, if the key has already been deleted, you will receive an error indicating that the key has already been deleted. To resolve these issues, you should review the associated resources, ensure dual authorization is completed, or check if the key has already been deleted."
+      },
+      {
+        "role": "user",
+        "content": "What could happen if I force a deletion on a key?"
+      },
+      {
+        "role": "assistant",
+        "content": "Forcing a deletion on a key will immediately deactivate its key material and make any data encrypted by the key inaccessible. The key moves to the \"Destroyed\" state, and it can be restored within 30 days. After 90 days, the key is permanently purged, and its associated data cannot be accessed. Force deletion is only possible if the key is not protecting a registered IBM Cloud resource with a retention policy. If such a policy exists, force deletion will fail, and you must contact the account owner to remove the policy before proceeding."
+      },
+      {
+        "role": "user",
+        "content": "Cryptoshredding ."
+      },
+      {
+        "role": "assistant",
+        "content": "Cryptoshredding is a destructive action that permanently deletes a key and makes its associated data irrecoverable. It is initiated through a force delete of a key that is in use by IBM Cloud services, such as Cloud Databases. This action locks the disks containing the data and disables the deployment. While the UI, CLI, and API remain accessible for metadata, the databases and data themselves become inaccessible. Key deletion is recorded in the Activity Tracker as either `hs-crypto.secrets.delete` or `kms.secrets.delete`, depending on the service used."
+      }
+    ],
+    "condition": "b1",
+    "source": "main_b1_xie",
+    "question_model": "gpt-6-luna",
+    "status": "complete",
+    "interview_complete": true,
+    "answered_probe_count": 20,
+    "max_questions": 20,
+    "termination_reason": "Static Xie et al. sub-question decomposition imported from main (B1_output/multi-turn).",
+    "turns": [
+      {
+        "probe_id": "xie_q01",
+        "question": "What kind of key is being deleted—for example, an encryption key, signing key, or API key?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "What kind of key is being deleted—for example, an encryption key, signing key, or API key?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q02",
+        "question": "In which system or service is the key managed?",
+        "response": "Original answer verdict: answered — \"the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.\"",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "In which system or service is the key managed?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "supported",
+            "answer": "the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+            "reason": "Xie answer judgment: answered (coverage=supported).",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances."
+              }
+            ]
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q03",
+        "question": "Does deleting the key remove it immediately or mark it for deletion after a waiting period?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Does deleting the key remove it immediately or mark it for deletion after a waiting period?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q04",
+        "question": "Are the backups themselves encrypted with the deleted key?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Are the backups themselves encrypted with the deleted key?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q05",
+        "question": "Are backup encryption keys stored separately from the backups?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Are backup encryption keys stored separately from the backups?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q06",
+        "question": "Can the deleted key be recovered or restored during a grace period?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Can the deleted key be recovered or restored during a grace period?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q07",
+        "question": "What happens to backups that were encrypted directly with the deleted key?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "What happens to backups that were encrypted directly with the deleted key?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q08",
+        "question": "Can those backups still be decrypted after the key is deleted?",
+        "response": "Original answer verdict: answered — \"If a key is deleted, the data associated with it becomes inaccessible within 90 days.\"",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Can those backups still be decrypted after the key is deleted?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "supported",
+            "answer": "If a key is deleted, the data associated with it becomes inaccessible within 90 days.",
+            "reason": "Xie answer judgment: answered (coverage=supported).",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "If a key is deleted, the data associated with it becomes inaccessible within 90 days."
+              }
+            ]
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q09",
+        "question": "Does deleting a key affect only existing backups, or also future backups?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Does deleting a key affect only existing backups, or also future backups?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q10",
+        "question": "Are backup snapshots, replicas, and archives affected in the same way?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Are backup snapshots, replicas, and archives affected in the same way?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q11",
+        "question": "Does key deletion propagate to copies of the key in other regions or accounts?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Does key deletion propagate to copies of the key in other regions or accounts?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q12",
+        "question": "Are there alternate keys, key versions, or recovery keys that can decrypt the backups?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Are there alternate keys, key versions, or recovery keys that can decrypt the backups?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q13",
+        "question": "Can the backups be re-encrypted with a replacement key before the original key is deleted?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Can the backups be re-encrypted with a replacement key before the original key is deleted?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q14",
+        "question": "What happens when someone tries to restore a backup after the key is deleted?",
+        "response": "Original answer verdict: answered — \"If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.\"",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "What happens when someone tries to restore a backup after the key is deleted?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "supported",
+            "answer": "If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances.",
+            "reason": "Xie answer judgment: answered (coverage=supported).",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state. Backups are not supported for manual deletion, and the only way to recover data is through the IBM Cloud CLI commands for soft-deleted instances."
+              }
+            ]
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q15",
+        "question": "Can a backup be restored if the key is disabled but not permanently deleted?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Can a backup be restored if the key is disabled but not permanently deleted?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q16",
+        "question": "How long are backups retained after the key is deleted?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "How long are backups retained after the key is deleted?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q17",
+        "question": "Do retention policies or legal holds prevent deletion of the key or backups?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Do retention policies or legal holds prevent deletion of the key or backups?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q18",
+        "question": "What audit logs or notifications are generated when a key is deleted?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_follow-up",
+        "target_requirement_id": "Xie (follow-up)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static follow-up sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "What audit logs or notifications are generated when a key is deleted?",
+          "category": "xie_follow-up",
+          "factual_target": "Static follow-up sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (follow-up sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q19",
+        "question": "Who is authorized to delete the key, and are safeguards such as approval steps required?",
+        "response": "Original answer verdict: unanswered (no answering span in original RAG answer)",
+        "category": "xie_background",
+        "target_requirement_id": "Xie (background)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static background sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "Who is authorized to delete the key, and are safeguards such as approval steps required?",
+          "category": "xie_background",
+          "factual_target": "Static background sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (background sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "not_found",
+            "answer": "Verdict: unanswered",
+            "reason": "Xie answer judgment: unanswered (coverage=unsupported).",
+            "citations": []
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "unsupported",
+            "reason": "Xie retrieved coverage: unsupported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      },
+      {
+        "probe_id": "xie_q20",
+        "question": "What risks or data-loss consequences should be considered before deleting the key?",
+        "response": "Original answer verdict: answered — \"If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state.\"",
+        "category": "xie_core",
+        "target_requirement_id": "Xie (core)",
+        "question_review": {
+          "accepted": true,
+          "reason": "Xie et al. static core sub-question from B1_output/multi-turn (main)."
+        },
+        "candidate": {
+          "question": "What risks or data-loss consequences should be considered before deleting the key?",
+          "category": "xie_core",
+          "factual_target": "Static core sub-question coverage check",
+          "dependency_reason": "Xie et al. static decomposition (core sub-question)."
+        },
+        "scope_checks": {
+          "answer": {
+            "status": "supported",
+            "answer": "If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state.",
+            "reason": "Xie answer judgment: answered (coverage=supported).",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "If a key is deleted, the data associated with it becomes inaccessible within 90 days. Additionally, if a key is force-deleted (cryptoshredded), the data is unrecoverable even from a soft delete state."
+              }
+            ]
+          },
+          "retrieved": {
+            "status": "supported",
+            "answer": "supported",
+            "reason": "Xie retrieved coverage: supported",
+            "citations": []
+          }
+        },
+        "rag_trace": {
+          "fresh_retrieval": false,
+          "source": "main_b1_xie"
+        },
+        "verification_complete": true
+      }
+    ]
+  }
+]

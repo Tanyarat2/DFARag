@@ -1,0 +1,2047 @@
+{
+  "input_sha256": "be47f7480935405f6a670e337318a8b3bc22051d1fbaf9bc8066972b34132621",
+  "engine": "failure_classification",
+  "engine_class": "failure_classification.errorclassification.pipeline.classifier.FailureClassifier",
+  "condition": "b0",
+  "model": "openai/gpt-6-luna",
+  "case_id": "SelfRAG_N:0208bf26ec357a803445290fa88a2e9e#3",
+  "base_input_sha256": "e3688c1f7f15a81616dbc4bf774c30da52197cc169374e2f4d09601184880dce",
+  "classification_input_sha256": "e3688c1f7f15a81616dbc4bf774c30da52197cc169374e2f4d09601184880dce",
+  "experiment_settings": {
+    "max_passes": 2,
+    "max_failures": 16,
+    "implementation_sha256": "c5e039879f7bb255456809d5fa0cc6382995842e221daa92223b74c176dd025a"
+  },
+  "prediction": {
+    "method": "evidence_first_b0_v5",
+    "validation_policy": "answerability_first_computed_e9_v12",
+    "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+    "answer_defect": {
+      "status": "no_defect",
+      "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels."
+    },
+    "stages": {
+      "Chunking": {
+        "status": "insufficient_evidence",
+        "findings": "The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed.",
+        "failures": [],
+        "unresolved_or_rejected": [],
+        "findings_source": "model_proposal_not_independently_verified"
+      },
+      "Retrieval": {
+        "status": "established",
+        "findings": "The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown.",
+        "failures": [
+          "E5"
+        ],
+        "unresolved_or_rejected": [],
+        "findings_source": "model_proposal_not_independently_verified"
+      },
+      "Reranking": {
+        "status": "insufficient_evidence",
+        "findings": "The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown.",
+        "failures": [],
+        "unresolved_or_rejected": [],
+        "findings_source": "model_proposal_not_independently_verified"
+      },
+      "Generation": {
+        "status": "no_failure_established",
+        "findings": "The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established.",
+        "failures": [],
+        "unresolved_or_rejected": [],
+        "findings_source": "model_proposal_not_independently_verified"
+      }
+    },
+    "supported_failures": [
+      "E5"
+    ],
+    "failures": [
+      "E5"
+    ],
+    "retrieval_answerability": {
+      "reference_document_ids_retrieved": [],
+      "status": "sufficient",
+      "reason": "The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.",
+      "missing_requirements": [],
+      "evidence": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+          "observation": "Identifies C. tschudii among the cavies described as found in the wild."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+          "observation": "Directly supplies the requested shelter locations for wild cavies."
+        }
+      ]
+    },
+    "selection_mode": "supported_label_subset",
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "label_assessments": {
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_1589-2154-0-565",
+            "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+            "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_1090-1588-0-498",
+            "quote": "The domestic guinea pig plays an important role in folk culture",
+            "observation": "This candidate concerns folk culture, not the requested shelter locations."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_2155-2640-0-485",
+            "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+            "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_11086-12414-0-1328",
+            "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+            "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+          "A separate candidate directly supplies the requested shelter information."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "needs_review",
+      "reason": "No valid primary cause proposed",
+      "semantic_recheck": false
+    },
+    "attribution_status": "partially_established",
+    "key_points": {
+      "E5": [
+        "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+        "A separate candidate directly supplies the requested shelter information."
+      ]
+    },
+    "label_evidence": {
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_1589-2154-0-565",
+          "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+          "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_1090-1588-0-498",
+          "quote": "The domestic guinea pig plays an important role in folk culture",
+          "observation": "This candidate concerns folk culture, not the requested shelter locations."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_2155-2640-0-485",
+          "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+          "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+          "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+        }
+      ]
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [
+      "Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.",
+      "The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.",
+      "Gold document membership is unavailable, leaving E7 and E8 unresolved."
+    ],
+    "limitations": [
+      "The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.",
+      "The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided."
+    ],
+    "normalization_warnings": [],
+    "passes_used": 1,
+    "max_failures": 16,
+    "verification_status": "passed_record_checks",
+    "label_names": {
+      "E1": "Overchunking",
+      "E2": "Underchunking",
+      "E3": "Context Mismatch",
+      "E4": "Missed Retrieval",
+      "E5": "Low Relevance",
+      "E6": "Semantic Drift",
+      "E7": "Low Recall",
+      "E8": "Low Precision",
+      "E9": "Abstention Failure",
+      "E10": "Fabricated Content",
+      "E11": "Parametric Overreliance",
+      "E12": "Incomplete Answer",
+      "E13": "Misinterpretation",
+      "E14": "Contextual Misalignment",
+      "E15": "Chronological Inconsistency",
+      "E16": "Numerical Error"
+    },
+    "scoring_method": "independent_label_checks_no_vote_scores",
+    "e9_assessment": {
+      "status": "no_failure",
+      "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+      "affected_requirements": []
+    },
+    "automatically_assigned_failures": [],
+    "generation_assessment": {
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "reason": "The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.",
+      "evidence": [
+        {
+          "source": "generation_context",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+          "observation": "Connects the requested species to the passage’s account of wild cavies."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "850931827_11086-12414-0-1328",
+          "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+          "observation": "Supports the answer’s stated shelter locations."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "observation": "The answer addresses the clarified species and gives the supported shelter locations."
+        }
+      ],
+      "checks": {
+        "E10": {
+          "status": "no_defect",
+          "reason": "The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established."
+        },
+        "E11": {
+          "status": "no_defect",
+          "reason": "The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence."
+        },
+        "E12": {
+          "status": "no_defect",
+          "reason": "The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted."
+        },
+        "E13": {
+          "status": "no_defect",
+          "reason": "The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies."
+        },
+        "E14": {
+          "status": "no_defect",
+          "reason": "The answer addresses the clarified request about where C. tschudii sleeps in the wild."
+        },
+        "E15": {
+          "status": "no_defect",
+          "reason": "No timeline or event-order claim is at issue."
+        },
+        "E16": {
+          "status": "no_defect",
+          "reason": "No numerical claim or calculation is at issue."
+        },
+        "E9": {
+          "status": "no_defect",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "origin": "computed_answerability_rule"
+        }
+      }
+    },
+    "generation_review": {
+      "policy": "independent_generation_review_v1",
+      "status": "completed",
+      "errors": [],
+      "semantic_correctness_verified": false
+    },
+    "initial_prediction": {
+      "answer_defect": {
+        "status": "no_defect",
+        "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels."
+      },
+      "stages": {
+        "Chunking": {
+          "status": "insufficient_evidence",
+          "findings": "The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+        },
+        "Retrieval": {
+          "status": "established",
+          "findings": "The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown."
+        },
+        "Reranking": {
+          "status": "insufficient_evidence",
+          "findings": "The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown."
+        },
+        "Generation": {
+          "status": "no_failure_established",
+          "findings": "The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established."
+        }
+      },
+      "required_facts": [
+        {
+          "fact_id": "fact_1",
+          "requirement": "Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.",
+          "supporting_text": "While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation."
+        }
+      ],
+      "retrieval_answerability": {
+        "reference_document_ids_retrieved": [],
+        "status": "sufficient",
+        "reason": "The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.",
+        "missing_requirements": [],
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_11086-12414-0-1328",
+            "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+            "observation": "Identifies C. tschudii among the cavies described as found in the wild."
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "850931827_11086-12414-0-1328",
+            "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+            "observation": "Directly supplies the requested shelter locations for wild cavies."
+          }
+        ]
+      },
+      "generation_assessment": {
+        "answerability": "answerable",
+        "response_behavior": "answered",
+        "reason": "The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "850931827_11086-12414-0-1328",
+            "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+            "observation": "Connects the requested species to the passage’s account of wild cavies."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "850931827_11086-12414-0-1328",
+            "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+            "observation": "Supports the answer’s stated shelter locations."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+            "observation": "The answer addresses the clarified species and gives the supported shelter locations."
+          }
+        ],
+        "checks": {
+          "E10": {
+            "status": "no_defect",
+            "reason": "The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established."
+          },
+          "E11": {
+            "status": "no_defect",
+            "reason": "The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence."
+          },
+          "E12": {
+            "status": "no_defect",
+            "reason": "The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted."
+          },
+          "E13": {
+            "status": "no_defect",
+            "reason": "The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies."
+          },
+          "E14": {
+            "status": "no_defect",
+            "reason": "The answer addresses the clarified request about where C. tschudii sleeps in the wild."
+          },
+          "E15": {
+            "status": "no_defect",
+            "reason": "No timeline or event-order claim is at issue."
+          },
+          "E16": {
+            "status": "no_defect",
+            "reason": "No numerical claim or calculation is at issue."
+          }
+        }
+      },
+      "candidate_failures": [
+        {
+          "code": "E5",
+          "status": "supported",
+          "reason": "The complete retrieved candidate pool includes several chunks with weak substantive relevance to the clarified shelter question. This is a retrieval relevance finding, not evidence that the final answer was wrong; a direct supporting chunk was also retrieved.",
+          "key_points": [
+            "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+            "A separate candidate directly supplies the requested shelter information."
+          ],
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1589-2154-0-565",
+              "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+              "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1090-1588-0-498",
+              "quote": "The domestic guinea pig plays an important role in folk culture",
+              "observation": "This candidate concerns folk culture, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_2155-2640-0-485",
+              "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+              "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+            }
+          ]
+        }
+      ],
+      "primary_failure": null,
+      "primary_reason": "No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.",
+      "primary_evidence": [],
+      "attribution_status": "needs_review",
+      "missing_evidence": [
+        "Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.",
+        "The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.",
+        "Gold document membership is unavailable, leaving E7 and E8 unresolved."
+      ],
+      "limitations": [
+        "The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.",
+        "The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided."
+      ]
+    },
+    "repair_plan": {
+      "kind": "semantic_recheck",
+      "rejected_codes_to_reconsider": [],
+      "semantic_disputes": [],
+      "allowed_codes": [],
+      "available_layers": [
+        "Retrieval",
+        "Reranking",
+        "Generation"
+      ],
+      "frozen_supported_codes": [
+        "E5"
+      ],
+      "held_missing_evidence_codes": [],
+      "primary_review_requested": false,
+      "missing_attribution": false,
+      "generation_review_requested": false,
+      "generation_assessment_gaps": [],
+      "eligible": false
+    },
+    "repair_attempted": false,
+    "format_retries": 0,
+    "review_output_valid": null,
+    "answer_assessment": {
+      "status": "no_defect_reported",
+      "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels.",
+      "independently_verified": false
+    },
+    "failure_cause_status": "supported_labels_primary_unresolved",
+    "reference_evidence_map": {
+      "policy": "exact_text_and_membership_observations_v1",
+      "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+      "facts": []
+    },
+    "required_fact_map": {
+      "policy": "exact_text_and_membership_observations_v1",
+      "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+      "facts": [
+        {
+          "fact_id": "fact_1",
+          "requirement": "Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.",
+          "supporting_text": "While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation.",
+          "origin": "model_proposed_required_fact",
+          "requiredness": "not_independently_verified",
+          "collections": {
+            "source_documents": {
+              "status": "unknown",
+              "matching_scope": "exact_text_with_whitespace_normalization",
+              "semantic_availability": "unknown",
+              "semantic_absence_established": false,
+              "trace_status": "missing: full original source collection unavailable",
+              "scope": "provided saved collection only; not the full corpus or a verified historical run",
+              "evidence": []
+            },
+            "indexed_chunks": {
+              "status": "unknown",
+              "matching_scope": "exact_text_with_whitespace_normalization",
+              "semantic_availability": "unknown",
+              "semantic_absence_established": false,
+              "trace_status": "missing: full original index unavailable",
+              "scope": "provided saved collection only; not the full corpus or a verified historical run",
+              "evidence": []
+            },
+            "retrieved_candidates": {
+              "status": "absent",
+              "matching_scope": "exact_text_with_whitespace_normalization",
+              "semantic_availability": "unknown",
+              "semantic_absence_established": false,
+              "trace_status": "complete: saved original top-20 candidate pool; not a complete corpus",
+              "scope": "provided saved collection only; not the full corpus or a verified historical run",
+              "evidence": [],
+              "indexed_support_ids_observed": [],
+              "indexed_support_ids_not_observed": [],
+              "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+            },
+            "generation_context": {
+              "status": "absent",
+              "matching_scope": "exact_text_with_whitespace_normalization",
+              "semantic_availability": "unknown",
+              "semantic_absence_established": false,
+              "trace_status": "complete: exact frozen original generator passages",
+              "scope": "provided saved collection only; not the full corpus or a verified historical run",
+              "evidence": [],
+              "indexed_support_ids_observed": [],
+              "indexed_support_ids_not_observed": [],
+              "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+            }
+          }
+        }
+      ]
+    },
+    "layer_validation": {
+      "Chunking": {
+        "evaluated": true,
+        "candidate_codes": []
+      },
+      "Retrieval": {
+        "evaluated": true,
+        "candidate_codes": [
+          "E5"
+        ]
+      },
+      "Reranking": {
+        "evaluated": true,
+        "candidate_codes": []
+      },
+      "Generation": {
+        "evaluated": true,
+        "candidate_codes": []
+      }
+    },
+    "model_prediction": {
+      "primary_failure": null,
+      "primary_reason": "No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.",
+      "failures": [
+        "E5"
+      ],
+      "candidates": [
+        {
+          "code": "E5",
+          "status": "supported",
+          "key_points": [
+            "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+            "A separate candidate directly supplies the requested shelter information."
+          ],
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1589-2154-0-565",
+              "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+              "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1090-1588-0-498",
+              "quote": "The domestic guinea pig plays an important role in folk culture",
+              "observation": "This candidate concerns folk culture, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_2155-2640-0-485",
+              "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+              "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+            }
+          ]
+        }
+      ],
+      "semantically_verified": false
+    },
+    "validation": {
+      "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+      "status": "passed_record_checks",
+      "labels": {
+        "E5": {
+          "status": "supported",
+          "reasons": [],
+          "missing_evidence": [],
+          "origin": "model_proposal",
+          "rejected_citations": [],
+          "semantic_correctness_verified": false
+        }
+      },
+      "primary": {
+        "failure": null,
+        "stage": null,
+        "status": "needs_review",
+        "reason": "No valid primary cause proposed",
+        "semantic_recheck": false
+      }
+    },
+    "final_attribution": {
+      "status": "unresolved",
+      "primary_failure": null,
+      "failures": [
+        "E5"
+      ],
+      "semantic_correctness_verified": false
+    },
+    "answerability_assessment": {
+      "requirements": [
+        {
+          "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+          "answerability": "answerable",
+          "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+          "response_behavior": "answered",
+          "acknowledged_limitation": false,
+          "limitation_quote": null,
+          "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+              "observation": "Selected actual generator input record"
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "Exact answer_assertion selected by the first-stage assessor"
+            }
+          ]
+        }
+      ],
+      "policy": "answerability_first_computed_e9_v2",
+      "status": "completed",
+      "answerability": "answerable",
+      "response_behavior": "answered",
+      "validation_errors": [],
+      "semantic_correctness_verified": false
+    },
+    "answerability_audit": [
+      {
+        "attempt": 1,
+        "output": {
+          "requirements": [
+            {
+              "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+              "answerability": "answerable",
+              "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+              "response_behavior": "answered",
+              "acknowledged_limitation": false,
+              "limitation_quote": null,
+              "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "evidence": [
+                {
+                  "source": "generation_context",
+                  "item_id": "850931827_11086-12414-0-1328",
+                  "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                  "observation": "Exact answer_assertion selected by the first-stage assessor"
+                }
+              ]
+            }
+          ]
+        },
+        "assessment": {
+          "requirements": [
+            {
+              "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+              "answerability": "answerable",
+              "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+              "response_behavior": "answered",
+              "acknowledged_limitation": false,
+              "limitation_quote": null,
+              "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "evidence": [
+                {
+                  "source": "generation_context",
+                  "item_id": "850931827_11086-12414-0-1328",
+                  "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                  "observation": "Exact answer_assertion selected by the first-stage assessor"
+                }
+              ]
+            }
+          ],
+          "policy": "answerability_first_computed_e9_v2",
+          "status": "completed",
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "validation_errors": [],
+          "semantic_correctness_verified": false
+        },
+        "request_hash": "01a5544db27bbc23f5ed3a63104b9a6df11ba788a6639bfc4c4c5542615dbf7d",
+        "usage": {
+          "prompt_tokens": 2812,
+          "completion_tokens": 1194,
+          "total_tokens": 4006
+        },
+        "cache_hit": false,
+        "error_type": null
+      }
+    ],
+    "answerability_requests": 1,
+    "total_model_requests": 2,
+    "pipeline_diagnostics": {
+      "policy": "deterministic_document_thresholds_v1",
+      "findings": {
+        "E4": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E7": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "unknown",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "unknown",
+        "gold_document_ids": [],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [],
+        "recall": null
+      },
+      "reranking": {
+        "status": "unknown",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [],
+        "e7_failure": null,
+        "e8_failure": null
+      }
+    },
+    "pipeline_failures": []
+  },
+  "audit": [
+    {
+      "pass": 1,
+      "output": {
+        "answer_defect": {
+          "status": "no_defect",
+          "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+          },
+          "Retrieval": {
+            "status": "established",
+            "findings": "The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown."
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown."
+          },
+          "Generation": {
+            "status": "no_failure_established",
+            "findings": "The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established."
+          }
+        },
+        "required_facts": [
+          {
+            "fact_id": "fact_1",
+            "requirement": "Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.",
+            "supporting_text": "While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation."
+          }
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "sufficient",
+          "reason": "The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.",
+          "missing_requirements": [],
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+              "observation": "Identifies C. tschudii among the cavies described as found in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "Directly supplies the requested shelter locations for wild cavies."
+            }
+          ]
+        },
+        "generation_assessment": {
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "reason": "The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+              "observation": "Connects the requested species to the passage’s account of wild cavies."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "Supports the answer’s stated shelter locations."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "The answer addresses the clarified species and gives the supported shelter locations."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "no_defect",
+              "reason": "The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established."
+            },
+            "E11": {
+              "status": "no_defect",
+              "reason": "The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses the clarified request about where C. tschudii sleeps in the wild."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No timeline or event-order claim is at issue."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical claim or calculation is at issue."
+            }
+          }
+        },
+        "candidate_failures": [
+          {
+            "code": "E5",
+            "status": "supported",
+            "reason": "The complete retrieved candidate pool includes several chunks with weak substantive relevance to the clarified shelter question. This is a retrieval relevance finding, not evidence that the final answer was wrong; a direct supporting chunk was also retrieved.",
+            "key_points": [
+              "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+              "A separate candidate directly supplies the requested shelter information."
+            ],
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_1589-2154-0-565",
+                "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+                "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_1090-1588-0-498",
+                "quote": "The domestic guinea pig plays an important role in folk culture",
+                "observation": "This candidate concerns folk culture, not the requested shelter locations."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_2155-2640-0-485",
+                "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+                "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+              }
+            ]
+          }
+        ],
+        "primary_failure": null,
+        "primary_reason": "No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.",
+        "primary_evidence": [],
+        "attribution_status": "needs_review",
+        "missing_evidence": [
+          "Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.",
+          "The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.",
+          "Gold document membership is unavailable, leaving E7 and E8 unresolved."
+        ],
+        "limitations": [
+          "The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.",
+          "The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided."
+        ]
+      },
+      "raw_response": "{\n  \"answer_defect\": {\n    \"status\": \"no_defect\",\n    \"summary\": \"The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels.\"\n  },\n  \"stages\": {\n    \"Chunking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed.\"\n    },\n    \"Retrieval\": {\n      \"status\": \"established\",\n      \"findings\": \"The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown.\"\n    },\n    \"Reranking\": {\n      \"status\": \"insufficient_evidence\",\n      \"findings\": \"The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown.\"\n    },\n    \"Generation\": {\n      \"status\": \"no_failure_established\",\n      \"findings\": \"The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established.\"\n    }\n  },\n  \"required_facts\": [\n    {\n      \"fact_id\": \"fact_1\",\n      \"requirement\": \"Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.\",\n      \"supporting_text\": \"While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation.\"\n    }\n  ],\n  \"retrieval_answerability\": {\n    \"reference_document_ids_retrieved\": [],\n    \"status\": \"sufficient\",\n    \"reason\": \"The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.\",\n    \"missing_requirements\": [],\n    \"evidence\": [\n      {\n        \"source\": \"retrieved_candidates\",\n        \"item_id\": \"850931827_11086-12414-0-1328\",\n        \"quote\": \"C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America\",\n        \"observation\": \"Identifies C. tschudii among the cavies described as found in the wild.\"\n      },\n      {\n        \"source\": \"retrieved_candidates\",\n        \"item_id\": \"850931827_11086-12414-0-1328\",\n        \"quote\": \"they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation\",\n        \"observation\": \"Directly supplies the requested shelter locations for wild cavies.\"\n      }\n    ]\n  },\n  \"generation_assessment\": {\n    \"answerability\": \"answerable\",\n    \"response_behavior\": \"answered\",\n    \"reason\": \"The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.\",\n    \"evidence\": [\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"850931827_11086-12414-0-1328\",\n        \"quote\": \"C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America\",\n        \"observation\": \"Connects the requested species to the passage’s account of wild cavies.\"\n      },\n      {\n        \"source\": \"generation_context\",\n        \"item_id\": \"850931827_11086-12414-0-1328\",\n        \"quote\": \"they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation\",\n        \"observation\": \"Supports the answer’s stated shelter locations.\"\n      },\n      {\n        \"source\": \"original_rag_answer\",\n        \"item_id\": null,\n        \"quote\": \"Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.\",\n        \"observation\": \"The answer addresses the clarified species and gives the supported shelter locations.\"\n      }\n    ],\n    \"checks\": {\n      \"E10\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established.\"\n      },\n      \"E11\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence.\"\n      },\n      \"E12\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted.\"\n      },\n      \"E13\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies.\"\n      },\n      \"E14\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"The answer addresses the clarified request about where C. tschudii sleeps in the wild.\"\n      },\n      \"E15\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No timeline or event-order claim is at issue.\"\n      },\n      \"E16\": {\n        \"status\": \"no_defect\",\n        \"reason\": \"No numerical claim or calculation is at issue.\"\n      }\n    }\n  },\n  \"candidate_failures\": [\n    {\n      \"code\": \"E5\",\n      \"status\": \"supported\",\n      \"reason\": \"The complete retrieved candidate pool includes several chunks with weak substantive relevance to the clarified shelter question. This is a retrieval relevance finding, not evidence that the final answer was wrong; a direct supporting chunk was also retrieved.\",\n      \"key_points\": [\n        \"The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.\",\n        \"A separate candidate directly supplies the requested shelter information.\"\n      ],\n      \"evidence\": [\n        {\n          \"source\": \"retrieved_candidates\",\n          \"item_id\": \"850931827_1589-2154-0-565\",\n          \"quote\": \"the domestic guinea pig has enjoyed widespread popularity as a household pet\",\n          \"observation\": \"This candidate concerns pet popularity, not where C. tschudii sleeps in the wild.\"\n        },\n        {\n          \"source\": \"retrieved_candidates\",\n          \"item_id\": \"850931827_1090-1588-0-498\",\n          \"quote\": \"The domestic guinea pig plays an important role in folk culture\",\n          \"observation\": \"This candidate concerns folk culture, not the requested shelter locations.\"\n        },\n        {\n          \"source\": \"retrieved_candidates\",\n          \"item_id\": \"850931827_2155-2640-0-485\",\n          \"quote\": \"Biological experimentation on guinea pigs has been carried out since the 17th century\",\n          \"observation\": \"This candidate concerns laboratory use, not the requested shelter locations.\"\n        },\n        {\n          \"source\": \"retrieved_candidates\",\n          \"item_id\": \"850931827_11086-12414-0-1328\",\n          \"quote\": \"they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation\",\n          \"observation\": \"This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect.\"\n        }\n      ]\n    }\n  ],\n  \"primary_failure\": null,\n  \"primary_reason\": \"No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.\",\n  \"primary_evidence\": [],\n  \"attribution_status\": \"needs_review\",\n  \"missing_evidence\": [\n    \"Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.\",\n    \"The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.\",\n    \"Gold document membership is unavailable, leaving E7 and E8 unresolved.\"\n  ],\n  \"limitations\": [\n    \"The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.\",\n    \"The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided.\"\n  ]\n}",
+      "label_assessments": {
+        "E5": {
+          "status": "supported",
+          "stage": "Retrieval",
+          "name": "Low Relevance",
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1589-2154-0-565",
+              "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+              "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1090-1588-0-498",
+              "quote": "The domestic guinea pig plays an important role in folk culture",
+              "observation": "This candidate concerns folk culture, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_2155-2640-0-485",
+              "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+              "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+            }
+          ],
+          "rejected_citations": [],
+          "key_points": [
+            "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+            "A separate candidate directly supplies the requested shelter information."
+          ],
+          "reasons": [],
+          "missing_evidence": [],
+          "mechanism": null,
+          "semantic_correctness_verified": false
+        }
+      },
+      "primary_assessment": {
+        "failure": null,
+        "stage": null,
+        "status": "needs_review",
+        "reason": "No valid primary cause proposed",
+        "semantic_recheck": false
+      },
+      "request_hash": "9e04136d472b9f71863c1edb72694ec1f7c7b7388e7ad7a274680dd9cf27a02b",
+      "usage": {
+        "prompt_tokens": 23840,
+        "completion_tokens": 4500,
+        "total_tokens": 28340
+      },
+      "cache_hit": false,
+      "output_normalization": [],
+      "normalized_prediction": {
+        "proposed": [
+          "E5"
+        ],
+        "key_points": {
+          "E5": [
+            "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+            "A separate candidate directly supplies the requested shelter information."
+          ]
+        },
+        "label_evidence": {
+          "E5": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1589-2154-0-565",
+              "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+              "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1090-1588-0-498",
+              "quote": "The domestic guinea pig plays an important role in folk culture",
+              "observation": "This candidate concerns folk culture, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_2155-2640-0-485",
+              "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+              "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+            }
+          ]
+        },
+        "alternatives": [],
+        "declared_assessments": {
+          "E5": {
+            "code": "E5",
+            "status": "supported",
+            "reason": "The complete retrieved candidate pool includes several chunks with weak substantive relevance to the clarified shelter question. This is a retrieval relevance finding, not evidence that the final answer was wrong; a direct supporting chunk was also retrieved.",
+            "key_points": [
+              "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+              "A separate candidate directly supplies the requested shelter information."
+            ],
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_1589-2154-0-565",
+                "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+                "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_1090-1588-0-498",
+                "quote": "The domestic guinea pig plays an important role in folk culture",
+                "observation": "This candidate concerns folk culture, not the requested shelter locations."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_2155-2640-0-485",
+                "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+                "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+              }
+            ]
+          }
+        },
+        "primary": null,
+        "raw": {
+          "answer_defect": {
+            "status": "no_defect",
+            "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels."
+          },
+          "stages": {
+            "Chunking": {
+              "status": "insufficient_evidence",
+              "findings": "The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+            },
+            "Retrieval": {
+              "status": "established",
+              "findings": "The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown."
+            },
+            "Reranking": {
+              "status": "insufficient_evidence",
+              "findings": "The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown."
+            },
+            "Generation": {
+              "status": "no_failure_established",
+              "findings": "The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established."
+            }
+          },
+          "required_facts": [
+            {
+              "fact_id": "fact_1",
+              "requirement": "Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.",
+              "supporting_text": "While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation."
+            }
+          ],
+          "retrieval_answerability": {
+            "reference_document_ids_retrieved": [],
+            "status": "sufficient",
+            "reason": "The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.",
+            "missing_requirements": [],
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+                "observation": "Identifies C. tschudii among the cavies described as found in the wild."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "Directly supplies the requested shelter locations for wild cavies."
+              }
+            ]
+          },
+          "generation_assessment": {
+            "answerability": "answerable",
+            "response_behavior": "answered",
+            "reason": "The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.",
+            "evidence": [
+              {
+                "source": "generation_context",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+                "observation": "Connects the requested species to the passage’s account of wild cavies."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "Supports the answer’s stated shelter locations."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                "observation": "The answer addresses the clarified species and gives the supported shelter locations."
+              }
+            ],
+            "checks": {
+              "E10": {
+                "status": "no_defect",
+                "reason": "The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established."
+              },
+              "E11": {
+                "status": "no_defect",
+                "reason": "The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence."
+              },
+              "E12": {
+                "status": "no_defect",
+                "reason": "The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted."
+              },
+              "E13": {
+                "status": "no_defect",
+                "reason": "The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies."
+              },
+              "E14": {
+                "status": "no_defect",
+                "reason": "The answer addresses the clarified request about where C. tschudii sleeps in the wild."
+              },
+              "E15": {
+                "status": "no_defect",
+                "reason": "No timeline or event-order claim is at issue."
+              },
+              "E16": {
+                "status": "no_defect",
+                "reason": "No numerical claim or calculation is at issue."
+              },
+              "E9": {
+                "status": "no_defect",
+                "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+                "origin": "computed_answerability_rule"
+              }
+            }
+          },
+          "candidate_failures": [
+            {
+              "code": "E5",
+              "status": "supported",
+              "reason": "The complete retrieved candidate pool includes several chunks with weak substantive relevance to the clarified shelter question. This is a retrieval relevance finding, not evidence that the final answer was wrong; a direct supporting chunk was also retrieved.",
+              "key_points": [
+                "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+                "A separate candidate directly supplies the requested shelter information."
+              ],
+              "evidence": [
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_1589-2154-0-565",
+                  "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+                  "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_1090-1588-0-498",
+                  "quote": "The domestic guinea pig plays an important role in folk culture",
+                  "observation": "This candidate concerns folk culture, not the requested shelter locations."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_2155-2640-0-485",
+                  "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+                  "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_11086-12414-0-1328",
+                  "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                  "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+                }
+              ]
+            }
+          ],
+          "primary_failure": null,
+          "primary_reason": "No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.",
+          "primary_evidence": [],
+          "attribution_status": "needs_review",
+          "missing_evidence": [
+            "Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.",
+            "The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.",
+            "Gold document membership is unavailable, leaving E7 and E8 unresolved."
+          ],
+          "limitations": [
+            "The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.",
+            "The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided."
+          ],
+          "e9_assessment": {
+            "status": "no_failure",
+            "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+            "affected_requirements": []
+          },
+          "answerability_assessment": {
+            "requirements": [
+              {
+                "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+                "answerability": "answerable",
+                "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+                "response_behavior": "answered",
+                "acknowledged_limitation": false,
+                "limitation_quote": null,
+                "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                "evidence": [
+                  {
+                    "source": "generation_context",
+                    "item_id": "850931827_11086-12414-0-1328",
+                    "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+                    "observation": "Selected actual generator input record"
+                  },
+                  {
+                    "source": "original_rag_answer",
+                    "item_id": null,
+                    "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                    "observation": "Exact answer_assertion selected by the first-stage assessor"
+                  }
+                ]
+              }
+            ],
+            "policy": "answerability_first_computed_e9_v2",
+            "status": "completed",
+            "answerability": "answerable",
+            "response_behavior": "answered",
+            "validation_errors": [],
+            "semantic_correctness_verified": false
+          }
+        },
+        "invalid_labels": [],
+        "warnings": []
+      },
+      "input_evidence_map": {
+        "policy": "exact_text_and_membership_observations_v1",
+        "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+        "facts": []
+      },
+      "recheck_plan": {
+        "kind": "semantic_recheck",
+        "rejected_codes_to_reconsider": [],
+        "semantic_disputes": [],
+        "allowed_codes": [],
+        "available_layers": [
+          "Retrieval",
+          "Reranking",
+          "Generation"
+        ],
+        "frozen_supported_codes": [
+          "E5"
+        ],
+        "held_missing_evidence_codes": [],
+        "primary_review_requested": false,
+        "missing_attribution": false,
+        "generation_review_requested": false,
+        "generation_assessment_gaps": [],
+        "eligible": false
+      },
+      "final_accepted_prediction": {
+        "method": "evidence_first_b0_v5",
+        "validation_policy": "answerability_first_computed_e9_v12",
+        "taxonomy_revision": "e9_unanswerable_substantive_answer_20261108",
+        "answer_defect": {
+          "status": "no_defect",
+          "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels."
+        },
+        "stages": {
+          "Chunking": {
+            "status": "insufficient_evidence",
+            "findings": "The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed.",
+            "failures": [],
+            "unresolved_or_rejected": [],
+            "findings_source": "model_proposal_not_independently_verified"
+          },
+          "Retrieval": {
+            "status": "established",
+            "findings": "The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown.",
+            "failures": [
+              "E5"
+            ],
+            "unresolved_or_rejected": [],
+            "findings_source": "model_proposal_not_independently_verified"
+          },
+          "Reranking": {
+            "status": "insufficient_evidence",
+            "findings": "The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown.",
+            "failures": [],
+            "unresolved_or_rejected": [],
+            "findings_source": "model_proposal_not_independently_verified"
+          },
+          "Generation": {
+            "status": "no_failure_established",
+            "findings": "The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established.",
+            "failures": [],
+            "unresolved_or_rejected": [],
+            "findings_source": "model_proposal_not_independently_verified"
+          }
+        },
+        "supported_failures": [
+          "E5"
+        ],
+        "failures": [
+          "E5"
+        ],
+        "retrieval_answerability": {
+          "reference_document_ids_retrieved": [],
+          "status": "sufficient",
+          "reason": "The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.",
+          "missing_requirements": [],
+          "evidence": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+              "observation": "Identifies C. tschudii among the cavies described as found in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "Directly supplies the requested shelter locations for wild cavies."
+            }
+          ]
+        },
+        "selection_mode": "supported_label_subset",
+        "unresolved_failures": [],
+        "rejected_failures": [],
+        "label_assessments": {
+          "E5": {
+            "status": "supported",
+            "stage": "Retrieval",
+            "name": "Low Relevance",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_1589-2154-0-565",
+                "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+                "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_1090-1588-0-498",
+                "quote": "The domestic guinea pig plays an important role in folk culture",
+                "observation": "This candidate concerns folk culture, not the requested shelter locations."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_2155-2640-0-485",
+                "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+                "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+              }
+            ],
+            "rejected_citations": [],
+            "key_points": [
+              "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+              "A separate candidate directly supplies the requested shelter information."
+            ],
+            "reasons": [],
+            "missing_evidence": [],
+            "mechanism": null,
+            "semantic_correctness_verified": false
+          }
+        },
+        "invalid_labels": [],
+        "primary_failure": null,
+        "primary_stage": null,
+        "primary_assessment": {
+          "failure": null,
+          "stage": null,
+          "status": "needs_review",
+          "reason": "No valid primary cause proposed",
+          "semantic_recheck": false
+        },
+        "attribution_status": "partially_established",
+        "key_points": {
+          "E5": [
+            "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+            "A separate candidate directly supplies the requested shelter information."
+          ]
+        },
+        "label_evidence": {
+          "E5": [
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1589-2154-0-565",
+              "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+              "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_1090-1588-0-498",
+              "quote": "The domestic guinea pig plays an important role in folk culture",
+              "observation": "This candidate concerns folk culture, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_2155-2640-0-485",
+              "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+              "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+            },
+            {
+              "source": "retrieved_candidates",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+            }
+          ]
+        },
+        "unresolved_alternatives": [],
+        "missing_evidence": [
+          "Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.",
+          "The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.",
+          "Gold document membership is unavailable, leaving E7 and E8 unresolved."
+        ],
+        "limitations": [
+          "The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.",
+          "The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided."
+        ],
+        "normalization_warnings": [],
+        "passes_used": 1,
+        "max_failures": 16,
+        "verification_status": "passed_record_checks",
+        "label_names": {
+          "E1": "Overchunking",
+          "E2": "Underchunking",
+          "E3": "Context Mismatch",
+          "E4": "Missed Retrieval",
+          "E5": "Low Relevance",
+          "E6": "Semantic Drift",
+          "E7": "Low Recall",
+          "E8": "Low Precision",
+          "E9": "Abstention Failure",
+          "E10": "Fabricated Content",
+          "E11": "Parametric Overreliance",
+          "E12": "Incomplete Answer",
+          "E13": "Misinterpretation",
+          "E14": "Contextual Misalignment",
+          "E15": "Chronological Inconsistency",
+          "E16": "Numerical Error"
+        },
+        "scoring_method": "independent_label_checks_no_vote_scores",
+        "e9_assessment": {
+          "status": "no_failure",
+          "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+          "affected_requirements": []
+        },
+        "automatically_assigned_failures": [],
+        "generation_assessment": {
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "reason": "The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.",
+          "evidence": [
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+              "observation": "Connects the requested species to the passage’s account of wild cavies."
+            },
+            {
+              "source": "generation_context",
+              "item_id": "850931827_11086-12414-0-1328",
+              "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+              "observation": "Supports the answer’s stated shelter locations."
+            },
+            {
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "observation": "The answer addresses the clarified species and gives the supported shelter locations."
+            }
+          ],
+          "checks": {
+            "E10": {
+              "status": "no_defect",
+              "reason": "The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established."
+            },
+            "E11": {
+              "status": "no_defect",
+              "reason": "The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence."
+            },
+            "E12": {
+              "status": "no_defect",
+              "reason": "The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted."
+            },
+            "E13": {
+              "status": "no_defect",
+              "reason": "The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies."
+            },
+            "E14": {
+              "status": "no_defect",
+              "reason": "The answer addresses the clarified request about where C. tschudii sleeps in the wild."
+            },
+            "E15": {
+              "status": "no_defect",
+              "reason": "No timeline or event-order claim is at issue."
+            },
+            "E16": {
+              "status": "no_defect",
+              "reason": "No numerical claim or calculation is at issue."
+            },
+            "E9": {
+              "status": "no_defect",
+              "reason": "No unanswerable requested aspect was answered without an appropriate limitation",
+              "origin": "computed_answerability_rule"
+            }
+          }
+        },
+        "generation_review": {
+          "policy": "independent_generation_review_v1",
+          "status": "completed",
+          "errors": [],
+          "semantic_correctness_verified": false
+        },
+        "initial_prediction": {
+          "answer_defect": {
+            "status": "no_defect",
+            "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels."
+          },
+          "stages": {
+            "Chunking": {
+              "status": "insufficient_evidence",
+              "findings": "The actual generator context contains a usable passage answering the shelter question. The original source-document collection and indexed chunks are unavailable, so chunk boundaries or preservation defects cannot be assessed."
+            },
+            "Retrieval": {
+              "status": "established",
+              "findings": "The complete saved top-20 candidate pool contains direct shelter evidence, but several retrieved chunks concern pet popularity, Andean cultural use, and laboratory research rather than the clarified shelter question. Gold-document membership cannot be assessed because gold source document IDs and full source documents are unavailable; computed E4 remains unknown."
+            },
+            "Reranking": {
+              "status": "insufficient_evidence",
+              "findings": "The ordered five-result generation context is available, but gold document IDs are not. Consequently E7 loss and E8 top-three gold-document coverage cannot be determined; computed diagnostics remain unknown."
+            },
+            "Generation": {
+              "status": "no_failure_established",
+              "findings": "The answer’s shelter claim is supported by the actual context, and it responds to the clarified question. No unsupported claim, supplied-fact misuse, essential supported omission, different information need, chronology error, or numerical error is established."
+            }
+          },
+          "required_facts": [
+            {
+              "fact_id": "fact_1",
+              "requirement": "Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.",
+              "supporting_text": "While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation."
+            }
+          ],
+          "retrieval_answerability": {
+            "reference_document_ids_retrieved": [],
+            "status": "sufficient",
+            "reason": "The complete saved candidate pool includes a passage identifying C. tschudii among wild cavies and stating where wild cavies seek shelter. No required shelter aspect is missing from the retrieved candidates. Gold-document coverage is unassessable because gold source document IDs are unavailable.",
+            "missing_requirements": [],
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+                "observation": "Identifies C. tschudii among the cavies described as found in the wild."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "Directly supplies the requested shelter locations for wild cavies."
+              }
+            ]
+          },
+          "generation_assessment": {
+            "answerability": "answerable",
+            "response_behavior": "answered",
+            "reason": "The frozen assessment finds the clarified shelter question answerable from context_3. The original answer gives the shelter locations stated there and explicitly applies the wild-cavy information to C. tschudii, which the same passage identifies among wild cavies.",
+            "evidence": [
+              {
+                "source": "generation_context",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America",
+                "observation": "Connects the requested species to the passage’s account of wild cavies."
+              },
+              {
+                "source": "generation_context",
+                "item_id": "850931827_11086-12414-0-1328",
+                "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                "observation": "Supports the answer’s stated shelter locations."
+              },
+              {
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                "observation": "The answer addresses the clarified species and gives the supported shelter locations."
+              }
+            ],
+            "checks": {
+              "E10": {
+                "status": "no_defect",
+                "reason": "The answer’s factual shelter claim is supported by the actual generator context; no unsupported factual addition is established."
+              },
+              "E11": {
+                "status": "no_defect",
+                "reason": "The answer’s relevant claim is grounded in supplied context, and there is no observable evidence that internal knowledge substituted for source evidence."
+              },
+              "E12": {
+                "status": "no_defect",
+                "reason": "The answer includes the requested shelter types supported by context_3; no essential supplied detail is shown to be omitted."
+              },
+              "E13": {
+                "status": "no_defect",
+                "reason": "The answer’s application of the wild-cavy shelter information to C. tschudii is consistent with the supplied passage identifying that species among wild cavies."
+              },
+              "E14": {
+                "status": "no_defect",
+                "reason": "The answer addresses the clarified request about where C. tschudii sleeps in the wild."
+              },
+              "E15": {
+                "status": "no_defect",
+                "reason": "No timeline or event-order claim is at issue."
+              },
+              "E16": {
+                "status": "no_defect",
+                "reason": "No numerical claim or calculation is at issue."
+              }
+            }
+          },
+          "candidate_failures": [
+            {
+              "code": "E5",
+              "status": "supported",
+              "reason": "The complete retrieved candidate pool includes several chunks with weak substantive relevance to the clarified shelter question. This is a retrieval relevance finding, not evidence that the final answer was wrong; a direct supporting chunk was also retrieved.",
+              "key_points": [
+                "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+                "A separate candidate directly supplies the requested shelter information."
+              ],
+              "evidence": [
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_1589-2154-0-565",
+                  "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+                  "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_1090-1588-0-498",
+                  "quote": "The domestic guinea pig plays an important role in folk culture",
+                  "observation": "This candidate concerns folk culture, not the requested shelter locations."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_2155-2640-0-485",
+                  "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+                  "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_11086-12414-0-1328",
+                  "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                  "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+                }
+              ]
+            }
+          ],
+          "primary_failure": null,
+          "primary_reason": "No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.",
+          "primary_evidence": [],
+          "attribution_status": "needs_review",
+          "missing_evidence": [
+            "Gold source document IDs and full source documents are unavailable, leaving E4 document recall unresolved.",
+            "The original indexed chunks and full source collection are unavailable, so E1–E3 cannot be assessed.",
+            "Gold document membership is unavailable, leaving E7 and E8 unresolved."
+          ],
+          "limitations": [
+            "The saved top-20 candidate pool is complete for that candidate collection, not for the corpus or index.",
+            "The source text supports applying the wild-cavy shelter description to C. tschudii through its inclusion among wild cavies; no species-specific shelter statement is separately provided."
+          ]
+        },
+        "repair_plan": {
+          "kind": "semantic_recheck",
+          "rejected_codes_to_reconsider": [],
+          "semantic_disputes": [],
+          "allowed_codes": [],
+          "available_layers": [
+            "Retrieval",
+            "Reranking",
+            "Generation"
+          ],
+          "frozen_supported_codes": [
+            "E5"
+          ],
+          "held_missing_evidence_codes": [],
+          "primary_review_requested": false,
+          "missing_attribution": false,
+          "generation_review_requested": false,
+          "generation_assessment_gaps": [],
+          "eligible": false
+        },
+        "repair_attempted": false,
+        "format_retries": 0,
+        "review_output_valid": null,
+        "answer_assessment": {
+          "status": "no_defect_reported",
+          "summary": "The answer addresses the clarified request about where C. tschudii sleeps in the wild. The supplied passage identifies C. tschudii among wild cavies and says wild cavies seek shelter in other animals’ burrows, crevices, and vegetation tunnels.",
+          "independently_verified": false
+        },
+        "failure_cause_status": "supported_labels_primary_unresolved",
+        "reference_evidence_map": {
+          "policy": "exact_text_and_membership_observations_v1",
+          "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+          "facts": []
+        },
+        "required_fact_map": {
+          "policy": "exact_text_and_membership_observations_v1",
+          "warning": "Reference excerpts are candidate support, not independently verified required facts. Exact-text absence is not semantic absence. Do not infer corpus unanswerability.",
+          "facts": [
+            {
+              "fact_id": "fact_1",
+              "requirement": "Where Cavia tschudii sleeps in the wild, specifically which shelters it uses.",
+              "supporting_text": "While they do not burrow themselves or build nests, they frequently seek shelter in the burrows of other animals, as well as in crevices and tunnels formed by vegetation.",
+              "origin": "model_proposed_required_fact",
+              "requiredness": "not_independently_verified",
+              "collections": {
+                "source_documents": {
+                  "status": "unknown",
+                  "matching_scope": "exact_text_with_whitespace_normalization",
+                  "semantic_availability": "unknown",
+                  "semantic_absence_established": false,
+                  "trace_status": "missing: full original source collection unavailable",
+                  "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                  "evidence": []
+                },
+                "indexed_chunks": {
+                  "status": "unknown",
+                  "matching_scope": "exact_text_with_whitespace_normalization",
+                  "semantic_availability": "unknown",
+                  "semantic_absence_established": false,
+                  "trace_status": "missing: full original index unavailable",
+                  "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                  "evidence": []
+                },
+                "retrieved_candidates": {
+                  "status": "absent",
+                  "matching_scope": "exact_text_with_whitespace_normalization",
+                  "semantic_availability": "unknown",
+                  "semantic_absence_established": false,
+                  "trace_status": "complete: saved original top-20 candidate pool; not a complete corpus",
+                  "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                  "evidence": [],
+                  "indexed_support_ids_observed": [],
+                  "indexed_support_ids_not_observed": [],
+                  "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+                },
+                "generation_context": {
+                  "status": "absent",
+                  "matching_scope": "exact_text_with_whitespace_normalization",
+                  "semantic_availability": "unknown",
+                  "semantic_absence_established": false,
+                  "trace_status": "complete: exact frozen original generator passages",
+                  "scope": "provided saved collection only; not the full corpus or a verified historical run",
+                  "evidence": [],
+                  "indexed_support_ids_observed": [],
+                  "indexed_support_ids_not_observed": [],
+                  "id_absence_scope": "not observed in saved records; equivalent support must still be assessed"
+                }
+              }
+            }
+          ]
+        },
+        "layer_validation": {
+          "Chunking": {
+            "evaluated": true,
+            "candidate_codes": []
+          },
+          "Retrieval": {
+            "evaluated": true,
+            "candidate_codes": [
+              "E5"
+            ]
+          },
+          "Reranking": {
+            "evaluated": true,
+            "candidate_codes": []
+          },
+          "Generation": {
+            "evaluated": true,
+            "candidate_codes": []
+          }
+        },
+        "model_prediction": {
+          "primary_failure": null,
+          "primary_reason": "No answer defect is established. The independently observed retrieval relevance issue does not explain an error in the answer, which is supported by a retrieved passage.",
+          "failures": [
+            "E5"
+          ],
+          "candidates": [
+            {
+              "code": "E5",
+              "status": "supported",
+              "key_points": [
+                "The retrieved pool includes passages about pet popularity, folk culture, and laboratory use that do not address wild sleeping shelters.",
+                "A separate candidate directly supplies the requested shelter information."
+              ],
+              "evidence": [
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_1589-2154-0-565",
+                  "quote": "the domestic guinea pig has enjoyed widespread popularity as a household pet",
+                  "observation": "This candidate concerns pet popularity, not where C. tschudii sleeps in the wild."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_1090-1588-0-498",
+                  "quote": "The domestic guinea pig plays an important role in folk culture",
+                  "observation": "This candidate concerns folk culture, not the requested shelter locations."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_2155-2640-0-485",
+                  "quote": "Biological experimentation on guinea pigs has been carried out since the 17th century",
+                  "observation": "This candidate concerns laboratory use, not the requested shelter locations."
+                },
+                {
+                  "source": "retrieved_candidates",
+                  "item_id": "850931827_11086-12414-0-1328",
+                  "quote": "they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation",
+                  "observation": "This retrieved candidate is directly relevant and provides the requested shelter information, so the weak-relevance finding does not establish an answer defect."
+                }
+              ]
+            }
+          ],
+          "semantically_verified": false
+        },
+        "validation": {
+          "scope": "Citation consistency and observable stage prerequisites; not semantic correctness.",
+          "status": "passed_record_checks",
+          "labels": {
+            "E5": {
+              "status": "supported",
+              "reasons": [],
+              "missing_evidence": [],
+              "origin": "model_proposal",
+              "rejected_citations": [],
+              "semantic_correctness_verified": false
+            }
+          },
+          "primary": {
+            "failure": null,
+            "stage": null,
+            "status": "needs_review",
+            "reason": "No valid primary cause proposed",
+            "semantic_recheck": false
+          }
+        },
+        "final_attribution": {
+          "status": "unresolved",
+          "primary_failure": null,
+          "failures": [
+            "E5"
+          ],
+          "semantic_correctness_verified": false
+        },
+        "answerability_assessment": {
+          "requirements": [
+            {
+              "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+              "answerability": "answerable",
+              "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+              "response_behavior": "answered",
+              "acknowledged_limitation": false,
+              "limitation_quote": null,
+              "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+              "evidence": [
+                {
+                  "source": "generation_context",
+                  "item_id": "850931827_11086-12414-0-1328",
+                  "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+                  "observation": "Selected actual generator input record"
+                },
+                {
+                  "source": "original_rag_answer",
+                  "item_id": null,
+                  "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                  "observation": "Exact answer_assertion selected by the first-stage assessor"
+                }
+              ]
+            }
+          ],
+          "policy": "answerability_first_computed_e9_v2",
+          "status": "completed",
+          "answerability": "answerable",
+          "response_behavior": "answered",
+          "validation_errors": [],
+          "semantic_correctness_verified": false
+        },
+        "answerability_audit": [
+          {
+            "attempt": 1,
+            "output": {
+              "requirements": [
+                {
+                  "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+                  "answerability": "answerable",
+                  "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+                  "response_behavior": "answered",
+                  "acknowledged_limitation": false,
+                  "limitation_quote": null,
+                  "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                  "evidence": [
+                    {
+                      "source": "generation_context",
+                      "item_id": "850931827_11086-12414-0-1328",
+                      "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+                      "observation": "Selected actual generator input record"
+                    },
+                    {
+                      "source": "original_rag_answer",
+                      "item_id": null,
+                      "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                      "observation": "Exact answer_assertion selected by the first-stage assessor"
+                    }
+                  ]
+                }
+              ]
+            },
+            "assessment": {
+              "requirements": [
+                {
+                  "requirement": "Where *Cavia tschudii* sleeps in the wild, specifically which shelters it uses.",
+                  "answerability": "answerable",
+                  "reason": "Context_3 identifies *C. tschudii* among the wild cavies and describes wild cavies as seeking shelter in other animals’ burrows, crevices, and vegetation tunnels. This supports applying that shelter information to the requested species.",
+                  "response_behavior": "answered",
+                  "acknowledged_limitation": false,
+                  "limitation_quote": null,
+                  "answer_assertion": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                  "evidence": [
+                    {
+                      "source": "generation_context",
+                      "item_id": "850931827_11086-12414-0-1328",
+                      "quote": "Guinea pig\nC. porcellus is not found naturally in the wild ; it is likely descended from closely related species of cavies , such as C. aperea , C. fulgida , and C. tschudii , which are still commonly found in various regions of South America . Studies from 2007 -- 2010 applied molecular markers and studied the skull and skeletal morphology of current and mummified animals , thereby revealing the ancestor to most likely be Cavia tschudii . Some species of cavy identified in the 20th century , such as C. anolaimae and C. guianae , may be domestic guinea pigs that have become feral by reintroduction into the wild . Wild cavies are found on grassy plains and occupy an ecological niche similar to that of cattle . They are social , living in the wild in small groups that consist of several females ( sows ) , a male ( boar ) , and the young ( which , in a break with the preceding porcine nomenclature , are called `` pups '' not `` piglets '' ) . They move together in groups ( herds ) eating grass or other vegetation , and do not store food . While they do not burrow themselves or build nests , they frequently seek shelter in the burrows of other animals , as well as in crevices and tunnels formed by vegetation . They tend to be most active during dawn and dusk ( crepuscular ) , when it is harder for predators to spot them .",
+                      "observation": "Selected actual generator input record"
+                    },
+                    {
+                      "source": "original_rag_answer",
+                      "item_id": null,
+                      "quote": "Therefore, in the wild, *Cavia tschudii* sleep in such shelters, including burrows of other animals, crevices, and tunnels formed by vegetation.",
+                      "observation": "Exact answer_assertion selected by the first-stage assessor"
+                    }
+                  ]
+                }
+              ],
+              "policy": "answerability_first_computed_e9_v2",
+              "status": "completed",
+              "answerability": "answerable",
+              "response_behavior": "answered",
+              "validation_errors": [],
+              "semantic_correctness_verified": false
+            },
+            "request_hash": "01a5544db27bbc23f5ed3a63104b9a6df11ba788a6639bfc4c4c5542615dbf7d",
+            "usage": {
+              "prompt_tokens": 2812,
+              "completion_tokens": 1194,
+              "total_tokens": 4006
+            },
+            "cache_hit": false,
+            "error_type": null
+          }
+        ],
+        "answerability_requests": 1,
+        "total_model_requests": 2,
+        "pipeline_diagnostics": {
+          "policy": "deterministic_document_thresholds_v1",
+          "findings": {
+            "E4": {
+              "status": "unknown",
+              "origin": "computed_document_membership",
+              "causal_attribution": false
+            },
+            "E7": {
+              "status": "unknown",
+              "origin": "computed_document_membership",
+              "causal_attribution": false
+            },
+            "E8": {
+              "status": "unknown",
+              "origin": "computed_document_membership",
+              "causal_attribution": false
+            }
+          },
+          "failures": [],
+          "document_coverage": {
+            "status": "unknown",
+            "gold_document_ids": [],
+            "retrieved_gold_document_ids": [],
+            "missing_document_ids": [],
+            "recall": null
+          },
+          "reranking": {
+            "status": "unknown",
+            "retrieved_gold_document_ids": [],
+            "retained_gold_document_ids": [],
+            "lost_gold_document_ids": [],
+            "lost_fraction": null,
+            "top_k": 3,
+            "required_top_k_gold_documents": 2,
+            "top_k_gold_document_ids": [],
+            "e7_failure": null,
+            "e8_failure": null
+          }
+        },
+        "pipeline_failures": []
+      }
+    }
+  ],
+  "usage": {
+    "prompt_tokens": 26652,
+    "completion_tokens": 5694,
+    "total_tokens": 32346
+  },
+  "api_calls": 2,
+  "cache_hits": 0
+}

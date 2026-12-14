@@ -236,9 +236,9 @@ def paired_case_page(folder, number, runs=None, run_key=None, arm='b2'):
     results['b0'] = load_b0(folder, selection, inputs)
     main_b1_qs = {}
     declared_missing = set(manifest.get('baseline_missing_cases', []))
-    complete_baseline_snapshot = ('baseline_missing_cases' in manifest and all(
+    complete_baseline_snapshot = all(
         results[condition].get(i) is not None or i in declared_missing
-        for condition in ('b0', 'b1') for i in range(1, len(selection) + 1)))
+        for condition in ('b0', 'b1') for i in range(1, len(selection) + 1))
     if manifest.get('matched_baseline') and not complete_baseline_snapshot:
         missing_b0 = any(v is None for v in results['b0'].values())
         missing_b1 = any(v is None for v in results['b1'].values())

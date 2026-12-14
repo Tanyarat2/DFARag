@@ -1,0 +1,602 @@
+{
+  "engine": "mesec",
+  "condition": "b2",
+  "model": "openai/gpt-6-luna",
+  "case_id": "SelfRAG_N:1c041ce47a81941c26899fdf08bde961#1",
+  "base_input_sha256": "0488f06f296a52ac5400a2896b9bfa71e151a122eed326fb774b09102ef6f741",
+  "evidence_sha256": "3bf42f5bb9623e60b4e0c250530364ffd9ee94d6b0fa697d0a005c7edaa1db5c",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "classifier_engine": "mesec",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E5",
+        "E8",
+        "E13"
+      ],
+      "semantic_failures": [
+        "E5",
+        "E13"
+      ],
+      "pipeline_threshold_failures": [
+        "E8"
+      ],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": false,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {
+        "generation": [
+          "Assess every mapped claim_id exactly once; do not drop inconvenient answer claims"
+        ]
+      },
+      "technical_validation_passed": false,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": false,
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "failure",
+        "retrieved_gold": [
+          "ibmcld_09989-0-1547"
+        ],
+        "kept_gold": [
+          "ibmcld_09989-0-1547"
+        ],
+        "kept_ranks": [
+          5
+        ],
+        "engine_e8_before": true
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": false,
+        "changed": false
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "engine_e12_before": false
+      }
+    },
+    "failures": [
+      "E5",
+      "E8",
+      "E13"
+    ],
+    "supported_failures": [
+      "E5",
+      "E13"
+    ],
+    "all_supported_failures": [
+      "E5",
+      "E8",
+      "E13"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E5": [
+        "The initial retrieval set is low-relevance overall: the user needs steps for getting a SELECT query to work, but many retrieved passages concern Watson Assistant search configuration or event/log tasks rather than SQL troubleshooting (for example, search integration, event queries, and parsing rules). SQL-related passages are also present, so this is not a uniform shift to another topic; the unrelated material nonetheless makes up a substantial part of the set and contributes little to the need."
+      ],
+      "E13": [
+        "The source supports using INTO to specify output details, but also states that a default location applies without it."
+      ]
+    },
+    "label_assessments": {
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_16340-17817-19321",
+            "quote": "If you want the search for an answer to be the last step in the action, select End the action after returning results.\n4. Click Apply.\n\n\n\n\n\n\n\n Test the search integration \n\nAfter you configure search, you can send test queries to see the search results that get returned from Discovery by using the Preview page.\n\nTo test the full experience that customers have when they ask questions that are either answered by the action or trigger a search, use the Preview for your assistant.\n\n\n\n\n\n Use search when no action matches \n\nYou can use the search integration with the built-in [No action matches](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-handle-errorsno-action-matches) capability. By adding search to No action matches, you can have your assistant refer to search when a customer asks a question that isn't addressed by an existing action.\n\nTo update No action matches to use search:\n\n\n\n1. In your assistant, click Actions, then click Set by assistant.\n2. Click No action matches to open it in the editor.\n3. Click New step.\n4. In the And then section, click Continue to next step, then choose Search for the answer.\n5. Because you're adding search, you no longer need step 2, which is the step for when the No action matches count is 3 or less. Click the delete (trash can) icon to remove it.\n6. Close No action matches. Now your assistant uses search to provide customers with potentially useful answers, if the customer question does not trigger any of the existing actions.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_13042-10425-12696",
+            "quote": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/services/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03383-10407-12669",
+            "quote": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_13039-5322-7410",
+            "quote": "The following table show examples of queries for different actions:\n\n\n\nTable 4. Samples of queries by action type\n\n Action Sample query \n\n Provision a service action instance.create \n Remove an instance action instance.delete \n Add a user action user-management.user.create \n\n\n\n\n\n\n\n Query for events with a specific reason code \n\nYou can enter the following query to search for events with a specific reason code:\n\nreason.reasonCode:VALUE\n\nWhere VALUE represents the reason code value.\n\nFor example, to filter events with reason code 500, you can enter the following query:\n\nreason.reasonCode:500\n\n\n\n\n\n Query for events whose action fails \n\nWhen an action requested fails, the field outcome is set to failure. You can enter the following query to search for these type of events:\n\noutcome:failure\n\n\n\n\n\n Query by event criticallity \n\nEach event has a severity field that defines the level of threat an action may have on the Cloud.\n\nValid values are normal, warning, and critical.\n\n\n\n* Normal is set for routine actions in the Cloud. For example, starting an instance, or refreshing a token.\n* Warning is set for actions where a Cloud resource is updated or its metadata is modified. For example, updating the version of a worker node, renaming a certificate, or renaming a service instance.\n* Critical is set for actions that affect security in the Cloud. For example, changing credentials of a user, deleting data, unauthorized access to work with a Cloud resource.\n\n\n\nYou can enter the following query to search for these type of events:\n\nseverity:VALUE\n\nWhere VALUE can be set to normal, warning, or critical\n\nFor example, to query for critical events, you can run the following query:\n\nseverity:critical\n\n\n\n\n\n\n\n Step 3. Create a custom view \n\nAfter you apply the search query to the Everything view or to an existing custom view, complete the following steps to save the outcome as a custom view:\n\n\n\n1. In the web UI, click Unsaved View.\n2. Select Save as new view / alert. The Create new view page opens.\n3. Enter a name for the view in the Name field.\n4. Optionally, add a category.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02504-3222-4991",
+            "quote": "[Pencil icon](https://cloud.ibm.com/docs-content/v1/content/6f3c07c34058f637b1c86044ca4f9b24214330a7/activity-tracker//images/pencil.png) and enter a name for your parsing rule.\n\nIf you name a template before you click Build Parsing Template, the name is not changed.\n12. Choose the Extract values by delimiter extractor.\n13. For Delimiter specify a , (comma). A preview of the output delimited by a comma is presented for your review.\n14. Choose one of the entries. For example, if your log contains a field called message you might select that line.\n15. For Choose an Operator select Extract Values by Delimiter.\n16. For Delimiter specify a delimiter that makes sense for your selected entry. For example, a reasonable delimiter might be a : (colon). A preview of the delimited output is presented for your review.\n17. Select an entry containing a date value.\n18. For Choose an Operator select Trim Value. Using the index range specify a starting and ending character position so only the date is retained in the displayed output.\n19. For Choose an Operator select Capture in Field to set the name of the field that will capture this information.\n20. For Field Name specify a name that you will use to reference this type of information.\n21. At the end of the page click Proceed to Validation.\n22. For Set a query and verify parsed output with different sample lines enter a search that will return multiple records. For example, message.\n23. If all log lines returned match the rule you specified, click Mark as Valid for each and then click Activate at the end of the page.\n\nUntil you validate all results, the Activate option will be disabled.\n\n\n\nThe rule will take affect for views in approximately 15 minutes. Dashboards and screen updates can take a bit longer.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_16662-0-1981",
+            "quote": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_09989-0-1547",
+            "quote": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database. You can also save any of the queries that you create.\n\n\n\n  Creating queries \n\n\n\n1.  Go to Query editor.\n2.  From Data objects, select the database and schema in which you want to run the query.\nIf you do not pick a schema, the default database schema is selected.\n3.  Type the SQL query that you want to run.\nIf your query is a select statement, a Set Limit option shows up to allow you to specify how many rows of data you would like to retrieve. The default is No limit.\n\nIn the Worksheet settings you can specify your Default maximum number of rows limit in result. If you decide, however, to add a limit clause in a select statement that is greater than your Default maximum number of rows limit in result, for example: select * from table1 limit 10;, the Results field shows the smaller value of these two parameters.\n\nIn the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors.\n4.  When you input the information, you can do one of the following:\n\n\n\n*  Click Run to run the query.\nThe results of the query are displayed in the panel.\n*  Click the floppy disk icon that is in the SQLworksheet toolbar to save the query as a template.\nThe saved query is added to Saved queries and Queries > Recent Queries.\n*  Click Clear to clear the query.",
+            "observation": "Selected saved evidence record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The initial retrieval set is low-relevance overall: the user needs steps for getting a SELECT query to work, but many retrieved passages concern Watson Assistant search configuration or event/log tasks rather than SQL troubleshooting (for example, search integration, event queries, and parsing rules). SQL-related passages are also present, so this is not a uniform shift to another topic; the unrelated material nonetheless makes up a substantial part of the set and contributes little to the need."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_13493-2289-4276",
+            "quote": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.",
+            "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_13493-2289-4276",
+            "quote": "It is then chosen as your default location, if your query does not specify an INTO clause.",
+            "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_13493-2289-4276",
+            "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI.",
+            "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "This clause is necessary to define where the result is stored and the format of the result.",
+            "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The source supports using INTO to specify output details, but also states that a default location applies without it."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_16340-17817-19321",
+          "quote": "If you want the search for an answer to be the last step in the action, select End the action after returning results.\n4. Click Apply.\n\n\n\n\n\n\n\n Test the search integration \n\nAfter you configure search, you can send test queries to see the search results that get returned from Discovery by using the Preview page.\n\nTo test the full experience that customers have when they ask questions that are either answered by the action or trigger a search, use the Preview for your assistant.\n\n\n\n\n\n Use search when no action matches \n\nYou can use the search integration with the built-in [No action matches](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-handle-errorsno-action-matches) capability. By adding search to No action matches, you can have your assistant refer to search when a customer asks a question that isn't addressed by an existing action.\n\nTo update No action matches to use search:\n\n\n\n1. In your assistant, click Actions, then click Set by assistant.\n2. Click No action matches to open it in the editor.\n3. Click New step.\n4. In the And then section, click Continue to next step, then choose Search for the answer.\n5. Because you're adding search, you no longer need step 2, which is the step for when the No action matches count is 3 or less. Click the delete (trash can) icon to remove it.\n6. Close No action matches. Now your assistant uses search to provide customers with potentially useful answers, if the customer question does not trigger any of the existing actions.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_13042-10425-12696",
+          "quote": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/services/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03383-10407-12669",
+          "quote": "As you add field mappings, a preview of the search result is displayed with information from the corresponding fields of your data collection. This preview shows you what gets included in the search result response that is returned to users.\n\nTo get help with configuring the search, see [Troubleshooting](https://cloud.ibm.com/docs/assistant?topic=assistant-skill-search-addskill-search-add-troubleshoot).\n3. Use the Message, No results found and Connectivity issue tabs to customize different messages to share with users based on the successfulness of the search.\n\n\n\nSearch result messages\n\n Tab Scenario Example message \n\n Message Search results are returned I found this information that might be helpful: \n No results found No search results are found I searched my knowledge base for information that might address your query, but did not find anything useful to share. \n Connectivity issue I was unable to complete the search for some reason I might have information that could help address your query, but am unable to search my knowledge base at the moment. \n\n\n\n4. Choose whether to enable Emphasize the answer.\n\nThis option is available only if your Discovery instance uses the v2 Discovery API.\n\nWhen you enable this feature, the sentence that is determined by Discovery to be the exact answer to the customer's question is highlighted in the block of text that is displayed to the customer as the search result.\n5. In the Adjust result quantity section, specify the number of results to return.\n\nThe top three results are returned automatically. You can choose to show fewer or more (up to 10) results in the response.\n\nBy default, customers can choose to see more results. If you don't want to give customers this choice, clear the Include link for customers to view up to 10 results checkbox.\n6. In the Set result selectivity section, decide whether to be more selective with the answers that are returned. By increasing result selectivity, Search returns fewer but more accurate results. In most cases, Search is accurate enough that the default setting (off) is sufficient.\n7. Click Preview to open the Preview pane for testing. Enter a test message to see the results that are returned when your configuration choices are applied to the search.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_13039-5322-7410",
+          "quote": "The following table show examples of queries for different actions:\n\n\n\nTable 4. Samples of queries by action type\n\n Action Sample query \n\n Provision a service action instance.create \n Remove an instance action instance.delete \n Add a user action user-management.user.create \n\n\n\n\n\n\n\n Query for events with a specific reason code \n\nYou can enter the following query to search for events with a specific reason code:\n\nreason.reasonCode:VALUE\n\nWhere VALUE represents the reason code value.\n\nFor example, to filter events with reason code 500, you can enter the following query:\n\nreason.reasonCode:500\n\n\n\n\n\n Query for events whose action fails \n\nWhen an action requested fails, the field outcome is set to failure. You can enter the following query to search for these type of events:\n\noutcome:failure\n\n\n\n\n\n Query by event criticallity \n\nEach event has a severity field that defines the level of threat an action may have on the Cloud.\n\nValid values are normal, warning, and critical.\n\n\n\n* Normal is set for routine actions in the Cloud. For example, starting an instance, or refreshing a token.\n* Warning is set for actions where a Cloud resource is updated or its metadata is modified. For example, updating the version of a worker node, renaming a certificate, or renaming a service instance.\n* Critical is set for actions that affect security in the Cloud. For example, changing credentials of a user, deleting data, unauthorized access to work with a Cloud resource.\n\n\n\nYou can enter the following query to search for these type of events:\n\nseverity:VALUE\n\nWhere VALUE can be set to normal, warning, or critical\n\nFor example, to query for critical events, you can run the following query:\n\nseverity:critical\n\n\n\n\n\n\n\n Step 3. Create a custom view \n\nAfter you apply the search query to the Everything view or to an existing custom view, complete the following steps to save the outcome as a custom view:\n\n\n\n1. In the web UI, click Unsaved View.\n2. Select Save as new view / alert. The Create new view page opens.\n3. Enter a name for the view in the Name field.\n4. Optionally, add a category.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02504-3222-4991",
+          "quote": "[Pencil icon](https://cloud.ibm.com/docs-content/v1/content/6f3c07c34058f637b1c86044ca4f9b24214330a7/activity-tracker//images/pencil.png) and enter a name for your parsing rule.\n\nIf you name a template before you click Build Parsing Template, the name is not changed.\n12. Choose the Extract values by delimiter extractor.\n13. For Delimiter specify a , (comma). A preview of the output delimited by a comma is presented for your review.\n14. Choose one of the entries. For example, if your log contains a field called message you might select that line.\n15. For Choose an Operator select Extract Values by Delimiter.\n16. For Delimiter specify a delimiter that makes sense for your selected entry. For example, a reasonable delimiter might be a : (colon). A preview of the delimited output is presented for your review.\n17. Select an entry containing a date value.\n18. For Choose an Operator select Trim Value. Using the index range specify a starting and ending character position so only the date is retained in the displayed output.\n19. For Choose an Operator select Capture in Field to set the name of the field that will capture this information.\n20. For Field Name specify a name that you will use to reference this type of information.\n21. At the end of the page click Proceed to Validation.\n22. For Set a query and verify parsed output with different sample lines enter a search that will return multiple records. For example, message.\n23. If all log lines returned match the rule you specified, click Mark as Valid for each and then click Activate at the end of the page.\n\nUntil you validate all results, the Activate option will be disabled.\n\n\n\nThe rule will take affect for views in approximately 15 minutes. Dashboards and screen updates can take a bit longer.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "Running SQL queries \n\nSQL is a standardized language for defining and manipulating data in a relational database. You can use the Query workspace interface in IBM® watsonx.data to run SQL queries and scripts against your data.\n\nThe Query workspace has the following components:\n\n\n\n*  Data objects: To view the engines, catalogs, schemas, tables, and columns.\n*  Engine: To select an engine and view the associated catalogs.\n*  Saved queries: To view the saved queries.\n*  Worksheet: To write SQL queries.\n\n\n\nThe Query workspace page provides basic options to undo, redo, cut, copy, paste, save, clear, and delete.\n\nFormat selection option is enabled only when an SQL statement in a query worksheet is selected. The Format worksheet option formats all the content in the worksheet. Comment selection is used to explain sections of SQL statements.\n\nThe Delete option is enabled only after an SQL query is saved.\n\nTo run the SQL queries, do the following steps:\n\n\n\n1.  Log in to the watsonx.data console.\n2.  From the navigation menu, select SQL. The Query workspace page opens.\n3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query.\n5.  Click the overflow menu and select the required query.\n\n\n\n*  For a catalog and schema, you can run the Generate Path query.\n*  For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n*  For a column, you can run the Generate path, Generate SELECT, and Generate DROP query.\n\n\n\n6.  Click the Save icon to save the query. A Save query confirmation dialog appears.\n7.  Click Save.\n8.  Click the Run button to run the query.\n9.  Select Result set or Details tab to view the results.\n10. Click Saved queries to view the saved queries.\n11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database. You can also save any of the queries that you create.\n\n\n\n  Creating queries \n\n\n\n1.  Go to Query editor.\n2.  From Data objects, select the database and schema in which you want to run the query.\nIf you do not pick a schema, the default database schema is selected.\n3.  Type the SQL query that you want to run.\nIf your query is a select statement, a Set Limit option shows up to allow you to specify how many rows of data you would like to retrieve. The default is No limit.\n\nIn the Worksheet settings you can specify your Default maximum number of rows limit in result. If you decide, however, to add a limit clause in a select statement that is greater than your Default maximum number of rows limit in result, for example: select * from table1 limit 10;, the Results field shows the smaller value of these two parameters.\n\nIn the Worksheet settings you can also specify the Statement separator you want to use. A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors.\n4.  When you input the information, you can do one of the following:\n\n\n\n*  Click Run to run the query.\nThe results of the query are displayed in the panel.\n*  Click the floppy disk icon that is in the SQLworksheet toolbar to save the query as a template.\nThe saved query is added to Saved queries and Queries > Recent Queries.\n*  Click Clear to clear the query.",
+          "observation": "Selected saved evidence record"
+        }
+      ],
+      "E13": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "* Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format.",
+          "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "It is then chosen as your default location, if your query does not specify an INTO clause.",
+          "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI.",
+          "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "This clause is necessary to define where the result is stored and the format of the result.",
+          "observation": "The source supports using INTO to specify output details, but also states that a default location applies without it."
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_09989-0-1547",
+            "ibmcld_13493-7-1679"
+          ],
+          "retrieved_gold_document_ids": [
+            "ibmcld_09989-0-1547"
+          ],
+          "retrieved_fraction": 0.5
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E8"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_09989-0-1547",
+          "ibmcld_13493-7-1679"
+        ],
+        "retrieved_gold_document_ids": [
+          "ibmcld_09989-0-1547"
+        ],
+        "missing_document_ids": [
+          "ibmcld_13493-7-1679"
+        ],
+        "recall": 0.5
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "Start with a SELECT statement in the Data Engine SQL editor.",
+            "coverage": "unknown",
+            "reason": "Retrieved records do not establish entering a SELECT statement in the Data Engine SQL editor. Source assessment: The source explicitly gives this as the first step to run a query. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "In the SQL editor field of the Data Engine UI, enter a SELECT statement.",
+            "evidence": []
+          },
+          {
+            "requirement": "Check the FROM clause and access to its input data.",
+            "coverage": "unknown",
+            "reason": "Retrieved records do not establish an input URI after FROM together with Reader access to input buckets; output-location and Writer-access details do not establish this. Source assessment: The source identifies both the required input URI and bucket access as query prerequisites. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "You must have at least 'Reader' access to the buckets that contain the input objects.",
+            "evidence": []
+          },
+          {
+            "requirement": "Use the appropriate storage format declaration for the input objects.",
+            "coverage": "unknown",
+            "reason": "Retrieved records do not establish the requested input-format declarations. Source assessment: The source specifies which input formats require a STORED AS clause. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "However, if the format is JSON, ORC, Parquet, or AVRO, after the FROM clause, specify STORED AS JSON, STORED AS ORC, STORED AS PARQUET, or STORED AS AVRO.",
+            "evidence": []
+          },
+          {
+            "requirement": "If CSV uses a non-comma delimiter, specify it in the query.",
+            "coverage": "unknown",
+            "reason": "Retrieved records do not establish the non-default CSV delimiter option. Source assessment: The source explicitly gives the required option for CSV with a non-default delimiter. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "you must specify the delimiter by using the FIELDS TERMINATED BY option of the",
+            "evidence": []
+          },
+          {
+            "requirement": "Account for compressed text input files.",
+            "coverage": "unknown",
+            "reason": "Retrieved records do not establish recognition or performance guidance for gzip or bzip2 text inputs. Source assessment: The source states how these compressed files are recognized and gives a performance caution. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "they automatically get recognized as compressed files. However, do not use these kinds of compressed files due to performance reasons.",
+            "evidence": []
+          },
+          {
+            "requirement": "Check whether CSV input has a header line.",
+            "coverage": "unknown",
+            "reason": "Retrieved records do not establish the default CSV header-line assumption. Source assessment: The source explicitly states the default CSV header assumption. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "By default, it is assumed that CSV input objects have a header line that specifies the names of the input columns.",
+            "evidence": []
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "unknown",
+        "reason": "Retrieved records do not establish entering a SELECT statement in the Data Engine SQL editor. Source assessment: The source explicitly gives this as the first step to run a query. Indexed availability of the required answer evidence is not established. Retrieved records do not establish an input URI after FROM together with Reader access to input buckets; output-location and Writer-access details do not establish this. Source assessment: The source identifies both the required input URI and bucket access as query prerequisites. Indexed availability of the required answer evidence is not established. Retrieved records do not establish the requested input-format declarations. Source assessment: The source specifies which input formats require a STORED AS clause. Indexed availability of the required answer evidence is not established. Retrieved records do not establish the non-default CSV delimiter option. Source assessment: The source explicitly gives the required option for CSV with a non-default delimiter. Indexed availability of the required answer evidence is not established. Retrieved records do not establish recognition or performance guidance for gzip or bzip2 text inputs. Source assessment: The source states how these compressed files are recognized and gives a performance caution. Indexed availability of the required answer evidence is not established. Retrieved records do not establish the default CSV header-line assumption. Source assessment: The source explicitly states the default CSV header assumption. Indexed availability of the required answer evidence is not established.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [
+          "ibmcld_09989-0-1547"
+        ],
+        "retained_gold_document_ids": [
+          "ibmcld_09989-0-1547"
+        ],
+        "lost_gold_document_ids": [],
+        "lost_fraction": 0.0,
+        "top_k": 3,
+        "required_top_k_gold_documents": 1,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": true,
+        "frozen_e8_failure": true,
+        "e8_count_rule": true,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "unknown",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "pass",
+        "reason": "Retrieved records do not establish entering a SELECT statement in the Data Engine SQL editor. Source assessment: The source explicitly gives this as the first step to run a query. Indexed availability of the required answer evidence is not established. Retrieved records do not establish an input URI after FROM together with Reader access to input buckets; output-location and Writer-access details do not establish this. Source assessment: The source identifies both the required input URI and bucket access as query prerequisites. Indexed availability of the required answer evidence is not established. Retrieved records do not establish the requested input-format declarations. Source assessment: The source specifies which input formats require a STORED AS clause. Indexed availability of the required answer evidence is not established. Retrieved records do not establish the non-default CSV delimiter option. Source assessment: The source explicitly gives the required option for CSV with a non-default delimiter. Indexed availability of the required answer evidence is not established. Retrieved records do not establish recognition or performance guidance for gzip or bzip2 text inputs. Source assessment: The source states how these compressed files are recognized and gives a performance caution. Indexed availability of the required answer evidence is not established. Retrieved records do not establish the default CSV header-line assumption. Source assessment: The source explicitly states the default CSV header assumption. Indexed availability of the required answer evidence is not established.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: ['ibmcld_09989-0-1547']; lost IDs: []; loss fraction: 0.0.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "failure",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: []; required count: 1. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [
+      "E8"
+    ],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "unknown",
+      "reason": "A valid gold-answer E9 assessment is unavailable."
+    },
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer does not provide the requested input-query troubleshooting details. The passages do not establish sufficient essential support for an omission finding, and no E11, E15, or E16 origin, event-order, or numerical evidence is present."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "Dataset answerability is unresolved or partial; no whole-question E9 inference is made.",
+      "requirements": [],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "53ba065a21a0f334605a669e79f273b8d144a9c60490fb5784204d21863cae1f",
+        "original_metadata": "ANSWERABLE",
+        "metadata_provenance": null,
+        "metadata_status": "unverified",
+        "conflict": null,
+        "answerability": "unknown",
+        "source": "unresolved_dataset_answerability",
+        "fallback_policy": "mtrag_no_semantic_guess_v1",
+        "reason": "Missing or mismatched current-task answerability provenance; unfamiliar mtRAG gold wording is not assumed answerable."
+      }
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval",
+      "Reranking",
+      "Generation"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E5"
+      ],
+      "Reranking": [
+        "E8"
+      ],
+      "Generation": [
+        "E13"
+      ]
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E6": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E10": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E13": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E14": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E15": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 3,
+        "no_failure": 3,
+        "unknown": 10
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "1c041ce47a81941c26899fdf08bde961",
+      "target_turn": 1,
+      "dataset_turn": "1",
+      "task_id": "1c041ce47a81941c26899fdf08bde961<::>1",
+      "method": "SelfRAG",
+      "run": "SelfRAG_N"
+    }
+  },
+  "final_checks": {
+    "e9_partial": {},
+    "e12_coverage": {
+      "SelfRAG_N:1c041ce47a81941c26899fdf08bde961#1": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "errors": [],
+        "raw": {
+          "missing_point": null,
+          "passage_id": null,
+          "passage_quote": null,
+          "decision": "no_failure",
+          "reason": "The answer focuses on output storage, permissions, and query-editor settings rather than the input-object and SELECT query requirements covered by the reference. This is an off-target response, not an omission failure under E12."
+        }
+      }
+    }
+  },
+  "final_changes": {
+    "E9": [],
+    "E8": [],
+    "E13->E12": [],
+    "E12": []
+  },
+  "experiment_settings": {
+    "policy": "native16_b2_mesec_native16-v3_2-fair-diagnostics",
+    "engine_fingerprint": "76f58c4d2807393982f5062178694029ba882bcfd359b160611c6f68c08534fc",
+    "max_passes": 2,
+    "claim_batch_size": 4,
+    "original_evidence_only": false
+  },
+  "usage": {
+    "prompt_tokens": 334948,
+    "completion_tokens": 35661,
+    "total_tokens": 370609
+  },
+  "api_calls": 16,
+  "cache_hits": 0
+}

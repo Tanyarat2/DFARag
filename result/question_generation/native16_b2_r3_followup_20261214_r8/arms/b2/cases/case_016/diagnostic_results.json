@@ -1,0 +1,1403 @@
+[
+  {
+    "query_id": "SelfRAG_N:1be66272113492407e814eaf21a761d4#3",
+    "question": "weak understanding metrics",
+    "rag_answer": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure. Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters. Metrics are represented as time series, which consist of a metric name and label key-value pairs. Labels help in identifying and differentiating characteristics of a metric, enabling grouping, filtering, and segmentation of data. Additionally, metrics can be collected from various platforms and applications, and custom metrics can be added through integrations. The passage also mentions that metrics can be filtered or excluded based on specific requirements, such as removing certain collector metrics or specific metrics that are not desired.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "How can I compare the metrics for different periods?"
+      },
+      {
+        "role": "assistant",
+        "content": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods."
+      },
+      {
+        "role": "user",
+        "content": "some example of alerts"
+      },
+      {
+        "role": "assistant",
+        "content": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels."
+      }
+    ],
+    "generation_context": [
+      {
+        "chunk_id": "ibmcld_09679-1519-3858",
+        "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster.",
+        "title": "",
+        "doc_id": "ibmcld_09679",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_09679"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_09679"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_09679-4-2116",
+        "text": "--------------------\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics and labels \n\nA metric is a quantitative measure that has one or more labels to define its characteristics.\n\nUse metrics to analyze statistically data that has numerical values.\n\nA metric is represented by time series. A time-series is a unique combination of a metric name and label key-value pairs. For example: website_failedRequest |region='Asia', customer_ID='abc'. A data-point is the value generated for a time-series at a given point in time.\n\nLabels are classified as infrastructure labels and metric descriptor labels. Each metric has a set of pre-defined labels. For custom metrics, you can configure more labels.\n\nYou can use labels to identify and differentiate characteristics of a metric, for example,\n\n\n\n* You can group infrastructure objects into logical hierarchies.\n* You can filter out data.\n* You can split aggregated data into segments.\n\n\n\n\n\n\n\n Collecting default metrics by using the Monitoring agent \n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.",
+        "title": "",
+        "doc_id": "ibmcld_09679",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_09679"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_09679"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_09834-5099-6740",
+        "text": "url: \"http://10.245.0.5:9182/metrics\"\ntags:\nregion: us-east\ninstance: my-windows-hostname\njob: my-job-name\n3. Configure the monitoring agent to reduce the number of metrics that are collected by the Windows windows_exporter.\n\nYou can configure the metrics_filter section to remove metrics. For example, you can remove collector metrics. You can also remove specific metrics that you do not wish to collect.\n\nFor example, to remove go metrics and the logical disk request metrics, you can set the section in the following way:\n\nmetrics_filter:\n- exclude: go_\n- exclude: windows_logical_disk_requests_queued\n\nThe go_* metrics are metrics generated by the Go programming language, and are collected by default. The windows_logical_disk_requests_queued is the number of requests outstanding on the disk at the time the performance data is collected.\n4. Restart the monitoring agent. Run the following command:\n\nservice dragent restart\n\n\n\n\n\n\n\n Option 2. Collect metrics by running Prometheus as a client collector on Windows \n\nUse the Prometheus remote-write capabilities to push the metrics from the Windows system by running Prometheus as a client collector on Windows.\n\nComplete the following steps:\n\n\n\n1. Download the Prometheus monitoring system and time series database. [Download prometheus-2.27.1.windows-amd64.tar.gz](https://prometheus.io/download/)\n2. Unzip the file prometheus-2.27.1.windows-amd64.tar.gz.\n3. Edit the prometheus.yml file. For example, you can edit it with Notepad.\n4. Configure the scrape_configs section of prometheus.yml configuration file as follows to have prometheus scrape the windows_exporter.\n\nscrape_configs:",
+        "title": "",
+        "doc_id": "ibmcld_09834",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_09834"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_09834"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_01178-1621-3618",
+        "text": "To advance to the dashboard selection menu, select Next and then Skip on the Choosing an installation method page. Accept the prompts that follow. You can then select the IBM Event Streams or IBM Event Streams (Enterprise) dashboard, depending on the plan that you use.\n\n\n\n\n\n\n\n Enabling enhanced Event Streams metrics \n\nThe enhanced Event Streams metrics consist of three groups; topic, partition and consumers. You can opt in to either one, two, or all. The metrics available are described in the [topic](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-topic), [partition](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-partition) and [consumers](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metricsmetrics-consumers) tables.\n\nEnabling enhanced metrics introduces more global gauge metrics and therefore increases the costs.\n\nBefore you can start to use enhanced Event Streams metrics, you must first enable them by completing the following step:\n\n\n\n* Run the following command to update the service instance to start using enhanced metrics:\n\nibmcloud resource service-instance-update <instance-name> -p '{\"metrics\":[\"topic\",\"partition\",\"consumers\"]}'\n\n\n\nWhen enhanced metrics are enabled, depending on the selection, the following new dashboards are available; IBM Event Streams(Topic), IBM Event Streams(Partitions) and IBM Event Streams(Consumers).\n\nTo opt out of enhanced metrics, run the following command:\n\nibmcloud resource service-instance-update <instance-name> -p '{\"metrics\":[]}'\n\nDashboards are available only after metrics started to be recorded; it might take a few minutes to initialize.\n\n\n\n\n\n\n\n Event Streams metrics cost information \n\nBefore you opt in to using Monitoring metrics, be aware of the cost of doing so. The estimated cost depends on the following considerations:\n\n\n\n* The Event Streams plan that you use.\n* How many unique time series are sent for each plan.\n* The number of topics that you created.",
+        "title": "",
+        "doc_id": "ibmcld_01178",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_01178"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_01178"
+          ],
+          "upper_bound_complete": true
+        }
+      },
+      {
+        "chunk_id": "ibmcld_07033-26461-28860",
+        "text": "For example, you might change the split ratio to 60%-33%-7%.\nIBM Cloud Pak for Data\n\nIncrease the capacity of your deployed service instance by scaling up service pods.\n\n\n\n\n\n\n\n\n\n Evaluating the extractor \n\nTo review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab.\n\nThe following table describes the available evaluation metrics.\n\n\n\nMetrics details\n\n Metric Description \n\n Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets. Use it to compare entity type mentions that are labeled by the machine learning model to entity type mentions that are labeled in the training data. \n F1 Score Measures whether the optimal balance between precision and recall is reached. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0. Overall scores are lower if the model doesn't have enough training data to learn from. \n Precision Measures how many of the overall extracted mentions are classified as the correct entity type. A false positive is when an entity label is incorrect, but was predicted to be correct (Predicted = Positive, Actual = Negative). False positives typically mean low precision. \n Recall Measures how often entity type mentions that should be extracted are extracted. A false negative is when an entity type label is correct, but was predicted to be incorrect (Predicted = Negative, Actual = Positive). False negatives typically mean low recall. \n\n\n\n\n\n1. Review the metrics that are provided about the extractor model test run to determine whether more training is needed.\n2. Explore the test results in more detail by clicking Review training results in test set.\n\nDocuments from the test set are displayed with the predicted labels shown in one panel and the ground truth shown in the other.\n\n\n\n* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions",
+        "title": "",
+        "doc_id": "ibmcld_07033",
+        "document_identity_bounds": {
+          "verified": true,
+          "kind": "literal_corpus_passage",
+          "certain_doc_ids": [
+            "ibmcld_07033"
+          ],
+          "possible_doc_ids": [
+            "ibmcld_07033"
+          ],
+          "upper_bound_complete": true
+        }
+      }
+    ],
+    "input_sha256": "3e413c0605955285a096b2ffb23c6ed4b46f807d660ca6d4438839c93ee6db28",
+    "condition": "b2",
+    "intent": {
+      "query_role": "new_request",
+      "resolved_request": "Ask about metrics related to the named phrase “weak understanding.”",
+      "ambiguities": [
+        "The phrase does not specify whether the user wants a definition, examples, or a way to measure it."
+      ],
+      "anchors": [
+        {
+          "id": "A1",
+          "ref": "query",
+          "quote": "weak understanding metrics",
+          "use": "user_intent"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Address metrics associated with the phrase “weak understanding.”",
+          "importance": "core",
+          "anchor_ids": [
+            "A1"
+          ],
+          "protected_terms": [
+            "weak understanding"
+          ]
+        }
+      ]
+    },
+    "fairness_contract": {
+      "version": "fair_static_adaptive_v3",
+      "initial_information_sha256": "bc449195321255ced0013e545eedbe8558cf1f8204d66102004921e3aad3c914",
+      "intent_sha256": "95db7b64f104eba1e0fed275aa532d1f2230ff1da355495e3404cc032c50a020",
+      "budget": {
+        "max_answered_probes": 6,
+        "min_answered_probes": 1,
+        "max_planning_requests": 18,
+        "max_question_reviews": 36,
+        "max_original_scope_checks": 36,
+        "max_fresh_answer_checks": 12,
+        "max_intervention_groups": 1,
+        "max_replay_generations": 3,
+        "max_classification_requests": 4
+      },
+      "active_codes": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "classifier_condition_blind": true
+    },
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "What measurable indicators are used to identify or quantify weak understanding, as distinct from general system-performance metrics?",
+        "response": "The provided passages do not specifically mention measurable indicators used to identify or quantify weak understanding, as distinct from general system-performance metrics. Therefore, I do not have specific information.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "This directly asks for the indicators associated with “weak understanding,” a concept the original answer did not address, and does not treat its infrastructure-monitoring examples as the user’s scope. A response could supply relevant indicators or establish that the available material does not specify them, advancing R1 without shifting the request."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "What measurable indicators are used to identify or quantify weak understanding, as distinct from general system-performance metrics?",
+          "category": "missing_information_questions",
+          "probe_kind": "core_fact",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "Indicators used to measure weak understanding",
+          "dependency_reason": "The original request asks about metrics associated with “weak understanding,” but the answer only describes general infrastructure and application monitoring metrics.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "This directly asks for the indicators associated with “weak understanding,” a concept the original answer did not address, and does not treat its infrastructure-monitoring examples as the user’s scope. A response could supply relevant indicators or establish that the available material does not specify them, advancing R1 without shifting the request."
+          }
+        },
+        "rag_trace": {
+          "answer": "The provided passages do not specifically mention measurable indicators used to identify or quantify weak understanding, as distinct from general system-performance metrics. Therefore, I do not have specific information.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_09790-1410-3539",
+              "title": "",
+              "text": "* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_openshift)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThe Monitoring agent automatically collects the following types of metrics per Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Red Hat OpenShift components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Red Hat OpenShift State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).",
+              "score": 1.2405674457550049,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-openshift_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09790-1410-3539"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.2405674457550049,
+              "rerank_score": 0.8723473663814337,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09679-4-2116",
+              "title": "",
+              "text": "--------------------\n\n\n\n Collecting metrics \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics and labels \n\nA metric is a quantitative measure that has one or more labels to define its characteristics.\n\nUse metrics to analyze statistically data that has numerical values.\n\nA metric is represented by time series. A time-series is a unique combination of a metric name and label key-value pairs. For example: website_failedRequest |region='Asia', customer_ID='abc'. A data-point is the value generated for a time-series at a given point in time.\n\nLabels are classified as infrastructure labels and metric descriptor labels. Each metric has a set of pre-defined labels. For custom metrics, you can configure more labels.\n\nYou can use labels to identify and differentiate characteristics of a metric, for example,\n\n\n\n* You can group infrastructure objects into logical hierarchies.\n* You can filter out data.\n* You can split aggregated data into segments.\n\n\n\n\n\n\n\n Collecting default metrics by using the Monitoring agent \n\nWhen you configure a Monitoring agent, data for default metrics is automatically collected. These metrics include metadata that you can use to label, segment, and display metrics when you monitor them. You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.",
+              "score": 1.2311502695083618,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09679-4-2116"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.2311502695083618,
+              "rerank_score": 0.9173026567597713,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09767-1417-3520",
+              "title": "",
+              "text": "* [Script](https://cloud.ibm.com/docs/monitoring?topic=monitoring-agent_Kube)\n\n\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nThe Monitoring agent automatically collects the following types of metrics per Kubernetes cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster. The data can be analyzed by namespace, by worker, by pod, by workload object such as deployments, daemonSets, and more.\n\n\n\nFor a list of collected metrics, see [Metrics Available for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/).",
+              "score": 1.2256083488464355,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-kubernetes_cluster"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09767-1417-3520"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.2256083488464355,
+              "rerank_score": 0.8872045974451017,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07033-26461-28860",
+              "title": "",
+              "text": "For example, you might change the split ratio to 60%-33%-7%.\nIBM Cloud Pak for Data\n\nIncrease the capacity of your deployed service instance by scaling up service pods.\n\n\n\n\n\n\n\n\n\n Evaluating the extractor \n\nTo review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab.\n\nThe following table describes the available evaluation metrics.\n\n\n\nMetrics details\n\n Metric Description \n\n Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets. Use it to compare entity type mentions that are labeled by the machine learning model to entity type mentions that are labeled in the training data. \n F1 Score Measures whether the optimal balance between precision and recall is reached. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0. Overall scores are lower if the model doesn't have enough training data to learn from. \n Precision Measures how many of the overall extracted mentions are classified as the correct entity type. A false positive is when an entity label is incorrect, but was predicted to be correct (Predicted = Positive, Actual = Negative). False positives typically mean low precision. \n Recall Measures how often entity type mentions that should be extracted are extracted. A false negative is when an entity type label is correct, but was predicted to be incorrect (Predicted = Negative, Actual = Positive). False negatives typically mean low recall. \n\n\n\n\n\n1. Review the metrics that are provided about the extractor model test run to determine whether more training is needed.\n2. Explore the test results in more detail by clicking Review training results in test set.\n\nDocuments from the test set are displayed with the predicted labels shown in one panel and the ground truth shown in the other.\n\n\n\n* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions",
+              "score": 1.2189542055130005,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-entity-extractor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07033-26461-28860"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.2189542055130005,
+              "rerank_score": 0.909907004816507,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16108-2511-4620",
+              "title": "",
+              "text": "* Metric name - Name of the collected metric.\n* Metric type - Determines whether the metric value is a counter metric or a gauge metric. Each of these metrics is of the gauge type, which represents a single numerical value that can arbitrarily fluctuate over time.\n* Value type - A unit of measurement for a specific metric. Examples include bytes or counts. A value type of none means that the metric value represents individual occurrences of that metric type.\n* Segment - How you want IBM Cloud Monitoring to divide and display the monitoring metrics.\n\n\n\n\n\n\n\n VPN server metric definitions \n\nThe following tables define the basic VPN server metrics on IBM Cloud for VPC.\n\n\n\n VPN server data bytes input \n\nBytes received per minute for a VPN server\n\n\n\nTable 1: VPN server data bytes input\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_data_received_bytes \n Metric type gauge \n Value type byte \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server data bytes output \n\nBytes sent per minute for a VPN server\n\n\n\nTable 2: VPN server data bytes output\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_data_sent_bytes \n Metric type gauge \n Value type byte \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server CRL days until expiration \n\nDays until the expiration of the Certificate Revocation List (CRL) for a VPN server\n\n\n\nTable 3: VPN server CRL days until expiration\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_crl_days_expiry \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server authentication failure count \n\nNumber of authentication failures for a VPN server\n\n\n\nTable 4: VPN server authentication failure count\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_authentication_failure_count \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server active client count \n\nNumber of active clients for a VPN server\n\n\n\nTable 5: VPN server active client count",
+              "score": 1.1974976062774658,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-client-to-site-monitoring"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16108-2511-4620"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.1974976062774658,
+              "rerank_score": 0.9863631654952504,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09679-1519-3858",
+              "title": "",
+              "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster.",
+              "score": 1.1944997310638428,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-about-collect-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09679-1519-3858"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.1944997310638428,
+              "rerank_score": 0.9500414708058605,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_11192-0-1195",
+              "title": "",
+              "text": "Exploring scorecards \n\nYou can use different approaches to add data to your metrics cube.\n\nScorecards reflect the strategic goals of an organization. Using scorecards, you can identify how well objectives are being met by comparing targets to actual results. Visual status indicators such as traffic lights, trend icons, and colors are used to help you to quickly evaluate performance.\n\nIn Planning Analytics with Watson, you can add existing scorecards to your books, and analyze data by selecting different time periods, metrics, and dimensions. You can also create visualizations from scorecards, such as impact diagrams and strategy maps.\n\nYou can explore scorecards in Planning Analytics with Watson with the GO_Scorecards sample.\n\n\n\n*  [Scorecards](https://www.ibm.com/docs/planning-analytics/2.0.0?topic=es-scorecards)\n\n\n\nA scorecard is a collection of performance metrics that are designed to reflect the strategic goals of your business unit or organization.\n\n\n\n*  [Metrics cubes](https://www.ibm.com/docs/planning-analytics/2.0.0?topic=es-metrics-cubes)\n\n\n\nA metrics cube is a special type of cube that provides the basis for scorecard solutions and scorecard diagrams.",
+              "score": 1.1880686283111572,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/planning-analytics?topic=planning-analytics-exploring-scorecards"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_11192-0-1195"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.1880686283111572,
+              "rerank_score": 0.9319595783100966,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_15712-1706-4015",
+              "title": "",
+              "text": "* Metric name - The name for the collected metric.\n* Metric type - Metric type determines whether the metric value is a counter metric or a gauge metric. Each of these metrics is of the type gauge, which represents a single numerical value that can arbitrarily fluctuate over time.\n* Value type - A unit of measurement for a specific metric. Examples include bytes or counts. A value type of none means that the metric value represents individual occurrences of that metric type.\n* Segment - How you want to divide and display the monitoring metrics.\n\n\n\nOnly the resources in the same zone as the selected subnet can connect through this VPN gateway.\n\n\n\n Active connections \n\nActive connections are the number of connections that are established on a load balancer at a specific time.\n\nThe active connection metric contains the following metadata:\n\n\n\nTable 1: Application load balancer active connections metrics metadata\n\n Metadata Description \n\n Metric name ibm_is_load_balancer_active_connections \n Metric type gauge \n Value type none \n Segment by Application load balancer appliance metrics and Application load balancer listener metrics \n\n\n\n\n\n\n\n Connection rate \n\nConnection rate is the number of new incoming active connections per second to your load balancer.\n\n\n\nTable 2: Application load balancer connection rate metric metadata\n\n Metadata Description \n\n Metric name ibm_is_load_balancer_connection_rate \n Metric type gauge \n Value type none \n Segment by Application load balancer appliance metrics and Application load balancer listener metrics \n\n\n\n\n\n\n\n Throughput \n\nThroughput is the amount of data that passes in and out of a load balancer over a period of time.\n\n\n\nTable 3: Application load balancer throughput metric metadata\n\n Metadata Description \n\n Metric name ibm_is_load_balancer_throughput \n Metric type gauge \n Value type byte \n Segment by Application load balancer appliance metrics and Application load balancer listener metrics \n\n\n\n\n\n\n\n Request Count \n\nThe request count is the total number of HTTP/HTTPS requests that are sent by the load balancer to the back-end servers per minute. This metric is only available for HTTP and HTTPS listeners.\n\n\n\nTable 4: Application load balancer request count metric metadata\n\n Metadata Description \n\n Metric name ibm_is_load_balancer_request_count",
+              "score": 1.1831783056259155,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-monitoring-metrics-alb"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_15712-1706-4015"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.1831783056259155,
+              "rerank_score": 0.9235923129690641,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_01178-16125-18417",
+              "title": "",
+              "text": "Kafka quotas use sampling to determine how long clients should be paused before they can send or receive more data. For unpredictable workloads, or configurations that result in quota decisions being made using only a few samples, you might observe the percentage quota used metric going above 100%.\n\n\n\n Authentication failures \n\nIncrementing count of the number of authentication failures\n\n\n\nTable 7. Authentication failures metric metadata\n\n Metadata Description \n\n Metric Name ibm_eventstreams_kafka_authentication_failure_total \n Metric Type counter \n Value Type none \n Segment By Service instance, Service instance name \n\n\n\nIdeally zero. A nonzero value on this indicates that clients attempt to connect by using invalid credentials. Ensure that all clients are using valid credentials.\n\n\n\n\n\n Consume message conversion time \n\nIndicates that the accumulated time spent performing message conversion from clients that are consuming by using older protocol versions.\n\n\n\nTable 8. Consume message conversion time metric metadata\n\n Metadata Description \n\n Metric Name ibm_eventstreams_instance_consume_conversions_time_quantile \n Metric Type gauge \n Value Type second \n Segment By Service instance, Quantile, Service instance name \n\n\n\nIdeally zero, as nonzero indicates that clients are experiencing more latency because of using an older protocol level. Those clients are down-level and must be upgraded. Ensure that all clients are at the latest levels.\n\n\n\n\n\n Estimated connected clients percentage \n\nThe percentage of maximum number of connected clients.\n\n\n\nTable 9. Estimated connected clients percentage metric metadata\n\n Metadata Description \n\n Metric Name ibm_eventstreams_kafka_recommended_max_connected_clients_percent \n Metric Type gauge \n Value Type percent \n Segment By Service instance, Service instance name \n\n\n\nThis is for information to help you monitor trends in your usage. See [Choosing your plan](https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-plan_choose) to determine what the recommended limits are for your plan and cluster.\n\n\n\n\n\n Connected clients software name and version \n\nThe number of connected clients with a particular client software name and version.\n\n\n\nTable 10. Connected clients software name and version metric metadata\n\n Metadata Description",
+              "score": 1.18243408203125,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/EventStreams?topic=EventStreams-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_01178-16125-18417"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.18243408203125,
+              "rerank_score": 0.8221891305219503,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05755-7-1910",
+              "title": "",
+              "text": "Debugging the metrics-server \n\nVirtual Private Cloud\n\nClassic infrastructure\n\n What’s happening \n\nThe following symptoms might indicate a need to adjust the metrics-server resources:\n\n\n\n* The metrics-server is restarting frequently.\n* Deleting a namespace results in the namespace being stuck in a Terminating state and kubectl describe namespace includes a condition reporting a metrics API discovery error.\n* kubectl top pods, kubectl top nodes, other kubectl commands, or applications that use the Kubernetes API to log Kubernetes errors such as:\n\nThe server is currently unable to handle the request (get pods.metrics.k8s.io)\n\nDiscovery failed for some groups, 1 failing: unable to retrieve the complete list of server APIs: metrics.k8s.io/v1beta1: the server is currently unable to handle the request\n* HorizontalPodAutoscalers (HPAs) do not scale deployments.\n* Running kubectl get apiservices v1beta1.metrics.k8s.io results in a status such as:\n\nNAME SERVICE AVAILABLE AGE\nv1beta1.metrics.k8s.io kube-system/metrics-server False (FailedDiscoveryCheck) 139d\n\n\n\n Why it’s happening \n\nYour cluster has a metrics service provided by the metrics-server deployment in the kube-system namespace. The metrics-server resource requests and limits are based on the number of nodes in the cluster and are optimized for clusters with 30 or less pods per worker node. If the memory requests are too low, it can fail with out-of-memory errors and can respond very slowly. If the CPU requests are too low, it can possibly fail liveness and readiness probes due to CPU throttling.\n\nProblems with the metrics-server can also be cause problems in other areas. The metrics APIs is not available if the control plane is not able to communicate with the metrics-server by using Konnectivity. Admission control webhooks can prevent the control plane from creating pods, including the metrics-server pod.\n\n How to fix it",
+              "score": 1.1763888597488403,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-debug_metrics_server"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05755-7-1910"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.1763888597488403,
+              "rerank_score": 0.825589725960486,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16108-4156-6374",
+              "title": "",
+              "text": "VPN server authentication failure count \n\nNumber of authentication failures for a VPN server\n\n\n\nTable 4: VPN server authentication failure count\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_authentication_failure_count \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server active client count \n\nNumber of active clients for a VPN server\n\n\n\nTable 5: VPN server active client count\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_active_client_count \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server health status \n\nHealth status for a VPN server (for example, 2=ok, 1=degraded, 0=faulted/inapplicable)\n\n\n\nTable 6: VPN server health status\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_health_status \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n\n\n Metric segmentation \n\nYou can split the metrics that IBM Cloud Monitoring presents into various visualizations in the IBM Cloud Monitoring dashboard, allowing views of different metrics based on your preference. For example, if you have multiple VPN servers or accounts with different VPN servers in each account, you might want to focus on a particular VPN server by name.\n\nAs an example, you can segment the VPN Server Data Bytes Input by IBM VPN for VPC server name to show how many bytes per minute are received for a VPN server. The dashboard shows different lines in different colors where each line represents received bytes per minute for a VPN server.\n\n\n\n Global attributes \n\nThe following attributes are available for segmenting all of the VPN server metrics:\n\n\n\nTable 7: VPN server metric attributes\n\n Attribute Attribute name Attribute description \n\n Cloud type ibm_ctype A value of public, dedicated, or local. \n Location ibm_location The location of the monitored resource - a region, data center, or global. \n Resource ibm_resource The resource that is measured by the service - typically an identifying name or GUID. \n Resource type ibm_resource_type The type of resource that is measured by the service.",
+              "score": 1.1762194633483887,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-vpn-client-to-site-monitoring"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16108-4156-6374"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.1762194633483887,
+              "rerank_score": 0.9407897529939849,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_01045-4847-7063",
+              "title": "",
+              "text": "Metric Type counter \n Value Type none \n Segment By Service instance, Resource \n Metric Description Total number of rollback statements issued by the client application and total number of rollbacks initiated internally by the database manager. \n\n\n\n\n\n\n\n Disaster recovery Log Gap \n\n\n\nTable 4. Disaster recovery Log Gap metric\n\n Metadata Description \n\n Metric Name ibm_db2_dr_log_gap \n Metric Type gauge \n Value Type none \n Segment By Service instance, Resource \n Metric Description Disaster Recovery Log Gap. \n\n\n\n\n\n\n\n High Availability Disaster Recovery Log Gap \n\n\n\nTable 5. High Availability disaster recovery log gap metric\n\n Metadata Description \n\n Metric Name ibm_db2_hadr_log_gap \n Metric Type gauge \n Value Type none \n Segment By Service instance, Resource \n Metric Description HADR Log Gap monitor element This element shows the recent average of the gap between the PRIMARY_LOG_POS value and STANDBY_LOG_POS value. The gap is measured in number ofbytes. \n\n\n\n\n\n\n\n Is disaster recovery connected? \n\n\n\nTable 6. Disaster recovery status metric\n\n Metadata Description \n\n Metric Name ibm_db2_is_dr_connected \n Metric Type gauge \n Value Type none \n Segment By Service instance, Resource \n Metric Description Availability disaster recovery connection status of the database. \n\n\n\n\n\n\n\n Last backup duration in minutes \n\n\n\nTable 7. Last backup time mteric\n\n Metadata Description \n\n Metric Name ibm_db2_last_backup_duration_minutes \n Metric Type gauge \n Value Type none \n Segment By Service instance, Resource \n Metric Description The duration of the last successful backup. \n\n\n\n\n\n\n\n Log Disk wait \n\n\n\nTable 8. Log Disk wait metric\n\n Metadata Description \n\n Metric Name ibm_db2_log_disk_wait \n Metric Type counter \n Value Type none \n Segment By Service instance, Resource \n Metric Description The number of times agents have to wait for log data to write to disk. \n\n\n\n\n\n\n\n Number of Unique ID statements \n\n\n\nTable 9. Number of unique ID statements metric\n\n Metadata Description \n\n Metric Name ibm_db2_uid_stmts \n Metric Type counter \n Value Type none \n Segment By Service instance, Resource \n Metric Description The number of UPDATE, INSERT, MERGE and DELETE statements that were executed. \n\n\n\n\n\n\n\n Number of rows deleted",
+              "score": 1.1655066013336182,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/Db2onCloud?topic=Db2onCloud-monitor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_01045-4847-7063"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.1655066013336182,
+              "rerank_score": 0.9105453966173829,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13406-1732-4088",
+              "title": "",
+              "text": "They can also help you distinguish the absence of results due to\n\n\n\n* Lack of audio.\n* Lack of speech in submitted audio.\n* Engine stalls at the server and network stalls between the client and the server. To differentiate between engine and network stalls, results are periodic rather than event-based.\n\n\n\nThe metrics can also help you estimate response jitter by examining the periodic arrival times. Metrics are generated at a constant interval, so any difference in arrival times is caused by jitter.\n\n\n\n Requesting processing metrics \n\nTo request processing metrics, use the following optional parameters:\n\n\n\n* processing_metrics is a boolean that indicates whether the service is to return processing metrics. Specify true to request the metrics. By default, the service returns no metrics.\n* processing_metrics_interval is a float that specifies the interval in seconds of real wall-clock time at which the service is to return metrics. By default, the service returns metrics once per second. The service ignores this parameter unless the processing_metrics parameter is set to true.\n\nThe parameter accepts a minimum value of 0.1 seconds. The level of precision is not restricted, so you can specify values such as 0.25 and 0.125. The service does not impose a maximum value.\n\n\n\nHow you provide the parameters and how the service returns processing metrics differ by interface:\n\n\n\n* With the WebSocket interface, you specify the parameters with the JSON start message for a speech recognition request. The service calculates and returns metrics in real-time at the requested interval.\n* With the asynchronous HTTP interface, you specify query parameters with a speech recognition request. The service calculates the metrics at the requested interval, but it returns all metrics for the audio with the final transcription results.\n\n\n\nThe service also returns processing metrics for transcription events. If you request interim results with the WebSocket interface, you can receive metrics with greater frequency than the requested interval.\n\nTo receive processing metrics only for transcription events instead of at periodic intervals, set the processing interval to a large number. If the interval is larger than the duration of the audio, the service returns processing metrics only for transcription events.\n\n\n\n\n\n Understanding processing metrics",
+              "score": 1.161749005317688,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13406-1732-4088"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.161749005317688,
+              "rerank_score": 0.9385759552204516,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13406-7-2236",
+              "title": "",
+              "text": "Processing and audio metrics \n\nThe IBM Watson® Speech to Text service can return two types of optional metrics for a speech recognition request:\n\n\n\n* [Processing metrics](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-metricsprocessing-metrics) provide periodic information about the service's processing of the input audio. Use the metrics to gauge the service's progress in transcribing the audio.\n* [Audio metrics](https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-metricsaudio-metrics) provide information about the signal characteristics of the input audio. Use the metrics to determine the characteristics and quality of the audio.\n\n\n\nBy default, the service returns no processing or audio metrics for a request.\n\n\n\n Processing metrics \n\nThe processing_metrics and processing_metrics_interval parameters are supported only with previous-generation models, not with next-generation models. Also, processing metrics are available only with the WebSocket and asynchronous HTTP interfaces. They are not available with the synchronous HTTP interface.\n\nProcessing metrics provide detailed timing information about the service's analysis of the input audio. The service returns the metrics at specified intervals and with transcription events, such as interim and final results.\n\nThe metrics include statistics about how much audio the service has received, how much audio the service has transferred to the speech recognition engine, and how long the service has been processing the audio. If you request speaker labels, the information also shows how much audio the service has processed to determine speaker labels.\n\nProcessing metrics can help you gauge the progress of a recognition request. They can also help you distinguish the absence of results due to\n\n\n\n* Lack of audio.\n* Lack of speech in submitted audio.\n* Engine stalls at the server and network stalls between the client and the server. To differentiate between engine and network stalls, results are periodic rather than event-based.\n\n\n\nThe metrics can also help you estimate response jitter by examining the periodic arrival times. Metrics are generated at a constant interval, so any difference in arrival times is caused by jitter.",
+              "score": 1.1616910696029663,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/speech-to-text?topic=speech-to-text-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13406-7-2236"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.1616910696029663,
+              "rerank_score": 0.8438951104066295,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09260-7-2275",
+              "title": "",
+              "text": "Monitoring metrics using IBM Cloud Monitoring \n\nSupport for the IBM Cloud Monitoring service ended 31 March 2020. IBM Cloud® Load Balancer monitoring is now provided with IBM Cloud Monitoring, a third-party monitoring tool that specializes in data aggregation, usage alerts, and in-depth visualizations. For more information, see [IBM Cloud Monitoring](https://www.ibm.com/cloud/sysdig).\n\nLoad balancers calculate the metrics and send those metrics to your IBM Cloud Monitoring instance, which reflects different types of use and traffic. You can visualize and analyze metrics from either the IBM Cloud Monitoring dashboard, or its API.\n\n\n\n Metrics available by service plan \n\nThe supported monitoring metrics include:\n\n\n\n* Active connections to your load balancer at a given time.\n* Throughput of data passing through your load balancer over a given time.\n* Connection rate, or an analysis of when more or less connections are made to your load balancer.\n\n\n\nThese metrics help track the traffic and usage patterns for your load balancers and can provide insight about peak traffic hours, usage dropoffs, and overall usage patterns.\n\nEach metric is composed of the following metadata types:\n\n\n\n* Metric name - The name for the collected metric.\n* Metric type - Determines whether the metric value is a counter metric or a gauge metric. Each of these metrics is of the type gauge, which represents a single numerical value that can arbitrarily fluctuate over time.\n* Value type - A unit of measurement for a specific metric. Examples include bytes or counts. A value type of none means that the metric value represents individual occurrences of that metric type.\n* Segment - How you want IBM Cloud Monitoring to divide and display the monitoring metrics.\n\n\n\n\n\n Active connections \n\nActive connections are the number of connections that are established on a load balancer at a specific time.\n\nThe active connection metric contains the following metadata:\n\n\n\nTable 1: IBM Cloud Load Balancer active connections metrics metadata\n\n Metadata Description \n\n Metric name ibm_cloud_load_balancer_active_connections \n Metric type gauge \n Value type none \n Segment by IBM Cloud Load Balancer appliance metrics and IBM Cloud Load Balancer listener metrics \n\n\n\n\n\n\n\n Connection rate",
+              "score": 1.1539852619171143,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/loadbalancer-service?topic=loadbalancer-service-monitoring-metrics"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09260-7-2275"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.1539852619171143,
+              "rerank_score": 0.7813306131324607,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_15712-7-2185",
+              "title": "",
+              "text": "Monitoring application load balancer metrics \n\nIBM Cloud® Application Load Balancer for VPC (ALB) monitoring metrics are provided with IBM Cloud® Monitoring, a service that specializes in data aggregation, usage alerts, and in-depth visualizations. For more information, see [IBM Cloud Monitoring](https://cloud.ibm.com/docs/monitoring?topic=monitoring-getting-started).\n\nLoad balancers calculate the metrics and send those metrics to your monitoring instance, which reflects different types of use and traffic. You can visualize and analyze metrics from either the IBM Cloud Monitoring dashboard, or its API.\n\n\n\n Metrics available by service plan \n\nThe supported monitoring metrics include:\n\n\n\n* Active connections to your application load balancer at a given time\n* Throughput of data passing through your load balancer over a given time\n* Connection rate, or an analysis of when more or less connections are made to your load balancer\n* Total number of HTTP/HTTPS requests received by the back-end\n* Average response time for HTTP/HTTPS requests\n* Count of responses with the HTTP 2xx back-end response code (successful request)\n* Count of responses with the HTTP 3xx back-end response code (redirect)\n* Count of responses with the HTTP 4xx back-end response code (client side failure)\n* Count of responses with the HTTP 5xx back-end response code (server side error)\n* Count of total back-end members in a pool\n* Count of active back-end members in a pool\n\n\n\nThese metrics help track the traffic and usage patterns for your load balancers and can provide insight about peak traffic hours, usage drop offs, and overall usage patterns.\n\nEach metric is composed of the following metadata types:\n\n\n\n* Metric name - The name for the collected metric.\n* Metric type - Metric type determines whether the metric value is a counter metric or a gauge metric. Each of these metrics is of the type gauge, which represents a single numerical value that can arbitrarily fluctuate over time.\n* Value type - A unit of measurement for a specific metric. Examples include bytes or counts. A value type of none means that the metric value represents individual occurrences of that metric type.",
+              "score": 1.1424660682678223,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/vpc?topic=vpc-monitoring-metrics-alb"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_15712-7-2185"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.1424660682678223,
+              "rerank_score": 0.904650538956921,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09731-7-1691",
+              "title": "",
+              "text": "Collecting metrics by infrastructure \n\nYou can collect metrics from a number of platforms, orchestrators, and a wide range of applications such as Prometheus, JMX, StatsD, Kubernetes, and other application stacks, that are available in the IBM Cloud®, outside the IBM Cloud, or on-prem. You can also add more metrics by creating custom metrics and adding integrations.\n\n\n\n Metrics collected \n\n\n\nTable 1. Metrics by infrastructure\n\n Type Infrastructure Metrics info \n\n Orchestrated environment Kubernetes clusters [Metrics for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/) \n Orchestrated environment OpenShift clusters [Metrics for orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/) \n Non-Orchestrated environment Virtual Machines (VM) [Metrics for non-orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/) \n Non-Orchestrated environment Bare metal servers [Metrics for non-orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/) \n Non-Orchestrated environment Linux based Virtual Machines (VM) [Metrics for non-orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/) \n Non-Orchestrated environment Linux based Virtual Machines (VM) on VPC [Metrics for non-orchestrated environments](https://docs.sysdig.com/en/docs/sysdig-monitor/using-monitor/metrics/metrics-library/prometheus-format/)",
+              "score": 1.1362029314041138,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/monitoring?topic=monitoring-collect-metrics-by-host"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09731-7-1691"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.1362029314041138,
+              "rerank_score": 0.8679338506705654,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_05882-10717-12364",
+              "title": "",
+              "text": "CPU use is driven by the number of requests for metrics (HPAs, kubectl top nodes / pods, and so on) and by API discovery requests. The metrics-server provides a Kubernetes API, so that clients such as kubectl that use API discovery place some load on the metrics-server even if they don't use metrics.\n\nThe following symptoms might indicate a need to adjust the metrics-server resources:\n\n- The metrics-server is restarting frequently.\n\n- Deleting a namespace results in the namespace that is stuck in a Terminating state and kubectl describe namespace includes a condition reporting a metrics API discovery error.\n\n- kubectl top pods, kubectl top nodes, other kubectl commands, or applications that use the Kubernetes API to log Kubernetes errors such as:\n\n {: screen}\nThe server is currently unable to handle the request (get pods.metrics.k8s.io)\n\n {: screen}\nDiscovery failed for some groups, 1 failing: unable to retrieve the complete list of server APIs: metrics.k8s.io/v1beta1: the server is currently unable to handle the request\n\n- HorizontalPodAutoscalers (HPAs) do not scale deployments.\n\n- Running kubectl get apiservices v1beta1.metrics.k8s.io results in a status like:\n\n {: screen}\nNAME SERVICE AVAILABLE AGE\nv1beta1.metrics.k8s.io kube-system/metrics-server False (FailedDiscoveryCheck) 139d\n\nShow more\n\n\n\n Modify the metrics-server-config config map \n\nBoth CPU and memory have tunable \"base\" and \"per node\" settings used to compute a total request.\n\n- baseCPU\n- cpuPerNode\n- baseMemory\n- memoryPerNode\n\nWhere:\n\ncpuRequest = baseCPU + cpuPerNode * number_of_nodes\nmemoryRequest = baseMemory + memoryPerNode * number_of_nodes\n\n{: pre}",
+              "score": 1.1342440843582153,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-kernel"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05882-10717-12364"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.1342440843582153,
+              "rerank_score": 0.6825737279551494,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16493-8964-11146",
+              "title": "",
+              "text": "An entity type exists independently and can be uniquely identified.\n\n\n\n\n\n\n\n F \n\n\n\n* F1 score\n\nA measure of a test's accuracy that considers both precision and recall to compute the score. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0.\n* false negative\n\nAn answer or annotation that is correct, but was predicted to be incorrect.\n* false positive\n\nAn answer or annotation that is incorrect, but was predicted to be correct.\n* feature\n\nA data member or attribute of a type.\n* Fleiss Kappa score\n\nA measure of how consistently the same annotation was applied by multiple human annotators across overlapping documents. The Fleiss Kappa score reaches its best value at 1 and worst value at 0.\n\n\n\n\n\n\n\n G \n\n\n\n* ground truth\n\nThe set of vetted data, consisting of annotations added by human annotators, that is used to adapt a machine learning model to a particular domain. Ground truth is used to train machine learning models, measure model performance (precision and recall), and calculate headroom to decide where to focus development efforts for improving performance. Accuracy of ground truth is essential since inaccuracies in the ground truth will correlate to inaccuracies in the components that use it.\n\n\n\n\n\n\n\n H \n\n\n\n* headroom analysis\n\nThe process of determining how much improvement in accuracy, precision, or recall can be expected by addressing some class of problems that are identified while performing accuracy analysis.\n* human annotator\n\nA subject matter expert who reviews, modifies, and augments the results of pre-annotation by identifying mentions, entity type relationships, and mention coreferences. By examining text in context, a human annotator helps determine ground truth and improve the accuracy of the machine learning model.\n\n\n\n\n\n\n\n I \n\n\n\n* inter-annotator agreement\n\nA measure of how similarly a document in two or more document sets is annotated.\n\n\n\n\n\n\n\n K \n\n\n\n* knowledge graph\n\nA model that consolidates typed entities, their relationships, their properties, and hierarchical taxonomies to represent an organization of concepts for a given domain.",
+              "score": 1.1296412944793701,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16493-8964-11146"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.1296412944793701,
+              "rerank_score": 0.9196425289753969,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16436-9264-11446",
+              "title": "",
+              "text": "An entity type exists independently and can be uniquely identified.\n\n\n\n\n\n\n\n F \n\n\n\n* F1 score\n\nA measure of a test's accuracy that considers both precision and recall to compute the score. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0.\n* false negative\n\nAn answer or annotation that is correct, but was predicted to be incorrect.\n* false positive\n\nAn answer or annotation that is incorrect, but was predicted to be correct.\n* feature\n\nA data member or attribute of a type.\n* Fleiss Kappa score\n\nA measure of how consistently the same annotation was applied by multiple human annotators across overlapping documents. The Fleiss Kappa score reaches its best value at 1 and worst value at 0.\n\n\n\n\n\n\n\n G \n\n\n\n* ground truth\n\nThe set of vetted data, consisting of annotations added by human annotators, that is used to adapt a machine learning model to a particular domain. Ground truth is used to train machine learning models, measure model performance (precision and recall), and calculate headroom to decide where to focus development efforts for improving performance. Accuracy of ground truth is essential since inaccuracies in the ground truth will correlate to inaccuracies in the components that use it.\n\n\n\n\n\n\n\n H \n\n\n\n* headroom analysis\n\nThe process of determining how much improvement in accuracy, precision, or recall can be expected by addressing some class of problems that are identified while performing accuracy analysis.\n* human annotator\n\nA subject matter expert who reviews, modifies, and augments the results of pre-annotation by identifying mentions, entity type relationships, and mention coreferences. By examining text in context, a human annotator helps determine ground truth and improve the accuracy of the machine learning model.\n\n\n\n\n\n\n\n I \n\n\n\n* inter-annotator agreement\n\nA measure of how similarly a document in two or more document sets is annotated.\n\n\n\n\n\n\n\n K \n\n\n\n* knowledge graph\n\nA model that consolidates typed entities, their relationships, their properties, and hierarchical taxonomies to represent an organization of concepts for a given domain.",
+              "score": 1.1296412944793701,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16436-9264-11446"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.1296412944793701,
+              "rerank_score": 0.9196425289753969,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_16108-2511-4620",
+              "text": "* Metric name - Name of the collected metric.\n* Metric type - Determines whether the metric value is a counter metric or a gauge metric. Each of these metrics is of the gauge type, which represents a single numerical value that can arbitrarily fluctuate over time.\n* Value type - A unit of measurement for a specific metric. Examples include bytes or counts. A value type of none means that the metric value represents individual occurrences of that metric type.\n* Segment - How you want IBM Cloud Monitoring to divide and display the monitoring metrics.\n\n\n\n\n\n\n\n VPN server metric definitions \n\nThe following tables define the basic VPN server metrics on IBM Cloud for VPC.\n\n\n\n VPN server data bytes input \n\nBytes received per minute for a VPN server\n\n\n\nTable 1: VPN server data bytes input\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_data_received_bytes \n Metric type gauge \n Value type byte \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server data bytes output \n\nBytes sent per minute for a VPN server\n\n\n\nTable 2: VPN server data bytes output\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_data_sent_bytes \n Metric type gauge \n Value type byte \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server CRL days until expiration \n\nDays until the expiration of the Certificate Revocation List (CRL) for a VPN server\n\n\n\nTable 3: VPN server CRL days until expiration\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_crl_days_expiry \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server authentication failure count \n\nNumber of authentication failures for a VPN server\n\n\n\nTable 4: VPN server authentication failure count\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_authentication_failure_count \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server active client count \n\nNumber of active clients for a VPN server\n\n\n\nTable 5: VPN server active client count"
+            },
+            {
+              "chunk_id": "ibmcld_09679-1519-3858",
+              "text": "You do not need additional instrumentation or configuration in your hosts to obtain metrics that are collected automatically by the agent to gain insight into what is happening in them.\n\nTo monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts. The host determines the agent type that you can deploy. The agent type determines the metrics that are collected automatically for that host.\n\nTo start collecting default metrics, you must configure a Monitoring agent per environment that you want to monitor.\n\nThe Monitoring agent automatically collects the following types of system metrics per host:\n\n\n\n* System hosts metrics provide information about CPU, memory, and storage usage metrics, that you can use to analyze the performance and resource utilization of all your processes.\n* File and File System metrics provide information about files and file system that you can use to analyze file interactions that occur in your system. For example, you can find information about your open files, bytes going in and out, or the percentage of usage of a given file system.\n* Process metrics provide information about the processes that run in your servers. For example, you can use these metrics to explore the number of processes, or get client or server information.\n* Network metrics provide information about the network. They offer insight to the connections that are established between your applications, containers, and servers. For example, you can find information about the bytes that are being sent or received, or the number of HTTP requests, connections, and latency. In addition, for SQL or MongoDB, the agent collects additional information when it is configured in troubleshooting mode.\n\n\n\nIn addition, the Monitoring agent automatically collects the following types of metrics per Kubernetes or Red Hat OpenShift cluster:\n\n\n\n* State metrics: Kube state metrics report on the health and state of the various objects that run inside Kubernetes components, such as deployments, nodes and pods. To see the list of metrics that are collected by default, see Kubernetes State.\n* Resource usage metrics: Resource usage metrics reports on the health and state of CPU and memory for workers (nodes) and pods that are running in the cluster."
+            },
+            {
+              "chunk_id": "ibmcld_16108-4156-6374",
+              "text": "VPN server authentication failure count \n\nNumber of authentication failures for a VPN server\n\n\n\nTable 4: VPN server authentication failure count\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_authentication_failure_count \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server active client count \n\nNumber of active clients for a VPN server\n\n\n\nTable 5: VPN server active client count\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_active_client_count \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n VPN server health status \n\nHealth status for a VPN server (for example, 2=ok, 1=degraded, 0=faulted/inapplicable)\n\n\n\nTable 6: VPN server health status\n\n Metadata Description \n\n Metric name ibm_is_vpn_server_health_status \n Metric type gauge \n Value type none \n Segment by Service instance, Service instance name, VPN server name \n\n\n\n\n\n\n\n\n\n Metric segmentation \n\nYou can split the metrics that IBM Cloud Monitoring presents into various visualizations in the IBM Cloud Monitoring dashboard, allowing views of different metrics based on your preference. For example, if you have multiple VPN servers or accounts with different VPN servers in each account, you might want to focus on a particular VPN server by name.\n\nAs an example, you can segment the VPN Server Data Bytes Input by IBM VPN for VPC server name to show how many bytes per minute are received for a VPN server. The dashboard shows different lines in different colors where each line represents received bytes per minute for a VPN server.\n\n\n\n Global attributes \n\nThe following attributes are available for segmenting all of the VPN server metrics:\n\n\n\nTable 7: VPN server metric attributes\n\n Attribute Attribute name Attribute description \n\n Cloud type ibm_ctype A value of public, dedicated, or local. \n Location ibm_location The location of the monitored resource - a region, data center, or global. \n Resource ibm_resource The resource that is measured by the service - typically an identifying name or GUID. \n Resource type ibm_resource_type The type of resource that is measured by the service."
+            },
+            {
+              "chunk_id": "ibmcld_13406-1732-4088",
+              "text": "They can also help you distinguish the absence of results due to\n\n\n\n* Lack of audio.\n* Lack of speech in submitted audio.\n* Engine stalls at the server and network stalls between the client and the server. To differentiate between engine and network stalls, results are periodic rather than event-based.\n\n\n\nThe metrics can also help you estimate response jitter by examining the periodic arrival times. Metrics are generated at a constant interval, so any difference in arrival times is caused by jitter.\n\n\n\n Requesting processing metrics \n\nTo request processing metrics, use the following optional parameters:\n\n\n\n* processing_metrics is a boolean that indicates whether the service is to return processing metrics. Specify true to request the metrics. By default, the service returns no metrics.\n* processing_metrics_interval is a float that specifies the interval in seconds of real wall-clock time at which the service is to return metrics. By default, the service returns metrics once per second. The service ignores this parameter unless the processing_metrics parameter is set to true.\n\nThe parameter accepts a minimum value of 0.1 seconds. The level of precision is not restricted, so you can specify values such as 0.25 and 0.125. The service does not impose a maximum value.\n\n\n\nHow you provide the parameters and how the service returns processing metrics differ by interface:\n\n\n\n* With the WebSocket interface, you specify the parameters with the JSON start message for a speech recognition request. The service calculates and returns metrics in real-time at the requested interval.\n* With the asynchronous HTTP interface, you specify query parameters with a speech recognition request. The service calculates the metrics at the requested interval, but it returns all metrics for the audio with the final transcription results.\n\n\n\nThe service also returns processing metrics for transcription events. If you request interim results with the WebSocket interface, you can receive metrics with greater frequency than the requested interval.\n\nTo receive processing metrics only for transcription events instead of at periodic intervals, set the processing interval to a large number. If the interval is larger than the duration of the audio, the service returns processing metrics only for transcription events.\n\n\n\n\n\n Understanding processing metrics"
+            },
+            {
+              "chunk_id": "ibmcld_11192-0-1195",
+              "text": "Exploring scorecards \n\nYou can use different approaches to add data to your metrics cube.\n\nScorecards reflect the strategic goals of an organization. Using scorecards, you can identify how well objectives are being met by comparing targets to actual results. Visual status indicators such as traffic lights, trend icons, and colors are used to help you to quickly evaluate performance.\n\nIn Planning Analytics with Watson, you can add existing scorecards to your books, and analyze data by selecting different time periods, metrics, and dimensions. You can also create visualizations from scorecards, such as impact diagrams and strategy maps.\n\nYou can explore scorecards in Planning Analytics with Watson with the GO_Scorecards sample.\n\n\n\n*  [Scorecards](https://www.ibm.com/docs/planning-analytics/2.0.0?topic=es-scorecards)\n\n\n\nA scorecard is a collection of performance metrics that are designed to reflect the strategic goals of your business unit or organization.\n\n\n\n*  [Metrics cubes](https://www.ibm.com/docs/planning-analytics/2.0.0?topic=es-metrics-cubes)\n\n\n\nA metrics cube is a special type of cube that provides the basis for scorecard solutions and scorecard diagrams."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "What measurable indicators are used to identify or quantify weak understanding, as distinct from general system-performance metrics?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "How can I compare the metrics for different periods?"
+              },
+              {
+                "role": "assistant",
+                "content": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods."
+              },
+              {
+                "role": "user",
+                "content": "some example of alerts"
+              },
+              {
+                "role": "assistant",
+                "content": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels."
+              },
+              {
+                "role": "user",
+                "content": "weak understanding metrics"
+              },
+              {
+                "role": "assistant",
+                "content": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure. Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters. Metrics are represented as time series, which consist of a metric name and label key-value pairs. Labels help in identifying and differentiating characteristics of a metric, enabling grouping, filtering, and segmentation of data. Additionally, metrics can be collected from various platforms and applications, and custom metrics can be added through integrations. The passage also mentions that metrics can be filtered or excluded based on specific requirements, such as removing certain collector metrics or specific metrics that are not desired."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 35,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The supplied snapshot does not identify measurable indicators specifically for “weak understanding,” distinct from general system-performance metrics.",
+            "reason": "The context includes general infrastructure metrics and model-extractor evaluation measures, but no span connects those measures to the named phrase “weak understanding.” Treating them as indicators of weak understanding would be an unsupported topic-match inference.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "cc361cc487103d039cf8e2fed95cdd908d83df52f26934e442fe984c4e76ac79"
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "The snapshot does not identify measurable indicators specifically for “weak understanding,” distinct from general system-performance metrics.",
+            "reason": "The retrieved passages discuss infrastructure/system metrics, speech-processing and audio metrics, and extractor-model evaluation metrics, but none connects those measures to the phrase “weak understanding.” Treating a topic match as support would not establish that connection. This is a finding about the supplied collection, not proof that no such indicators exist elsewhere.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "fc04c8d3ea539b3c2276c08f392b54744fe481e3d6c9df37f689f39d305893a9"
+          },
+          "answer": {
+            "status": "not_found",
+            "answer": "The supplied answer describes general system, file, process, network, cluster-state, and resource-usage metrics; it does not identify measurable indicators for “weak understanding” distinct from system-performance metrics.",
+            "reason": "The only supplied passage concerns system and infrastructure monitoring. It contains no supporting span that defines or measures weak understanding. This is a finding about the supplied collection, not proof that such indicators are absent from the full corpus.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "3305f5ba7d6ec7da34d2ae1ea585b78e18820902ca07048590c653c0eee27129"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "not_found",
+          "answer": "The supplied passages do not identify indicators that measure weak understanding. They describe speech-processing indicators for distinguishing lack of audio or speech from engine or network stalls, and for estimating response jitter.",
+          "reason": "The passages provide processing and system-performance information, but do not connect any measurable indicator to weak understanding.",
+          "citations": [
+            {
+              "ref": "fresh_4",
+              "quote": "They can also help you distinguish the absence of results due to\n\n\n\n* Lack of audio.\n* Lack of speech in submitted audio.\n* Engine stalls at the server and network stalls between the client and the server."
+            },
+            {
+              "ref": "fresh_4",
+              "quote": "The metrics can also help you estimate response jitter by examining the periodic arrival times."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_4",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_13406-1732-4088",
+              "quote": "They can also help you distinguish the absence of results due to\n\n\n\n* Lack of audio.\n* Lack of speech in submitted audio.\n* Engine stalls at the server and network stalls between the client and the server."
+            },
+            {
+              "ref": "fresh_4",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_13406-1732-4088",
+              "quote": "The metrics can also help you estimate response jitter by examining the periodic arrival times."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      },
+      {
+        "probe_id": "probe_002",
+        "question": "In the available documentation, what task or subject, if any, is explicitly associated with “weak understanding,” and how is that association distinguished from infrastructure monitoring or entity-extractor evaluation?",
+        "response": "The available documentation explicitly associates \"weak understanding\" with the evaluation of machine learning models, particularly in the context of entity extractors. This association is distinguished from infrastructure monitoring or entity-extractor evaluation by the specific focus on metrics that quantify the model's performance in identifying and labeling entity types correctly.\n\nIn the context of entity extractors, \"weak understanding\" is not directly mentioned, but the evaluation metrics such as precision, recall, and F1 score are used to assess the model's performance. These metrics are distinct from infrastructure monitoring, which involves metrics related to system performance, resource usage, and compliance checks. The evaluation of entity extractors focuses on the accuracy of the model's predictions compared to the ground truth labels, which is a different domain from infrastructure monitoring. Therefore, the task associated with \"weak understanding\" in the documentation is the evaluation of machine learning models, specifically entity extractors, using metrics like precision, recall, and F1 score.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "This pivots from the already-tested lack of indicators to a distinct scope question: whether the phrase is explicitly tied to a documented task or remains unassociated in the available material. The infrastructure-monitoring and entity-extractor references are framed as contrasts, not adopted as the user’s intended scope, and either finding would help determine whether those metric categories address R1."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "In the available documentation, what task or subject, if any, is explicitly associated with “weak understanding,” and how is that association distinguished from infrastructure monitoring or entity-extractor evaluation?",
+          "category": "missing_information_questions",
+          "probe_kind": "contrastive_binding",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "Whether “weak understanding” is explicitly tied to infrastructure monitoring, entity-extractor evaluation, another documented task, or no identified task",
+          "dependency_reason": "The previous probe found no supported indicators for “weak understanding”; this tests the distinct scope question of which documented task the phrase belongs to, rather than repeating the search for indicators. A passage establishing that association would clarify whether nearby metric categories are relevant or a topic mismatch.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "This pivots from the already-tested lack of indicators to a distinct scope question: whether the phrase is explicitly tied to a documented task or remains unassociated in the available material. The infrastructure-monitoring and entity-extractor references are framed as contrasts, not adopted as the user’s intended scope, and either finding would help determine whether those metric categories address R1."
+          }
+        },
+        "rag_trace": {
+          "answer": "The available documentation explicitly associates \"weak understanding\" with the evaluation of machine learning models, particularly in the context of entity extractors. This association is distinguished from infrastructure monitoring or entity-extractor evaluation by the specific focus on metrics that quantify the model's performance in identifying and labeling entity types correctly.\n\nIn the context of entity extractors, \"weak understanding\" is not directly mentioned, but the evaluation metrics such as precision, recall, and F1 score are used to assess the model's performance. These metrics are distinct from infrastructure monitoring, which involves metrics related to system performance, resource usage, and compliance checks. The evaluation of entity extractors focuses on the accuracy of the model's predictions compared to the ground truth labels, which is a different domain from infrastructure monitoring. Therefore, the task associated with \"weak understanding\" in the documentation is the evaluation of machine learning models, specifically entity extractors, using metrics like precision, recall, and F1 score.",
+          "answer_mode": "live_native_rag",
+          "backend": "selfrag",
+          "source_method": "SelfRAG_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_07033-26461-28860",
+              "title": "",
+              "text": "For example, you might change the split ratio to 60%-33%-7%.\nIBM Cloud Pak for Data\n\nIncrease the capacity of your deployed service instance by scaling up service pods.\n\n\n\n\n\n\n\n\n\n Evaluating the extractor \n\nTo review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab.\n\nThe following table describes the available evaluation metrics.\n\n\n\nMetrics details\n\n Metric Description \n\n Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets. Use it to compare entity type mentions that are labeled by the machine learning model to entity type mentions that are labeled in the training data. \n F1 Score Measures whether the optimal balance between precision and recall is reached. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0. Overall scores are lower if the model doesn't have enough training data to learn from. \n Precision Measures how many of the overall extracted mentions are classified as the correct entity type. A false positive is when an entity label is incorrect, but was predicted to be correct (Predicted = Positive, Actual = Negative). False positives typically mean low precision. \n Recall Measures how often entity type mentions that should be extracted are extracted. A false negative is when an entity type label is correct, but was predicted to be incorrect (Predicted = Negative, Actual = Positive). False negatives typically mean low recall. \n\n\n\n\n\n1. Review the metrics that are provided about the extractor model test run to determine whether more training is needed.\n2. Explore the test results in more detail by clicking Review training results in test set.\n\nDocuments from the test set are displayed with the predicted labels shown in one panel and the ground truth shown in the other.\n\n\n\n* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions",
+              "score": 1.486767053604126,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-entity-extractor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07033-26461-28860"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 1.486767053604126,
+              "rerank_score": 0.8568122996455724,
+              "rerank_rank": 3,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10916-16473-18734",
+              "title": "",
+              "text": "See also [image](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2024928), [registry](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2064940), [layer](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2028320).\n\n\n\n\n\n context \n\nEnvironmental or conditional information that can be used to define when rules that restrict access to resources should be applied. A context can be a set of properties or attributes like client IP addresses, office hours, time of day, or multi-factor authentication.\n\n\n\n\n\n context-based restriction \n\nAn access management method that defines and enforces access for resources based on the network location of the access request.\n\n\n\n\n\n control \n\nA technical, administrative, or physical safeguard designed to meet a set of defined security and privacy requirements. Controls exist to prevent, detect, or lessen the ability of a threat to exploit a vulnerability.\n\n\n\n\n\n control assessment \n\nThe evaluation of a configuration for compliance with applicable standards.\n\n\n\n\n\n control library \n\nA collection of similar predefined or custom controls.\n\n\n\n\n\n control specification \n\nA statement that defines the specific security and privacy requirements that a control must meet.\n\n\n\n\n\n coreference \n\nA relationship between two words or phrases in which both refer to the same person or thing and one stands as a linguistic antecedent of the other. For example, there is a coreference between the two pronouns in the phrase \"She taught herself\" but not in the phrase \"She taught her\". A coreference links two equivalent entities in the same text.\n\n\n\n\n\n coreference chain \n\nA list of entities that were annotated as coreferences. When a mention is annotated as a coreference, the system creates a coreference chain. The coreference chain provides a way to view all of the mentions in context and verify that all of the occurrences belong together under the same entity type.\n\n\n\n\n\n corpus \n\nA collection of source documents that are used to train a machine learning model.\n\n\n\n\n\n credential \n\nInformation acquired during authentication that describes a user, group associations, or other security-related identity attributes, and that is used to perform services such as authorization, auditing, or delegation.",
+              "score": 1.4317309856414795,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/overview?topic=overview-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10916-16473-18734"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 1.4317309856414795,
+              "rerank_score": 0.9136765251766503,
+              "rerank_rank": 2,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_13074-14351-15700",
+              "title": "",
+              "text": "\"subtype\":\n\"AdministrativeDivision\",\n\"GovernmentalJurisdiction\",\n\"OlympicHostCity\",\n\"PlaceWithNeighborhoods\",\n\"CityTown\",\n\"City\"\n],\n\"name\": \"Atlanta\",\n\"dbpedia_resource\": \"http://dbpedia.org/resource/Atlanta\"\n}\n},\n{\n\"type\": \"Location\",\n\"text\": \"Georgia\",\n\"disambiguation\": {\n\"subtype\":\n\"StateOrCounty\"\n]\n}\n}\n]\n},\n\"action\": {\n\"verb\": {\n\"text\": \"be\",\n\"tense\": \"past\"\n},\n\"text\": \"were\",\n\"normalized\": \"be\"\n}\n}\n]\nShow more\n\nIn the preceding example, you could query the relation subject text by accessing enriched_text.relations.subject.text\n\nsentiment is calculated for relations even if the sentiment enrichment is not selected. To learn more about sentiment scoring, see [Sentiment analysis](https://cloud.ibm.com/docs/discovery?topic=discovery-configservicesentiment-analysis). It does not extract entities or keywords (as shown in the example) unless you also select the entity and keyword enrichments. See [Entity extraction](https://cloud.ibm.com/docs/discovery?topic=discovery-configserviceentity-extraction) and [Keyword extraction](https://cloud.ibm.com/docs/discovery?topic=discovery-configservicekeyword-extraction) about those enrichments.\n\nThe subject, action, and object are extracted for every sentence that contains a relation.\n\n\n\n\n\n Sentiment analysis \n\nIdentifies attitude, opinions, or feelings in the content that is being analyzed.",
+              "score": 1.4059388637542725,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/services/discovery?topic=discovery-configservice"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_13074-14351-15700"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 1.4059388637542725,
+              "rerank_score": 0.8489721999180521,
+              "rerank_rank": 4,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07033-28366-30794",
+              "title": "",
+              "text": "* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions\n\n Problem Action to remedy the problem \n\n Low overall scores You might not have enough documents with labeled examples in your training set. Label more examples in more of your documents. \n Low recall Label more documents with new examples of the entity types that the extractor missed. \n Low precision Look for entity types that are commonly confused. Find and label more examples of each entity type to help the entity extractor distinguish between the entity types. \n\n\n\n\n\n\n\n Adding documents to the training data \n\nTo add more documents, complete the following steps:\n\n\n\n1. Open the Label documents tab.\n2. From the Document list panel, choose Add documents.\n\nThis button is disabled if no other documents are available to add to the entity extractor from the current collection. To add more documents to the collection, go to the Activity page for the collection, and then click the Upload data tile to browse for and add more files.\n\n\n\nYou cannot choose the documents from the collection to show in the Document list for labeling purposes. If there are specific types of documents that you want to label, consider adding representative documents to a collection that you can use to create the entity extractor.\n\nThere are limits to the number of documents that can be included in the training data. If your training data includes documents with a combination of sections that are labeled and others that are not, the system might sample some examples from unlabeled sentences. Subsampling helps to balance the number of positive and negative examples that are used for training. Balancing the examples in the training set improves the training performance.\n\n\n\n\n\n\n\n Publishing the entity extractor as an enrichment \n\nWhen you think the entity extractor is ready, publish the entity extractor. How do you know when it's ready? If the score doesn't change after several test runs in which you make improvements, the model is ready.",
+              "score": 1.3966262340545654,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-entity-extractor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07033-28366-30794"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 1.3966262340545654,
+              "rerank_score": 0.6113819732941511,
+              "rerank_rank": 14,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16436-7740-9714",
+              "title": "",
+              "text": "See also [lemma](https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-glossarygloss_L) and [surface form](https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-glossarygloss_S).\n* dictionary pre-annotator\n\nA component that identifies mentions in text that match a specific set of words. By using domain-specific terminology to pre-annotate text, dictionary pre-annotators can accelerate a human annotator's ability to prepare a set of ground truth documents.\n* document set\n\nA collection of documents. Documents that are imported together become a document set. Annotated documents that are grouped together for training purposes (Test, Train, Blind) are generated as document sets.\n\n\n\n\n\n\n\n E \n\n\n\n* entity\n\n\n\n1. A mention that is annotated by an entity type.\n2. A person, object, or concept about which information is stored.\n3. A set of details that are held about a real-world object such as a person, location, or bank account. An entity is a kind of item.\n\n\n\n* entity type\n\nThe type of entity that a mention represents without consideration for context. For example, the mention IBM might be annotated by the entity type ORGANIZATION.\n\nIn an entity-relationship model, an entity type is the thing that is being modeled or the thing that a mention refers to, such as the name of a person or place. Different entity types have different sets of attributes such as \"surname\" or \"home town\", and are connected through relationships like \"lives in\". An entity type exists independently and can be uniquely identified.\n\n\n\n\n\n\n\n F \n\n\n\n* F1 score\n\nA measure of a test's accuracy that considers both precision and recall to compute the score. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0.\n* false negative\n\nAn answer or annotation that is correct, but was predicted to be incorrect.\n* false positive",
+              "score": 1.3879252672195435,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16436-7740-9714"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 1.3879252672195435,
+              "rerank_score": 0.6297746074044134,
+              "rerank_rank": 12,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_09922-7-2011",
+              "title": "",
+              "text": "Troubleshooting \n\nIf you have problems with Natural Language Understanding, the following troubleshooting tips might help.\n\n\n\n Entities and relations entity types are not consistent \n\nThe entity type systems for the entities and relations features are not always consistent. For some languages and version dates, relations results will contain entity types that are different from the entity types that appear in entities results. See [Entity types and subtypes](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-entity-type-systems) and [Relation types](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-relation-type-systems) for more details.\n\n\n\n\n\n Incorrect language detection \n\nThe automatic language detection might not be accurate for text that contains fewer than 100 characters. If the service doesn't detect the correct language of your text, you can [override automatic language detection](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-overriding-language-detection).\n\n\n\n\n\n Too many requests \n\nIf you are seeing a \"429: Too many requests\" error, your service instance is likely hitting the concurrent requests limit. View the [Usage limits](https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-usage-limitsconcurrent-requests) page for more information.\n\n\n\n\n\n Unable to analyze more than one URL \n\nYou can specify only one publicly accessible URL in your API request, therefore you cannot extract sentiment scoring from several URLs. You could, however, compile the text from multiple web pages and then pass that entire compiled text for sentiment analysis.\n\n\n\n\n\n Unexpected results from webpage analysis \n\nAnalyzing a webpage might return unexpected results in some cases. To investigate, try setting the return_analyzed_text parameter to true to inspect the actual text that is being analyzed in your request.",
+              "score": 1.3854612112045288,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/natural-language-understanding?topic=natural-language-understanding-troubleshoot"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_09922-7-2011"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 1.3854612112045288,
+              "rerank_score": 0.7634837581726991,
+              "rerank_rank": 8,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_07033-3226-5247",
+              "title": "",
+              "text": "If you are familiar with the built-in Entities enrichment, you know that the enrichment can recognize terms that match generalized categories, such as Person and Location. With the entity extractor, you control what constitutes terms or phrases that are meaningful.\n\nThe following image shows the terms that an enrichment that recognizes family members entity type mentions might extract from text. The example illustrates how family member mentions and other entity mentions (that are recognized by the built-in Entities enrichment) both might be predicted.\n\nZoom\n\n![Shows an excerpt from Pride and Prejudice with family member (daughter, sisters, mother) mentions and entity (Mr. Bennett, Mr. Bingley, Netherfield, Longbourn) mentions labeled.](https://cloud.ibm.com/docs-content/v1/content/f16b1f78a92498247223b337bd9303c2758b9ba8/discovery-data/images/pp3-both-annotations.png)\n\nFigure 1. Labeled entity examples\n\nThis excerpt comes from Chapter 3 of Pride and Prejudice by Jane Austen.\n\n\n\n\n\n Before you begin \n\nFind or create a collection with documents that have various examples of the entity types that you want Discovery to learn about. To teach the extractor, you must label examples of entity types. You can only label examples if your collection contains valid examples. Try to find documents that have many and varying terms that function as examples of every entity type that you want to define.\n\n\n\n\n\n Adding an entity extractor \n\nTo add an entity extractor, complete the following steps:\n\n\n\n1. Open the project where you want to create the entity extractor.\n\nThe project must have at least one collection with documents that are representative of your domain data.\n2. From the Improvement tools panel of the Improve and customize page, expand Teach domain concepts, and then click Extract entities.\n3. Click New.\n\nIf you want to create an entity extractor that is based on the entity type system from a IBM Watson® Knowledge Studio corpus, click the arrow, and then choose Import a Knowledge Studio corpus.",
+              "score": 1.3678518533706665,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/discovery-data?topic=discovery-data-entity-extractor"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_07033-3226-5247"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 1.3678518533706665,
+              "rerank_score": 0.5907792048683922,
+              "rerank_rank": 15,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_06849-44640-46093",
+              "title": "",
+              "text": "Employs vulnerability scanning tools and techniques that facilitate interoperability among tools and automate parts\n// of the vulnerability management process by using standards for:..\n// SA-11(1) DEVELOPER SECURITY TESTING AND EVALUATION | STATIC CODE ANALYSIS\n// The organization requires the developer of the information system, system component, or information system service to employ static code\n// analysis tools to identify common flaws and document the results of the analysis.\n// Control passed if:\n// 1- the script is one of the blessed ones AND\n// 2- the status is passed OR\n// 3- the status is failed AND issues have been opened AND there are no expired issues AND prod CR approved manually\n\"evidence_type_id\": \"com.ibm.static_scan\",\n\"version\": \"1.0.0\",\n\"date\": \"2020-05-06T12:00:00Z\", // date of task run\n\"origin\": {\n\"url\":\"https://us-south.git.cloud.ibm.com/open-toolchain/compliance-pipelines/-/blob/master/definitions/mytask.yaml\", // where the task is taken from\n\"version\": \"423792\" // commit id representing the task version used to produce the evidence\n}\n\"toolchain_crn\": \"crn:v1:bluemix:public:toolchain:us-south:a/190e0b4ce4cd013159917665213ddc51:7467a214-f404-4e23-acab-2e57e935d138::\" // CRN of the toolchain\n\"pipeline_id\": \"b1cfb6a4-813d-4fec-bbf7-ce662e8ce4e0\", // the id of the pipeline that generated this piece of evidence\n\"pipeline_run_id\": 12345, // this is the id of the pipeline run that generated this piece of evidence",
+              "score": 1.3613948822021484,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/devsecops?topic=devsecops-devsecops-evidence"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06849-44640-46093"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 1.3613948822021484,
+              "rerank_score": 0.11838510769381413,
+              "rerank_rank": 18,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16493-7460-9414",
+              "title": "",
+              "text": "See also [lemma](https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-glossarygloss_L) and [surface form](https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-glossarygloss_S).\n* dictionary pre-annotator\n\nA component that identifies mentions in text that match a specific set of words. By using domain-specific terminology to pre-annotate text, dictionary pre-annotators can accelerate a human annotator's ability to prepare a set of ground truth documents.\n* document set\n\nA collection of documents. Documents that are imported together become a document set. Annotated documents that are grouped together for training purposes (Test, Train, Blind) are generated as document sets.\n\n\n\n\n\n\n\n E \n\n\n\n* entity\n\n\n\n1. A mention that is annotated by an entity type.\n2. A person, object, or concept about which information is stored.\n3. A set of details that are held about a real-world object such as a person, location, or bank account. An entity is a kind of item.\n\n\n\n* entity type\n\nThe type of entity that a mention represents without consideration for context. For example, the mention IBM might be annotated by the entity type ORGANIZATION.\n\nIn an entity-relationship model, an entity type is the thing that is being modeled or the thing that a mention refers to, such as the name of a person or place. Different entity types have different sets of attributes such as \"surname\" or \"home town\", and are connected through relationships like \"lives in\". An entity type exists independently and can be uniquely identified.\n\n\n\n\n\n\n\n F \n\n\n\n* F1 score\n\nA measure of a test's accuracy that considers both precision and recall to compute the score. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0.\n* false negative\n\nAn answer or annotation that is correct, but was predicted to be incorrect.\n* false positive",
+              "score": 1.3594169616699219,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16493-7460-9414"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 1.3594169616699219,
+              "rerank_score": 0.6206216158802703,
+              "rerank_rank": 13,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_06849-20760-22244",
+              "title": "",
+              "text": "\"version\": \"423792\" // commit id representing the task version used to produce the evidence\n}\n\"toolchain_crn\": \"crn:v1:bluemix:public:toolchain:us-south:a/190e0b4ce4cd013159917665213ddc51:7467a214-f404-4e23-acab-2e57e935d138::\" // CRN of the toolchain\n\"pipeline_id\": \"b1cfb6a4-813d-4fec-bbf7-ce662e8ce4e0\", // the id of the pipeline that generated this piece of evidence\n\"pipeline_run_id\": 12345, // this is the id of the pipeline run that generated this piece of evidence\n\"result\": \"passed\" | \"failed\"], // status of the check\n\"status\": \"enabled\"|\"disabled\"], // status of the configuration\n\"issues\": // link(s) to the issue(s) created to fix the github configuration (should be populated only if result is failed)\n\"https://acme.org/foo/123\",\n\"https://acme.org/foo/124\",\n\"https://acme.org/foo/125\",\n],\n\"required\": \"yes\" | \"no\" ] // yes: this is an auditable step; no: this is a non auditable step\n}, {\n// SA-11(4) DEVELOPER SECURITY TESTING AND EVALUATION | MANUAL CODE REVIEWS\n// The organization requires the developer of the information system, system component, or information system service to perform a\n// manual code review of Assignment: organization-defined specific code] using Assignment: organization-defined processes, procedures, and/or techniques].\n// Partial: CM-3(b) Reviews proposed configuration-controlled changes to the information system and approves or disapproves such changes with explicit consideration\n// for security impact analyses;\n// Control passed if:",
+              "score": 1.3566187620162964,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/devsecops?topic=devsecops-devsecops-evidence"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06849-20760-22244"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 1.3566187620162964,
+              "rerank_score": 0.3191213844321178,
+              "rerank_rank": 17,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10916-22568-24382",
+              "title": "",
+              "text": "A machine learning model can be configured with one or more independent dictionaries, which are typically domain-specific, such a dictionary for pharmaceuticals and a dictionary for wealth management. See also [lemma](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2763345), [surface form](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3271760).\n\n\n\n\n\n dictionary pre-annotator \n\nA component that identifies mentions in text that match a specific set of words. By using domain-specific terminology to pre-annotate text, dictionary pre-annotators can accelerate a human annotator's ability to prepare a set of ground truth documents.\n\n\n\n\n\n disaster recovery (DR) \n\nThe ability of IT services to recover from rare but major incidents and non-transient, wide-scale failures, such as service disruption that affects an entire geographical area. The impact of such an incident exceeds the ability of the high availability design to handle it. See also high availability, recovery time objective, recovery point objective. See also [high availability](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2284708), [recovery time objective](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3167918), [recovery point objective](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3429911).\n\n\n\n\n\n Dockerfile \n\nA text file that contains instructions to build a Docker image.\n\n\n\n\n\n document set \n\nA collection of documents. Documents that are imported together become a document set. Annotated documents that are grouped together for training purposes are generated as document sets.\n\n\n\n\n\n domain \n\nPart of a naming hierarchy that specifies the route. For example, example.com. In IBM Cloud, domains are associated with orgs. Domain objects are not directly bound to apps.",
+              "score": 1.3536911010742188,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/overview?topic=overview-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10916-22568-24382"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 1.3536911010742188,
+              "rerank_score": 0.7839884653055251,
+              "rerank_rank": 7,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16410-16828-18813",
+              "title": "",
+              "text": "Most annotation guidelines will need a lot of detail and examples to ensure that human annotators consistently annotate text.\n\nThe example presented here is a simple guideline that was created for a small domain that contains traffic incident reports.\n\n\n\n Task Goals \n\n\n\n* As project members, become familiar with the iterative process of manual annotation and machine learning model refinement.\n* Annotate documents in the automotive domain with the ground truth editor and use the annotations to train a machine learning model. Annotate the entity types, relation types, and coreference the entities as needed.\n\n\n\n\n\n\n\n Guideline Notations \n\n\n\n* Square brackets [ ] indicate the extent to be annotated when less than the entire quoted text is annotated.\n\nInclude negations as appropriate, for example [no injuries]ACCIDENT_OUTCOME. The type system is not using entity class to represent negation.\n\n\n\n\n\n\n\n Entity Types \n\nThe type system does not use entity sub-types or roles, nor mention types or classes.\n\n\n\n Entity type Guidelines Examples \n\n ACCIDENT_OUTCOME A consequence of an accident. Applies to both humans (e.g., death) and cars (e.g., dented). Can include \"towed\" and \"air bag deployment\" as indicators of severity of damage, and \"transported to hospital\" (but not funeral home) as indicators of severity of injury. Can include negation. \"[casualty]\", \"[injury]\", \"sustained [total loss]\", \"[no injuries]\", \"[towed] due to [disabling damage]\", [not towed], \"air bag did [not deploy]\" (air bag itself has to be PART_OF_CAR, related by sufferedFrom to this ACCIDENT_OUTCOME), and indications of severity \n CONDITION Weather or road conditions; an aspect of the scene that could affect likelihood of accident and could change from day to day but is not about the car or driver. Can be driver error or mechanical failure, and must appear to be problematic. Should exclude STRUCTURE. \"dry\", \"rainy\", \"construction\", \"heavy traffic\", \"daylight\", but not \"grassy\" or \"intoxicated\".",
+              "score": 1.3517498970031738,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-annotate-documents"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16410-16828-18813"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 1.3517498970031738,
+              "rerank_score": 0.583203356837953,
+              "rerank_rank": 16,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_06849-21739-23215",
+              "title": "",
+              "text": "// The organization requires the developer of the information system, system component, or information system service to perform a\n// manual code review of Assignment: organization-defined specific code] using Assignment: organization-defined processes, procedures, and/or techniques].\n// Partial: CM-3(b) Reviews proposed configuration-controlled changes to the information system and approves or disapproves such changes with explicit consideration\n// for security impact analyses;\n// Control passed if:\n// 1- the script is one of the blessed ones AND\n// 2- the status is enabled OR\n// 3- the status is disabled AND issues have been opened AND prod CR approved manually\n\"evidence_type_id\": \"com.ibm.code_review\",\n\"version\": \"1.0.0\",\n\"date\": \"2020-05-06T12:00:00Z\", // date of task run\n\"origin\": {\n\"url\":\"https://us-south.git.cloud.ibm.com/open-toolchain/compliance-pipelines/-/blob/master/definitions/mytask.yaml\", // where the task is taken from\n\"version\": \"423792\" // commit id representing the task version used to produce the evidence\n}\n\"toolchain_crn\": \"crn:v1:bluemix:public:toolchain:us-south:a/190e0b4ce4cd013159917665213ddc51:7467a214-f404-4e23-acab-2e57e935d138::\" // CRN of the toolchain\n\"pipeline_id\": \"b1cfb6a4-813d-4fec-bbf7-ce662e8ce4e0\", // the id of the pipeline that generated this piece of evidence\n\"pipeline_run_id\": 12345, // this is the id of the pipeline run that generated this piece of evidence\n\"result\": \"passed\" | \"failed\"], // status of the check",
+              "score": 1.3504724502563477,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/devsecops?topic=devsecops-devsecops-evidence"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06849-21739-23215"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 1.3504724502563477,
+              "rerank_score": 0.0364937642641996,
+              "rerank_rank": 20,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16490-6835-9071",
+              "title": "",
+              "text": "For example, if there is no PERSON mention in the document sets that were annotated for ground truth or as test data, the scores for the PERSON entity type is N/A.\n\n\n\nFor example, the following confusion matrix example shows results of a machine learning model run on documents that deal with traffic incidents.\n\nTable 1. Confusion matrix example\n\n\n\n Entity types MANUFACTURER MODEL O \n\n MANUFACTURER 515 5 44 \n\n\n\nYou can learn the following things from this matrix:\n\n\n\n* The model correctly recognized 515 tokens as mentions of the MANUFACTURER entity type.\n* The model incorrectly labeled 5 tokens as mentions of the MODEL type that should have been labeled as MANUFACTURER.\n* There were 44 tokens that comprise mentions of the MANUFACTURER type that the model failed to annotate as any entity type.\n\n\n\nWhen you evaluate model performance and view the decoding results, you can start by investigating the tokens that were mislabeled or missed completely.\n\n\n\n\n\n\n\n Performance improvement cheat sheet \n\nUse this cheat sheet to help you determine the steps you can take to improve the machine learning model performance.\n\nIt's difficult to dictate rules for improving performance scores that would be applicable across domains, where type system complexity, appropriateness of training documents, human annotator skills, and other factors influence the outcome. However, the following table can help you make an initial assessment and take steps to improve performance, especially during the early stages of model development and testing.\n\nThe following table suggests fixes for the most common machine learning model performance problems.\n\n\n\n Problem Add dictionaries Edit document sets Add type-specific documents Annotate corpus more Fix human annotations Enhance human annotator guidelines Update type system Investigate further \n\n Low F1 X X X X X X X X \n Low precision X X X X X \n Low recall X X X X \n Low annotation % X X X \n Low density X X X \n Few documents of type X X X \n Incorrect categorization X X \n Missed annotations X X \n Gap between test and train results X \n Low F1 for testing training data X X X \n\n\n\n\n\n Descriptions of fixes \n\n\n\n* Add dictionaries\n\nA dictionary contains example surface forms of a given entity type.",
+              "score": 1.3499423265457153,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio?topic=watson-knowledge-studio-evaluate-ml"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16490-6835-9071"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 1.3499423265457153,
+              "rerank_score": 0.6315943044052867,
+              "rerank_rank": 10,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16425-6865-9101",
+              "title": "",
+              "text": "For example, if there is no PERSON mention in the document sets that were annotated for ground truth or as test data, the scores for the PERSON entity type is N/A.\n\n\n\nFor example, the following confusion matrix example shows results of a machine learning model run on documents that deal with traffic incidents.\n\nTable 1. Confusion matrix example\n\n\n\n Entity types MANUFACTURER MODEL O \n\n MANUFACTURER 515 5 44 \n\n\n\nYou can learn the following things from this matrix:\n\n\n\n* The model correctly recognized 515 tokens as mentions of the MANUFACTURER entity type.\n* The model incorrectly labeled 5 tokens as mentions of the MODEL type that should have been labeled as MANUFACTURER.\n* There were 44 tokens that comprise mentions of the MANUFACTURER type that the model failed to annotate as any entity type.\n\n\n\nWhen you evaluate model performance and view the decoding results, you can start by investigating the tokens that were mislabeled or missed completely.\n\n\n\n\n\n\n\n Performance improvement cheat sheet \n\nUse this cheat sheet to help you determine the steps you can take to improve the machine learning model performance.\n\nIt's difficult to dictate rules for improving performance scores that would be applicable across domains, where type system complexity, appropriateness of training documents, human annotator skills, and other factors influence the outcome. However, the following table can help you make an initial assessment and take steps to improve performance, especially during the early stages of model development and testing.\n\nThe following table suggests fixes for the most common machine learning model performance problems.\n\n\n\n Problem Add dictionaries Edit document sets Add type-specific documents Annotate corpus more Fix human annotations Enhance human annotator guidelines Update type system Investigate further \n\n Low F1 X X X X X X X X \n Low precision X X X X X \n Low recall X X X X \n Low annotation % X X X \n Low density X X X \n Few documents of type X X X \n Incorrect categorization X X \n Missed annotations X X \n Gap between test and train results X \n Low F1 for testing training data X X X \n\n\n\n\n\n Descriptions of fixes \n\n\n\n* Add dictionaries\n\nA dictionary contains example surface forms of a given entity type.",
+              "score": 1.3499423265457153,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-evaluate-ml"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16425-6865-9101"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 1.3499423265457153,
+              "rerank_score": 0.6315943044052867,
+              "rerank_rank": 11,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16425-3435-5660",
+              "title": "",
+              "text": "A measurement of ground truth that shows the number of words that were annotated with a given entity type or relation type out of the total number of words, whether annotated or unannotated. This statistic is not available for coreferenced mentions. This value can help you to see how prevalent mentions of this type are compared to all of the other words in your domain documents.\n* Percentage of documents that contain the type\n\nA measurement of ground truth that shows how many documents contain a given entity type or relation type. This statistic is not available for coreferenced mentions. This value can help you to assess whether the documents in the set represent the domain sufficiently. If the percentage is low for key entity types, then you might want to add more documents with mentions of under-represented types.\n\n\n\n\n\n\n\n Procedure \n\nTo view performance statistics for how well the model was trained:\n\n\n\n1. Log in as a Knowledge Studio administrator or project manager, and select your workspace.\n2. Select Machine Learning Model > Performance.\n3. For the mentions, relations, or coreferences, select the Detailed Statistics link.\n4. In the Summary view, specify whether you want to evaluate test data or training data, and then specify the type of annotations you want to see statistics for: entity types, relation types, or coreferenced mentions. As you scroll through the data, items that have low scores are flagged and highlighted to indicate that they require investigation and improvement. The triangle warning icon indicates that the F1 value is less than the fixed value, 0.5.\n\nFor example, the F1 score for some entity types might be high because the document was annotated through pre-annotation as well as by a human annotator. But the F1 score for other entity types might be low because differences in phrasing, and differences in how human annotators interpret the text or annotation guidelines, make it more difficult for the machine learning model to recognize the pattern and apply the correct annotation.\n5. In the Confusion Matrix view for test data, specify the type of annotations that you want to see statistics for: entity types or relation types. For each entity type or relation type:",
+              "score": 1.3490709066390991,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/watson-knowledge-studio-data?topic=watson-knowledge-studio-data-evaluate-ml"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16425-3435-5660"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 1.3490709066390991,
+              "rerank_score": 0.6460137138206171,
+              "rerank_rank": 9,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_10916-1556-3467",
+              "title": "",
+              "text": "A measure of the correctness of the decisions and predictions that are made by machine learning models, which are often part of AI systems. See also [precision](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2003831), [recall](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2154357).\n\n\n\n\n\n accuracy analysis \n\nAnalyzing machine learning model scores to determine whether changes are needed to improve accuracy.\n\n\n\n\n\n action \n\n\n\n* A code snippet that can be explicitly invoked, or run in response to an event. See also [feed](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3129185), [invoke](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2057232).\n* A task that is performed in the context of a service.\n\n\n\n\n\n\n\n adjudication \n\nAn iterative process for resolving annotation conflicts by comparing the annotations added to the same document by different human annotators.\n\n\n\n\n\n affinity \n\nTwo or more container group instances running on the same network node. See also [anti-affinity](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx8888040).\n\n\n\n\n\n allowlist \n\nA list of items, such as usernames, email addresses, or IP addresses, that are granted access to a certain system or function. When an allowlist is used for access control, all entities are denied access, except for those that are included in the allowlist. See also [blocklist](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3954055).\n\n\n\n\n\n analysis engine \n\nA program that analyzes artifacts, such as documents, and infers information about them, and which implements the UIMA Analysis Engine interface specification. Analysis engines are constructed from building blocks called annotators. An analysis engine can contain a single annotator, which is referred to as a primitive analysis engine, or multiple annotators, which is referred to as an aggregate analysis engine.",
+              "score": 1.348172903060913,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/overview?topic=overview-glossary"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10916-1556-3467"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 1.348172903060913,
+              "rerank_score": 0.8322366590232477,
+              "rerank_rank": 5,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_16685-3026-4573",
+              "title": "",
+              "text": "You can filter the view by the zones and policies, types of findings and even by individual requirements or controls. The view can also be filtered to show failing controls by severity (high, medium, and low).\n\n\n\n\n\n Reviewing the control plane \n\nFrom the details page you can click on a requirement or control to see the sub-requirements and controls that make up the requirement or control. Each items indicates if it is passing or failing. If even one sub-requirement or control is failing, the overall requirement or control is marked as failing.\n\nTo see the details of a subsection, click on the row. The details for that control including the number and types of resources that are passing, failing, or have temporary accepted exceptions is displayed.\n\nThe resources can be filtered by the following:\n\nKubernetes identity\n: Valid filters are cluster, name, and namespaceType. An example namespaceType would be a Group, ServiceAccount, or User.\n\nKubernetes resource\n: Valid filters are cluster, labels, name, namespace, and Type. An example Type would be Deplyment, Daemonset, StatefulSet, ReplicaSet, Pod, or ChronJobHost.\n\nKubernetes, Linux, and Docker hosts\n: Valid filters are cluster, name, OS (operating system in inventory), OSImage (operating system doesn't exist in inventory).\n\nYou can also filter the view by failing control severity (high, medium, and low)\n\n\n\n\n\n\n\n Next steps \n\nThe next steps are to [evaluate and remediate](https://cloud.ibm.com/docs/workload-protection?topic=workload-protection-evaluate-remediate) the findings.",
+              "score": 1.3479403257369995,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/workload-protection?topic=workload-protection-compliance-understading"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_16685-3026-4573"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 1.3479403257369995,
+              "rerank_score": 0.8104789155369047,
+              "rerank_rank": 6,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_12740-2964-4847",
+              "title": "",
+              "text": "(https://cloud.ibm.com/docs-content/v1/content/a6478671e8f845a84102d9cf49bf28ee7f4f3227/security-compliance/images/results-overview-tab.svg)<br><br>Figure 2. Example overview tab results<br><br>Success rate: The rate at which your configurations pass the evaluation that is conducted. Total controls: The total number of controls that were evaluated during this scan. Drift: The difference in results for your selected evaluation timeframe. \n Controls On the Controls tab, you are provided with an overview of the controls that were evaluated. The controls and their compliance status are listed for the time that the scan was done. \n Resources On the Resources tab, you are provided with the results for each specific resource that was evaluated.<br><br>Zoom<br><br>![A visual representation of detailed results that are returned when an evaluation is run.](https://cloud.ibm.com/docs-content/v1/content/a6478671e8f845a84102d9cf49bf28ee7f4f3227/security-compliance/images/results-resources-tab.svg)<br><br>Figure 3. Example results tab results<br><br>In the JSON tab, you can see the assessment definition. In the Parameters tab, you can see the parameters that are relevant to that resource. In the Non-compliant properties tab, you are able to view which properties are non-compliant to begin remediating any issues that are found. In the Controls tab, you are able to view which controls that the assessment is associated with. \n\n\n\n\n\n Understanding statuses \n\nWhen you view results in Security and Compliance Center, each evaluation produces a result of pass, fail, unable to perform, or user_evaluation_required. Check out the following table to learn more about what each result means.\n\n\n\nTable 2. Understanding result statuses\n\n Result Description \n\n Pass Your resource was compliant with the defined standard. \n Fail Your resource was not compliant with the defined standard.",
+              "score": 1.3452601432800293,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/security-compliance?topic=security-compliance-results"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_12740-2964-4847"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 1.3452601432800293,
+              "rerank_score": 0.9263037369059443,
+              "rerank_rank": 1,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            },
+            {
+              "id": "ibmcld_06849-47454-49302",
+              "title": "",
+              "text": "\"last_scan_date\": \"24-03-2020 UTC\", // the last time the scan was run\n\"result\": \"passed\"|\"failed\"], // the result of the scan\n\"log\": {\n\"url\": \"https://acme.org/log.txt\", // the link to where the actual log of the test is\n\"hash\": \"abc123\", // the hash of the log file\n},\n\"expired_issues\": 134,132,342], // link(s) to the issues for which the grace period expired\n\"issues\": 234,343,342], // link(s) to the issue(s) created to track the bugs found during the test run. Should be populated only if the scan failed\n\"required\": \"yes\" | \"no\" ] // yes: this is an auditable step; no: this is a non auditable step\n}, {\n// Partial CM-4(1) SECURITY IMPACT ANALYSIS | SEPARATE TEST ENVIRONMENTS\n// The organization analyzes changes to the information system in a separate test environment before implementation in an operational\n// environment, looking for security impacts due to flaws, weaknesses, incompatibility, or intentional malice.\n// Partial: RA-5(a) Scans for vulnerabilities in the information system and hosted applications Assignment: organization-defined\n// frequency and/or randomly in accordance with organization-defined process] and when new vulnerabilities potentially affecting\n// the system/applications are identified and reported;\n// Partial: RA-5(b). Employs vulnerability scanning tools and techniques that facilitate interoperability among tools and automate parts\n// of the vulnerability management process by using standards for:..\n// SA-11 DEVELOPER SECURITY TESTING AND EVALUATION | DYNAMIC CODE ANALYSIS\n// The organization requires the developer of the information system, system component, or information system service to employ dynamic code\n// analysis tools to identify common flaws and document the results of the analysis.\n// Control passed if:\n// 1- the script is one of the blessed ones AND\n// 2- the status is passed OR",
+              "score": 1.340833067893982,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/devsecops?topic=devsecops-devsecops-evidence"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06849-47454-49302"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 1.340833067893982,
+              "rerank_score": 0.09739039301237129,
+              "rerank_rank": 19,
+              "rerank_detail": {
+                "scoring_input_trimmed": false
+              }
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_12740-2964-4847",
+              "text": "(https://cloud.ibm.com/docs-content/v1/content/a6478671e8f845a84102d9cf49bf28ee7f4f3227/security-compliance/images/results-overview-tab.svg)<br><br>Figure 2. Example overview tab results<br><br>Success rate: The rate at which your configurations pass the evaluation that is conducted. Total controls: The total number of controls that were evaluated during this scan. Drift: The difference in results for your selected evaluation timeframe. \n Controls On the Controls tab, you are provided with an overview of the controls that were evaluated. The controls and their compliance status are listed for the time that the scan was done. \n Resources On the Resources tab, you are provided with the results for each specific resource that was evaluated.<br><br>Zoom<br><br>![A visual representation of detailed results that are returned when an evaluation is run.](https://cloud.ibm.com/docs-content/v1/content/a6478671e8f845a84102d9cf49bf28ee7f4f3227/security-compliance/images/results-resources-tab.svg)<br><br>Figure 3. Example results tab results<br><br>In the JSON tab, you can see the assessment definition. In the Parameters tab, you can see the parameters that are relevant to that resource. In the Non-compliant properties tab, you are able to view which properties are non-compliant to begin remediating any issues that are found. In the Controls tab, you are able to view which controls that the assessment is associated with. \n\n\n\n\n\n Understanding statuses \n\nWhen you view results in Security and Compliance Center, each evaluation produces a result of pass, fail, unable to perform, or user_evaluation_required. Check out the following table to learn more about what each result means.\n\n\n\nTable 2. Understanding result statuses\n\n Result Description \n\n Pass Your resource was compliant with the defined standard. \n Fail Your resource was not compliant with the defined standard."
+            },
+            {
+              "chunk_id": "ibmcld_10916-16473-18734",
+              "text": "See also [image](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2024928), [registry](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2064940), [layer](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2028320).\n\n\n\n\n\n context \n\nEnvironmental or conditional information that can be used to define when rules that restrict access to resources should be applied. A context can be a set of properties or attributes like client IP addresses, office hours, time of day, or multi-factor authentication.\n\n\n\n\n\n context-based restriction \n\nAn access management method that defines and enforces access for resources based on the network location of the access request.\n\n\n\n\n\n control \n\nA technical, administrative, or physical safeguard designed to meet a set of defined security and privacy requirements. Controls exist to prevent, detect, or lessen the ability of a threat to exploit a vulnerability.\n\n\n\n\n\n control assessment \n\nThe evaluation of a configuration for compliance with applicable standards.\n\n\n\n\n\n control library \n\nA collection of similar predefined or custom controls.\n\n\n\n\n\n control specification \n\nA statement that defines the specific security and privacy requirements that a control must meet.\n\n\n\n\n\n coreference \n\nA relationship between two words or phrases in which both refer to the same person or thing and one stands as a linguistic antecedent of the other. For example, there is a coreference between the two pronouns in the phrase \"She taught herself\" but not in the phrase \"She taught her\". A coreference links two equivalent entities in the same text.\n\n\n\n\n\n coreference chain \n\nA list of entities that were annotated as coreferences. When a mention is annotated as a coreference, the system creates a coreference chain. The coreference chain provides a way to view all of the mentions in context and verify that all of the occurrences belong together under the same entity type.\n\n\n\n\n\n corpus \n\nA collection of source documents that are used to train a machine learning model.\n\n\n\n\n\n credential \n\nInformation acquired during authentication that describes a user, group associations, or other security-related identity attributes, and that is used to perform services such as authorization, auditing, or delegation."
+            },
+            {
+              "chunk_id": "ibmcld_07033-26461-28860",
+              "text": "For example, you might change the split ratio to 60%-33%-7%.\nIBM Cloud Pak for Data\n\nIncrease the capacity of your deployed service instance by scaling up service pods.\n\n\n\n\n\n\n\n\n\n Evaluating the extractor \n\nTo review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab.\n\nThe following table describes the available evaluation metrics.\n\n\n\nMetrics details\n\n Metric Description \n\n Confusion matrix A table that provides a detailed numeric breakdown of annotated document sets. Use it to compare entity type mentions that are labeled by the machine learning model to entity type mentions that are labeled in the training data. \n F1 Score Measures whether the optimal balance between precision and recall is reached. The F1 score can be interpreted as a weighted average of the precision and recall values. An F1 score reaches its best value at 1 and worst value at 0. Overall scores are lower if the model doesn't have enough training data to learn from. \n Precision Measures how many of the overall extracted mentions are classified as the correct entity type. A false positive is when an entity label is incorrect, but was predicted to be correct (Predicted = Positive, Actual = Negative). False positives typically mean low precision. \n Recall Measures how often entity type mentions that should be extracted are extracted. A false negative is when an entity type label is correct, but was predicted to be incorrect (Predicted = Negative, Actual = Positive). False negatives typically mean low recall. \n\n\n\n\n\n1. Review the metrics that are provided about the extractor model test run to determine whether more training is needed.\n2. Explore the test results in more detail by clicking Review training results in test set.\n\nDocuments from the test set are displayed with the predicted labels shown in one panel and the ground truth shown in the other.\n\n\n\n* Predicted labels are the examples that the entity extractor identified and labeled as entity types.\n* The ground truth has examples that a person labeled or that were bulk labeled and reviewed by a person. Labels in the ground truth are considered the correct labels.\n\n\n\nThe performance of the model is rated based on how closely the predicted labels match the ground truth.\n\n\n\n\n\n Improving the extractor \n\nThe following table shows suggested fixes for common problems.\n\n\n\nImprovement actions"
+            },
+            {
+              "chunk_id": "ibmcld_13074-14351-15700",
+              "text": "\"subtype\":\n\"AdministrativeDivision\",\n\"GovernmentalJurisdiction\",\n\"OlympicHostCity\",\n\"PlaceWithNeighborhoods\",\n\"CityTown\",\n\"City\"\n],\n\"name\": \"Atlanta\",\n\"dbpedia_resource\": \"http://dbpedia.org/resource/Atlanta\"\n}\n},\n{\n\"type\": \"Location\",\n\"text\": \"Georgia\",\n\"disambiguation\": {\n\"subtype\":\n\"StateOrCounty\"\n]\n}\n}\n]\n},\n\"action\": {\n\"verb\": {\n\"text\": \"be\",\n\"tense\": \"past\"\n},\n\"text\": \"were\",\n\"normalized\": \"be\"\n}\n}\n]\nShow more\n\nIn the preceding example, you could query the relation subject text by accessing enriched_text.relations.subject.text\n\nsentiment is calculated for relations even if the sentiment enrichment is not selected. To learn more about sentiment scoring, see [Sentiment analysis](https://cloud.ibm.com/docs/discovery?topic=discovery-configservicesentiment-analysis). It does not extract entities or keywords (as shown in the example) unless you also select the entity and keyword enrichments. See [Entity extraction](https://cloud.ibm.com/docs/discovery?topic=discovery-configserviceentity-extraction) and [Keyword extraction](https://cloud.ibm.com/docs/discovery?topic=discovery-configservicekeyword-extraction) about those enrichments.\n\nThe subject, action, and object are extracted for every sentence that contains a relation.\n\n\n\n\n\n Sentiment analysis \n\nIdentifies attitude, opinions, or feelings in the content that is being analyzed."
+            },
+            {
+              "chunk_id": "ibmcld_10916-1556-3467",
+              "text": "A measure of the correctness of the decisions and predictions that are made by machine learning models, which are often part of AI systems. See also [precision](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2003831), [recall](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2154357).\n\n\n\n\n\n accuracy analysis \n\nAnalyzing machine learning model scores to determine whether changes are needed to improve accuracy.\n\n\n\n\n\n action \n\n\n\n* A code snippet that can be explicitly invoked, or run in response to an event. See also [feed](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3129185), [invoke](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx2057232).\n* A task that is performed in the context of a service.\n\n\n\n\n\n\n\n adjudication \n\nAn iterative process for resolving annotation conflicts by comparing the annotations added to the same document by different human annotators.\n\n\n\n\n\n affinity \n\nTwo or more container group instances running on the same network node. See also [anti-affinity](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx8888040).\n\n\n\n\n\n allowlist \n\nA list of items, such as usernames, email addresses, or IP addresses, that are granted access to a certain system or function. When an allowlist is used for access control, all entities are denied access, except for those that are included in the allowlist. See also [blocklist](https://cloud.ibm.com/docs/overview?topic=overview-glossaryx3954055).\n\n\n\n\n\n analysis engine \n\nA program that analyzes artifacts, such as documents, and infers information about them, and which implements the UIMA Analysis Engine interface specification. Analysis engines are constructed from building blocks called annotators. An analysis engine can contain a single annotator, which is referred to as a primitive analysis engine, or multiple annotators, which is referred to as an aggregate analysis engine."
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "In the available documentation, what task or subject is explicitly associated with \"weak understanding\" and how is that association distinguished from infrastructure monitoring or entity-extractor evaluation?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/outputs/indexes/selfrag/cloud",
+              "configuration": {
+                "embedding_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--facebook--contriever-msmarco/snapshots/abe8c1493371369031bcb1e02acb754cf4e162fa",
+                "encoder": "contriever",
+                "schema": 1,
+                "pooling": "average",
+                "normalize_embeddings": false,
+                "metric": "inner_product",
+                "include_title": true,
+                "dtype": "float32",
+                "passage_max_length": 512,
+                "query_max_length": 512
+              }
+            },
+            "reranker": {
+              "model": "selfrag/selfrag_llama2_7b",
+              "revision": "190261383b0779ff66d2f95a73c7ad267d94b820",
+              "dtype": "float16",
+              "scoring": "native relevance token probability ratio",
+              "context_limit": 4096
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "How can I compare the metrics for different periods?"
+              },
+              {
+                "role": "assistant",
+                "content": "To compare the metrics for different periods, you can use the **Time period control** feature available in the **Overview** page. This control allows you to select the period for which data is displayed, such as a single day, a week, a month, or a quarter. The data points on the graph adjust to an appropriate measurement period based on the selected time frame. For example, when viewing data for a day, the data is presented in hourly values, but when viewing data for a week, the data is shown by day. You can also create custom time periods, such as a week that runs from Thursday to the following Wednesday, or a month that begins on any date other than the first.\n\nAdditionally, you can use the **getMappingHitsByTypeMetrics** and **getMappingBandwidthMetrics** APIs to retrieve metrics data for specific time ranges and frequencies (e.g., daily, weekly, monthly). These APIs allow you to query metrics over a given range of time and aggregate or segment the data based on the desired frequency. This provides a flexible way to compare metrics across different periods."
+              },
+              {
+                "role": "user",
+                "content": "some example of alerts"
+              },
+              {
+                "role": "assistant",
+                "content": "Some examples of alerts include:\n\n1. **Anomaly Detection Alerts**: These alerts monitor hosts based on historical behaviors and alert when they deviate from the expected pattern. However, this type of alert is deprecated and can only be managed for existing alerts.\n\n2. **Group Outlier Alerts**: These alerts monitor hosts and notify when one host acts differently from the rest. This type of alert is also deprecated and can only be managed for existing alerts.\n\n3. **CrashLoopBackOff Detection Alerts**: These alerts are configured to detect a CrashLoopBackOff in the last 5 minutes. For example, an alert can be set up to trigger if the average number of pod restarts exceeds 1 within a 5-minute window.\n\n4. **Custom Alerts**: These alerts can be configured based on specific conditions and can be set to trigger notifications through various channels such as email, Slack, or IBM Event Notifications.\n\n5. **Infrastructure-Based Events**: These are events collected from Docker and Kubernetes nodes, which can be monitored and managed through the IBM Cloud Monitoring instance.\n\nThese alerts can be managed using commands like `ibmcloud monitoring alert add`, `ibmcloud monitoring alert get`, and `ibmcloud monitoring alert list`, which allow for creating, retrieving, and listing alerts with specific conditions and severity levels."
+              },
+              {
+                "role": "user",
+                "content": "weak understanding metrics"
+              },
+              {
+                "role": "assistant",
+                "content": "The passage explains that metrics are quantitative measures that provide insights into the performance and behavior of systems, applications, and infrastructure. Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters. Metrics are represented as time series, which consist of a metric name and label key-value pairs. Labels help in identifying and differentiating characteristics of a metric, enabling grouping, filtering, and segmentation of data. Additionally, metrics can be collected from various platforms and applications, and custom metrics can be added through integrations. The passage also mentions that metrics can be filtered or excluded based on specific requirements, such as removing certain collector metrics or specific metrics that are not desired."
+              },
+              {
+                "role": "user",
+                "content": "What measurable indicators are used to identify or quantify weak understanding, as distinct from general system-performance metrics?"
+              },
+              {
+                "role": "assistant",
+                "content": "The provided passages do not specifically mention measurable indicators used to identify or quantify weak understanding, as distinct from general system-performance metrics. Therefore, I do not have specific information."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 191,
+                "finish_reason": "stop"
+              }
+            ]
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The supplied documentation does not explicitly associate “weak understanding” with any task or subject. It discusses infrastructure monitoring metrics and entity-extractor evaluation as separate topics, but does not connect either to that phrase.",
+            "reason": "No supplied passage mentions “weak understanding” or provides a relation between that phrase and a task, subject, or metric. The distinction is that infrastructure monitoring covers host and cluster metrics, while extractor evaluation covers model test-run metrics; neither passage identifies these as measures of weak understanding.",
+            "citations": [
+              {
+                "ref": "context_1",
+                "quote": "To monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts."
+              },
+              {
+                "ref": "context_5",
+                "quote": "To review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab."
+              },
+              {
+                "ref": "context_5",
+                "quote": "The following table describes the available evaluation metrics."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_1",
+                "source": "generation_context",
+                "item_id": "ibmcld_09679-1519-3858",
+                "quote": "To monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts."
+              },
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_07033-26461-28860",
+                "quote": "To review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab."
+              },
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_07033-26461-28860",
+                "quote": "The following table describes the available evaluation metrics."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "cc361cc487103d039cf8e2fed95cdd908d83df52f26934e442fe984c4e76ac79"
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "No supplied passage explicitly associates “weak understanding” with a task or subject or gives metrics for it. The snapshot instead contains separate material on infrastructure monitoring metrics and entity-extractor evaluation; it does not establish either as the subject of “weak understanding.”",
+            "reason": "The retrieved passages describe infrastructure, network, and application monitoring (retrieved_4) and metrics for evaluating an entity-extractor model (retrieved_16), but neither mentions “weak understanding” or connects that phrase to its subject. This is a finding about the supplied collection, not proof that no such association exists elsewhere.",
+            "citations": [
+              {
+                "ref": "retrieved_4",
+                "quote": "To monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts."
+              },
+              {
+                "ref": "retrieved_16",
+                "quote": "To review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "retrieved_4",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_09679-4-2116",
+                "quote": "To monitor your infrastructure, network, and applications with the IBM Cloud® Monitoring service, you can deploy Monitoring agents on supported hosts."
+              },
+              {
+                "ref": "retrieved_16",
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_07033-26461-28860",
+                "quote": "To review metrics from the test run of the entity extractor model that you created, click the Evalute extractor tab."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "fc04c8d3ea539b3c2276c08f392b54744fe481e3d6c9df37f689f39d305893a9"
+          },
+          "answer": {
+            "status": "not_found",
+            "answer": "The supplied answer does not explicitly associate “weak understanding” with any task or subject, and it does not distinguish such an association from entity-extractor evaluation. It describes infrastructure and application monitoring metrics instead; that description alone does not establish a connection to “weak understanding.”",
+            "reason": "The only supplied passage discusses metrics collected by a Monitoring agent and gives infrastructure-related examples. It does not mention “weak understanding” or entity-extractor evaluation. The source collection is incomplete, so this is a finding about the supplied snapshot, not proof that no such association exists elsewhere.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Metrics are collected automatically by the Monitoring agent, which is deployed on supported hosts. These metrics include system, file, process, and network metrics for hosts, as well as state and resource usage metrics for Kubernetes or Red Hat OpenShift clusters."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "3305f5ba7d6ec7da34d2ae1ea585b78e18820902ca07048590c653c0eee27129"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Fresh-answer verifier failed its evidence contract; native answer remains unverified.",
+          "citations": [],
+          "validation_error": "Nonexact citation: fresh_1",
+          "validation_passed": false
+        },
+        "verification_status": "needs_review"
+      }
+    ],
+    "status": "complete",
+    "min_questions": 1,
+    "max_questions": 6,
+    "first_probe_started_at_unix": 1797192486.8197737,
+    "termination_reason": "The two prior probes tested whether measurable indicators or an explicit task association connect to “weak understanding.” Neither established that connection, and another question about nearby metric categories would repeat the same unsupported-association pattern without a distinct, justified target.",
+    "interview_complete": true,
+    "answered_probe_count": 2
+  }
+]

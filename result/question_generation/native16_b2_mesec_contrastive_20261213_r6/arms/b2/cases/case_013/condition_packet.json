@@ -1,0 +1,851 @@
+{
+  "subquestions": [
+    {
+      "id": "probe_001",
+      "question": "For a select query that is not working, what documented steps address selecting the execution context and running the query, rather than configuring where its results are stored?",
+      "type": "missing_information_questions"
+    },
+    {
+      "id": "probe_002",
+      "question": "For a select query that is not working, what documented SQL formatting conditions are stated to cause errors, if any?",
+      "type": "missing_information_questions"
+    },
+    {
+      "id": "probe_003",
+      "question": "In the Query editor guidance, what statement-separator setting is specified for queries containing semicolons, and how does the guidance describe its relevance to avoiding errors in a select query?",
+      "type": "missing_information_questions"
+    },
+    {
+      "id": "probe_004",
+      "question": "For a select query that is not working, what documented steps, if any, use the query’s execution plan to help diagnose the problem, and how are those steps described in relation to running the query?",
+      "type": "missing_information_questions"
+    },
+    {
+      "id": "probe_005",
+      "question": "In the documentation relevant to a select query, which interface or service is associated with INTO and Object Storage result setup, and which is associated with selecting a database and schema and running the query?",
+      "type": "missing_information_questions"
+    }
+  ],
+  "probe_observations": [
+    {
+      "probe_id": "probe_001",
+      "question": "For a select query that is not working, what documented steps address selecting the execution context and running the query, rather than configuring where its results are stored?",
+      "follow_up_answer": "The documented steps that address selecting the execution context and running the query, rather than configuring where its results are stored, are as follows:\n\n1. **Select the Presto Engine**: From the navigation menu, select SQL. The Query workspace page opens. Then, select the Presto engine from the Engine drop-down.\n\n2. **Select the Catalog**: Choose the catalog you want to use. In this scenario, consider the Apache Iceberg catalog, default schema, and order_detail table to run the query.\n\n3. **Click the Overflow Menu**: Click the overflow menu and select the required query. For a catalog and schema, you can run the Generate Path query. For a table, you can run the Generate Path, Generate SELECT, Generate ALTER, and Generate DROP query. For a column, you can run the Generate Path, Generate SELECT, and Generate DROP query.\n\n4. **Run the Query**: Consider the following sample query to view the details from iceberg-beta:\n   ```\n   SELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n   ```\n   Click the Run on button to run the query.\n\n5. **View the Results**: Select the Result set or Details tab to view the results. If required, you can save the query.\n\n6. **Click Saved Queries**: Click Saved queries to view the saved queries.\n\n7. **Click Explain**: Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "answer",
+          "ref": "answer",
+          "item_id": null,
+          "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+        },
+        {
+          "scope": "answer",
+          "ref": "answer",
+          "item_id": null,
+          "quote": "Click the Run button to execute your query."
+        },
+        {
+          "scope": "answer",
+          "ref": "answer",
+          "item_id": null,
+          "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+        },
+        {
+          "scope": "context",
+          "ref": "context_2",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query."
+        },
+        {
+          "scope": "context",
+          "ref": "context_2",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "8.  Click the Run button to run the query."
+        },
+        {
+          "scope": "context",
+          "ref": "context_1",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_4",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_4",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "8.  Click the Run button to run the query."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_18",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written"
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "The snapshot supports an execution-focused troubleshooting path, distinct from result-storage setup: select an engine and the relevant catalog, schema, table, or column, then run the query. It also contains separate result-storage guidance. This supports H1; it does not establish that storage was the original answer’s sole or main focus.",
+          "reason": "The watsonx.data passage explicitly gives engine and data-object selection steps and says to click Run. Separately, the Data Engine passage describes specifying an output URI and setting up an Object Storage bucket. These are distinct documented steps and should not be merged into one assertion.",
+          "citations": [
+            {
+              "ref": "context_2",
+              "quote": "3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query."
+            },
+            {
+              "ref": "context_2",
+              "quote": "8.  Click the Run button to run the query."
+            },
+            {
+              "ref": "context_1",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "8.  Click the Run button to run the query."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "The documentation gives execution steps: open the Query workspace, select an engine, select the catalog/schema/table or column, and run the query. These are distinct from configuring where results are stored.",
+          "reason": "The snapshot supports the execution-context and run steps in the watsonx.data Query workspace guidance. Separately, another passage addresses result location through an INTO clause and storage prerequisites; it does not replace the execution steps. This establishes that execution-focused guidance is present, not what an unavailable original answer actually said.",
+          "citations": [
+            {
+              "ref": "retrieved_4",
+              "quote": "3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query."
+            },
+            {
+              "ref": "retrieved_4",
+              "quote": "8.  Click the Run button to run the query."
+            },
+            {
+              "ref": "retrieved_18",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written"
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_4",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "3.  Select an engine from the Engine drop-down.\n4.  Select the catalog, schema, table, or column in which you want to run the query."
+            },
+            {
+              "ref": "retrieved_4",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "8.  Click the Run button to run the query."
+            },
+            {
+              "ref": "retrieved_18",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written"
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+        },
+        "answer": {
+          "status": "supported",
+          "answer": "The original answer does include execution-focused steps: it says to select the correct database and schema in the Query editor and click Run to execute the query. It also devotes several steps to result-storage setup, including the INTO clause, object storage, permissions, and target location.",
+          "reason": "The original answer explicitly makes both execution-context and query-running assertions, so the execution-focused guidance is not limited to result-storage configuration. This establishes what the original answer says, not whether the steps are correct or sufficient.",
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+            },
+            {
+              "ref": "answer",
+              "quote": "Click the Run button to execute your query."
+            },
+            {
+              "ref": "answer",
+              "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If you are using the Query editor, ensure that you are selecting the correct database and schema."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "Click the Run button to execute your query."
+            },
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If you are writing the result of your query to a specific location, ensure that you are using the INTO clause to specify the output URI."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "supported",
+        "answer": "The supplied passage documents selecting SQL from the navigation menu, choosing the Presto engine and a catalog, using the overflow menu to select or generate a query, and clicking the Run on button. It also says to view results in the Result set or Details tab.",
+        "reason": "The native answer’s execution-context selection and query-running steps are stated in the supplied passage. The passage also supports the cited example query and the steps to view, save, and explain queries.",
+        "citations": [
+          {
+            "ref": "fresh_5",
+            "quote": "From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query."
+          },
+          {
+            "ref": "fresh_5",
+            "quote": "4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query."
+          },
+          {
+            "ref": "fresh_5",
+            "quote": "Consider the following sample query to view the details from iceberg-beta:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click the Run on button to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query."
+          }
+        ],
+        "validated_citations": [
+          {
+            "ref": "fresh_5",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16671-5931-7034",
+            "quote": "From the navigation menu, select SQL. The Query workspace page opens.\n2. Select the Presto engine from the Engine drop-down.\n3. Select the catalog. In this scenario, consider the Apache Iceberg catalog, default schema, order_detail table, to run the query."
+          },
+          {
+            "ref": "fresh_5",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16671-5931-7034",
+            "quote": "4. Click the overflow menu and select the required query.\n\n\n\n* For a catalog and schema, you can run the Generate Path query.\n* For a table, you can run the Generate path, Generate SELECT, Generate ALTER, and Generate DROP query.\n* For a column, you can run the Generate path, Generate SELECT, and Generate DROP query."
+          },
+          {
+            "ref": "fresh_5",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_16671-5931-7034",
+            "quote": "Consider the following sample query to view the details from iceberg-beta:\n\nExample:\n\n!/bin/bash\nSELECT * FROM \"iceberg-beta\".\"default\".\"order_detail\" LIMIT 10;\n5. Click the Run on button to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query."
+          }
+        ],
+        "semantic_correctness_verified": false,
+        "non_citable_lead": true
+      }
+    },
+    {
+      "probe_id": "probe_002",
+      "question": "For a select query that is not working, what documented SQL formatting conditions are stated to cause errors, if any?",
+      "follow_up_answer": "The documented SQL formatting conditions that can cause errors are as follows:\n\n1. **Incorrect Use of INTO Clause**: If the INTO clause is used to specify the output URI, it must be correctly formatted to define the location and format of the result. Failure to do so can lead to errors.\n\n2. **Unsupported Data Types**: If the specified data type in a query is not supported, an error is received. This can occur if a cast expression is used and the expression cannot be cast to the specified data type.\n\n3. **Incorrect Syntax for Cast Expressions**: If an expression cannot be cast to the desired data type, the result is null. This can lead to errors if the query relies on the expression's value.\n\n4. **Incorrect Use of Case Expressions**: If a case expression is used and the conditions are not properly formatted or evaluated, it can lead to unexpected results or errors.\n\n5. **Incorrect Use of Boolean Expressions**: If a Boolean expression is used and the conditions are not properly formatted or evaluated, it can lead to unexpected results or errors.\n\n6. **Incorrect Use of Value Expressions**: If a value expression is used and the arithmetic or comparison operations are not properly formatted, it can lead to errors.\n\n7. **Incorrect Use of the EXISTS Predicate**: If the EXISTS predicate is used and the subquery is not properly formatted, it can lead to errors.\n\n8. **Incorrect Use of the LIMIT Clause**: If the LIMIT clause is used and the number of rows to retrieve is not properly specified, it can lead to errors.\n\n9. **Incorrect Use of the SELECT Statement**: If the SELECT statement is used and the columns or tables are not properly specified, it can lead to errors.\n\n10. **Incorrect Use of the FROM Clause**: If the FROM clause is used and the table or view is not properly specified, it can lead to errors.\n\nThese conditions are documented in the provided passages and can cause errors if not properly addressed in the SQL query.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "answer",
+          "ref": "answer",
+          "item_id": null,
+          "quote": "If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible."
+        },
+        {
+          "scope": "context",
+          "ref": "context_5",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_11",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "The Query editor guidance documents one error-avoidance condition: change the statement separator from its default semicolon (`;`) to an ampersand (`&`) when queries contain semicolons. The passage says this applies to queries generally; it does not identify a separate formatting condition specific to SELECT queries.",
+          "reason": "The cited passage explicitly links the separator setting and queries containing semicolons to avoiding errors. It does not establish that this is the cause of any particular SELECT query failure.",
+          "citations": [
+            {
+              "ref": "context_5",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "The documented formatting condition is: if a query contains semicolons, change the statement separator from the default semicolon (`;`) to an ampersand (`&`) to avoid errors.",
+          "reason": "Retrieved item 11 explicitly links this separator setting to avoiding errors in the query editor’s SQL-query instructions. This supports that specific documented condition, but does not establish that it applies to every database or SELECT query.",
+          "citations": [
+            {
+              "ref": "retrieved_11",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_11",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+        },
+        "answer": {
+          "status": "not_found",
+          "answer": "The original answer gives only general advice to check for query-syntax errors and ensure the query is correctly formatted. It names no specific SQL formatting condition that causes errors.",
+          "reason": "The cited passage makes a general troubleshooting recommendation, but does not identify a particular formatting condition or say that one causes errors. No more specific condition is supported by the supplied snapshot.",
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "If the query does not work, check for any errors in the query syntax or the specified location. Ensure that the query is correctly formatted and that the specified location is accessible."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "unknown",
+        "answer": "",
+        "reason": "Fresh-answer verifier failed its evidence contract; native answer remains unverified.",
+        "citations": [],
+        "validation_error": "Nonexact citation: fresh_1",
+        "validation_passed": false,
+        "non_citable_lead": true
+      }
+    },
+    {
+      "probe_id": "probe_003",
+      "question": "In the Query editor guidance, what statement-separator setting is specified for queries containing semicolons, and how does the guidance describe its relevance to avoiding errors in a select query?",
+      "follow_up_answer": "The statement-separator setting specified for queries containing semicolons in the Query editor guidance is the semicolon itself. The guidance describes that using semicolons as statement separators is relevant to avoiding errors in a select query because it ensures that the query is properly formatted and parsed by the system. This is important because incorrect or missing semicolons can lead to syntax errors, which can prevent the query from executing correctly.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "context",
+          "ref": "context_5",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "A semicolon (\";\") is the default Statement separator"
+        },
+        {
+          "scope": "context",
+          "ref": "context_5",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_11",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "The default statement separator is a semicolon (`;`). When queries contain semicolons, the guidance says to change the separator to an ampersand (`&`) to avoid errors. It states this condition for queries generally, not specifically for SELECT queries.",
+          "reason": "The guidance directly specifies the default, the change to make, and its error-avoidance relevance. Although the surrounding passage also discusses SELECT statements, the separator instruction refers to “your queries” and does not explicitly limit the condition to SELECT queries.",
+          "citations": [
+            {
+              "ref": "context_5",
+              "quote": "A semicolon (\";\") is the default Statement separator"
+            },
+            {
+              "ref": "context_5",
+              "quote": "you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "A semicolon (\";\") is the default Statement separator"
+            },
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "The guidance says the semicolon is the default statement separator and should be changed to an ampersand (`&`) when queries contain semicolons, “to avoid errors.” It states this for queries generally; it does not specifically say the condition applies to SELECT queries.",
+          "reason": "The Query editor passage explicitly gives the default, the replacement setting, and the error-avoidance purpose. Its separator instruction refers to “your queries,” not specifically to SELECT queries, so it does not establish a SELECT-specific connection.",
+          "citations": [
+            {
+              "ref": "retrieved_11",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_11",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "A semicolon (\";\") is the default Statement separator and you must change it to an ampersand (\"&\") when your queries contain semicolons (\";\") to avoid errors."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+        },
+        "answer": {
+          "status": "not_found",
+          "answer": "The original answer does not specify a statement-separator setting for queries containing semicolons or say how that setting relates to avoiding errors in a SELECT query. Its Query editor guidance instead says to select the correct database and schema and mentions Set Limit for SELECT statements.",
+          "reason": "The supplied original answer contains no separator-setting assertion. The only supplied separator wording is attached to the invalid ref context_5, so it cannot support the requested fact. The user's question establishes no answer guidance.",
+          "citations": [],
+          "validated_citations": [],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "not_found",
+        "answer": "The supplied passages do not specify a statement-separator setting for queries containing semicolons or describe its relevance to avoiding errors in a select query.",
+        "reason": "The native answer claims the setting is a semicolon and that this prevents formatting or syntax errors, but neither claim appears in the supplied passages. The passages discuss AQL select syntax and other query topics, not the Query editor guidance asked about.",
+        "citations": [],
+        "validated_citations": [],
+        "semantic_correctness_verified": false,
+        "non_citable_lead": true
+      }
+    },
+    {
+      "probe_id": "probe_004",
+      "question": "For a select query that is not working, what documented steps, if any, use the query’s execution plan to help diagnose the problem, and how are those steps described in relation to running the query?",
+      "follow_up_answer": "The documented steps that use the query’s execution plan to help diagnose the problem are as follows:\n\n1. **Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query.** This step is described in relation to running the query as it allows users to visualize the execution plan, which can be used to analyze, fix, and improve the efficiency of the query. By viewing the execution plan, users can identify potential issues in the query's structure or performance, which can help in diagnosing why the query might not be working as expected.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "answer",
+          "ref": "answer",
+          "item_id": null,
+          "quote": "**Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI."
+        },
+        {
+          "scope": "context",
+          "ref": "context_2",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "8.  Click the Run button to run the query."
+        },
+        {
+          "scope": "context",
+          "ref": "context_2",
+          "item_id": "ibmcld_16662-0-1981",
+          "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_2",
+          "item_id": "ibmcld_16666-11924-13606",
+          "quote": "5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "The documented sequence is to run the SQL query, then click Explain to view its logical or distributed execution plan. The supplied guidance describes viewing the plan after running the query, but does not explicitly say that this step diagnoses a query that is not working.",
+          "reason": "The passage gives the run-then-Explain sequence and defines Explain’s purpose as viewing a plan. It does not connect plan viewing to troubleshooting, so that diagnostic purpose is not established by this snapshot.",
+          "citations": [
+            {
+              "ref": "context_2",
+              "quote": "8.  Click the Run button to run the query."
+            },
+            {
+              "ref": "context_2",
+              "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "8.  Click the Run button to run the query."
+            },
+            {
+              "ref": "context_2",
+              "source": "generation_context",
+              "item_id": "ibmcld_16662-0-1981",
+              "quote": "11. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "The documented steps are to run the SQL query, view its results, and then click Explain to view its logical or distributed execution plan. The passage presents plan viewing as a step after running the query, but does not describe it as troubleshooting a query that is not working.",
+          "reason": "The tutorial places the Explain step after running the query and viewing the results. It establishes that an execution plan can be viewed for a specified SQL query, but does not connect that action to diagnosing a failed or nonworking SELECT query. Thus, the documented sequence is supported; its use as a troubleshooting step is not established by this passage.",
+          "citations": [
+            {
+              "ref": "retrieved_2",
+              "quote": "5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_2",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_16666-11924-13606",
+              "quote": "5. Click Run on to run the query.\n6. Select Result set or Details tab to view the results. If required, you can save the query.\n7. Click Saved queries to view the saved queries.\n8. Click [Explain](https://cloud.ibm.com/docs/watsonxdata?topic=watsonxdata-explain_sql_query) to view the logical or distributed plan of execution for a specified SQL query."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+        },
+        "answer": {
+          "status": "not_found",
+          "answer": "The original answer does not describe using a query’s execution plan to diagnose the SELECT problem. It says to click Run to execute the query and view a result preview after it completes; it gives no execution-plan diagnostic step or relation between such a step and running the query.",
+          "reason": "The supplied original answer discusses running the query, but the available text contains no execution-plan guidance. The separate execution-plan quote is at the invalid ref `context_2`, so it cannot support the requested fact.",
+          "citations": [
+            {
+              "ref": "answer",
+              "quote": "**Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "answer",
+              "source": "original_rag_answer",
+              "item_id": null,
+              "quote": "**Run the Query**: Click the Run button to execute your query. After the query completes, a preview of the query result is displayed in the query result tab of the UI."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "unknown",
+        "answer": "",
+        "reason": "Fresh-answer verifier failed its evidence contract; native answer remains unverified.",
+        "citations": [],
+        "validation_error": "Nonexact citation: fresh_2",
+        "validation_passed": false,
+        "non_citable_lead": true
+      }
+    },
+    {
+      "probe_id": "probe_005",
+      "question": "In the documentation relevant to a select query, which interface or service is associated with INTO and Object Storage result setup, and which is associated with selecting a database and schema and running the query?",
+      "follow_up_answer": "The interface or service associated with the `INTO` and Object Storage result setup is **IBM Cloud® Data Engine**. This service allows you to specify the output URI using the `INTO` clause, which determines where the result is stored and the format of the result. It also involves setting up an Object Storage instance and ensuring 'Writer' access to the corresponding bucket.\n\nThe interface or service associated with selecting a database and schema and running the query is also **IBM Cloud® Data Engine**. This service provides a user interface (UI) to develop and run SQL queries, allowing you to select the appropriate catalog, schema, and table to execute your SELECT statements.",
+      "follow_up_answer_non_citable_lead": true,
+      "fresh_retrieval": true,
+      "verified_original_evidence": [
+        {
+          "scope": "context",
+          "ref": "context_1",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+        },
+        {
+          "scope": "context",
+          "ref": "context_1",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI."
+        },
+        {
+          "scope": "context",
+          "ref": "context_1",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "You can run up to five queries simultaneously with a Standard plan instance of Data Engine."
+        },
+        {
+          "scope": "context",
+          "ref": "context_5",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "Query editor"
+        },
+        {
+          "scope": "context",
+          "ref": "context_5",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "From Data objects, select the database and schema in which you want to run the query."
+        },
+        {
+          "scope": "context",
+          "ref": "context_5",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "Click Run to run the query."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_18",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_18",
+          "item_id": "ibmcld_13493-2289-4276",
+          "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_11",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_11",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "From Data objects, select the database and schema in which you want to run the query."
+        },
+        {
+          "scope": "retrieved",
+          "ref": "retrieved_11",
+          "item_id": "ibmcld_09989-0-1547",
+          "quote": "Click Run to run the query."
+        }
+      ],
+      "original_scope_checks": {
+        "context": {
+          "status": "supported",
+          "answer": "The documentation associates INTO and Object Storage result setup with the Data Engine query-result UI workflow. It associates selecting a database and schema and running the query with the Query editor. These are described as distinct interfaces/workflows.",
+          "reason": "The first passage describes INTO output locations, an Object Storage bucket, and result display in a UI, and refers to a Data Engine instance. The second explicitly names the Query editor and gives the database/schema selection and Run steps. Together, these passages support the distinction; they do not establish that the two workflows are the same interface.",
+          "citations": [
+            {
+              "ref": "context_1",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+            },
+            {
+              "ref": "context_1",
+              "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI."
+            },
+            {
+              "ref": "context_1",
+              "quote": "You can run up to five queries simultaneously with a Standard plan instance of Data Engine."
+            },
+            {
+              "ref": "context_5",
+              "quote": "Query editor"
+            },
+            {
+              "ref": "context_5",
+              "quote": "From Data objects, select the database and schema in which you want to run the query."
+            },
+            {
+              "ref": "context_5",
+              "quote": "Click Run to run the query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI."
+            },
+            {
+              "ref": "context_1",
+              "source": "generation_context",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "You can run up to five queries simultaneously with a Standard plan instance of Data Engine."
+            },
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "Query editor"
+            },
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "From Data objects, select the database and schema in which you want to run the query."
+            },
+            {
+              "ref": "context_5",
+              "source": "generation_context",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "Click Run to run the query."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "ee88eeec3aec861b3601eb91900ae7c8302c1519dacc8a3e750ec9acf7749bec"
+        },
+        "retrieved": {
+          "status": "supported",
+          "answer": "The INTO and Object Storage result-location setup is associated with the query UI for Data Engine; selecting a database and schema and running the query is associated with the Query editor. These are identified as different interfaces in the supplied passages.",
+          "reason": "The Data Engine passage links INTO and Object Storage configuration to the UI, while the separate Query editor passage gives the database/schema selection and Run steps. The passages support that interface distinction; they do not establish a further time boundary.",
+          "citations": [
+            {
+              "ref": "retrieved_18",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+            },
+            {
+              "ref": "retrieved_18",
+              "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI."
+            },
+            {
+              "ref": "retrieved_11",
+              "quote": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database."
+            },
+            {
+              "ref": "retrieved_11",
+              "quote": "From Data objects, select the database and schema in which you want to run the query."
+            },
+            {
+              "ref": "retrieved_11",
+              "quote": "Click Run to run the query."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "retrieved_18",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+            },
+            {
+              "ref": "retrieved_18",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_13493-2289-4276",
+              "quote": "An initial bucket in one of your Object Storage instances is automatically created for you when you open the UI."
+            },
+            {
+              "ref": "retrieved_11",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "Query editor \n\nWith the query editor, you can run SQL queries on a specific host and database."
+            },
+            {
+              "ref": "retrieved_11",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "From Data objects, select the database and schema in which you want to run the query."
+            },
+            {
+              "ref": "retrieved_11",
+              "source": "retrieved_candidates",
+              "item_id": "ibmcld_09989-0-1547",
+              "quote": "Click Run to run the query."
+            }
+          ],
+          "semantic_correctness_verified": false,
+          "snapshot_sha256": "c2d21549d2e22d21b750f898062c163b1dbbc270c341863304a701bbead109b6"
+        },
+        "answer": {
+          "status": "unknown",
+          "answer": "",
+          "reason": "Scoped verifier did not pass its evidence contract.",
+          "citations": [],
+          "validation_error": "Unknown citation ref: context_5",
+          "validation_passed": false,
+          "snapshot_sha256": "546672e5a7025b00305a8792684d7052e762497e557515e7becfe42ee7070b4b"
+        }
+      },
+      "fresh_answer_check": {
+        "status": "not_found",
+        "answer": "The passages associate IBM Cloud Data Engine with INTO-based result output and with developing and running SQL queries through its UI. They do not say that the UI is used to select a database and schema, or support the native answer’s specific claim about selecting a catalog, schema, and table.",
+        "reason": "The first association is supported: the documentation describes using INTO to specify the output URI and result format, and mentions Object Storage bucket setup and Writer access. The documentation also says to use the Data Engine UI to develop queries and describes Data Engine as running SQL queries. However, the supplied passages do not state that the UI selects a database and schema before running a query, nor do they describe the specific selection workflow in the native answer.",
+        "citations": [
+          {
+            "ref": "fresh_1",
+            "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+          },
+          {
+            "ref": "fresh_1",
+            "quote": "You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket."
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "IBM Cloud® Data Engine is a fully managed service that runs SQL queries (that is, SELECT statements)"
+          },
+          {
+            "ref": "fresh_2",
+            "quote": "Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running)"
+          }
+        ],
+        "validated_citations": [
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_13493-2289-4276",
+            "quote": "Use the INTO clause of a [query](https://cloud.ibm.com/docs/sql-query?topic=sql-query-sql-referencechapterSQLQueryStatement) to specify the output [URI](https://cloud.ibm.com/docs/sql-query?topic=sql-query-runningunique), that is, the location to which the result is to be written and the wanted result format."
+          },
+          {
+            "ref": "fresh_1",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_13493-2289-4276",
+            "quote": "You must create an Object Storage instance.\n* You must have at least 'Writer' access to the corresponding Object Storage bucket."
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_13111-7-1553",
+            "quote": "IBM Cloud® Data Engine is a fully managed service that runs SQL queries (that is, SELECT statements)"
+          },
+          {
+            "ref": "fresh_2",
+            "source": "fresh_generation_context",
+            "item_id": "ibmcld_13111-7-1553",
+            "quote": "Use the Data Engine user interface (UI) to [develop your queries](https://cloud.ibm.com/docs/sql-query?topic=sql-query-running)"
+          }
+        ],
+        "semantic_correctness_verified": false,
+        "non_citable_lead": true
+      }
+    }
+  ],
+  "dynamic_diagnostic_state": {
+    "interview_status": "complete",
+    "termination_reason": "The prior probes have already tested execution guidance, a documented formatting condition and its scope, execution-plan guidance, and the interface/workflow relationship. Further questions about the separator condition or other troubleshooting details would repeat an investigated target; no distinct useful diagnostic axis remains."
+  },
+  "diagnostic_review_findings": []
+}

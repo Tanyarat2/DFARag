@@ -1,0 +1,1020 @@
+[
+  {
+    "query_id": "Vector_N:747a810abfd6da4a9c37cdb74feec95e#2",
+    "question": "what are worker nodes?",
+    "rag_answer": "Worker nodes are not explicitly mentioned in the provided context. However, based on the information given, it appears that the focus is on client actions and how they interact with dialog nodes. If you are referring to worker nodes in the context of a different system or framework, please provide additional details for a more accurate response.",
+    "conversation_history": [
+      {
+        "role": "user",
+        "content": "How do I build my client application using dialogue nodes?"
+      },
+      {
+        "role": "assistant",
+        "content": "To build your client application using dialogue nodes, you can add a client action to your dialog node that pauses the dialog so a client-side process can run and return a result. This action defines a programmatic call in a standardized format that your external client application can understand. Your client application must use the provided information to run the programmatic call or function, and then return the result to the dialog. You can call a client application to validate information, perform complex calculations, or get data from another application or service. The client application stores the returned information in a context variable and sends it back to the dialog, which can then process it further."
+      }
+    ],
+    "generation_context": [
+      {
+        "id": "ibmcld_03184-1586-3749",
+        "title": "",
+        "text": "It is the responsibility of the client application to carry out the requested action, store the result in the context, and send it back to the dialog with the next message.\n\nYou might call a client application to do the following types of things:\n\n\n\n* Validate information that you collected from the user.\n* Do calculations or string manipulations on user input that are too complex for supported SpEL expression methods to handle.\n* Get data from another application or service.\n\n\n\nThe following diagram illustrates how client actions work, using the example of an action to get a weather forecast.\n\n![Shows someone asking for a weather forecast and the dialog sending a request to a client app, which sends it to the external service and returns the result](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/forecast.png)\n\nThe flow of requests and responses follows this pattern:\n\n\n\n1. The client application sends a message containing user input that asks for a weather forecast (using the message or message_stateless method).\n2. The user input triggers a dialog node conditioned on a #weather intent. In its response to the client, this node specifies the get_weather client action, which is a name that the client application recognizes. (This is in addition to any text response, such as Checking the weather forecast....)\n3. When it receives this response, the client application recognizes that the get_weather action is being requested. It calls an external web service (/weather) to get the actual forecast information, passing any specified parameters (such as the user's location). The client application then stores the returned information in context variable specified in the action request ($weather_forecast).\n4. The client application sends another message to the service, including the updated context that contains the weather forecast information. From the dialog's perspective, this message is effectively the next round of user input, although the actual input text is blank.\n5. A child node of the #weather node is triggered by the presence of the $weather_forecast context variable.",
+        "score": 0.5117753744125366,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-actions-client"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_03184-1586-3749"
+        ],
+        "retrieval_rank": 13,
+        "retrieval_score": 0.5117753744125366,
+        "rerank_score": -0.10051726549863815,
+        "rerank_rank": 1,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 493,
+            "document_tokens": 493,
+            "logit": -0.10051726549863815
+          }
+        ],
+        "chunk_id": "ibmcld_03184-1586-3749",
+        "doc_id": "ibmcld_03184-1586-3749"
+      },
+      {
+        "id": "ibmcld_03184-3236-4998",
+        "title": "",
+        "text": "The client application then stores the returned information in context variable specified in the action request ($weather_forecast).\n4. The client application sends another message to the service, including the updated context that contains the weather forecast information. From the dialog's perspective, this message is effectively the next round of user input, although the actual input text is blank.\n5. A child node of the #weather node is triggered by the presence of the $weather_forecast context variable. This node responds with text output that includes the weather forecast, which the client application displays to the user. (If the $weather_forecast variable is not set, another child node can handle this case and report an error.)\n\n\n\nIt is also possible to call an external Web service directly from a dialog node, without involving the client application, by defining a webhook. For more information about how to call an external service using a webhook, see [Making a programmatic call from a dialog node](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-webhooks).\n\n\n\n Procedure \n\nTo request a client action from a dialog node, complete the following steps:\n\n\n\n1. In the dialog node from which you want to request the client action, open the JSON editor for the node response.\n\n![Shows how to access the JSON editor associated with a standard noderesponse.](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/contextvar-json-response.png)\n2. Use the following syntax to define the client action you want to request.\n\n{\n\"context\": {\n\"variable_name\" : \"variable_value\"\n},\n\"actions\": [\n{\n\"name\":\"<actionName>\",\n\"type\":\"client\",\n\"parameters\": {\n\"<parameter_name>\":\"<parameter_value>\",",
+        "score": 0.522530198097229,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-actions-client"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_03184-3236-4998"
+        ],
+        "retrieval_rank": 10,
+        "retrieval_score": 0.522530198097229,
+        "rerank_score": -0.9935823678970337,
+        "rerank_rank": 2,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 468,
+            "document_tokens": 468,
+            "logit": -0.9935823678970337
+          }
+        ],
+        "chunk_id": "ibmcld_03184-3236-4998",
+        "doc_id": "ibmcld_03184-3236-4998"
+      },
+      {
+        "id": "ibmcld_02953-12940-14393",
+        "title": "",
+        "text": "The welcome and anything_else dialog nodes that are prepopulated in the tree do count toward the total.\n\nTree depth limit: The dialog supports 2,000 dialog node descendants; the dialog performs best with 20 or fewer.\n\nYou can see the number of dialog nodes in a dialog skill from the assistant tile. If the skill is not associated with an assistant already, add the dialog skill to an assistant, and then view the skill tile from the main page of the assistant. The trained data section lists the number of dialog nodes.\n\nIf the total seems larger than you expected, it might be because the dialog that you build from the application is translated into a JSON object. Some fields that appear to be part of a single node are actually structured as separate dialog nodes in the underlying JSON object.\n\n\n\n* Each node and folder is represented as its own node.\n* Each conditional response that is associated with a single dialog node is represented as an individual node.\n* For a node with slots, each slot, slot found response, slot not found response, slot handler, and if set, the prompt for everything response is an individual node. In effect, one node with three slots might be equivalent to eleven dialog nodes.\n\n\n\nPrevious topic:[Controlling the dialog flow](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime)\n\nNext topic:[Dialog building tips](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-tips)",
+        "score": 0.5005572438240051,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-tasks"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_02953-12940-14393"
+        ],
+        "retrieval_rank": 20,
+        "retrieval_score": 0.5005572438240051,
+        "rerank_score": -1.2157074213027954,
+        "rerank_rank": 3,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 353,
+            "document_tokens": 353,
+            "logit": -1.2157074213027954
+          }
+        ],
+        "chunk_id": "ibmcld_02953-12940-14393",
+        "doc_id": "ibmcld_02953-12940-14393"
+      },
+      {
+        "id": "ibmcld_02998-8791-9815",
+        "title": "",
+        "text": "You created a simple conversation with two intents and a dialog to recognize them.\n\n\n\n\n\n\n\n Next steps \n\nThis tutorial is built around a simple example. For a real application, you need to define some more interesting intents, some entities, and a more complex dialog that uses them both. When you have a polished version of the assistant, you can make API calls to it from your client application.\n\n\n\n* Complete follow-on tutorials that build more advanced dialogs:\n\n\n\n* Add standard nodes with the [Building a complex dialog](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-tutorial) tutorial.\n* Learn about slots with the [Adding a node with slots](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-tutorial-slots) tutorial.\n\n\n\n* Check out more [sample apps](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-sample-apps) to get ideas.\n\n\n\nWhen you're ready to deploy your assistant, see [Deploying](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-deploy-custom-app).",
+        "score": 0.5013688206672668,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-getting-started"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_02998-8791-9815"
+        ],
+        "retrieval_rank": 19,
+        "retrieval_score": 0.5013688206672668,
+        "rerank_score": -1.7427617311477661,
+        "rerank_rank": 4,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 284,
+            "document_tokens": 284,
+            "logit": -1.7427617311477661
+          }
+        ],
+        "chunk_id": "ibmcld_02998-8791-9815",
+        "doc_id": "ibmcld_02998-8791-9815"
+      },
+      {
+        "id": "ibmcld_02872-7-1746",
+        "title": "",
+        "text": "Calling a client application ![BETA](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/beta.png) \n\nAdd a client action to your dialog node that pauses the dialog so a client-side process can run and return a result as part of the processing that occurs within a dialog turn.\n\nSupport for this feature was introduced with version 1.4.\n\nA client action defines a programmatic call in a standardized format that your external client application can understand. Your external client application must use the provided information to run the programmatic call or function, and then return the result to the dialog.\n\nThis action does not make a direct call itself. It basically tells the dialog to pause here and wait for an external client application to go do something. The program that the client application runs can be anything that you choose. Be sure to specify the call name and parameter details, and the error message variable name according to the JSON formatting rules that are outlined later in this topic.\n\nYou can call a client application to do the following types of things:\n\n\n\n* Validate information that you collected from the user.\n* Do calculations or string manipulations on user input that are too complex for supported SpEL expression methods to handle.\n* Get data from another application or service.\n\n\n\nFor information about how to call an external service, such as a Cloud Functions web action, see [Making a programmatic call from a dialog node](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-webhooks).\n\nThe following diagram illustrates how you can use a client call to get weather forecast information, and return it to the user.\n\n!",
+        "score": 0.5105944871902466,
+        "metadata": {
+          "url": "https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-actions-client"
+        },
+        "type": "passage",
+        "source_passage_ids": [
+          "ibmcld_02872-7-1746"
+        ],
+        "retrieval_rank": 14,
+        "retrieval_score": 0.5105944871902466,
+        "rerank_score": -1.9104543924331665,
+        "rerank_rank": 5,
+        "rerank_detail": [
+          {
+            "token_start": 0,
+            "token_end": 401,
+            "document_tokens": 401,
+            "logit": -1.9104543924331665
+          }
+        ],
+        "chunk_id": "ibmcld_02872-7-1746",
+        "doc_id": "ibmcld_02872-7-1746"
+      }
+    ],
+    "input_sha256": "64c09723b552387ebef2bf6c2d97441ab068e1b5e4f8edee4e492b3cc0c064d9",
+    "condition": "b2",
+    "intent": {
+      "query_role": "new_request",
+      "resolved_request": "Explain what worker nodes are.",
+      "ambiguities": [],
+      "anchors": [
+        {
+          "id": "A1",
+          "ref": "query",
+          "quote": "what are worker nodes?",
+          "use": "user_intent"
+        }
+      ],
+      "requirements": [
+        {
+          "id": "R1",
+          "description": "Define worker nodes.",
+          "importance": "core",
+          "anchor_ids": [
+            "A1"
+          ],
+          "protected_terms": [
+            "worker nodes"
+          ]
+        }
+      ]
+    },
+    "fairness_contract": {
+      "version": "fair_static_adaptive_v3",
+      "initial_information_sha256": "7aa2b2268853aaf3214b5e9a546ca032d01637a2503bf56abc052f749638e2fa",
+      "intent_sha256": "ed0672beffbb84fead5f860a603cb0b42d474bebaf392d4486e3c36a2e400194",
+      "budget": {
+        "max_answered_probes": 6,
+        "min_answered_probes": 1,
+        "max_planning_requests": 18,
+        "max_question_reviews": 36,
+        "max_original_scope_checks": 36,
+        "max_fresh_answer_checks": 12,
+        "max_intervention_groups": 1,
+        "max_replay_generations": 3,
+        "max_classification_requests": 4
+      },
+      "active_codes": [
+        "E2",
+        "E4",
+        "E5",
+        "E6",
+        "E7",
+        "E8",
+        "E9",
+        "E10",
+        "E12",
+        "E13",
+        "E14",
+        "E15",
+        "E16"
+      ],
+      "classifier_condition_blind": true
+    },
+    "turns": [
+      {
+        "probe_id": "probe_001",
+        "question": "What concrete facts in the available information directly explain what worker nodes are, and what aspects of their definition remain undetermined?",
+        "response": "The available information directly explains that worker nodes are virtual machines or physical machines managed by IBM Cloud Kubernetes Service, dedicated to a single user and used to run containers. They include components like kubelet, kube-scheduler, kube-controller-manager, and networking tools. However, aspects such as the exact hardware isolation levels and specific configurations for worker nodes remain undetermined based on the provided information.",
+        "category": "missing_information_questions",
+        "target_requirement_id": "R1",
+        "question_review": {
+          "accepted": true,
+          "target_requirement_id": "R1",
+          "rejection_type": "none",
+          "required_category": null,
+          "reason": "This asks for factual information directly defining the requested concept, worker nodes, and then what about that definition remains undetermined; it does not treat the original abstention as an absence claim or import dialog nodes as the user’s scope. Its positive-first wording repairs the prior unsupported-premise issue, and any relevant findings would advance R1."
+        },
+        "candidate": {
+          "stop": false,
+          "target_requirement_id": "R1",
+          "question": "What concrete facts in the available information directly explain what worker nodes are, and what aspects of their definition remain undetermined?",
+          "category": "missing_information_questions",
+          "probe_kind": "core_fact",
+          "answer_source_type": "corpus_factual",
+          "claim_anchor": null,
+          "factual_target": "The definition of worker nodes and what remains undetermined about it",
+          "dependency_reason": "The user’s core requirement is to define worker nodes; the original answer abstained, so this question seeks directly relevant facts first and identifies unresolved parts second.",
+          "suspect_context_refs": [],
+          "question_review": {
+            "accepted": true,
+            "target_requirement_id": "R1",
+            "rejection_type": "none",
+            "required_category": null,
+            "reason": "This asks for factual information directly defining the requested concept, worker nodes, and then what about that definition remains undetermined; it does not treat the original abstention as an absence claim or import dialog nodes as the user’s scope. Its positive-first wording repairs the prior unsupported-premise issue, and any relevant findings would advance R1."
+          }
+        },
+        "rag_trace": {
+          "answer": "The available information directly explains that worker nodes are virtual machines or physical machines managed by IBM Cloud Kubernetes Service, dedicated to a single user and used to run containers. They include components like kubelet, kube-scheduler, kube-controller-manager, and networking tools. However, aspects such as the exact hardware isolation levels and specific configurations for worker nodes remain undetermined based on the provided information.",
+          "answer_mode": "live_native_rag",
+          "backend": "vector",
+          "source_method": "Vector_N",
+          "fresh_retrieval": true,
+          "retrieved_candidates": [
+            {
+              "id": "ibmcld_10534-541541-542782",
+              "title": "",
+              "text": "[Worker node states](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-state-reference)\n\n\n\n* [Critical state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-critical)\n* [Deleting state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deleting)\n* [Deleted state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deleted)\n* [Deployed state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deployed)\n* [Deploying state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deploying)\n* [Deploy_failed state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deploy-failed)\n* [Normal state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-normal)\n* [Provisioned state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-provisioned)\n* [Provisioning state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-provisioning)",
+              "score": 0.490571528673172,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10534-541541-542782"
+              ],
+              "retrieval_rank": 1,
+              "retrieval_score": 0.490571528673172,
+              "rerank_score": -2.2126288414001465,
+              "rerank_rank": 6,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 492,
+                  "document_tokens": 492,
+                  "logit": -2.2126288414001465
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06079-2722-4877",
+              "title": "",
+              "text": "The Kubernetes API server validates and processes requests that change the state of Kubernetes resources, such as pods or services, and stores this state in etcd.\n\nkonnectivity-server\n: The Konnectivity server works with the Konnectivity agent to securely connect the master to the worker node. This connection supports apiserver proxy calls to your pods and services, and kubectl exec, attach, and logs calls to the kubelet.\n\netcd\n: etcd is a highly available key value store that stores the state of all Kubernetes resources of a cluster, such as services, deployments, and pods. Data in etcd is backed up to an encrypted storage instance that IBM manages.\n\nkube-scheduler\n: The Kubernetes scheduler watches for newly created pods and decides where to deploy them based on capacity, performance needs, policy constraints, anti-affinity specifications, and workload requirements. If no worker node can be found that matches the requirements, the pod is not deployed in the cluster.\n\nkube-controller-manager\n: The Kubernetes controller manager is a daemon that watches the state of cluster resources, such as replica sets. When the state of a resource changes, for example if a pod in a replica set goes down, the controller manager initiates correcting actions to achieve the required state.\n\n\n\n\n\n Worker node components \n\nEach worker node is a physical machine (bare metal) or a virtual machine that runs on physical hardware in the cloud environment. When you provision a worker node, you determine the resources that are available to the containers that are hosted on that worker node. Out of the box, your worker nodes are set up with an IBM-managed container runtime, separate compute resources, networking, and a volume service. The built-in security features provide isolation, resource management capabilities, and worker node security compliance.\n\nThe worker nodes and all the worker node components are dedicated only to you, and are not shared with other IBM customers. However, if you use a worker node virtual machine, the underlying hardware might be shared with other customers depending on the level of hardware isolation that you choose.",
+              "score": 0.48234620690345764,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-service-arch"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06079-2722-4877"
+              ],
+              "retrieval_rank": 2,
+              "retrieval_score": 0.48234620690345764,
+              "rerank_score": -0.9891042709350586,
+              "rerank_rank": 3,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 506,
+                  "document_tokens": 506,
+                  "logit": -0.9891042709350586
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05713-581893-583377",
+              "title": "",
+              "text": "* [If all worker nodes in a cluster are affected](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notreadyts-critical-notready-steps-all)\n* [If worker nodes switch between normal and critical states](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notreadyts-critical-notready-steps-switch)\n\n\n\n* [Gathering data for a support case](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notreadyts-critical-notready-gather)\n\n\n\n* [Before you begin](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notreadyts-critical-notready-gather-before)\n* [Gathering data](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notreadyts-critical-notready-gather-steps)\n\n\n\n\n\n[VPC: Why can't I create worker nodes on dedicated hosts?](https://cloud.ibm.com/docs/containers?topic=containers-ts-worker-dedicatedts-worker-dedicated)\n\n[Why doesn't replacing a worker node create a worker node?](https://cloud.ibm.com/docs/containers?topic=containers-auto-rebalance-offauto-rebalance-off)\n\n[Classic: Why is the bare metal instance ID inconsistent with worker records?](https://cloud.ibm.com/docs/containers?topic=containers-bm_machine_idbm_machine_id)\n\n[After deleting all worker nodes, why don't my pods start on new worker nodes?](https://cloud.ibm.com/docs/containers?topic=containers-zero_nodes_calico_failurezero_nodes_calico_failure)\n\n[After a worker node updates or reloads, why do duplicate nodes and pods appear?]",
+              "score": 0.47005560994148254,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-cs_sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05713-581893-583377"
+              ],
+              "retrieval_rank": 3,
+              "retrieval_score": 0.47005560994148254,
+              "rerank_score": -2.2126855850219727,
+              "rerank_rank": 7,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 550,
+                  "document_tokens": 550,
+                  "logit": -2.2126855850219727
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10596-4277-5960",
+              "title": "",
+              "text": "If the affected worker nodes are all from the same zone, subnet, or VLAN, continue to the next section.\n\n\n\n1. Get the details of the specific node.\n\noc describe node <node-IP-address>\n2. In the output, check the Conditions section to determine if the node is experiencing any memory, disk or PID issues. This information might indicate that the node is running low on that type of resource. This situation might occur for one of the following reasons:\n\n\n\n* Memory or CPU exhaustion caused by a lack of proper requests and limits on your pods.\n* Worker disks are full, sometimes because of large pod logs or pod output to the node itself.\n* Slow memory leaks that build up over time, which can cause problems for workers that have not been updated in over a month.\n* Bugs and crashes that affect the Linux kernel.\n\n\n\n3. If you are able to determine the cause of the issue from the information in the Conditions section, follow the steps in [Debugging worker nodes](https://cloud.ibm.com/docs/containers?topic=containers-debug-kube-nodes) to isolate the problem workload.\n4. If the previous steps do not solve the issue, [reload](https://cloud.ibm.com/docs/containers?topic=containers-kubernetes-service-cli&interface=uics_worker_reload) or [replace](https://cloud.ibm.com/docs/containers?topic=containers-kubernetes-service-cli&interface=uicli_worker_replace) the affected workers one at a time.\n\n\n\n\n\n\n\n If all worker nodes in a single zone, subnet, or VLAN are affected \n\nIf all worker nodes in a single zone, subnet, or VLAN are in a Critical or NotReady state, but all other worker nodes in the cluster are functioning normally, there might be an issue with a networking component.",
+              "score": 0.4592747986316681,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notready"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10596-4277-5960"
+              ],
+              "retrieval_rank": 4,
+              "retrieval_score": 0.4592747986316681,
+              "rerank_score": -2.9586117267608643,
+              "rerank_rank": 14,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 457,
+                  "document_tokens": 457,
+                  "logit": -2.9586117267608643
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10444-3882-5785",
+              "title": "",
+              "text": "After you create a worker pool, you might notice that the worker node flavor has .encrypted in the name, such as b3c.4x16.encrypted.\n\n\n\n\n\n How do I manage my worker nodes? \n\nWorker nodes in classic clusters are provisioned into your IBM Cloud account. You can manage your worker nodes by using Red Hat OpenShift on IBM Cloud, but you can also use the [classic infrastructure dashboard](https://cloud.ibm.com/classic/) in the IBM Cloud console to work with your worker node directly.\n\nUnlike classic clusters, the worker nodes of your VPC cluster are not listed in the [VPC infrastructure dashboard](https://cloud.ibm.com/vpc/overview). Instead, you manage your worker nodes with Red Hat OpenShift on IBM Cloud only. However, your worker nodes might be connected to other VPC infrastructure resources, such as VPC subnets or VPC Block Storage. These resources are in the VPC infrastructure dashboard and can be managed separately from there.\n\n\n\n\n\n What limitations do I need to be aware of? \n\nKubernetes limits the maximum number of worker nodes that you can have in a cluster. Review [worker node and pod quotas](https://kubernetes.io/docs/setup/best-practices/cluster-large/) for more information.\n\n[Reserved capacity and reserved instances](https://cloud.ibm.com/docs/virtual-servers?topic=virtual-servers-provisioning-reserved-capacity-and-instances) are not supported.\n\nRed Hat OpenShift on IBM Cloud also sets compute resource reserves that limit available compute resources on each worker node. For more information, see [worker node resource reserves](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesresource_limit_node).\n\nWant to be sure that you always have enough worker nodes to cover your workload? Try out [the cluster autoscaler](https://cloud.ibm.com/docs/openshift?topic=openshift-cluster-scaling-classic-vpc).\n\n\n\n\n\n Why do my worker nodes have the master role?",
+              "score": 0.4574233889579773,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodes"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10444-3882-5785"
+              ],
+              "retrieval_rank": 5,
+              "retrieval_score": 0.4574233889579773,
+              "rerank_score": -3.0673723220825195,
+              "rerank_rank": 15,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 531,
+                  "document_tokens": 531,
+                  "logit": -3.0673723220825195
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06079-4312-6353",
+              "title": "",
+              "text": "Out of the box, your worker nodes are set up with an IBM-managed container runtime, separate compute resources, networking, and a volume service. The built-in security features provide isolation, resource management capabilities, and worker node security compliance.\n\nThe worker nodes and all the worker node components are dedicated only to you, and are not shared with other IBM customers. However, if you use a worker node virtual machine, the underlying hardware might be shared with other customers depending on the level of hardware isolation that you choose. For more information, see [Virtual machines](https://cloud.ibm.com/docs/containers?topic=containers-planning_worker_nodesvm).\n\nModifying default worker node components such as the kubelet is not supported and might cause unexpected results.\n\nThe following tables describe the components of a worker node.\n\n\n\n\n\n kube-system namespace \n\nibm-master-proxy\n: The ibm-master-proxy forwards requests from the worker node to the IP addresses of the highly available master replicas. In single zone clusters, the master has three replicas on separate hosts with one master IP address and domain name. For clusters that are in a multizone-capable zone, the master has three replicas that are spread across zones. As such, each master has its own IP address that is registered with DNS, with one domain name for the entire cluster master.\n\nkonnectivity-agent\n: The Konnectivity agent works with the Konnectivity server to securely connect the master to the worker node. This connection supports apiserver proxy calls to your pods and services, and kubectl exec, attach, and logs calls to the kubelet.\n\nkubelet\n: The kubelet is a pod that runs on every worker node and is responsible for monitoring the health of pods that run on the worker node and for watching the events that the Kubernetes API server sends. Based on the events, the kubelet creates or removes pods, ensures liveness and readiness probes, and reports back the status of the pods to the Kubernetes API server.\n\ncoredns",
+              "score": 0.4545799791812897,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-service-arch"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06079-4312-6353"
+              ],
+              "retrieval_rank": 6,
+              "retrieval_score": 0.4545799791812897,
+              "rerank_score": -0.965131402015686,
+              "rerank_rank": 2,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 499,
+                  "document_tokens": 499,
+                  "logit": -0.965131402015686
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10534-540701-541915",
+              "title": "",
+              "text": "* [Debugging your worker node](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-steps)\n\n\n\n* [Step 1: Get the worker node state](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-get-state)\n* [Step 2: Review the worker node state](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-rev-state)\n* [Step 3: Get the details for each worker node](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-get-details)\n* [Step 4: Review the infrastructure provider for the worker node](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-rev-infra)\n\n\n\n\n\n[Debugging worker nodes with Kubernetes API](https://cloud.ibm.com/docs/openshift?topic=openshift-debug-kube-nodesdebug-kube-nodes)\n\n[Worker node states](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-state-reference)\n\n\n\n* [Critical state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-critical)\n* [Deleting state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deleting)",
+              "score": 0.4469481110572815,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10534-540701-541915"
+              ],
+              "retrieval_rank": 7,
+              "retrieval_score": 0.4469481110572815,
+              "rerank_score": -2.0237739086151123,
+              "rerank_rank": 5,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 469,
+                  "document_tokens": 469,
+                  "logit": -2.0237739086151123
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05713-151674-153233",
+              "title": "",
+              "text": "* [Worker node](https://cloud.ibm.com/docs/containers?topic=containers-securityworkernodes)\n\n\n\n* [Who owns the worker node and am I responsible to secure it?](https://cloud.ibm.com/docs/containers?topic=containers-securityworker-node-owner)\n* [How does my worker node setup look?](https://cloud.ibm.com/docs/containers?topic=containers-securityworker-node-setup)\n\n\n\n* [Network](https://cloud.ibm.com/docs/containers?topic=containers-securitynetwork)\n\n\n\n* [Network segmentation and privacy for classic clusters](https://cloud.ibm.com/docs/containers?topic=containers-securitynetwork_segmentation)\n* [What network traffic is allowed for my Classic cluster by default?](https://cloud.ibm.com/docs/containers?topic=containers-securitydefault-network-traffic-allowed)\n* [What is network segmentation and how can I set it up for a Classic cluster?](https://cloud.ibm.com/docs/containers?topic=containers-securitynetwork-segmentation-setup)\n* [What else can I do to reduce the surface for external attacks for Classic clusters?](https://cloud.ibm.com/docs/containers?topic=containers-securityexternal-what-else)\n* [What if I want to connect my cluster to an on-prem data center?](https://cloud.ibm.com/docs/containers?topic=containers-securityonprem-network-setup)\n* [Network segmentation and privacy for VPC clusters](https://cloud.ibm.com/docs/containers?topic=containers-securitynetwork_segmentation_vpc)\n* [What network traffic is allowed for my VPC cluster by default?](https://cloud.ibm.com/docs/containers?topic=containers-securityvpc-network-traffic-default)",
+              "score": 0.4432603716850281,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-cs_sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05713-151674-153233"
+              ],
+              "retrieval_rank": 8,
+              "retrieval_score": 0.4432603716850281,
+              "rerank_score": -2.8854072093963623,
+              "rerank_rank": 13,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 519,
+                  "document_tokens": 519,
+                  "logit": -2.8854072093963623
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10534-120502-121876",
+              "title": "",
+              "text": "[Planning your worker node setup](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesplanning_worker_nodes)\n\n\n\n* [Available hardware for worker nodes](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesshared_dedicated_node)\n\n\n\n* [What flavors are available to me?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesavailable-flavors)\n* [Can I combine different flavors in a cluster?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodescombine-flavors)\n* [How can I change worker node flavors?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodeschange-flavors)\n* [Are the worker nodes encrypted?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesencrypted-flavors)\n* [How do I manage my worker nodes?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesflavor-manage)\n* [What limitations do I need to be aware of?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesflavor-limitations)\n* [Why do my worker nodes have the master role?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesflavor-master-role)\n* [How can I check the operating system that my worker nodes run?](https://cloud.ibm.com/docs/openshift?topic=openshift-planning_worker_nodesflavor-os-check)",
+              "score": 0.4409649670124054,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10534-120502-121876"
+              ],
+              "retrieval_rank": 9,
+              "retrieval_score": 0.4409649670124054,
+              "rerank_score": -2.351987361907959,
+              "rerank_rank": 8,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 519,
+                  "document_tokens": 519,
+                  "logit": -2.351987361907959
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05713-577485-578919",
+              "title": "",
+              "text": "* [Step 4: Review the infrastructure provider for the worker node](https://cloud.ibm.com/docs/containers?topic=containers-debug_worker_nodesworker-debug-rev-infra)\n\n\n\n\n\n[Debugging worker nodes with Kubernetes API](https://cloud.ibm.com/docs/containers?topic=containers-debug-kube-nodesdebug-kube-nodes)\n\n[Worker node states](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-state-reference)\n\n\n\n* [Critical state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-critical)\n* [Deleting state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deleting)\n* [Deleted state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deleted)\n* [Deployed state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deployed)\n* [Deploying state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deploying)\n* [Deploy_failed state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deploy-failed)\n* [Normal state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-normal)\n* [Provisioned state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-provisioned)",
+              "score": 0.44076281785964966,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-cs_sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05713-577485-578919"
+              ],
+              "retrieval_rank": 10,
+              "retrieval_score": 0.44076281785964966,
+              "rerank_score": -1.5997689962387085,
+              "rerank_rank": 4,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 554,
+                  "document_tokens": 554,
+                  "logit": -1.5997689962387085
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05525-10934-12074",
+              "title": "",
+              "text": "The following table shows the changes that are in the worker node fix pack 1.14.10_1549. Worker node patch updates can be applied by updating, reloading (in classic infrastructure), or replacing (in VPC infrastructure) the worker node.\n\n\n\nChanges since version 1.14.10_1548\n\n Component Previous Current Description \n\n Ubuntu 18.04 packages N/A N/A Updated worker node images with package updates for [CVE-2019-13734](https://nvd.nist.gov/vuln/detail/CVE-2019-13734), [CVE-2019-13750](https://nvd.nist.gov/vuln/detail/CVE-2019-13750), [CVE-2019-13751](https://nvd.nist.gov/vuln/detail/CVE-2019-13751), [CVE-2019-13752](https://nvd.nist.gov/vuln/detail/CVE-2019-13752), [CVE-2019-13753](https://nvd.nist.gov/vuln/detail/CVE-2019-13753), [CVE-2019-19923](https://nvd.nist.gov/vuln/detail/CVE-2019-19923), [CVE-2019-19924](https://nvd.nist.gov/vuln/detail/CVE-2019-19924), [CVE-2019-19925](https://nvd.nist.gov/vuln/detail/CVE-2019-19925), [CVE-2019-19926](https://nvd.nist.gov/vuln/detail/CVE-2019-19926), [CVE-2019-19959](https://nvd.nist.gov/vuln/detail/CVE-2019-19959), and [CVE-2019-20218](https://nvd.nist.gov/vuln/detail/CVE-2019-20218).",
+              "score": 0.43872109055519104,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-114_changelog"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05525-10934-12074"
+              ],
+              "retrieval_rank": 11,
+              "retrieval_score": 0.43872109055519104,
+              "rerank_score": -3.4727025032043457,
+              "rerank_rank": 17,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 420,
+                  "document_tokens": 420,
+                  "logit": -3.4727025032043457
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06302-7-1990",
+              "title": "",
+              "text": "Worker node states \n\nYou can view the current worker node state by running the ibmcloud ks worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\n\n\n Critical state \n\nYou can view the current worker node state by running the ibmcloud ks worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA worker node can go into a Critical state for many reasons. See [Troubleshooting worker nodes in Critical or NotReady state](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notready) for more information and troubleshooting steps.\n\n\n\n\n\n Deleting state \n\nYou can view the current worker node state by running the ibmcloud ks worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Deleting state means that you requested to delete the worker node, possibly as part of resizing a worker pool or autoscaling the cluster. Other operations can't be issued against the worker node while the worker node deletes. You can't reverse the deletion process. When the deletion process completes, you are no longer billed for the worker nodes.\n\n\n\n\n\n Deleted state \n\nYou can view the current worker node state by running the ibmcloud ks worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Deleted state means that your worker node is deleted, and no longer is listed in the cluster or billed. This state can't be undone. Any data that was stored only on the worker node, such as container images, are also deleted.\n\n\n\n\n\n Deployed state \n\nYou can view the current worker node state by running the ibmcloud ks worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nUpdates are successfully deployed to your worker node. After updates are deployed, IBM Cloud Kubernetes Service starts a health check on the worker node. After the health check is successful, the worker node goes into a Normal state.",
+              "score": 0.43755558133125305,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-reference"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06302-7-1990"
+              ],
+              "retrieval_rank": 12,
+              "retrieval_score": 0.43755558133125305,
+              "rerank_score": -3.613615036010742,
+              "rerank_rank": 19,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 543,
+                  "document_tokens": 543,
+                  "logit": -3.613615036010742
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_06079-10297-12436",
+              "title": "",
+              "text": "Worker node With IBM Cloud Kubernetes Service, the virtual machines that your cluster manages are instances that are called worker nodes. These worker nodes virtual machines and all the worker node components are dedicated to you only and are not shared with other IBM customers. However, the underlying hardware is shared with other IBM customers. For more information, see [Virtual machines](https://cloud.ibm.com/docs/containers?topic=containers-planning_worker_nodesvm). You manage the worker nodes through the automation tools that are provided by IBM Cloud Kubernetes Service, such as the API, CLI, or console. Unlike classic clusters, you don't see VPC compute worker nodes in your infrastructure portal or separate infrastructure bill, but instead manage all maintenance and billing activity for the worker nodes from IBM Cloud Kubernetes Service. Worker nodes include the same [components](https://cloud.ibm.com/docs/containers?topic=containers-service-archworker-components) as described in the Classic architecture. Community Kubernetes worker nodes run on Ubuntu 18.04 x86_64, 16.04 x86_64 (deprecated). \n Cluster networking Your worker nodes are created in a VPC subnet in the zone that you specify. By default, the public and private cloud service endpoints for your cluster are enabled. Communication between the master and worker nodes is over the private network. Authenticated external users can communicate with the master over the public network, such as to run kubectl commands. You can optionally set up your cluster to communicate with on-prem services by setting up a VPC VPN on the private network. \n App networking You can create a Kubernetes LoadBalancer service for your apps in the cluster, which automatically provisions a VPC load balancer in your VPC outside the cluster. The load balancer is multizonal and routes requests for your app through the private NodePorts that are automatically opened on your worker nodes. For more information, see [Exposing apps with VPC load balancers](https://cloud.ibm.com/docs/containers?topic=containers-vpc-lbaas). Calico is used as the cluster networking policy fabric.",
+              "score": 0.43714913725852966,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-service-arch"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_06079-10297-12436"
+              ],
+              "retrieval_rank": 13,
+              "retrieval_score": 0.43714913725852966,
+              "rerank_score": -0.16887500882148743,
+              "rerank_rank": 1,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 533,
+                  "document_tokens": 533,
+                  "logit": -0.16887500882148743
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10534-545406-546780",
+              "title": "",
+              "text": "* [If all worker nodes in a single zone, subnet, or VLAN are affected](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notreadyts-critical-notready-steps-zone)\n* [If all worker nodes in a cluster are affected](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notreadyts-critical-notready-steps-all)\n* [If worker nodes switch between normal and critical states](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notreadyts-critical-notready-steps-switch)\n\n\n\n* [Gathering data for a support case](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notreadyts-critical-notready-gather)\n\n\n\n* [Before you begin](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notreadyts-critical-notready-gather-before)\n* [Gathering data](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-critical-notreadyts-critical-notready-gather-steps)\n\n\n\n\n\n[VPC: Why can't I create worker nodes on dedicated hosts?](https://cloud.ibm.com/docs/openshift?topic=openshift-ts-worker-dedicatedts-worker-dedicated)\n\n[Why doesn't replacing a worker node create a worker node?](https://cloud.ibm.com/docs/openshift?topic=openshift-auto-rebalance-offauto-rebalance-off)\n\n[Classic: Why is the bare metal instance ID inconsistent with worker records?](https://cloud.ibm.com/docs/openshift?topic=openshift-bm_machine_idbm_machine_id)",
+              "score": 0.4369591772556305,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10534-545406-546780"
+              ],
+              "retrieval_rank": 14,
+              "retrieval_score": 0.4369591772556305,
+              "rerank_score": -2.478839874267578,
+              "rerank_rank": 9,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 520,
+                  "document_tokens": 520,
+                  "logit": -2.478839874267578
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05605-5866-6735",
+              "title": "",
+              "text": "Updated base image. \n\n\n\n\n\n\n\n Change log for worker node fix pack 1.26.5_1540, released 19 June 2023 \n\nThe following table shows the changes that are in the worker node fix pack 1.26.5_1540. Worker node patch updates can be applied by updating, reloading (in classic infrastructure), or replacing (in VPC infrastructure) the worker node.\n\n\n\nChanges since version 1.26.5_1539\n\n Component Previous Current Description \n\n Ubuntu 18.04 packages N/A N/A Worker node package updates for [CVE-2020-11080](https://nvd.nist.gov/vuln/detail/CVE-2020-11080),[CVE-2023-24329](https://nvd.nist.gov/vuln/detail/CVE-2023-24329),[CVE-2023-2603](https://nvd.nist.gov/vuln/detail/CVE-2023-2603),[CVE-2023-2609](https://nvd.nist.gov/vuln/detail/CVE-2023-2609),[CVE-2023-2610](https://nvd.nist.gov/vuln/detail/CVE-2023-2610),[CVE-2023-32681](https://nvd.nist.gov/vuln/detail/CVE-2023-32681)",
+              "score": 0.4328199028968811,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-changelog_126"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05605-5866-6735"
+              ],
+              "retrieval_rank": 15,
+              "retrieval_score": 0.4328199028968811,
+              "rerank_score": -3.4564666748046875,
+              "rerank_rank": 16,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 294,
+                  "document_tokens": 294,
+                  "logit": -3.4564666748046875
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10710-2986-5031",
+              "title": "",
+              "text": "List the details for the worker node to find the details for the failure by running ibmcloud oc worker get --cluster <cluster_name_or_id> --worker <worker_node_id>.\n\n\n\n\n\n Normal state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Normal state means that your worker node is fully provisioned and ready to be used in the cluster. This state is considered healthy and does not require an action from the user.\n\nAlthough the worker nodes might be normal, other infrastructure resources, such as [networking](https://cloud.ibm.com/docs/containers?topic=containers-coredns_lameduck) and [storage](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_storage_file), might still need attention.\n\n\n\n\n\n Provisioned state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Provisioned state means that your worker node completed provisioning and is part of the cluster. Billing for the worker node begins. The worker node state soon reports a regular health state and status, such as normal and ready.\n\n\n\n\n\n Provisioning state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Provisioning state means that your worker node is being provisioned and is not available in the cluster yet. You can monitor the provisioning process in the Status column of your CLI output. If your worker node is stuck in this state for a long time, check whether a problem occurred during the provisioning.\n\n\n\n\n\n Provision pending state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Provision pending state means that another process is completing before the worker node provisioning process starts.",
+              "score": 0.43279871344566345,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-reference"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10710-2986-5031"
+              ],
+              "retrieval_rank": 16,
+              "retrieval_score": 0.43279871344566345,
+              "rerank_score": -2.8089845180511475,
+              "rerank_rank": 12,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 531,
+                  "document_tokens": 531,
+                  "logit": -2.8089845180511475
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10534-546469-547701",
+              "title": "",
+              "text": "[Why doesn't replacing a worker node create a worker node?](https://cloud.ibm.com/docs/openshift?topic=openshift-auto-rebalance-offauto-rebalance-off)\n\n[Classic: Why is the bare metal instance ID inconsistent with worker records?](https://cloud.ibm.com/docs/openshift?topic=openshift-bm_machine_idbm_machine_id)\n\n[After deleting all worker nodes, why don't my pods start on new worker nodes?](https://cloud.ibm.com/docs/openshift?topic=openshift-zero_nodes_calico_failurezero_nodes_calico_failure)\n\n[After a worker node updates or reloads, why do duplicate nodes and pods appear?](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_duplicate_nodescs_duplicate_nodes)\n\n[Classic: Why can't I add worker nodes with an invalid VLAN ID?](https://cloud.ibm.com/docs/openshift?topic=openshift-suspendedsuspended)\n\n[Classic: Why do I see a timeout error when I try to log in to a pod on a new worker node?](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_nodes_duplicate_ipcs_nodes_duplicate_ip)\n\n[Why can't I SSH into my worker node?](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_ssh_workercs_ssh_worker)\n\n\n\n* [Debugging by using oc debug](https://cloud.ibm.com/docs/openshift?topic=openshift-cs_ssh_workeroc-debug)",
+              "score": 0.43199434876441956,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-sitemap"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10534-546469-547701"
+              ],
+              "retrieval_rank": 17,
+              "retrieval_score": 0.43199434876441956,
+              "rerank_score": -3.8910975456237793,
+              "rerank_rank": 20,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 477,
+                  "document_tokens": 477,
+                  "logit": -3.8910975456237793
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05601-42884-43933",
+              "title": "",
+              "text": "Worker node patch updates can be applied by updating, reloading (in classic infrastructure), or replacing (in VPC infrastructure) the worker node.\n\n\n\nChanges since version 1.22.9_1550\n\n Component Previous Current Description \n\n Ubuntu 18.04 packages N/A N/A Worker node package updates for [CVE-2021-36084](https://nvd.nist.gov/vuln/detail/CVE-2021-36084), [CVE-2021-36085](https://nvd.nist.gov/vuln/detail/CVE-2021-36085), [CVE-2021-36086](https://nvd.nist.gov/vuln/detail/CVE-2021-36086), [CVE-2021-36087](https://nvd.nist.gov/vuln/detail/CVE-2021-36087), [CVE-2022-1292](https://nvd.nist.gov/vuln/detail/CVE-2022-1292), [CVE-2022-22576](https://nvd.nist.gov/vuln/detail/CVE-2022-22576), [CVE-2022-27774](https://nvd.nist.gov/vuln/detail/CVE-2022-27774), [CVE-2022-27775](https://nvd.nist.gov/vuln/detail/CVE-2022-27775), [CVE-2022-27776](https://nvd.nist.gov/vuln/detail/CVE-2022-27776), [CVE-2022-29799](https://nvd.nist.gov/vuln/detail/CVE-2022-29799), [CVE-2022-29800](https://nvd.nist.gov/vuln/detail/CVE-2022-29800). \n Kubernetes N/A N/A N/A",
+              "score": 0.4317856431007385,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-changelog_122"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05601-42884-43933"
+              ],
+              "retrieval_rank": 18,
+              "retrieval_score": 0.4317856431007385,
+              "rerank_score": -2.747945547103882,
+              "rerank_rank": 11,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 422,
+                  "document_tokens": 422,
+                  "logit": -2.747945547103882
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_10710-7-1992",
+              "title": "",
+              "text": "Worker node states \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\n\n\n Critical state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA worker node can go into a Critical state for many reasons. See [Troubleshooting worker nodes in Critical or NotReady state](https://cloud.ibm.com/docs/containers?topic=containers-ts-critical-notready) for more information and troubleshooting steps.\n\n\n\n\n\n Deleting state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Deleting state means that you requested to delete the worker node, possibly as part of resizing a worker pool or autoscaling the cluster. Other operations can't be issued against the worker node while the worker node deletes. You can't reverse the deletion process. When the deletion process completes, you are no longer billed for the worker nodes.\n\n\n\n\n\n Deleted state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nA Deleted state means that your worker node is deleted, and no longer is listed in the cluster or billed. This state can't be undone. Any data that was stored only on the worker node, such as container images, are also deleted.\n\n\n\n\n\n Deployed state \n\nYou can view the current worker node state by running the ibmcloud oc worker ls --cluster <cluster_name_or_ID> command and locating the State and Status fields.\n\nUpdates are successfully deployed to your worker node. After updates are deployed, Red Hat OpenShift on IBM Cloud starts a health check on the worker node. After the health check is successful, the worker node goes into a Normal state.",
+              "score": 0.4316136837005615,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-reference"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_10710-7-1992"
+              ],
+              "retrieval_rank": 19,
+              "retrieval_score": 0.4316136837005615,
+              "rerank_score": -3.5303220748901367,
+              "rerank_rank": 18,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 540,
+                  "document_tokens": 540,
+                  "logit": -3.5303220748901367
+                }
+              ]
+            },
+            {
+              "id": "ibmcld_05602-67075-68124",
+              "title": "",
+              "text": "Worker node patch updates can be applied by updating, reloading (in classic infrastructure), or replacing (in VPC infrastructure) the worker node.\n\n\n\nChanges since version 1.23.6_1528\n\n Component Previous Current Description \n\n Ubuntu 18.04 packages N/A N/A Worker node package updates for [CVE-2021-36084](https://nvd.nist.gov/vuln/detail/CVE-2021-36084), [CVE-2021-36085](https://nvd.nist.gov/vuln/detail/CVE-2021-36085), [CVE-2021-36086](https://nvd.nist.gov/vuln/detail/CVE-2021-36086), [CVE-2021-36087](https://nvd.nist.gov/vuln/detail/CVE-2021-36087), [CVE-2022-1292](https://nvd.nist.gov/vuln/detail/CVE-2022-1292), [CVE-2022-22576](https://nvd.nist.gov/vuln/detail/CVE-2022-22576), [CVE-2022-27774](https://nvd.nist.gov/vuln/detail/CVE-2022-27774), [CVE-2022-27775](https://nvd.nist.gov/vuln/detail/CVE-2022-27775), [CVE-2022-27776](https://nvd.nist.gov/vuln/detail/CVE-2022-27776), [CVE-2022-29799](https://nvd.nist.gov/vuln/detail/CVE-2022-29799), [CVE-2022-29800](https://nvd.nist.gov/vuln/detail/CVE-2022-29800). \n Kubernetes N/A N/A N/A",
+              "score": 0.43077754974365234,
+              "metadata": {
+                "url": "https://cloud.ibm.com/docs/containers?topic=containers-changelog_123"
+              },
+              "type": "passage",
+              "source_passage_ids": [
+                "ibmcld_05602-67075-68124"
+              ],
+              "retrieval_rank": 20,
+              "retrieval_score": 0.43077754974365234,
+              "rerank_score": -2.680696487426758,
+              "rerank_rank": 10,
+              "rerank_detail": [
+                {
+                  "token_start": 0,
+                  "token_end": 421,
+                  "document_tokens": 421,
+                  "logit": -2.680696487426758
+                }
+              ]
+            }
+          ],
+          "generation_context": [
+            {
+              "chunk_id": "ibmcld_06079-10297-12436",
+              "text": "Worker node With IBM Cloud Kubernetes Service, the virtual machines that your cluster manages are instances that are called worker nodes. These worker nodes virtual machines and all the worker node components are dedicated to you only and are not shared with other IBM customers. However, the underlying hardware is shared with other IBM customers. For more information, see [Virtual machines](https://cloud.ibm.com/docs/containers?topic=containers-planning_worker_nodesvm). You manage the worker nodes through the automation tools that are provided by IBM Cloud Kubernetes Service, such as the API, CLI, or console. Unlike classic clusters, you don't see VPC compute worker nodes in your infrastructure portal or separate infrastructure bill, but instead manage all maintenance and billing activity for the worker nodes from IBM Cloud Kubernetes Service. Worker nodes include the same [components](https://cloud.ibm.com/docs/containers?topic=containers-service-archworker-components) as described in the Classic architecture. Community Kubernetes worker nodes run on Ubuntu 18.04 x86_64, 16.04 x86_64 (deprecated). \n Cluster networking Your worker nodes are created in a VPC subnet in the zone that you specify. By default, the public and private cloud service endpoints for your cluster are enabled. Communication between the master and worker nodes is over the private network. Authenticated external users can communicate with the master over the public network, such as to run kubectl commands. You can optionally set up your cluster to communicate with on-prem services by setting up a VPC VPN on the private network. \n App networking You can create a Kubernetes LoadBalancer service for your apps in the cluster, which automatically provisions a VPC load balancer in your VPC outside the cluster. The load balancer is multizonal and routes requests for your app through the private NodePorts that are automatically opened on your worker nodes. For more information, see [Exposing apps with VPC load balancers](https://cloud.ibm.com/docs/containers?topic=containers-vpc-lbaas). Calico is used as the cluster networking policy fabric."
+            },
+            {
+              "chunk_id": "ibmcld_06079-4312-6353",
+              "text": "Out of the box, your worker nodes are set up with an IBM-managed container runtime, separate compute resources, networking, and a volume service. The built-in security features provide isolation, resource management capabilities, and worker node security compliance.\n\nThe worker nodes and all the worker node components are dedicated only to you, and are not shared with other IBM customers. However, if you use a worker node virtual machine, the underlying hardware might be shared with other customers depending on the level of hardware isolation that you choose. For more information, see [Virtual machines](https://cloud.ibm.com/docs/containers?topic=containers-planning_worker_nodesvm).\n\nModifying default worker node components such as the kubelet is not supported and might cause unexpected results.\n\nThe following tables describe the components of a worker node.\n\n\n\n\n\n kube-system namespace \n\nibm-master-proxy\n: The ibm-master-proxy forwards requests from the worker node to the IP addresses of the highly available master replicas. In single zone clusters, the master has three replicas on separate hosts with one master IP address and domain name. For clusters that are in a multizone-capable zone, the master has three replicas that are spread across zones. As such, each master has its own IP address that is registered with DNS, with one domain name for the entire cluster master.\n\nkonnectivity-agent\n: The Konnectivity agent works with the Konnectivity server to securely connect the master to the worker node. This connection supports apiserver proxy calls to your pods and services, and kubectl exec, attach, and logs calls to the kubelet.\n\nkubelet\n: The kubelet is a pod that runs on every worker node and is responsible for monitoring the health of pods that run on the worker node and for watching the events that the Kubernetes API server sends. Based on the events, the kubelet creates or removes pods, ensures liveness and readiness probes, and reports back the status of the pods to the Kubernetes API server.\n\ncoredns"
+            },
+            {
+              "chunk_id": "ibmcld_06079-2722-4877",
+              "text": "The Kubernetes API server validates and processes requests that change the state of Kubernetes resources, such as pods or services, and stores this state in etcd.\n\nkonnectivity-server\n: The Konnectivity server works with the Konnectivity agent to securely connect the master to the worker node. This connection supports apiserver proxy calls to your pods and services, and kubectl exec, attach, and logs calls to the kubelet.\n\netcd\n: etcd is a highly available key value store that stores the state of all Kubernetes resources of a cluster, such as services, deployments, and pods. Data in etcd is backed up to an encrypted storage instance that IBM manages.\n\nkube-scheduler\n: The Kubernetes scheduler watches for newly created pods and decides where to deploy them based on capacity, performance needs, policy constraints, anti-affinity specifications, and workload requirements. If no worker node can be found that matches the requirements, the pod is not deployed in the cluster.\n\nkube-controller-manager\n: The Kubernetes controller manager is a daemon that watches the state of cluster resources, such as replica sets. When the state of a resource changes, for example if a pod in a replica set goes down, the controller manager initiates correcting actions to achieve the required state.\n\n\n\n\n\n Worker node components \n\nEach worker node is a physical machine (bare metal) or a virtual machine that runs on physical hardware in the cloud environment. When you provision a worker node, you determine the resources that are available to the containers that are hosted on that worker node. Out of the box, your worker nodes are set up with an IBM-managed container runtime, separate compute resources, networking, and a volume service. The built-in security features provide isolation, resource management capabilities, and worker node security compliance.\n\nThe worker nodes and all the worker node components are dedicated only to you, and are not shared with other IBM customers. However, if you use a worker node virtual machine, the underlying hardware might be shared with other customers depending on the level of hardware isolation that you choose."
+            },
+            {
+              "chunk_id": "ibmcld_05713-577485-578919",
+              "text": "* [Step 4: Review the infrastructure provider for the worker node](https://cloud.ibm.com/docs/containers?topic=containers-debug_worker_nodesworker-debug-rev-infra)\n\n\n\n\n\n[Debugging worker nodes with Kubernetes API](https://cloud.ibm.com/docs/containers?topic=containers-debug-kube-nodesdebug-kube-nodes)\n\n[Worker node states](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-state-reference)\n\n\n\n* [Critical state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-critical)\n* [Deleting state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deleting)\n* [Deleted state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deleted)\n* [Deployed state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deployed)\n* [Deploying state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deploying)\n* [Deploy_failed state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-deploy-failed)\n* [Normal state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-normal)\n* [Provisioned state](https://cloud.ibm.com/docs/containers?topic=containers-worker-node-state-referenceworker-node-provisioned)"
+            },
+            {
+              "chunk_id": "ibmcld_10534-540701-541915",
+              "text": "* [Debugging your worker node](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-steps)\n\n\n\n* [Step 1: Get the worker node state](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-get-state)\n* [Step 2: Review the worker node state](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-rev-state)\n* [Step 3: Get the details for each worker node](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-get-details)\n* [Step 4: Review the infrastructure provider for the worker node](https://cloud.ibm.com/docs/openshift?topic=openshift-debug_worker_nodesworker-debug-rev-infra)\n\n\n\n\n\n[Debugging worker nodes with Kubernetes API](https://cloud.ibm.com/docs/openshift?topic=openshift-debug-kube-nodesdebug-kube-nodes)\n\n[Worker node states](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-state-reference)\n\n\n\n* [Critical state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-critical)\n* [Deleting state](https://cloud.ibm.com/docs/openshift?topic=openshift-worker-node-state-referenceworker-node-deleting)"
+            }
+          ],
+          "pipeline_metadata": {
+            "retrieval_query": "What concrete facts in the available information directly explain what worker nodes are, and what aspects of their definition remain undetermined?",
+            "index": {
+              "path": "/disk/sp2026rageval/winny/mtrag-rerun/assets/vector/cloud",
+              "configuration": {
+                "provider": "openai",
+                "endpoint": "https://api.openai.com/v1",
+                "embedding_model": "text-embedding-3-small",
+                "dimensions": 1536,
+                "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+                "tokenizer": "cl100k_base",
+                "max_window_tokens": 8191,
+                "normalize_embeddings": true,
+                "metric": "cosine_via_inner_product",
+                "include_title": false,
+                "storage_dtype": "float32",
+                "schema": 1
+              }
+            },
+            "reranker": {
+              "model": "BAAI/bge-reranker-v2-m3",
+              "revision": "953dc6f6f85a1b2dbfca4c34a2796e7dde08d41e",
+              "dtype": "float32",
+              "max_pair_tokens": 1024,
+              "window_overlap": 128,
+              "aggregation": "max_logit",
+              "document_input": "title_newline_text_nul_runs_to_space"
+            },
+            "answer_model": "/disk/sp2026rageval/winny/github_jaist/mtrag_rag/.hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218",
+            "answer_history": [
+              {
+                "role": "user",
+                "content": "How do I build my client application using dialogue nodes?"
+              },
+              {
+                "role": "assistant",
+                "content": "To build your client application using dialogue nodes, you can add a client action to your dialog node that pauses the dialog so a client-side process can run and return a result. This action defines a programmatic call in a standardized format that your external client application can understand. Your client application must use the provided information to run the programmatic call or function, and then return the result to the dialog. You can call a client application to validate information, perform complex calculations, or get data from another application or service. The client application stores the returned information in a context variable and sends it back to the dialog, which can then process it further."
+              },
+              {
+                "role": "user",
+                "content": "what are worker nodes?"
+              },
+              {
+                "role": "assistant",
+                "content": "Worker nodes are not explicitly mentioned in the provided context. However, based on the information given, it appears that the focus is on client actions and how they interact with dialog nodes. If you are referring to worker nodes in the context of a different system or framework, please provide additional details for a more accurate response."
+              }
+            ],
+            "generation_attempts": [
+              {
+                "output_token_budget": 2048,
+                "output_tokens": 77,
+                "finish_reason": "stop"
+              }
+            ],
+            "query_embedding_transport": {
+              "provider": "openrouter",
+              "endpoint": "https://openrouter.ai/api/v1",
+              "embedding_model": "openai/text-embedding-3-small",
+              "dimensions": 1536,
+              "input_policy": "nul_runs_to_space_then_full_token_windows_weighted_mean_l2_v1",
+              "tokenizer": "cl100k_base",
+              "max_window_tokens": 8191,
+              "normalize_embeddings": true,
+              "metric": "cosine_via_inner_product",
+              "include_title": false,
+              "storage_dtype": "float32",
+              "schema": 1
+            }
+          }
+        },
+        "verification_complete": true,
+        "scope_checks": {
+          "context": {
+            "status": "not_found",
+            "answer": "The snapshot does not explain what worker nodes are. It describes client actions in dialog nodes, which is a different concept. No concrete facts about worker nodes or their defining aspects are provided, so their definition remains undetermined from this information.",
+            "reason": "The available passages concern dialog nodes and client applications, not worker nodes; a topic match is not support for a definition of worker nodes.",
+            "citations": [
+              {
+                "ref": "context_5",
+                "quote": "A client action defines a programmatic call in a standardized format that your external client application can understand."
+              },
+              {
+                "ref": "context_5",
+                "quote": "This action does not make a direct call itself. It basically tells the dialog to pause here and wait for an external client application to go do something."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_02872-7-1746",
+                "quote": "A client action defines a programmatic call in a standardized format that your external client application can understand."
+              },
+              {
+                "ref": "context_5",
+                "source": "generation_context",
+                "item_id": "ibmcld_02872-7-1746",
+                "quote": "This action does not make a direct call itself. It basically tells the dialog to pause here and wait for an external client application to go do something."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "b052be81c9c38d0bfbe1754b545651cd5f3115072174125d0290ea4b85974bbd"
+          },
+          "retrieved": {
+            "status": "not_found",
+            "answer": "The available information does not define worker nodes. It discusses dialogue nodes and client applications, but does not establish what worker nodes are or specify any aspects of their definition that remain undetermined.",
+            "reason": "No supplied span directly explains worker nodes. The references to dialog nodes are a different named concept and do not support equating them with worker nodes.",
+            "citations": [],
+            "validated_citations": [],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "cf250a1adac450abf85e43dfa45036020c708aee405e281145d90074272bc4a9"
+          },
+          "answer": {
+            "status": "not_found",
+            "answer": "The available information does not provide concrete facts defining worker nodes. The original answer says they are “not explicitly mentioned” and refers instead to client actions and dialog nodes. It therefore leaves what worker nodes are and which features define them undetermined; this is a limit of the supplied information, not proof that no such definition exists elsewhere.",
+            "reason": "The only supplied source is the original answer, which explicitly says worker nodes are not mentioned and gives no definition. Its references to client actions and dialog nodes do not explain worker nodes. The indexed collection is only partial, so absence of a definition here does not establish corpus-wide absence.",
+            "citations": [
+              {
+                "ref": "answer",
+                "quote": "Worker nodes are not explicitly mentioned in the provided context."
+              },
+              {
+                "ref": "answer",
+                "quote": "the focus is on client actions and how they interact with dialog nodes."
+              }
+            ],
+            "validated_citations": [
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "Worker nodes are not explicitly mentioned in the provided context."
+              },
+              {
+                "ref": "answer",
+                "source": "original_rag_answer",
+                "item_id": null,
+                "quote": "the focus is on client actions and how they interact with dialog nodes."
+              }
+            ],
+            "semantic_correctness_verified": false,
+            "snapshot_sha256": "fee75bc3ca8d72cbee7f1133348814e3a05bf6c670beaaaddd2441e1c78e5499"
+          }
+        },
+        "fresh_answer_check": {
+          "status": "contradicted",
+          "answer": "The passages define worker nodes as physical or virtual machines that host containers; IBM Cloud Kubernetes Service manages its cluster’s worker-node virtual machines. The nodes and their components are dedicated to the customer, although a VM’s underlying hardware may be shared depending on the chosen isolation level. The passages describe a kubelet and provide general worker-node setup details, but do not establish that kube-scheduler and kube-controller-manager are worker-node components. They do not specify the exact hardware-isolation levels or a complete node configuration.",
+          "reason": "The native answer is partly supported: worker nodes can be virtual or physical machines, are dedicated to the customer, and host containers. But the supplied passages do not support its claim that kube-scheduler and kube-controller-manager are included worker-node components. They describe those components separately, while the worker-node component section identifies the kubelet. The passages also leave the exact isolation levels and complete configuration unspecified.",
+          "citations": [
+            {
+              "ref": "fresh_1",
+              "quote": "the virtual machines that your cluster manages are instances that are called worker nodes. These worker nodes virtual machines and all the worker node components are dedicated to you only and are not shared with other IBM customers. However, the underlying hardware is shared with other IBM customers."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "The kubelet is a pod that runs on every worker node"
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "Each worker node is a physical machine (bare metal) or a virtual machine that runs on physical hardware in the cloud environment. When you provision a worker node, you determine the resources that are available to the containers that are hosted on that worker node."
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "kube-scheduler\n: The Kubernetes scheduler watches for newly created pods and decides where to deploy them"
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "kube-controller-manager\n: The Kubernetes controller manager is a daemon that watches the state of cluster resources"
+            },
+            {
+              "ref": "fresh_3",
+              "quote": "However, if you use a worker node virtual machine, the underlying hardware might be shared with other customers depending on the level of hardware isolation that you choose."
+            },
+            {
+              "ref": "fresh_2",
+              "quote": "Out of the box, your worker nodes are set up with an IBM-managed container runtime, separate compute resources, networking, and a volume service."
+            }
+          ],
+          "validated_citations": [
+            {
+              "ref": "fresh_1",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-10297-12436",
+              "quote": "the virtual machines that your cluster manages are instances that are called worker nodes. These worker nodes virtual machines and all the worker node components are dedicated to you only and are not shared with other IBM customers. However, the underlying hardware is shared with other IBM customers."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-4312-6353",
+              "quote": "The kubelet is a pod that runs on every worker node"
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-2722-4877",
+              "quote": "Each worker node is a physical machine (bare metal) or a virtual machine that runs on physical hardware in the cloud environment. When you provision a worker node, you determine the resources that are available to the containers that are hosted on that worker node."
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-2722-4877",
+              "quote": "kube-scheduler\n: The Kubernetes scheduler watches for newly created pods and decides where to deploy them"
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-2722-4877",
+              "quote": "kube-controller-manager\n: The Kubernetes controller manager is a daemon that watches the state of cluster resources"
+            },
+            {
+              "ref": "fresh_3",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-2722-4877",
+              "quote": "However, if you use a worker node virtual machine, the underlying hardware might be shared with other customers depending on the level of hardware isolation that you choose."
+            },
+            {
+              "ref": "fresh_2",
+              "source": "fresh_generation_context",
+              "item_id": "ibmcld_06079-4312-6353",
+              "quote": "Out of the box, your worker nodes are set up with an IBM-managed container runtime, separate compute resources, networking, and a volume service."
+            }
+          ],
+          "semantic_correctness_verified": false
+        },
+        "verification_status": "completed"
+      }
+    ],
+    "status": "complete",
+    "min_questions": 1,
+    "max_questions": 6,
+    "first_probe_started_at_unix": 1797208341.879015,
+    "termination_reason": "bounded_drafting_exhausted_with_valid_nonempty_plan",
+    "coverage_complete": false,
+    "unresolved_planning_feedback": {
+      "accepted": false,
+      "target_requirement_id": "R1",
+      "rejection_type": "off_intent",
+      "required_category": null,
+      "reason": "The question pivots to comparing worker nodes with dialog nodes, a concept introduced only in the original answer and not part of the user’s request. The observations already show the supplied information does not define worker nodes, so this comparison would not advance the requirement to define them.",
+      "repair_rule": "For category_only/wording preserve the SAME requirement and factual target; for off_intent return to the core requirement map."
+    },
+    "interview_complete": true,
+    "answered_probe_count": 1
+  }
+]

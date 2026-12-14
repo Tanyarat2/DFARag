@@ -1,0 +1,776 @@
+{
+  "engine": "mesec",
+  "condition": "b2",
+  "model": "openai/gpt-5.6-luna",
+  "case_id": "HippoRag_N:c01c8cf11437e6bb3bc93efac26528c2#1",
+  "base_input_sha256": "e641fa2c202eecd337dbb56c60354d51f638256b4d7fb342b2f72e1577af2c24",
+  "evidence_sha256": "9e0b6c8f3149231fb22e11480969c2a266d9e8ddb89a2cd7e6f95872785402a2",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "classifier_engine": "mesec",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E5",
+        "E12"
+      ],
+      "semantic_failures": [
+        "E5",
+        "E13"
+      ],
+      "pipeline_threshold_failures": [],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": true,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {},
+      "technical_validation_passed": true,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": true,
+      "e9_partial": {
+        "policy": "mesec_e9_partial_v1",
+        "status": "no_failure"
+      },
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "pass",
+        "retrieved_gold": [
+          "ibmcld_10817-7-1802",
+          "ibmcld_10817-2884-4620"
+        ],
+        "kept_gold": [
+          "ibmcld_10817-7-1802",
+          "ibmcld_10817-2884-4620"
+        ],
+        "kept_ranks": [
+          1,
+          2
+        ],
+        "engine_e8_before": false
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": true,
+        "changed": true
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "failure",
+        "engine_e12_before": true
+      }
+    },
+    "failures": [
+      "E5",
+      "E13"
+    ],
+    "supported_failures": [
+      "E5",
+      "E13"
+    ],
+    "all_supported_failures": [
+      "E5",
+      "E13"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E5": [
+        "The initial retrieval set is broad and only partially focused on the current need. Although it retrieves the core passage listing CocoaPods, Carthage, and source installation, many other passages concern unrelated SDK standards, App ID, BMSCore, App Configuration, or general mobile SDK behavior. Most of the set does not help determine whether the current installation method has limitations or whether switching is advisable; the retrieved evidence also does not identify the current method or its limitations."
+      ],
+      "E13": [
+        "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+      ]
+    },
+    "label_assessments": {
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "Mobile SDK \n\nIBM Cloud® Functions provides a mobile SDK for iOS and watchOS devices that enables mobile apps to fire remote triggers and invoke remote actions. A version for Android is not available, so Android developers can use the OpenWhisk REST API directly. The mobile SDK is written in Swift 4 and supports iOS 11 and later releases. You can build the mobile SDK by using Xcode 9.\n\nThe mobile SDK is not supported for IAM-based namespaces. Use a Cloud Foundry-based namespace instead.\n\n\n\n Add the SDK to your app \n\nYou can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.\n\n\n\n Install mobile SDK with CocoaPods \n\nThe IBM Cloud® Functions SDK for mobile is available for public distribution through CocoaPods. Assuming CocoaPods is installed, put the following lines into a file called Podfile inside the starter app project directory.\n\ninstall! 'cocoapods', :deterministic_uuids => false\nuse_frameworks!\n\ntarget 'MyApp' do\npod 'OpenWhisk', :git => 'https://github.com/apache/incubator-openwhisk-client-swift.git', :tag => '0.3.0'\nend\n\ntarget 'MyApp WatchKit Extension' do\npod 'OpenWhisk', :git => 'https://github.com/apache/incubator-openwhisk-client-swift.git', :tag => '0.3.0'\nend\n\nFrom the command line, type pod install. This command installs the SDK for an iOS app with a watchOS extension. Use the workspace file CocoaPods creates for your app to open the project in Xcode.\n\nAfter installation, open your project workspace. You might get the following warning when building: Use Legacy Swift Language Version” (SWIFT_VERSION) is required to be configured correctly for targets which use Swift. Use the [Edit > Convert > To Current Swift Syntax…] menu to choose a Swift version or use the Build Settings editor to configure the build setting directly.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_10817-1342-3184",
+            "quote": "Use the workspace file CocoaPods creates for your app to open the project in Xcode.\n\nAfter installation, open your project workspace. You might get the following warning when building: Use Legacy Swift Language Version” (SWIFT_VERSION) is required to be configured correctly for targets which use Swift. Use the [Edit > Convert > To Current Swift Syntax…] menu to choose a Swift version or use the Build Settings editor to configure the build setting directly. This is caused if CocoaPods does not update the Swift version in the Pods project. To fix, select the Pods project and the IBM Cloud® Functions target. Go to Build Settings and change the setting Use Legacy Swift Language Version to no. Alternatively, you can add the following post installation instructions at the end of you Podfile:\n\npost_install do installer\ninstaller.pods_project.targets.each do target\ntarget.build_configurations.each do config\nconfig.build_settings['SWIFT_VERSION'] = '4.0'\nend\nend\nend\n\n\n\n\n\n Install mobile SDK with Carthage \n\nCreate a file in the project directory for your app and name it Cartfile. Put the following line in the file:\n\ngithub \"openwhisk/openwhisk-client-swift.git\" > 0.3.0 Or latest version\n\nFrom the command line, type carthage update --platform ios. Carthage downloads and builds the SDK, creates a directory that is called Carthage in the project directory for your app, and puts an OpenWhisk.framework file inside Carthage/build/iOS.\n\nYou must then add OpenWhisk.framework file to the embedded frameworks in your Xcode project\n\n\n\n\n\n Install mobile SDK from source code \n\n\n\n1. Download the [source code](https://github.com/apache/openwhisk-client-swift).\n2. Open the project by using the OpenWhisk.xcodeproj with Xcode. The project contains two schemes: \"OpenWhisk\" (targeted for iOS) and \"OpenWhiskWatch\" (targeted for watchOS 2).\n3.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_10852-44214-45420",
+            "quote": "* [Install mobile SDK with Carthage](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-carthage)\n* [Install mobile SDK from source code](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-source-code)\n\n\n\n* [Install the starter app example for mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-starter-app)\n* [Getting started with mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkget-started-mobile-sdk)\n* [Invoke a mobile SDK action](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinvoke-mobile-sdk-action)\n* [Fire a mobile SDK trigger](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkfire-mobile-sdk-trigger)\n* [Use mobile SDK actions that return a result](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkmobile-sdk-actions-results)\n* [Configuring the mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkconfigure-mobile-sdk)\n\n\n\n* [Support for qualified names with mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkqualified-names-mobile-sdk)",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_10852-43319-44485",
+            "quote": "* [Creating a trigger for an Event Streams package outside IBM Cloud](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamseventstreams_trigger_outside)\n* [Listening for messages](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamseventstreams_listen_messages)\n* [Messages are batched](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamseventstreams_batched)\n\n\n\n* [References for Event Streams](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamsmessage_references)\n\n\n\n[Mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkpkg_mobile_sdk)\n\n\n\n* [Add the SDK to your app](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkadd-mobile-sdk-app)\n\n\n\n* [Install mobile SDK with CocoaPods](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-cocoapods)\n* [Install mobile SDK with Carthage](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-carthage)\n* [Install mobile SDK from source code](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-source-code)",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_12346-3022-5172",
+            "quote": "Given that the overwhelming majority of SDK adopters will be using Xcode as their development environment, you will want to include your .xcodeproj directory for contributors to easily get started.\n\nYou should use the standard [development tools](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-developer-tools) for Swift to check style and code coverage.\n\n\n\n\n\n Standard features \n\n\n\n Authentication \n\nYou are not required to use a particular library to provide the authentication for your service.\n\nYour SDK must support all of the authentication methods supported by your service.\n\n\n\n\n\n Configuration \n\nYour SDK should allow various SDK configuration properties (e.g. service URL, authentication credentials) to be supplied through an external configuration mechanism (e.g. properties file or environment variables) in addition to a programmatic path. This will relieve SDK users from focusing on configuration-related functionality and will allow applications using your SDK to be flexible and avoid 'hard-coding' configuration information inside the application code.\n\nIf you build this capability into your SDK, you must document this mechanism clearly with examples.\n\n\n\n\n\n Requests \n\nMost networking operations in your Swift SDK should be asynchronous. DispatchGroups and other semaphores can be used for synchronous operations.\n\n\n\n\n\n Using swift-sdk-core \n\n[IBM swift-sdk-core](https://github.com/IBM/swift-sdk-core), formerly watson-developer-cloud/RestKit provides configuration and authentication support. You can use the existing functionality provided by this dependency in your SDK to leverage key capabilities in similar manners across the IBM Cloud.\n\n\n\n\n\n\n\n Documentation \n\nYour SDK is not useful if your audience cannot understand how to consume it in order to do the basic operations for your service. Your SDK needs to contain the following resources to help your users:\n\n\n\n* README.md\n* [Contributor Guidelines](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentationsdk-contributor-docs)\n* Code Samples\n* [Service documentation](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentation)",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02772-4213-5899",
+            "quote": "In the defaultConfig section, configure the redirect scheme.\n\ndefaultConfig {\n...\nmanifestPlaceholders = ['appIdRedirectScheme': android.defaultConfig.applicationId]\n}\n\n\n\n4. Synchronize your project with Gradle. Click Tools > Android > Sync Project with Gradle Files.\n\n\n\n\n\n\n\n Initializing the SDK \n\n\n\n1. Pass the context, tenant ID, and region parameters to the initialize method to configure the SDK.\n\nA common, though not mandatory, place to put the initialization code is in the onCreate method of the main activity in your Android application.\n\nAppID.getInstance().initialize(getApplicationContext(), <tenantID>, <region>);\n\n\n\n\n\n\n\n\n\n Authenticating with the iOS Swift SDK \n\nProtect your mobile applications by using the App ID client SDK.\n\n\n\n Before you begin \n\nYou must have the following prerequisites before you get started:\n\n\n\n* Xcode 9.0 or higher\n* CocoaPods 1.1.0 or higher\n* iOS 10.0 or higher\n\n\n\n\n\n\n\n Installing the SDK \n\nThe App ID client SDK is distributed with CocoaPods, a dependency manager for Swift and Objective-C Cocoa projects. CocoaPods downloads artifacts, and makes them available to your project.\n\n\n\n1. Create an Xcode project or open an existing one.\n2. Create a new or open your existing Podfile in the project's directory.\n3. Add the IBMCloudAppID pod and use_frameworks! command to your target's dependencies\n\ntarget '<yourTarget>' do\nuse_frameworks!\npod 'IBMCloudAppID'\nend\n4. Install your dependencies from the command line within your project directory.\n\npod install --repo-update\n5. After installation, open the {your app}.xcworkspace file that contains your Xcode project and your linked dependencies\n6. Enable keychain sharing in your Xcode project.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_04518-7-1743",
+            "quote": "Initializing BMSClient \n\nBMSCore provides the HTTP infrastructure that the other IBM Cloud® Web and Mobile services client SDKs use to communicate with their corresponding IBM Cloud services.\n\n\n\n Initializing your Android app \n\nYou can either download and import the BMSCore package to your Android Studio project, or use Gradle.\n\n\n\n1. Import the Client SDK by adding the following import statement at the beginning of your project file:\n\nimport com.ibm.mobilefirstplatform.clientsdk.android.core.api.;\n2. Initialize the BMSClient SDK in your Android application by adding the initialization code in the onCreate method of the main activity in your Android app, or in a location that works best for your project.\n\nBMSClient.getInstance().initialize(getApplicationContext(), BMSClient.REGION_US_SOUTH); // Make sure that you point to your region\n\nYou must initialize the BMSClient with the bluemixRegion parameter. In the initializer, the bluemixRegion value specifies which IBM Cloud deployment you are using, for example, BMSClient.REGION_US_SOUTH, BMSClient.REGION_UK, or BMSClient.REGION_SYDNEY.\n\n\n\n\n\n\n\n Initializing your iOS app \n\nYou can use [CocoaPods](https://cocoapods.org) or [Carthage](https://github.com/Carthage/Carthage) to get the BMSCore package.\n\n\n\n1. To install BMSCore by using CocoaPods, add the following lines to your Podfile. If your project doesn't have a Podfile yet, use the pod init command.\n\nuse_frameworks!\n\ntarget 'MyApp' do\npod 'BMSCore'\nend\n\nThen run the pod install command, and open the generated .xcworkspace file. To update to a newer release of BMSCore, use pod update BMSCore.\n\nFor more information about using CocoaPods, see the [CocoaPods Guides](https://guides.cocoapods.org/using/index.html).\n2.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_12337-1476-3627",
+            "quote": "Objects for arguments \n\nThe methods of your SDK that represent operations of your service should take a single argument - an instance of an \"options\" struct. Each operation should have its own options struct which contains fields that represent the operation parameters.\n\n\n\n\n\n Standard features \n\n\n\n Authentication \n\nYou are not required to use a particular library to provide the authentication for your service.\n\nYour SDK must support all of the authentication methods supported by your service.\n\n\n\n\n\n Configuration \n\nYour SDK should allow various SDK configuration properties (e.g. service URL, authentication credentials) to be supplied through an external configuration mechanism (e.g. properties file or environment variables) in addition to a programmatic path. This will relieve SDK users from focusing on configuration-related functionality and will allow applications using your SDK to be flexible and avoid 'hard-coding' configuration information inside the application code.\n\nIf you build this capability into your SDK, you must document this mechanism clearly with examples.\n\n\n\n\n\n Using go-sdk-core \n\n[IBM go-sdk-core](https://github.com/IBM/go-sdk-core) provides configuration and authentication support. You can use the existing functionality provided by this dependency in your SDK.\n\n\n\n\n\n\n\n Documentation \n\nYour SDK is not useful if your audience cannot understand how to consume it in order to do the basic operations for your service. Your SDK needs to contain the following resources to help your users:\n\n\n\n* README.md\n* [Contributor guidelines](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentationsdk-contributor-docs)\n* Code Samples\n* [Service documentation](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentation)\n\n\n\n\n\n\n\n Samples \n\nFor your Go SDK, you will want some simple code samples and explanations of what each does. Linking out to the API reference documentation for more advanced use is strongly encouraged.\n\nAt minimum, the samples should be included in the README.md file. They should communicate how to install the library, and complete the basic operations provided by your API.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02689-3686-4300",
+            "quote": "The App Configuration SDK handles the automatic delivery of the appropriate flag state or property value into your application. It connects to the endpoints provided by the App Configuration API, fetches collections, and evaluates segment and targeting rules. Server-side SDKs connect to the App Configuration service through a web socket for real-time updates. Client-side SDKs pull values from the App Configuration service upon a lifecycle change such being opened or brought to the foreground. SDKs are available in various client-side and serve-side languages, and more languages are being added all the time.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02698-2493-3586",
+            "quote": "[Android SDK](https://github.com/IBM/appconfiguration-android-client-sdk) <br>[Documentation](https://cloud.ibm.com/docs/app-configuration?topic=app-configuration-ac-integrate-sdks-android) <br>[JavaScript SDK](https://github.com/IBM/appconfiguration-js-client-sdk) <br>[Documentation](https://cloud.ibm.com/docs/app-configuration?topic=app-configuration-ac-javascript) <br>[React SDK](https://github.com/IBM/appconfiguration-react-client-sdk) <br>[Documentation](https://cloud.ibm.com/docs/app-configuration?topic=app-configuration-ac-react) \n Admin SDK Admin SDK is designed to perform App Configuration service instance management. Use this SDK to create and manage App Configuration resources like Collections, Environments, Feature flags, and Properties. [App Configuration Admin SDK for Go](https://cloud.ibm.com/apidocs/app-configuration?code=go) \n\n\n\nFor more information about installation and technical concepts, see the 'readme file' document in the SDK.\n\nYou can also access these documents and download the SDKs from the App Configuration console under SDKs on the navigation menu.",
+            "observation": "Selected saved evidence record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The initial retrieval set is broad and only partially focused on the current need. Although it retrieves the core passage listing CocoaPods, Carthage, and source installation, many other passages concern unrelated SDK standards, App ID, BMSCore, App Configuration, or general mobile SDK behavior. Most of the set does not help determine whether the current installation method has limitations or whether switching is advisable; the retrieved evidence also does not identify the current method or its limitations."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "You can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-2884-4620",
+            "quote": "Download the [source code](https://github.com/apache/openwhisk-client-swift).",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10852-44214-45420",
+            "quote": "* [Install mobile SDK with Carthage](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-carthage)",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10852-43319-44485",
+            "quote": "* [Install mobile SDK with CocoaPods](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-cocoapods)",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10852-43319-44485",
+            "quote": "* [Install mobile SDK from source code](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-source-code)",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "The mobile SDK is written in Swift 4 and supports iOS 11 and later releases.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "You can build the mobile SDK by using Xcode 9.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "The mobile SDK is not supported for IAM-based namespaces.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "Use a Cloud Foundry-based namespace instead.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-7-1802",
+            "quote": "A version for Android is not available, so Android developers can use the OpenWhisk REST API directly.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-2884-4620",
+            "quote": "Open the project by using the OpenWhisk.xcodeproj with Xcode.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_10817-2884-4620",
+            "quote": "Build the project for the targets that you need and add the resulting frameworks to your app (usually in /Library/Developer/Xcode/DerivedData/your-app-name).",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information.",
+            "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "Mobile SDK \n\nIBM Cloud® Functions provides a mobile SDK for iOS and watchOS devices that enables mobile apps to fire remote triggers and invoke remote actions. A version for Android is not available, so Android developers can use the OpenWhisk REST API directly. The mobile SDK is written in Swift 4 and supports iOS 11 and later releases. You can build the mobile SDK by using Xcode 9.\n\nThe mobile SDK is not supported for IAM-based namespaces. Use a Cloud Foundry-based namespace instead.\n\n\n\n Add the SDK to your app \n\nYou can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.\n\n\n\n Install mobile SDK with CocoaPods \n\nThe IBM Cloud® Functions SDK for mobile is available for public distribution through CocoaPods. Assuming CocoaPods is installed, put the following lines into a file called Podfile inside the starter app project directory.\n\ninstall! 'cocoapods', :deterministic_uuids => false\nuse_frameworks!\n\ntarget 'MyApp' do\npod 'OpenWhisk', :git => 'https://github.com/apache/incubator-openwhisk-client-swift.git', :tag => '0.3.0'\nend\n\ntarget 'MyApp WatchKit Extension' do\npod 'OpenWhisk', :git => 'https://github.com/apache/incubator-openwhisk-client-swift.git', :tag => '0.3.0'\nend\n\nFrom the command line, type pod install. This command installs the SDK for an iOS app with a watchOS extension. Use the workspace file CocoaPods creates for your app to open the project in Xcode.\n\nAfter installation, open your project workspace. You might get the following warning when building: Use Legacy Swift Language Version” (SWIFT_VERSION) is required to be configured correctly for targets which use Swift. Use the [Edit > Convert > To Current Swift Syntax…] menu to choose a Swift version or use the Build Settings editor to configure the build setting directly.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_10817-1342-3184",
+          "quote": "Use the workspace file CocoaPods creates for your app to open the project in Xcode.\n\nAfter installation, open your project workspace. You might get the following warning when building: Use Legacy Swift Language Version” (SWIFT_VERSION) is required to be configured correctly for targets which use Swift. Use the [Edit > Convert > To Current Swift Syntax…] menu to choose a Swift version or use the Build Settings editor to configure the build setting directly. This is caused if CocoaPods does not update the Swift version in the Pods project. To fix, select the Pods project and the IBM Cloud® Functions target. Go to Build Settings and change the setting Use Legacy Swift Language Version to no. Alternatively, you can add the following post installation instructions at the end of you Podfile:\n\npost_install do installer\ninstaller.pods_project.targets.each do target\ntarget.build_configurations.each do config\nconfig.build_settings['SWIFT_VERSION'] = '4.0'\nend\nend\nend\n\n\n\n\n\n Install mobile SDK with Carthage \n\nCreate a file in the project directory for your app and name it Cartfile. Put the following line in the file:\n\ngithub \"openwhisk/openwhisk-client-swift.git\" > 0.3.0 Or latest version\n\nFrom the command line, type carthage update --platform ios. Carthage downloads and builds the SDK, creates a directory that is called Carthage in the project directory for your app, and puts an OpenWhisk.framework file inside Carthage/build/iOS.\n\nYou must then add OpenWhisk.framework file to the embedded frameworks in your Xcode project\n\n\n\n\n\n Install mobile SDK from source code \n\n\n\n1. Download the [source code](https://github.com/apache/openwhisk-client-swift).\n2. Open the project by using the OpenWhisk.xcodeproj with Xcode. The project contains two schemes: \"OpenWhisk\" (targeted for iOS) and \"OpenWhiskWatch\" (targeted for watchOS 2).\n3.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_10852-44214-45420",
+          "quote": "* [Install mobile SDK with Carthage](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-carthage)\n* [Install mobile SDK from source code](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-source-code)\n\n\n\n* [Install the starter app example for mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-starter-app)\n* [Getting started with mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkget-started-mobile-sdk)\n* [Invoke a mobile SDK action](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinvoke-mobile-sdk-action)\n* [Fire a mobile SDK trigger](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkfire-mobile-sdk-trigger)\n* [Use mobile SDK actions that return a result](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkmobile-sdk-actions-results)\n* [Configuring the mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkconfigure-mobile-sdk)\n\n\n\n* [Support for qualified names with mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkqualified-names-mobile-sdk)",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_10852-43319-44485",
+          "quote": "* [Creating a trigger for an Event Streams package outside IBM Cloud](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamseventstreams_trigger_outside)\n* [Listening for messages](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamseventstreams_listen_messages)\n* [Messages are batched](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamseventstreams_batched)\n\n\n\n* [References for Event Streams](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_event_streamsmessage_references)\n\n\n\n[Mobile SDK](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkpkg_mobile_sdk)\n\n\n\n* [Add the SDK to your app](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkadd-mobile-sdk-app)\n\n\n\n* [Install mobile SDK with CocoaPods](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-cocoapods)\n* [Install mobile SDK with Carthage](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-carthage)\n* [Install mobile SDK from source code](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-source-code)",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_12346-3022-5172",
+          "quote": "Given that the overwhelming majority of SDK adopters will be using Xcode as their development environment, you will want to include your .xcodeproj directory for contributors to easily get started.\n\nYou should use the standard [development tools](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-developer-tools) for Swift to check style and code coverage.\n\n\n\n\n\n Standard features \n\n\n\n Authentication \n\nYou are not required to use a particular library to provide the authentication for your service.\n\nYour SDK must support all of the authentication methods supported by your service.\n\n\n\n\n\n Configuration \n\nYour SDK should allow various SDK configuration properties (e.g. service URL, authentication credentials) to be supplied through an external configuration mechanism (e.g. properties file or environment variables) in addition to a programmatic path. This will relieve SDK users from focusing on configuration-related functionality and will allow applications using your SDK to be flexible and avoid 'hard-coding' configuration information inside the application code.\n\nIf you build this capability into your SDK, you must document this mechanism clearly with examples.\n\n\n\n\n\n Requests \n\nMost networking operations in your Swift SDK should be asynchronous. DispatchGroups and other semaphores can be used for synchronous operations.\n\n\n\n\n\n Using swift-sdk-core \n\n[IBM swift-sdk-core](https://github.com/IBM/swift-sdk-core), formerly watson-developer-cloud/RestKit provides configuration and authentication support. You can use the existing functionality provided by this dependency in your SDK to leverage key capabilities in similar manners across the IBM Cloud.\n\n\n\n\n\n\n\n Documentation \n\nYour SDK is not useful if your audience cannot understand how to consume it in order to do the basic operations for your service. Your SDK needs to contain the following resources to help your users:\n\n\n\n* README.md\n* [Contributor Guidelines](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentationsdk-contributor-docs)\n* Code Samples\n* [Service documentation](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentation)",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02772-4213-5899",
+          "quote": "In the defaultConfig section, configure the redirect scheme.\n\ndefaultConfig {\n...\nmanifestPlaceholders = ['appIdRedirectScheme': android.defaultConfig.applicationId]\n}\n\n\n\n4. Synchronize your project with Gradle. Click Tools > Android > Sync Project with Gradle Files.\n\n\n\n\n\n\n\n Initializing the SDK \n\n\n\n1. Pass the context, tenant ID, and region parameters to the initialize method to configure the SDK.\n\nA common, though not mandatory, place to put the initialization code is in the onCreate method of the main activity in your Android application.\n\nAppID.getInstance().initialize(getApplicationContext(), <tenantID>, <region>);\n\n\n\n\n\n\n\n\n\n Authenticating with the iOS Swift SDK \n\nProtect your mobile applications by using the App ID client SDK.\n\n\n\n Before you begin \n\nYou must have the following prerequisites before you get started:\n\n\n\n* Xcode 9.0 or higher\n* CocoaPods 1.1.0 or higher\n* iOS 10.0 or higher\n\n\n\n\n\n\n\n Installing the SDK \n\nThe App ID client SDK is distributed with CocoaPods, a dependency manager for Swift and Objective-C Cocoa projects. CocoaPods downloads artifacts, and makes them available to your project.\n\n\n\n1. Create an Xcode project or open an existing one.\n2. Create a new or open your existing Podfile in the project's directory.\n3. Add the IBMCloudAppID pod and use_frameworks! command to your target's dependencies\n\ntarget '<yourTarget>' do\nuse_frameworks!\npod 'IBMCloudAppID'\nend\n4. Install your dependencies from the command line within your project directory.\n\npod install --repo-update\n5. After installation, open the {your app}.xcworkspace file that contains your Xcode project and your linked dependencies\n6. Enable keychain sharing in your Xcode project.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_04518-7-1743",
+          "quote": "Initializing BMSClient \n\nBMSCore provides the HTTP infrastructure that the other IBM Cloud® Web and Mobile services client SDKs use to communicate with their corresponding IBM Cloud services.\n\n\n\n Initializing your Android app \n\nYou can either download and import the BMSCore package to your Android Studio project, or use Gradle.\n\n\n\n1. Import the Client SDK by adding the following import statement at the beginning of your project file:\n\nimport com.ibm.mobilefirstplatform.clientsdk.android.core.api.;\n2. Initialize the BMSClient SDK in your Android application by adding the initialization code in the onCreate method of the main activity in your Android app, or in a location that works best for your project.\n\nBMSClient.getInstance().initialize(getApplicationContext(), BMSClient.REGION_US_SOUTH); // Make sure that you point to your region\n\nYou must initialize the BMSClient with the bluemixRegion parameter. In the initializer, the bluemixRegion value specifies which IBM Cloud deployment you are using, for example, BMSClient.REGION_US_SOUTH, BMSClient.REGION_UK, or BMSClient.REGION_SYDNEY.\n\n\n\n\n\n\n\n Initializing your iOS app \n\nYou can use [CocoaPods](https://cocoapods.org) or [Carthage](https://github.com/Carthage/Carthage) to get the BMSCore package.\n\n\n\n1. To install BMSCore by using CocoaPods, add the following lines to your Podfile. If your project doesn't have a Podfile yet, use the pod init command.\n\nuse_frameworks!\n\ntarget 'MyApp' do\npod 'BMSCore'\nend\n\nThen run the pod install command, and open the generated .xcworkspace file. To update to a newer release of BMSCore, use pod update BMSCore.\n\nFor more information about using CocoaPods, see the [CocoaPods Guides](https://guides.cocoapods.org/using/index.html).\n2.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_12337-1476-3627",
+          "quote": "Objects for arguments \n\nThe methods of your SDK that represent operations of your service should take a single argument - an instance of an \"options\" struct. Each operation should have its own options struct which contains fields that represent the operation parameters.\n\n\n\n\n\n Standard features \n\n\n\n Authentication \n\nYou are not required to use a particular library to provide the authentication for your service.\n\nYour SDK must support all of the authentication methods supported by your service.\n\n\n\n\n\n Configuration \n\nYour SDK should allow various SDK configuration properties (e.g. service URL, authentication credentials) to be supplied through an external configuration mechanism (e.g. properties file or environment variables) in addition to a programmatic path. This will relieve SDK users from focusing on configuration-related functionality and will allow applications using your SDK to be flexible and avoid 'hard-coding' configuration information inside the application code.\n\nIf you build this capability into your SDK, you must document this mechanism clearly with examples.\n\n\n\n\n\n Using go-sdk-core \n\n[IBM go-sdk-core](https://github.com/IBM/go-sdk-core) provides configuration and authentication support. You can use the existing functionality provided by this dependency in your SDK.\n\n\n\n\n\n\n\n Documentation \n\nYour SDK is not useful if your audience cannot understand how to consume it in order to do the basic operations for your service. Your SDK needs to contain the following resources to help your users:\n\n\n\n* README.md\n* [Contributor guidelines](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentationsdk-contributor-docs)\n* Code Samples\n* [Service documentation](https://cloud.ibm.com/docs/sdk-handbook?topic=sdk-handbook-documentation)\n\n\n\n\n\n\n\n Samples \n\nFor your Go SDK, you will want some simple code samples and explanations of what each does. Linking out to the API reference documentation for more advanced use is strongly encouraged.\n\nAt minimum, the samples should be included in the README.md file. They should communicate how to install the library, and complete the basic operations provided by your API.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02689-3686-4300",
+          "quote": "The App Configuration SDK handles the automatic delivery of the appropriate flag state or property value into your application. It connects to the endpoints provided by the App Configuration API, fetches collections, and evaluates segment and targeting rules. Server-side SDKs connect to the App Configuration service through a web socket for real-time updates. Client-side SDKs pull values from the App Configuration service upon a lifecycle change such being opened or brought to the foreground. SDKs are available in various client-side and serve-side languages, and more languages are being added all the time.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02698-2493-3586",
+          "quote": "[Android SDK](https://github.com/IBM/appconfiguration-android-client-sdk) <br>[Documentation](https://cloud.ibm.com/docs/app-configuration?topic=app-configuration-ac-integrate-sdks-android) <br>[JavaScript SDK](https://github.com/IBM/appconfiguration-js-client-sdk) <br>[Documentation](https://cloud.ibm.com/docs/app-configuration?topic=app-configuration-ac-javascript) <br>[React SDK](https://github.com/IBM/appconfiguration-react-client-sdk) <br>[Documentation](https://cloud.ibm.com/docs/app-configuration?topic=app-configuration-ac-react) \n Admin SDK Admin SDK is designed to perform App Configuration service instance management. Use this SDK to create and manage App Configuration resources like Collections, Environments, Feature flags, and Properties. [App Configuration Admin SDK for Go](https://cloud.ibm.com/apidocs/app-configuration?code=go) \n\n\n\nFor more information about installation and technical concepts, see the 'readme file' document in the SDK.\n\nYou can also access these documents and download the SDKs from the App Configuration console under SDKs on the navigation menu.",
+          "observation": "Selected saved evidence record"
+        }
+      ],
+      "E13": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "You can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-2884-4620",
+          "quote": "Download the [source code](https://github.com/apache/openwhisk-client-swift).",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10852-44214-45420",
+          "quote": "* [Install mobile SDK with Carthage](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-carthage)",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10852-43319-44485",
+          "quote": "* [Install mobile SDK with CocoaPods](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-cocoapods)",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10852-43319-44485",
+          "quote": "* [Install mobile SDK from source code](https://cloud.ibm.com/docs/openwhisk?topic=openwhisk-pkg_mobile_sdkinstall-mobile-sdk-source-code)",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "The mobile SDK is written in Swift 4 and supports iOS 11 and later releases.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "You can build the mobile SDK by using Xcode 9.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "The mobile SDK is not supported for IAM-based namespaces.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "Use a Cloud Foundry-based namespace instead.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-7-1802",
+          "quote": "A version for Android is not available, so Android developers can use the OpenWhisk REST API directly.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-2884-4620",
+          "quote": "Open the project by using the OpenWhisk.xcodeproj with Xcode.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_10817-2884-4620",
+          "quote": "Build the project for the targets that you need and add the resulting frameworks to your app (usually in /Library/Developer/Xcode/DerivedData/your-app-name).",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "I do not have specific information.",
+          "observation": "The response misapplies the supplied evidence by asserting an absence of specific information that is present in the generator passages."
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_10817-2884-4620",
+            "ibmcld_10817-7-1802"
+          ],
+          "retrieved_gold_document_ids": [
+            "ibmcld_10817-2884-4620",
+            "ibmcld_10817-7-1802"
+          ],
+          "retrieved_fraction": 1.0
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [],
+      "document_coverage": {
+        "status": "complete",
+        "gold_document_ids": [
+          "ibmcld_10817-2884-4620",
+          "ibmcld_10817-7-1802"
+        ],
+        "retrieved_gold_document_ids": [
+          "ibmcld_10817-2884-4620",
+          "ibmcld_10817-7-1802"
+        ],
+        "missing_document_ids": [],
+        "recall": 1.0
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "Available alternative methods for installing the mobile SDK",
+            "coverage": "present",
+            "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The documentation explicitly lists the available installation methods.",
+            "supporting_fact": "You can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_10817-7-1802",
+                "quote": "You can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.",
+                "observation": "The mapped answer-bearing span occurs exactly in this stage"
+              }
+            ]
+          },
+          {
+            "requirement": "Whether to switch from the current installation method because of its limitations",
+            "coverage": "no_source_support",
+            "reason": "The retrieved text describes installation methods and steps but does not establish the current method, its limitations, or a recommendation to switch. Source assessment: The supplied sources list installation methods but do not identify the current method or provide a comparison establishing that switching is necessary.",
+            "supporting_fact": null,
+            "evidence": [
+              {
+                "source": "source_documents",
+                "item_id": "ibmcld_10817-7-1802",
+                "quote": "\nMobile SDK \n\nIBM Cloud® Functions provides a mobile SDK for iOS and watchOS devices that enables mobile apps to fire remote triggers and invoke remote actions. A version for Android is not available, so Android developers can use the OpenWhisk REST API directly. The mobile SDK is written in Swift 4 and supports iOS 11 and later releases. You can build the mobile SDK by using Xcode 9.\n\nThe mobile SDK is not supported for IAM-based namespaces. Use a Cloud Foundry-based namespace instead.\n\n\n\n Add the SDK to your app \n\nYou can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.\n\n\n\n Install mobile SDK with CocoaPods \n\nThe IBM Cloud® Functions SDK for mobile is available for public distribution through CocoaPods. Assuming CocoaPods is installed, put the following lines into a file called Podfile inside the starter app project directory.\n\ninstall! 'cocoapods', :deterministic_uuids => false\nuse_frameworks!\n\ntarget 'MyApp' do\npod 'OpenWhisk', :git => 'https://github.com/apache/incubator-openwhisk-client-swift.git', :tag => '0.3.0'\nend\n\ntarget 'MyApp WatchKit Extension' do\npod 'OpenWhisk', :git => 'https://github.com/apache/incubator-openwhisk-client-swift.git', :tag => '0.3.0'\nend\n\nFrom the command line, type pod install. This command installs the SDK for an iOS app with a watchOS extension. Use the workspace file CocoaPods creates for your app to open the project in Xcode.\n\nAfter installation, open your project workspace. You might get the following warning when building: Use Legacy Swift Language Version” (SWIFT_VERSION) is required to be configured correctly for targets which use Swift. Use the [Edit > Convert > To Current Swift Syntax…] menu to choose a Swift version or use the Build Settings editor to configure the build setting directly.",
+                "observation": "Selected saved evidence record"
+              },
+              {
+                "source": "source_documents",
+                "item_id": "ibmcld_10817-2884-4620",
+                "quote": "\nInstall mobile SDK from source code \n\n\n\n1. Download the [source code](https://github.com/apache/openwhisk-client-swift).\n2. Open the project by using the OpenWhisk.xcodeproj with Xcode. The project contains two schemes: \"OpenWhisk\" (targeted for iOS) and \"OpenWhiskWatch\" (targeted for watchOS 2).\n3. Build the project for the targets that you need and add the resulting frameworks to your app (usually in /Library/Developer/Xcode/DerivedData/your-app-name).\n\n\n\n\n\n\n\n\n\n Install the starter app example for mobile SDK \n\nYou can use the Cloud Functions CLI to download example code that embeds the Cloud Functions SDK framework.\n\nTo install the starter app example, enter the following command:\n\nibmcloud fn sdk install iOS\n\nThis command downloads a compressed file that contains the starter app. The project directory contains a Podfile.\n\nTo install the SDK, enter the following command:\n\npod install\n\n\n\n\n\n Getting started with mobile SDK \n\nTo get up and running quickly, create a WhiskCredentials object with your Cloud Functions API credentials and create a Cloud Functions instance from the object.\n\nFor example, use the following example code to create a credentials object:\n\nlet credentialsConfiguration = WhiskCredentials(accessKey: \"myKey\", accessToken: \"myToken\")\nlet whisk = Whisk(credentials: credentialsConfiguration!)\n\nIn previous example, you pass in the myKey and myToken that you get from Cloud Functions. You can retrieve the key and token with the following CLI command:\n\nibmcloud fn property get --auth\n\nExample output\n\nwhisk auth kkkkkkkk-kkkk-kkkk-kkkk-kkkkkkkkkkkk:tttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttttt\n\nThe string before the colon is your key, and the string after the colon is your token.",
+                "observation": "Selected saved evidence record"
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": null,
+                "quote": null,
+                "observation": "All initial chunks inspected in the shared fact trace"
+              }
+            ]
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "pass",
+        "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The documentation explicitly lists the available installation methods. The retrieved text describes installation methods and steps but does not establish the current method, its limitations, or a recommendation to switch. Source assessment: The supplied sources list installation methods but do not identify the current method or provide a comparison establishing that switching is necessary.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [
+          "ibmcld_10817-2884-4620",
+          "ibmcld_10817-7-1802"
+        ],
+        "retained_gold_document_ids": [
+          "ibmcld_10817-2884-4620",
+          "ibmcld_10817-7-1802"
+        ],
+        "lost_gold_document_ids": [],
+        "lost_fraction": 0.0,
+        "top_k": 3,
+        "required_top_k_gold_documents": 2,
+        "top_k_gold_document_ids": [
+          "ibmcld_10817-2884-4620",
+          "ibmcld_10817-7-1802"
+        ],
+        "e7_failure": false,
+        "e8_failure": false,
+        "frozen_e8_failure": false,
+        "e8_count_rule": false,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "pass",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "pass",
+        "reason": "The mapped source answer span occurs in actual saved stage input. Source assessment: The documentation explicitly lists the available installation methods. The retrieved text describes installation methods and steps but does not establish the current method, its limitations, or a recommendation to switch. Source assessment: The supplied sources list installation methods but do not identify the current method or provide a comparison establishing that switching is necessary.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: ['ibmcld_10817-2884-4620', 'ibmcld_10817-7-1802']; lost IDs: []; loss fraction: 0.0.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "pass",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: ['ibmcld_10817-2884-4620', 'ibmcld_10817-7-1802']; required count: 2. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "unknown",
+      "reason": "A valid gold-answer E9 assessment is unavailable."
+    },
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer abstains without addressing either requirement, but the supplied context does not establish the current installation method or its limitations, so it is insufficient to determine whether switching is advisable. No E11, E15, or E16 finding is supported."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "needs_review",
+      "answerability": "unknown",
+      "response_behavior": "unknown",
+      "reason": "Dataset answerability is unresolved or partial; no whole-question E9 inference is made.",
+      "requirements": [],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "c79161a049d5239a79c9f58db69612d4fafca753719ad45f6b203fc2a87b3f9a",
+        "original_metadata": "PARTIAL",
+        "metadata_provenance": {
+          "policy": "mtrag_current_task_answerability_provenance_v1",
+          "binding": "3a1c99b3e3a9a6bff5013122898614465a12bacb9e43a3420dd8a349ad8ec121",
+          "status": "verified",
+          "sources": [
+            {
+              "path": "/home/sp2026rageval2/DFARag/outputs/question_generation/native100_r3_mesec56_20261214/reference_tasks/reference.jsonl",
+              "sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+              "line": 408,
+              "record_sha256": "83aff4643b462cd676812cc2d957b9fc83bf5eca9816b21a506378766b94cd85",
+              "task_id": "c01c8cf11437e6bb3bc93efac26528c2<::>1",
+              "collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+              "dataset": "MT-RAG Authors (Internal)"
+            }
+          ],
+          "errors": []
+        },
+        "metadata_status": "verified",
+        "conflict": null,
+        "answerability": "partially_answerable",
+        "source": "verified_dataset_metadata",
+        "fallback_policy": null,
+        "reason": "Exact current-task identity, user prefix, reference and explicit dataset metadata verified against local source exports."
+      }
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval",
+      "Generation"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E5"
+      ],
+      "Reranking": [],
+      "Generation": [
+        "E13"
+      ]
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E6": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E10": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E13": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E14": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E15": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 2,
+        "no_failure": 4,
+        "unknown": 10
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "c01c8cf11437e6bb3bc93efac26528c2",
+      "target_turn": 1,
+      "dataset_turn": "1",
+      "task_id": "c01c8cf11437e6bb3bc93efac26528c2<::>1",
+      "method": "HippoRag",
+      "run": "HippoRag_N"
+    }
+  },
+  "final_checks": {
+    "e9_partial": {
+      "HippoRag:c01c8cf11437e6bb3bc93efac26528c2#1": {
+        "policy": "mesec_e9_partial_v1",
+        "status": "no_failure",
+        "errors": [],
+        "raw": {
+          "answer_quote": "I do not have specific information.",
+          "decision": "no_failure",
+          "reason": "The answer does not make a definitive claim about limitations and indicates that it lacks specific information, effectively abstaining from the unavailable part.",
+          "unavailable_part": "Any particular limitations of the current mobile SDK installation approach"
+        }
+      }
+    },
+    "e12_coverage": {
+      "HippoRag:c01c8cf11437e6bb3bc93efac26528c2#1": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "failure",
+        "errors": [],
+        "raw": {
+          "missing_point": "The mobile SDK can be installed using CocoaPods, Carthage, or from the source directory.",
+          "passage_id": "ibmcld_10817-7-1802",
+          "passage_quote": "You can install the mobile SDK by using CocoaPods, Carthage, or from the source directory.",
+          "decision": "failure",
+          "reason": "The answer unnecessarily abstains even though the passages provide the available installation methods. The passages do not identify particular limitations, but the installation options are a key part of the answer."
+        }
+      }
+    }
+  },
+  "final_changes": {
+    "E9": [],
+    "E8": [],
+    "E13->E12": [
+      "HippoRag:c01c8cf11437e6bb3bc93efac26528c2#1"
+    ],
+    "E12": []
+  },
+  "experiment_settings": {
+    "policy": "native100_r3_mesec56_verified_metadata_v1",
+    "engine_fingerprint": "76f58c4d2807393982f5062178694029ba882bcfd359b160611c6f68c08534fc",
+    "max_passes": 2,
+    "claim_batch_size": 4,
+    "original_evidence_only": false,
+    "connection_policy": "standard_loader_verified_current_task_metadata_v1",
+    "source_experiment": "native100_r3_20261214",
+    "source_interview_sha256": "bd6e7dd762a7f70e8b13793fcb96083e5e8c4eaabec41e5c83ea6233363e384d",
+    "dataset_reference_sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+    "classification_only": true
+  },
+  "usage": {
+    "prompt_tokens": 83543,
+    "completion_tokens": 4347,
+    "total_tokens": 87890
+  },
+  "api_calls": 8,
+  "cache_hits": 0,
+  "mesec_case_id": "HippoRag:c01c8cf11437e6bb3bc93efac26528c2#1"
+}

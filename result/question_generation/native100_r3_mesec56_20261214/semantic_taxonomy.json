@@ -1,0 +1,93 @@
+{
+  "E2": {
+    "name": "Underchunking",
+    "stage": "Chunking",
+    "short": "Chunks are too large",
+    "check": "A large chunk mixes several topics. Unrelated text hides the needed facts or distracts the model.",
+    "missing": "Original chunk boundaries are missing. Selected passages alone cannot confirm a chunking error."
+  },
+  "E4": {
+    "name": "Missed Retrieval",
+    "stage": "Retrieval",
+    "short": "Needed evidence was not retrieved",
+    "check": "Usable answer evidence exists in the index, but search missed some needed evidence. Missing a gold document alone is not enough if other retrieved passages fully answer the question.",
+    "missing": "The original retrieved list is missing. A new corpus search cannot show what the original search returned."
+  },
+  "E5": {
+    "name": "Low Relevance",
+    "stage": "Retrieval",
+    "short": "Retrieved passages are not relevant enough",
+    "check": "The retrieved passages are only loosely related to the question. They discuss the topic but give little help with the exact fact requested.",
+    "missing": "The original retrieved list is missing. A new corpus search cannot show what the original search returned."
+  },
+  "E6": {
+    "name": "Semantic Drift",
+    "stage": "Retrieval",
+    "short": "Matching words miss the question's meaning",
+    "check": "Search matches names or words but misses what the question is asking for. A word can have the same meaning and still match the wrong information.",
+    "missing": "The original retrieved list is missing. A new corpus search cannot show what the original search returned."
+  },
+  "E7": {
+    "name": "Low Recall",
+    "stage": "Reranking",
+    "short": "Reranking removed needed evidence",
+    "check": "Search retrieved a needed passage, but reranking put it below the cutoff and left it out of Selected context.",
+    "missing": "Use E7 or E8 only if the system used a reranker and its before-and-after records show the ranking error."
+  },
+  "E8": {
+    "name": "Low Precision",
+    "stage": "Reranking",
+    "short": "Reranking kept irrelevant evidence",
+    "check": "Reranking places irrelevant passages high enough to enter Selected context. Those passages distract the model or lead it to a wrong conclusion.",
+    "missing": "Use E7 or E8 only if the system used a reranker and its before-and-after records show the ranking error."
+  },
+  "E9": {
+    "name": "Abstention Failure",
+    "stage": "Generation",
+    "short": "Answered when it should not",
+    "check": "The corpus cannot answer the question, or the question is too unclear. The model still gives an unjustified answer instead of saying it cannot answer or asking for clarification.",
+    "missing": "Missing selected evidence alone does not prove that the corpus has no answer. An unnecessary refusal is not E9."
+  },
+  "E10": {
+    "name": "Fabricated Content",
+    "stage": "Generation",
+    "short": "Made up unsupported details",
+    "check": "The question is answerable, but the answer adds an invented claim unsupported by Selected context or other verified evidence. The claim can still be about the same topic.",
+    "missing": "Different wording or a judge flag alone does not prove that a claim was made up."
+  },
+  "E12": {
+    "name": "Incomplete Answer",
+    "stage": "Generation",
+    "short": "Left out an important part",
+    "check": "An otherwise supported answer leaves out an essential part of the question that Selected context could answer. A shorter answer than Gold is not automatically incomplete.",
+    "missing": "Check whether the missing detail is needed. Extra detail in Gold is not always required."
+  },
+  "E13": {
+    "name": "Misinterpretation",
+    "stage": "Generation",
+    "short": "Misread the evidence",
+    "check": "The answer misunderstands, incorrectly combines, or misstates Selected context. It may directly answer the question but get the facts or relationships wrong.",
+    "missing": ""
+  },
+  "E14": {
+    "name": "Contextual Misalignment",
+    "stage": "Generation",
+    "short": "True facts, but not an answer to the question",
+    "check": "The answer gives supported facts but misses what the question asks. It can discuss the same person or topic while answering the wrong aspect.",
+    "missing": ""
+  },
+  "E15": {
+    "name": "Chronological Inconsistency",
+    "stage": "Generation",
+    "short": "Got the time or event order wrong",
+    "check": "The answer gives a wrong date, puts events in the wrong order, or mixes up past, present, and future.",
+    "missing": ""
+  },
+  "E16": {
+    "name": "Numerical Error",
+    "stage": "Generation",
+    "short": "Got numbers, units, or calculations wrong",
+    "check": "The answer misreads a quantity, uses a wrong unit, or makes a calculation error. Check the source values and the calculation.",
+    "missing": ""
+  }
+}

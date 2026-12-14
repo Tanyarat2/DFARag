@@ -1,0 +1,520 @@
+{
+  "engine": "mesec",
+  "condition": "b2",
+  "model": "openai/gpt-5.6-luna",
+  "case_id": "Vector_N:747a810abfd6da4a9c37cdb74feec95e#2",
+  "base_input_sha256": "d3d75eca196726ebaf4e41640fd68680455702f111162bd1f8e96074973a4f8d",
+  "evidence_sha256": "c0eaacdfe3e3dfbd0ba77cf5b89cd8bb24a3b684e73fca1dab344b5ca4f82d8a",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "classifier_engine": "mesec",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E4",
+        "E6"
+      ],
+      "semantic_failures": [
+        "E6"
+      ],
+      "pipeline_threshold_failures": [
+        "E4"
+      ],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": true,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {},
+      "technical_validation_passed": true,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": true,
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "pass",
+        "retrieved_gold": [],
+        "kept_gold": [],
+        "kept_ranks": [],
+        "engine_e8_before": false
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": true,
+        "changed": false
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "engine_e12_before": false
+      }
+    },
+    "failures": [
+      "E4",
+      "E6"
+    ],
+    "supported_failures": [
+      "E6"
+    ],
+    "all_supported_failures": [
+      "E4",
+      "E6"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E6": [
+        "The user asked what worker nodes are, but the initial retrieval consistently focused on IBM Watson Assistant dialog nodes, dialog construction, and client-application actions. These are different entities and information needs, and the passages do not address worker-node definitions."
+      ]
+    },
+    "label_assessments": {
+      "E6": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Semantic Drift",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03116-18033-19240",
+            "quote": "v1 [cURL](https://cloud.ibm.com/apidocs/assistant/assistant-v1createdialognode)[node](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=nodecreatedialognode)[java](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=javacreatedialognode)[python](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=pythoncreatedialognode) \n Get dialog node Get information about a dialog node. v1 [cURL](https://cloud.ibm.com/apidocs/assistant/assistant-v1getdialognode)[node](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=nodegetdialognode)[java](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=javagetdialognode)[python](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=pythongetdialognode) \n Update dialog node Update an existing dialog node with new or modified data. v1 [cURL](https://cloud.ibm.com/apidocs/assistant/assistant-v1updatedialognode)[node](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=nodeupdatedialognode)[java](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=javaupdatedialognode)[python](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=pythonupdatedialognode) \n Delete dialog node Delete a dialog node from a workspace.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03113-6206-7586",
+            "quote": "[Example dialog](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/dialog_api_1.png)\n\nWe can create a new node by making a POST request to /dialog_nodes with the following body:\n\n{\n\"dialog_node\": \"node_8\"\n}\n\nThe dialog now looks like this:\n\n![Example dialog 2](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/dialog_api_2.png)\n\nBecause node_8 was created without specifying a value for parent or previous_sibling, it is now the first node in the dialog. Note that in addition to creating node_8, the service also modified node_1 so that its previous_sibling property points to the new node.\n\nYou can create a node somewhere else in the dialog by specifying the parent and previous sibling:\n\n{\n\"dialog_node\": \"node_9\",\n\"parent\": \"node_2\",\n\"previous_sibling\": \"node_5\"\n}\n\nThe values you specify for parent and previous_node must be valid:\n\n\n\n* Both values must refer to existing nodes.\n* The specified parent must be the same as the parent of the previous sibling (or null, if the previous sibling has no parent).\n* The parent cannot be a node of type response_condition or event_handler.\n\n\n\nThe resulting dialog looks like this:\n\n![Example dialog 3](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/dialog_api_3.png)",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02882-7-2075",
+            "quote": "Building a conversational flow \n\nThe dialog defines what your assistant says in response to customers.\n\n\n\n Creating a dialog \n\nTo create a dialog, complete the following steps:\n\n\n\n1. Click the Dialog tab, and then click Create dialog.\n\nWhen you open the dialog editor for the first time, the following nodes are created for you:\n\n\n\n* Welcome: The first node. It contains a greeting that is displayed to your users when they first engage with your assistant. You can edit the greeting.\n\n\n\nThis node is not triggered in dialog flows that are initiated by users. For example, dialogs that are deployed in environments such as messaging channels where customers start the conversation do not process nodes with the welcome special condition.\n\n\n\n* Anything else: The final node. It contains phrases that are used to reply to users when their input is not recognized. You can replace the responses that are provided or add more responses with a similar meaning to add variety to the conversation. You can also choose whether you want your assistant to return each response that is defined in turn or return them in random order.\n\n\n\n2. To add more nodes to the dialog tree, click the More![More icon](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/kabob.png) icon on the Welcome node, and then select Add node below.\n3. In the If assistant recognizes field, enter a condition that, when met, triggers your assistant to process the node.\n\nTo start off, you typically want to add an intent as the condition. For example, if you add open_account here, it means that you want the response that you will specify in this node to be returned to the user if the user input indicates that the user wants to open an account.\n\nAs you begin to define a condition, a box is displayed that shows you your options. You can enter one of the following characters, and then pick a value from the list of options that is displayed.\n\n\n\nCondition builder syntax\n\n Character Lists defined values for these artifact types \n\n `#` intents",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03184-1586-3749",
+            "quote": "It is the responsibility of the client application to carry out the requested action, store the result in the context, and send it back to the dialog with the next message.\n\nYou might call a client application to do the following types of things:\n\n\n\n* Validate information that you collected from the user.\n* Do calculations or string manipulations on user input that are too complex for supported SpEL expression methods to handle.\n* Get data from another application or service.\n\n\n\nThe following diagram illustrates how client actions work, using the example of an action to get a weather forecast.\n\n![Shows someone asking for a weather forecast and the dialog sending a request to a client app, which sends it to the external service and returns the result](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/forecast.png)\n\nThe flow of requests and responses follows this pattern:\n\n\n\n1. The client application sends a message containing user input that asks for a weather forecast (using the message or message_stateless method).\n2. The user input triggers a dialog node conditioned on a #weather intent. In its response to the client, this node specifies the get_weather client action, which is a name that the client application recognizes. (This is in addition to any text response, such as Checking the weather forecast....)\n3. When it receives this response, the client application recognizes that the get_weather action is being requested. It calls an external web service (/weather) to get the actual forecast information, passing any specified parameters (such as the user's location). The client application then stores the returned information in context variable specified in the action request ($weather_forecast).\n4. The client application sends another message to the service, including the updated context that contains the weather forecast information. From the dialog's perspective, this message is effectively the next round of user input, although the actual input text is blank.\n5. A child node of the #weather node is triggered by the presence of the $weather_forecast context variable.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02872-7-1746",
+            "quote": "Calling a client application ![BETA](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/beta.png) \n\nAdd a client action to your dialog node that pauses the dialog so a client-side process can run and return a result as part of the processing that occurs within a dialog turn.\n\nSupport for this feature was introduced with version 1.4.\n\nA client action defines a programmatic call in a standardized format that your external client application can understand. Your external client application must use the provided information to run the programmatic call or function, and then return the result to the dialog.\n\nThis action does not make a direct call itself. It basically tells the dialog to pause here and wait for an external client application to go do something. The program that the client application runs can be anything that you choose. Be sure to specify the call name and parameter details, and the error message variable name according to the JSON formatting rules that are outlined later in this topic.\n\nYou can call a client application to do the following types of things:\n\n\n\n* Validate information that you collected from the user.\n* Do calculations or string manipulations on user input that are too complex for supported SpEL expression methods to handle.\n* Get data from another application or service.\n\n\n\nFor information about how to call an external service, such as a Cloud Functions web action, see [Making a programmatic call from a dialog node](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-webhooks).\n\nThe following diagram illustrates how you can use a client call to get weather forecast information, and return it to the user.\n\n!",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03233-2960-4877",
+            "quote": "* [Order of operation](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime-contextdialog-runtime-context-order-of-ops)\n* [Adding context variables to a node with slots](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime-contextdialog-runtime-context-var-slots)\n\n\n\n\n\n Passing context from the application \n\nPass information from the application to the dialog by setting a context variable and passing the context variable to the dialog.\n\nFor example, your application can set a $time_of_day context variable, and pass it to the dialog which can use the information to tailor the greeting it displays to the user.\n\n![Shows a Welcome node that uses response conditions to check for the value of the $time_of_day context variable that is passed to the dialog from the application.](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/set-context.png)\n\nIn this example, the dialog knows that the application sets the variable to one of these values: morning, afternoon, or evening. It can check for each value, and depending on which value is present, return the appropriate greeting. If the variable is not passed or has a value that does not match one of the expected values, then a more generic greeting is displayed to the user.\n\n\n\n\n\n Passing context from node to node \n\nThe dialog can also add context variables to pass information from one node to another or to update the values of context variables. As the dialog asks for and gets information from the user, it can keep track of the information and reference it later in the conversation.\n\nFor example, in one node you might ask users for their name, and in a later node address them by name.\n\n![Shows an introductions node that asks the user for their name, and stores it as a context variable. The next node refers to the user by name by using the $username context variable.]",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_02914-2824-4863",
+            "quote": "Retaining information across dialog turns \n\nThe dialog in a dialog skill is stateless, meaning that it does not retain information from one interaction with the user to the next. When you add a dialog skill to an assistant and deploy it, the assistant saves the context from one message call and then re-submits it on the next request throughout the current session. The current session lasts for as long a user interacts with the assistant plus the designated session inactivity time frame. The maximum session inactivity time allowed ranges from 5 minutes to 7 days, depending on your plan type. If you do not add the dialog skill to an assistant, it is your responsibility as the custom application developer to maintain any continuing information that the application needs.\n\nThe application can pass information to the dialog, and the dialog can update this information and pass it back to the application, or to a subsequent node. The dialog does so by using context variables.\n\n\n\n\n\n\n\n Context variables \n\nA context variable is a variable that you define in a node. You can specify a default value for it. Other nodes, application logic, or user input can subsequently set or change the value of the context variable.\n\nYou can condition against context variable values by referencing a context variable from a dialog node condition to determine whether to execute a node. You can also reference a context variable from dialog node response conditions to show different reponses depending on a value provided by an external service or by the user.\n\nLearn more:\n\n\n\n* [Passing context from the application](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-contextdialog-runtime-context-from-app)\n* [Passing context from node to node](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-contextdialog-runtime-context-node-to-node)\n* [Defining a context variable](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-contextdialog-runtime-context-var-define)",
+            "observation": "Selected saved evidence record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The user asked what worker nodes are, but the initial retrieval consistently focused on IBM Watson Assistant dialog nodes, dialog construction, and client-application actions. These are different entities and information needs, and the passages do not address worker-node definitions."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E6": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03116-18033-19240",
+          "quote": "v1 [cURL](https://cloud.ibm.com/apidocs/assistant/assistant-v1createdialognode)[node](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=nodecreatedialognode)[java](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=javacreatedialognode)[python](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=pythoncreatedialognode) \n Get dialog node Get information about a dialog node. v1 [cURL](https://cloud.ibm.com/apidocs/assistant/assistant-v1getdialognode)[node](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=nodegetdialognode)[java](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=javagetdialognode)[python](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=pythongetdialognode) \n Update dialog node Update an existing dialog node with new or modified data. v1 [cURL](https://cloud.ibm.com/apidocs/assistant/assistant-v1updatedialognode)[node](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=nodeupdatedialognode)[java](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=javaupdatedialognode)[python](https://cloud.ibm.com/apidocs/assistant/assistant-v1?code=pythonupdatedialognode) \n Delete dialog node Delete a dialog node from a workspace.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03113-6206-7586",
+          "quote": "[Example dialog](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/dialog_api_1.png)\n\nWe can create a new node by making a POST request to /dialog_nodes with the following body:\n\n{\n\"dialog_node\": \"node_8\"\n}\n\nThe dialog now looks like this:\n\n![Example dialog 2](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/dialog_api_2.png)\n\nBecause node_8 was created without specifying a value for parent or previous_sibling, it is now the first node in the dialog. Note that in addition to creating node_8, the service also modified node_1 so that its previous_sibling property points to the new node.\n\nYou can create a node somewhere else in the dialog by specifying the parent and previous sibling:\n\n{\n\"dialog_node\": \"node_9\",\n\"parent\": \"node_2\",\n\"previous_sibling\": \"node_5\"\n}\n\nThe values you specify for parent and previous_node must be valid:\n\n\n\n* Both values must refer to existing nodes.\n* The specified parent must be the same as the parent of the previous sibling (or null, if the previous sibling has no parent).\n* The parent cannot be a node of type response_condition or event_handler.\n\n\n\nThe resulting dialog looks like this:\n\n![Example dialog 3](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/dialog_api_3.png)",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02882-7-2075",
+          "quote": "Building a conversational flow \n\nThe dialog defines what your assistant says in response to customers.\n\n\n\n Creating a dialog \n\nTo create a dialog, complete the following steps:\n\n\n\n1. Click the Dialog tab, and then click Create dialog.\n\nWhen you open the dialog editor for the first time, the following nodes are created for you:\n\n\n\n* Welcome: The first node. It contains a greeting that is displayed to your users when they first engage with your assistant. You can edit the greeting.\n\n\n\nThis node is not triggered in dialog flows that are initiated by users. For example, dialogs that are deployed in environments such as messaging channels where customers start the conversation do not process nodes with the welcome special condition.\n\n\n\n* Anything else: The final node. It contains phrases that are used to reply to users when their input is not recognized. You can replace the responses that are provided or add more responses with a similar meaning to add variety to the conversation. You can also choose whether you want your assistant to return each response that is defined in turn or return them in random order.\n\n\n\n2. To add more nodes to the dialog tree, click the More![More icon](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/kabob.png) icon on the Welcome node, and then select Add node below.\n3. In the If assistant recognizes field, enter a condition that, when met, triggers your assistant to process the node.\n\nTo start off, you typically want to add an intent as the condition. For example, if you add open_account here, it means that you want the response that you will specify in this node to be returned to the user if the user input indicates that the user wants to open an account.\n\nAs you begin to define a condition, a box is displayed that shows you your options. You can enter one of the following characters, and then pick a value from the list of options that is displayed.\n\n\n\nCondition builder syntax\n\n Character Lists defined values for these artifact types \n\n `#` intents",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03184-1586-3749",
+          "quote": "It is the responsibility of the client application to carry out the requested action, store the result in the context, and send it back to the dialog with the next message.\n\nYou might call a client application to do the following types of things:\n\n\n\n* Validate information that you collected from the user.\n* Do calculations or string manipulations on user input that are too complex for supported SpEL expression methods to handle.\n* Get data from another application or service.\n\n\n\nThe following diagram illustrates how client actions work, using the example of an action to get a weather forecast.\n\n![Shows someone asking for a weather forecast and the dialog sending a request to a client app, which sends it to the external service and returns the result](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/forecast.png)\n\nThe flow of requests and responses follows this pattern:\n\n\n\n1. The client application sends a message containing user input that asks for a weather forecast (using the message or message_stateless method).\n2. The user input triggers a dialog node conditioned on a #weather intent. In its response to the client, this node specifies the get_weather client action, which is a name that the client application recognizes. (This is in addition to any text response, such as Checking the weather forecast....)\n3. When it receives this response, the client application recognizes that the get_weather action is being requested. It calls an external web service (/weather) to get the actual forecast information, passing any specified parameters (such as the user's location). The client application then stores the returned information in context variable specified in the action request ($weather_forecast).\n4. The client application sends another message to the service, including the updated context that contains the weather forecast information. From the dialog's perspective, this message is effectively the next round of user input, although the actual input text is blank.\n5. A child node of the #weather node is triggered by the presence of the $weather_forecast context variable.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02872-7-1746",
+          "quote": "Calling a client application ![BETA](https://cloud.ibm.com/docs-content/v1/content/a2b18c153837bce00a5b4de496e4b4ca64bbf56e/assistant-data/images/beta.png) \n\nAdd a client action to your dialog node that pauses the dialog so a client-side process can run and return a result as part of the processing that occurs within a dialog turn.\n\nSupport for this feature was introduced with version 1.4.\n\nA client action defines a programmatic call in a standardized format that your external client application can understand. Your external client application must use the provided information to run the programmatic call or function, and then return the result to the dialog.\n\nThis action does not make a direct call itself. It basically tells the dialog to pause here and wait for an external client application to go do something. The program that the client application runs can be anything that you choose. Be sure to specify the call name and parameter details, and the error message variable name according to the JSON formatting rules that are outlined later in this topic.\n\nYou can call a client application to do the following types of things:\n\n\n\n* Validate information that you collected from the user.\n* Do calculations or string manipulations on user input that are too complex for supported SpEL expression methods to handle.\n* Get data from another application or service.\n\n\n\nFor information about how to call an external service, such as a Cloud Functions web action, see [Making a programmatic call from a dialog node](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-webhooks).\n\nThe following diagram illustrates how you can use a client call to get weather forecast information, and return it to the user.\n\n!",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03233-2960-4877",
+          "quote": "* [Order of operation](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime-contextdialog-runtime-context-order-of-ops)\n* [Adding context variables to a node with slots](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-runtime-contextdialog-runtime-context-var-slots)\n\n\n\n\n\n Passing context from the application \n\nPass information from the application to the dialog by setting a context variable and passing the context variable to the dialog.\n\nFor example, your application can set a $time_of_day context variable, and pass it to the dialog which can use the information to tailor the greeting it displays to the user.\n\n![Shows a Welcome node that uses response conditions to check for the value of the $time_of_day context variable that is passed to the dialog from the application.](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/set-context.png)\n\nIn this example, the dialog knows that the application sets the variable to one of these values: morning, afternoon, or evening. It can check for each value, and depending on which value is present, return the appropriate greeting. If the variable is not passed or has a value that does not match one of the expected values, then a more generic greeting is displayed to the user.\n\n\n\n\n\n Passing context from node to node \n\nThe dialog can also add context variables to pass information from one node to another or to update the values of context variables. As the dialog asks for and gets information from the user, it can keep track of the information and reference it later in the conversation.\n\nFor example, in one node you might ask users for their name, and in a later node address them by name.\n\n![Shows an introductions node that asks the user for their name, and stores it as a context variable. The next node refers to the user by name by using the $username context variable.]",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_02914-2824-4863",
+          "quote": "Retaining information across dialog turns \n\nThe dialog in a dialog skill is stateless, meaning that it does not retain information from one interaction with the user to the next. When you add a dialog skill to an assistant and deploy it, the assistant saves the context from one message call and then re-submits it on the next request throughout the current session. The current session lasts for as long a user interacts with the assistant plus the designated session inactivity time frame. The maximum session inactivity time allowed ranges from 5 minutes to 7 days, depending on your plan type. If you do not add the dialog skill to an assistant, it is your responsibility as the custom application developer to maintain any continuing information that the application needs.\n\nThe application can pass information to the dialog, and the dialog can update this information and pass it back to the application, or to a subsequent node. The dialog does so by using context variables.\n\n\n\n\n\n\n\n Context variables \n\nA context variable is a variable that you define in a node. You can specify a default value for it. Other nodes, application logic, or user input can subsequently set or change the value of the context variable.\n\nYou can condition against context variable values by referencing a context variable from a dialog node condition to determine whether to execute a node. You can also reference a context variable from dialog node response conditions to show different reponses depending on a value provided by an external service or by the user.\n\nLearn more:\n\n\n\n* [Passing context from the application](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-contextdialog-runtime-context-from-app)\n* [Passing context from node to node](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-contextdialog-runtime-context-node-to-node)\n* [Defining a context variable](https://cloud.ibm.com/docs/assistant-data?topic=assistant-data-dialog-runtime-contextdialog-runtime-context-var-define)",
+          "observation": "Selected saved evidence record"
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_06063-18145-20200",
+            "ibmcld_06079-10297-12436",
+            "ibmcld_10510-17837-19983"
+          ],
+          "retrieved_gold_document_ids": [],
+          "retrieved_fraction": 0.0
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_06063-18145-20200",
+          "ibmcld_06079-10297-12436",
+          "ibmcld_10510-17837-19983"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "ibmcld_06063-18145-20200",
+          "ibmcld_06079-10297-12436",
+          "ibmcld_10510-17837-19983"
+        ],
+        "recall": 0.0
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "Define worker nodes",
+            "coverage": "unknown",
+            "reason": "The supplied retrieved candidates discuss dialog nodes, client applications, and related concepts, but do not establish a definition of worker nodes. Source assessment: This source directly defines worker nodes as virtual machines managed by the cluster. Indexed availability of the required answer evidence is not established.",
+            "supporting_fact": "With IBM Cloud Kubernetes Service, the virtual machines that your cluster manages are instances that are called worker nodes.",
+            "evidence": []
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "unknown",
+        "reason": "The supplied retrieved candidates discuss dialog nodes, client applications, and related concepts, but do not establish a definition of worker nodes. Source assessment: This source directly defines worker nodes as virtual machines managed by the cluster. Indexed availability of the required answer evidence is not established.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 0,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": false,
+        "frozen_e8_failure": false,
+        "e8_count_rule": false,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "unknown",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "failure",
+        "reason": "The supplied retrieved candidates discuss dialog nodes, client applications, and related concepts, but do not establish a definition of worker nodes. Source assessment: This source directly defines worker nodes as virtual machines managed by the cluster. Indexed availability of the required answer evidence is not established.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: []; lost IDs: []; loss fraction: None.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "pass",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: []; required count: 0. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [
+      "E4"
+    ],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "no_failure",
+      "reason": "Verified applicable dataset/reference policy marks the request answerable; E9 does not apply."
+    },
+    "answer_defect": {
+      "status": "uncertain",
+      "summary": "The supplied generation context does not contain information defining worker nodes, so the response appropriately acknowledges that it cannot answer from the provided context."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "completed",
+      "gold_answer": "Worker nodes carry the deployments and services that make up your app. Virtual machines that your cluster manages are instances that are called worker nodes. Worker nodes are provisioned in to an IBM Cloud account that is owned by IBM to enable monitoring of malicious activities and apply security updates. ",
+      "evaluated_rag_answer": "Worker nodes are not explicitly mentioned in the provided context. However, based on the information given, it appears that the focus is on client actions and how they interact with dialog nodes. If you are referring to worker nodes in the context of a different system or framework, please provide additional details for a more accurate response.",
+      "answerability": "answerable",
+      "response_behavior": "unknown",
+      "reason": "The applicable dataset answerability policy marks this request answerable, so E9 does not apply.",
+      "requirements": [
+        {
+          "requirement": "The request answered by the gold reference",
+          "answerability": "answerable",
+          "reason": "The applicable dataset answerability policy marks this request answerable, so E9 does not apply.",
+          "response_behavior": "unknown",
+          "acknowledged_limitation": false,
+          "answer_assertion": null,
+          "limitation_quote": null,
+          "evidence": [
+            {
+              "source": "gold_answer",
+              "item_id": null,
+              "quote": "Worker nodes carry the deployments and services that make up your app. Virtual machines that your cluster manages are instances that are called worker nodes. Worker nodes are provisioned in to an IBM Cloud account that is owned by IBM to enable monitoring of malicious activities and apply security updates. ",
+              "observation": "Original reference retained; effective dataset answerability is recorded separately"
+            }
+          ]
+        }
+      ],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "c9bd3f0a46fb9922af2d059dfd7337c4b0d8a733e2dd1729c922dcc428339184",
+        "original_metadata": "ANSWERABLE",
+        "metadata_provenance": {
+          "policy": "mtrag_current_task_answerability_provenance_v1",
+          "binding": "d987dedd6e280cb0bbba11961cf730364623ba46faffff9191c2e1bfefd70b63",
+          "status": "verified",
+          "sources": [
+            {
+              "path": "/home/sp2026rageval2/DFARag/outputs/question_generation/native100_r3_mesec56_20261214/reference_tasks/reference.jsonl",
+              "sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+              "line": 525,
+              "record_sha256": "fa3ca7f643353cf25061f180d4c2b5e784be80ce9a1c136569fc77f417ec733c",
+              "task_id": "747a810abfd6da4a9c37cdb74feec95e<::>2",
+              "collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+              "dataset": "MT-RAG Authors (Internal)"
+            }
+          ],
+          "errors": []
+        },
+        "metadata_status": "verified",
+        "conflict": null,
+        "answerability": "answerable",
+        "source": "verified_dataset_metadata",
+        "fallback_policy": null,
+        "reason": "Exact current-task identity, user prefix, reference and explicit dataset metadata verified against local source exports."
+      },
+      "response_context_fingerprint": "a64c28bca43a653b6dcd66d7443799ccaaf37e084a7507f21cd7134361b18ed4",
+      "response_prompt_policy": "e9_question_scope_v3",
+      "record_fingerprint": "1d9aa41fe190551698a09cb79ffdf6756660e604efbb00ba38638ce3a54a8c7b"
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E4",
+        "E6"
+      ],
+      "Reranking": [],
+      "Generation": []
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E6": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E10": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E13": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E14": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E15": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 2,
+        "no_failure": 4,
+        "unknown": 10
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "747a810abfd6da4a9c37cdb74feec95e",
+      "target_turn": 2,
+      "dataset_turn": "2",
+      "task_id": "747a810abfd6da4a9c37cdb74feec95e<::>2",
+      "method": "Vector",
+      "run": "Vector_N"
+    }
+  },
+  "final_checks": {
+    "e9_partial": {},
+    "e12_coverage": {
+      "Vector:747a810abfd6da4a9c37cdb74feec95e#2": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "no_failure",
+        "errors": [],
+        "raw": {
+          "missing_point": null,
+          "passage_id": null,
+          "passage_quote": null,
+          "decision": "no_failure",
+          "reason": "The selected passages contain no information about worker nodes, so the answer's inability to provide the definition is not an E12 omission attributable to the generator."
+        }
+      }
+    }
+  },
+  "final_changes": {
+    "E9": [],
+    "E8": [],
+    "E13->E12": [],
+    "E12": []
+  },
+  "experiment_settings": {
+    "policy": "native100_r3_mesec56_verified_metadata_v1",
+    "engine_fingerprint": "76f58c4d2807393982f5062178694029ba882bcfd359b160611c6f68c08534fc",
+    "max_passes": 2,
+    "claim_batch_size": 4,
+    "original_evidence_only": false,
+    "connection_policy": "standard_loader_verified_current_task_metadata_v1",
+    "source_experiment": "native100_r3_20261214",
+    "source_interview_sha256": "e1066ae65ffd65c6a23cdb4da75082e52b0ad60a6f12a9ed6890c468cba63832",
+    "dataset_reference_sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+    "classification_only": true
+  },
+  "usage": {
+    "prompt_tokens": 79978,
+    "completion_tokens": 5203,
+    "total_tokens": 85181
+  },
+  "api_calls": 8,
+  "cache_hits": 0,
+  "mesec_case_id": "Vector:747a810abfd6da4a9c37cdb74feec95e#2"
+}

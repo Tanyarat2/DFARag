@@ -6,6 +6,10 @@ experiments in both `result/question_generation` and `outputs/question_generatio
 When both contain a run with the same name, the explicitly selected runs directory
 takes precedence.
 
+`START_NATIVE100.bat` now opens `native100_r3_mesec56_20261214`: the corrected
+metadata-preparation/GPT-5.6 classification-only rerun. The previous
+`native100_r3_20261214` snapshot remains available for comparison.
+
 The branch includes the native100 result and the historical native16 review
 snapshots available on the server, including r3, r6, r7, r8, V2 and earlier V3
 experiments. Historical incomplete runs keep their saved status and partial data.

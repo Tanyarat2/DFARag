@@ -1,0 +1,738 @@
+{
+  "engine": "mesec",
+  "condition": "b2",
+  "model": "openai/gpt-5.6-luna",
+  "case_id": "Vector_N:1be66272113492407e814eaf21a761d4#5",
+  "base_input_sha256": "4022e8c52b6f62488537e443efea620adcd3e322b35a1a1e11207ab37ddb72eb",
+  "evidence_sha256": "d1849665944d74a5d24eb4b70a3a91bfa794814dc8272024849fe4f0a489d378",
+  "prediction": {
+    "method": "shared_facts_independent_stages_v1",
+    "engine": "staged",
+    "classifier_engine": "mesec",
+    "validation_policy": "essential_fact_e4_metadata_first_e9_official_ragchecker_optional_v29",
+    "taxonomy_revision": "essential_fact_e4_metadata_first_e9_source_first_e7_e8_retrieved_gold_20261126",
+    "final_detection": {
+      "status": "supported_findings_with_unresolved_checks",
+      "failures": [
+        "E4",
+        "E5",
+        "E12"
+      ],
+      "semantic_failures": [
+        "E5",
+        "E13"
+      ],
+      "pipeline_threshold_failures": [
+        "E4"
+      ],
+      "semantic_correctness_verified": false,
+      "generation_format_valid": false,
+      "context_status": "resolved",
+      "context_validation_errors": [],
+      "technical_errors": {
+        "generation": [
+          "Omission 0: a wrong replacement for this aspect is already diagnosed; it is not a separate omission"
+        ]
+      },
+      "technical_validation_passed": false,
+      "unavailable_assessments": {
+        "chunking": "not_assessable_reference_passages_only"
+      },
+      "technical_assessment_complete": false,
+      "e8_rule": {
+        "policy": "mesec_e8_kept_gold_rank_v1",
+        "status": "pass",
+        "retrieved_gold": [],
+        "kept_gold": [],
+        "kept_ranks": [],
+        "engine_e8_before": false
+      },
+      "e13_abstention": {
+        "policy": "mesec_e13_abstention_to_e12_v1",
+        "abstention": true,
+        "changed": true
+      },
+      "e12_coverage": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "failure",
+        "engine_e12_before": true
+      }
+    },
+    "failures": [
+      "E4",
+      "E5",
+      "E13"
+    ],
+    "supported_failures": [
+      "E5",
+      "E13"
+    ],
+    "all_supported_failures": [
+      "E4",
+      "E5",
+      "E13"
+    ],
+    "automatically_assigned_failures": [],
+    "unresolved_failures": [],
+    "rejected_failures": [],
+    "invalid_labels": [],
+    "primary_failure": null,
+    "primary_stage": null,
+    "primary_assessment": {
+      "failure": null,
+      "stage": null,
+      "status": "not_requested",
+      "reason": "MTRAG reports independent failures without selecting a main cause."
+    },
+    "attribution_status": "not_requested",
+    "verification_status": "passed_record_checks",
+    "key_points": {
+      "E5": [
+        "The initial retrieval set contains some useful billing passages, but most of the retrieved passages contribute little to the need of determining whether usage is billed by turns or conversations. Relevant items include user/session-based billing and monthly active users (R:ibmcld_03107-5127-7134, R:ibmcld_03107-6652-8734), plan-dependent API-call versus MAU measurement (R:ibmcld_03166-23681-24372), and billable-conversation wording (R:ibmcld_03363-1671-3630). However, many other retrieved passages concern unrelated phone setup, speech-to-text minute pricing, SMS units, transit gateway connections, generic pricing models, or DTMF behavior, so the set is only loosely focused on the current billing-unit question without a single consistent wrong target."
+      ],
+      "E13": [
+        "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+      ]
+    },
+    "label_assessments": {
+      "E5": {
+        "status": "supported",
+        "stage": "Retrieval",
+        "name": "Low Relevance",
+        "evidence": [
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03107-5127-7134",
+            "quote": "* conversation_id (v1 API only): A property defined in the v1 API that is stored in the context object of a /message API call. This property can be used to identify multiple /message API calls that are associated with a single conversational exchange with one user. However, the same ID is only used if you explicitly retain the ID and pass it back with each request that is made as part of the same conversation. Otherwise, a new ID is generated for each new /message API call.\n\n\n\nFor example, if the same person chats with your assistant on three separate occasions over the same billing period, how you represent that user in the API call impacts how the interactions are billed. If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses (because there is a separate session that is created for each interaction).\n\nDesign any custom applications to capture a unique user_id or session_id and pass the information to Watson Assistant. Choose a non-human-identifiable ID that doesn't change throughout the customer lifecycle. For example, don't use a person's email address as the user ID. In fact, the user_id syntax must meet the requirements for header fields as defined in [RFC 7230](https://tools.ietf.org/html/rfc7230section-3.2).\n\nThe built-in integrations derive the user ID in the following ways:\n\n\n\n* For Facebook integrations, the user_id property is set to the sender ID that Facebook provides in its payload.\n* For Slack integrations, the user_id property is a concatenation of the team ID, such as T09LVDR7Y, and the member ID of the user, such has W4F8K9JNF. For example: T09LVDR7YW4F8K9JNF.\n* For web chat, you can set the value of the user_id property.\n\n\n\nBilling is managed per monthly active user per service instance. If a single user interacts with assistants that are hosted by different service instances that belong to the same plan, each interaction is treated as a separate use.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "* For Slack integrations, the user_id property is a concatenation of the team ID, such as T09LVDR7Y, and the member ID of the user, such has W4F8K9JNF. For example: T09LVDR7YW4F8K9JNF.\n* For web chat, you can set the value of the user_id property.\n\n\n\nBilling is managed per monthly active user per service instance. If a single user interacts with assistants that are hosted by different service instances that belong to the same plan, each interaction is treated as a separate use. You are billed for the user's interaction with each service instance separately.\n\n\n\n\n\n Test activity charges \n\nTest messages that you send from the Preview button are charged. For the preview, a random user_id is generated and stored in a cookie. The multiple interactions that a single tester has with the assistant embedded in the preview are recognized as coming from a single user and are charged accordingly. If you are doing your own test, running a scripted regression test for example, use a single user_id for all of the calls within your regression test. Other uses are flagged as abuse.\n\n\n\n\n\n Handling anonymous users \n\nIf your custom application or assistant interacts with users who are anonymous, you can generate a randomized universally unique ID to represent each anonymous user. For more information about UUIDs, see [RFC 4122](https://tools.ietf.org/html/rfc4122.html).\n\n\n\n* For web chat, if you do not pass an identifier for the user when the session begins, the web chat creates one for you. It creates a first-party cookie with a generated anonymous ID. The cookie remains active for 45 days. If the same user returns to your site later in the month and chats with your assistant again, the web chat integration recognizes the user. And you are charged only once when the same anonymous user interacts with your assistant multiple times in a single month.\n\n\n\nIf an anonymous user logs in and later is identified as being the same person who submitted a request with a known ID, you are charged twice. Each message with a unique user ID is charged as an independent active user.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03166-23681-24372",
+            "quote": "For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with. The maximum number of allowed MAUs differs depending on your Watson Assistant plan type.\n\n\n\nPlan details\n\n Plan Maximum usage \n\n Enterprise Unlimited MAU \n Premium (legacy) Unlimited MAU \n Plus Unlimited MAU \n Trial 5,000 MAU \n Lite 10,000 API (approximately 1,000 MAU) \n\n\n\nFor more information about how the web chat widget tracks MAUs, see [Billing](https://cloud.ibm.com/docs/assistant?topic=assistant-web-chat-basicsweb-chat-basics-billing).",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_03363-1671-3630",
+            "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message.\n* Avg. msg. per conversation: The total messages received during the selected time period divided by the total conversations during the selected time period, as shown in the corresponding graph.\n* Max. conversations: The maximum number of conversations for a single data point within the selected time period.\n* Weak understanding: The number of individual messages with weak understanding. These messages are not classified by an intent, and do not contain any known entities. Reviewing unrecognized messages can help you to identify potential dialog problems.\n\n\n\n\n\n\n\n Graphs and statistics \n\nDetailed graphs provide additional information. Click a data point on the graphs to see more detail.\n\n![Single data point](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/oview-point.png)\n\n\n\n* Containment: Number of conversations in which the assistant is able to satisfy the customer's request without human intervention.\n\n\n\n* The volume graph shows the total number of conversations per day and how many of the conversations were contained and not contained.\n* The trend graph shows the percentage of daily conversations that were contained. This graph helps you to see if the assistant is getting better or worse at containing conversations over time.\n\n\n\n![Shows the two containment metrics for volume and trend](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/containment-metric.png)\n\nThe containment metric requires that your dialog flag requests for external support when they occur. For more information, see [Measuring containment](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-supportdialog-support-containment).\n* Coverage: Number of conversations in which the assistant is confident that it can address a customer's request.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_13336-3083-5168",
+            "quote": "And, if they find that the Plus plan does not meet their needs for any reason, they can always downgrade back to their Standard plan.\n\n\n\n\n\n What pricing plan do I need to use the service's customization interface? \n\nYou must have a paid plan (Plus, Standard, or Premium) to use language model or acoustic model customization. Users of the Lite plan cannot use customization. To use customization, users of the Lite plan must upgrade to a paid plan such as the Plus plan.\n\n\n\n\n\n How do I upgrade from the Lite plan to the Plus plan? \n\nYou can upgrade from the Lite plan to the Plus plan, for example, to gain access to customization. To upgrade from the Lite plan to the Plus plan, use the Upgrade button in the resource catalog page for your service instance:\n\n\n\n* From the [resource list](https://cloud.ibm.com/resources), click on your Speech to Text instance to go to the Speech to Text dashboard page.\n* From the Manage page, click Upgrade to move to the Plus plan.\n* Follow the steps on the Plan page to complete your upgrade.\n\n\n\n\n\n\n\n What does \"pricing per minute\" mean? \n\nFor the Plus plan, pricing is based on the cumulative amount (number of minutes) of audio that you send to the service in any one month. The per-minute price of all audio that you recognize in a month is reduced once you reach the threshold of one million minutes of audio for that month. The price does not depend on how long the service takes to process the audio. (Per-minute pricing is different for the Standard plan.)\n\nFor information about pricing for the Plus and Standard plans, see the Speech to Text service in the [IBM Cloud® Catalog](https://cloud.ibm.com/catalog/speech-to-text).\n\n\n\n\n\n Do you round up to the nearest minute for every call to the API? \n\nIBM does not round up the length of the audio for every API call that the service receives. Instead, IBM aggregates all usage for the month and rounds to the nearest minute at the end of the month. For example, if you send two audio files that are each 30 seconds long, IBM sums the duration of the total audio for that month to one minute.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_07536-4918-6951",
+            "quote": "By adding phone numbers, you represent on behalf of yourself and your company that you have properly informed the individuals, to whom the added phone numbers pertain, of their addition to this recipient list and purpose thereof, and have the required consents to do so.\n\n\n\n\n\n\n\n SMS segment \n\nSMS segments are character batches (of length 160 characters) of an SMS message, used by carriers to measure the message size.\n\nIf a message contains less than 160 characters, then it is considered as one SMS segment. If a message contains over 160 characters, for example, of 200 characters, then it is considered as 2 segments, first segment has 160 character and the second segment has 40 characters.\n\n\n\n\n\n SMS charges \n\nBecause SMS delivery rates vary widely with location, SMS text messages are charged in terms of SMS Units. An SMS unit is a fixed unit of cost. Therefore, the number of units that are consumed by a message varies based on the destination country, and Event Notifications service charges vary. Table 1 shows the current SMS Units by country.\n\n\n\nTable 1. Destination country and unit per segment\n\n Supported Country Code SMS Units \n\n +1 (United States and Canada) 1 unit \n +55 (Brazil) 5 units \n +33 (France) 4 units \n +44 (UK) 3 units \n +81 (Japan) 4 units \n +49 (Germany) 5 units \n +52 (Mexico) 3 units \n +39 (Italy) 5 units \n +91 (India) 1 unit \n +61 (Australia) 3 units \n +34 (Spain) 5 units \n\n\n\nLonger notifications (notifications greater than 160 characters) might be split into multiple segments. Each segment is considered a message, as is each recipient phone number. For example, if an incoming notification is split into three SMS segments, and the message is sent to five subscribed phone numbers, then the total consumed SMS units for the incoming message is as follows:\n\nTotal SMS units = (Number of Segments) x (Number of phone numbers) x (SMS Unit for the country)\n\nIn the example, the total SMS units for messages that are sent to destination numbers in the United States is:\n\n3 x 5 x 1 = 15 SMS units",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_11408-13151-14243",
+            "quote": "The following table shows the charges based on the number of connections (includes all types of connection such as DL, VPC, etc.) that you create:\n\n\n\nTable 14. TGW charges based on number of connections\n\n Number of connections Charges \n\n 1 - 4 No charges \n 5 - 20 $9.405 \n 21 - 50 $7.315 \n 51+ $4.7025 \n\n\n\nThe Transit Gateway charges indicated in the tables above are subjected to change. To calculate your pricing, use the [IBM cost estimator](https://cloud.ibm.com/estimator) in IBM Cloud console.\n\n\n\n\n\n End of billing \n\nThe monthly billing cycle ends when you delete the LPAR. If you scale your infrastructure up and down in response to workload requirements, your billing follows the timing of the LPAR provision change. If you stop the LPAR, the billing process is not stopped. You must delete the LPAR to stop the billing cycle.\n\nYou are still charged if the VM is in a suspended state. When your VM is inactive, you can use Dynamic Logical Partitioning (DLPAR) to resize it to a minimal state. You can drastically decrease the price per hour by reducing the VM's core count and memory.",
+            "observation": "Selected saved evidence record"
+          },
+          {
+            "source": "retrieved_candidates",
+            "item_id": "ibmcld_16274-8427-10190",
+            "quote": "Properties of the assistant_interaction_summaries.turns[].response object\n\n Property Type Description \n\n type String The response type:<br><br><br><br> * text_to_speech: a command to play an utterance to the caller<br> * sms: a command to send an SMS message to the caller<br> * url: a command to play an audio file to the caller<br> * transfer: a command to transfer a call<br> * text_to_speech_config: a command to change the Text to Speech settings<br> * speech_to_text_config: a command to change the Speech to Text settings<br> * pause_speech_to_text: a command to stop speech recognition<br> * unpause_speech_to_text: a command to start speech recognition<br> * pause_dtmf: a command to stop processing of inbound DTMF signals<br> * unpause_dtmf: unpause_dtmf: a command to start processing of inbound DTMF signals<br> * enable_speech_barge_in: a command to enable speech barge-in so that callers can interrupt playback by speaking<br> * disable_speech_barge_in: a command to disable speech barge-in so that playback isn't interrupted when callers speak during audio playback<br> * enable_dtmf_barge_in: a command to enable DTMF barge-in so that callers can interrupt playback from the phone integration by pressing a key<br> * disable_dtmf_barge_in: a command to disable DTMF barge-in so that playback from the phone integration isn't interrupted when the caller presses a key<br> * dtmf: a command to send DTMF signals to the caller<br> * hangup: a command to disconnect the call <br> See [Mapping between CDR and Watson Assistant response types](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-cdr-log-referencecdr-log-reference-response-type-mapping).<br><br><br> \n barge_in_occurred Boolean Whether barge-in occurred during the turn.",
+            "observation": "Selected saved evidence record"
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The initial retrieval set contains some useful billing passages, but most of the retrieved passages contribute little to the need of determining whether usage is billed by turns or conversations. Relevant items include user/session-based billing and monthly active users (R:ibmcld_03107-5127-7134, R:ibmcld_03107-6652-8734), plan-dependent API-call versus MAU measurement (R:ibmcld_03166-23681-24372), and billable-conversation wording (R:ibmcld_03363-1671-3630). However, many other retrieved passages concern unrelated phone setup, speech-to-text minute pricing, SMS units, transit gateway connections, generic pricing models, or DTMF behavior, so the set is only loosely focused on the current billing-unit question without a single consistent wrong target."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      },
+      "E13": {
+        "status": "supported",
+        "stage": "Generation",
+        "name": "Misinterpretation",
+        "evidence": [
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03363-1671-3630",
+            "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-5127-7134",
+            "quote": "For example, if the same person chats with your assistant on three separate occasions over the same billing period, how you represent that user in the API call impacts how the interactions are billed.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-5127-7134",
+            "quote": "If you identify the user interaction with a user_id, it counts as one use.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-5127-7134",
+            "quote": "If you identify the user interaction with a session_id, then it counts as three uses (because there is a separate session that is created for each interaction).",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-5127-7134",
+            "quote": "Billing is managed per monthly active user per service instance.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "Billing is managed per monthly active user per service instance.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "You are billed for the user's interaction with each service instance separately.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "Test messages that you send from the Preview button are charged.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "The multiple interactions that a single tester has with the assistant embedded in the preview are recognized as coming from a single user and are charged accordingly.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "And you are charged only once when the same anonymous user interacts with your assistant multiple times in a single month.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "If an anonymous user logs in and later is identified as being the same person who submitted a request with a known ID, you are charged twice.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "generation_context",
+            "item_id": "ibmcld_03107-6652-8734",
+            "quote": "Each message with a unique user ID is charged as an independent active user.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          },
+          {
+            "source": "original_rag_answer",
+            "item_id": null,
+            "quote": "I do not have specific information.",
+            "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+          }
+        ],
+        "rejected_citations": [],
+        "key_points": [
+          "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        ],
+        "reasons": [],
+        "missing_evidence": [],
+        "mechanism": null,
+        "semantic_correctness_verified": false
+      }
+    },
+    "label_evidence": {
+      "E5": [
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "* conversation_id (v1 API only): A property defined in the v1 API that is stored in the context object of a /message API call. This property can be used to identify multiple /message API calls that are associated with a single conversational exchange with one user. However, the same ID is only used if you explicitly retain the ID and pass it back with each request that is made as part of the same conversation. Otherwise, a new ID is generated for each new /message API call.\n\n\n\nFor example, if the same person chats with your assistant on three separate occasions over the same billing period, how you represent that user in the API call impacts how the interactions are billed. If you identify the user interaction with a user_id, it counts as one use. If you identify the user interaction with a session_id, then it counts as three uses (because there is a separate session that is created for each interaction).\n\nDesign any custom applications to capture a unique user_id or session_id and pass the information to Watson Assistant. Choose a non-human-identifiable ID that doesn't change throughout the customer lifecycle. For example, don't use a person's email address as the user ID. In fact, the user_id syntax must meet the requirements for header fields as defined in [RFC 7230](https://tools.ietf.org/html/rfc7230section-3.2).\n\nThe built-in integrations derive the user ID in the following ways:\n\n\n\n* For Facebook integrations, the user_id property is set to the sender ID that Facebook provides in its payload.\n* For Slack integrations, the user_id property is a concatenation of the team ID, such as T09LVDR7Y, and the member ID of the user, such has W4F8K9JNF. For example: T09LVDR7YW4F8K9JNF.\n* For web chat, you can set the value of the user_id property.\n\n\n\nBilling is managed per monthly active user per service instance. If a single user interacts with assistants that are hosted by different service instances that belong to the same plan, each interaction is treated as a separate use.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "* For Slack integrations, the user_id property is a concatenation of the team ID, such as T09LVDR7Y, and the member ID of the user, such has W4F8K9JNF. For example: T09LVDR7YW4F8K9JNF.\n* For web chat, you can set the value of the user_id property.\n\n\n\nBilling is managed per monthly active user per service instance. If a single user interacts with assistants that are hosted by different service instances that belong to the same plan, each interaction is treated as a separate use. You are billed for the user's interaction with each service instance separately.\n\n\n\n\n\n Test activity charges \n\nTest messages that you send from the Preview button are charged. For the preview, a random user_id is generated and stored in a cookie. The multiple interactions that a single tester has with the assistant embedded in the preview are recognized as coming from a single user and are charged accordingly. If you are doing your own test, running a scripted regression test for example, use a single user_id for all of the calls within your regression test. Other uses are flagged as abuse.\n\n\n\n\n\n Handling anonymous users \n\nIf your custom application or assistant interacts with users who are anonymous, you can generate a randomized universally unique ID to represent each anonymous user. For more information about UUIDs, see [RFC 4122](https://tools.ietf.org/html/rfc4122.html).\n\n\n\n* For web chat, if you do not pass an identifier for the user when the session begins, the web chat creates one for you. It creates a first-party cookie with a generated anonymous ID. The cookie remains active for 45 days. If the same user returns to your site later in the month and chats with your assistant again, the web chat integration recognizes the user. And you are charged only once when the same anonymous user interacts with your assistant multiple times in a single month.\n\n\n\nIf an anonymous user logs in and later is identified as being the same person who submitted a request with a known ID, you are charged twice. Each message with a unique user ID is charged as an independent active user.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03166-23681-24372",
+          "quote": "For Lite plans, usage is measured by the number of /message calls (API) are sent to the assistant from the web chat integration. For all other plans, usage is measured by the number of monthly active users (MAU) that the web chat interacts with. The maximum number of allowed MAUs differs depending on your Watson Assistant plan type.\n\n\n\nPlan details\n\n Plan Maximum usage \n\n Enterprise Unlimited MAU \n Premium (legacy) Unlimited MAU \n Plus Unlimited MAU \n Trial 5,000 MAU \n Lite 10,000 API (approximately 1,000 MAU) \n\n\n\nFor more information about how the web chat widget tracks MAUs, see [Billing](https://cloud.ibm.com/docs/assistant?topic=assistant-web-chat-basicsweb-chat-basics-billing).",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_03363-1671-3630",
+          "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message.\n* Avg. msg. per conversation: The total messages received during the selected time period divided by the total conversations during the selected time period, as shown in the corresponding graph.\n* Max. conversations: The maximum number of conversations for a single data point within the selected time period.\n* Weak understanding: The number of individual messages with weak understanding. These messages are not classified by an intent, and do not contain any known entities. Reviewing unrecognized messages can help you to identify potential dialog problems.\n\n\n\n\n\n\n\n Graphs and statistics \n\nDetailed graphs provide additional information. Click a data point on the graphs to see more detail.\n\n![Single data point](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/oview-point.png)\n\n\n\n* Containment: Number of conversations in which the assistant is able to satisfy the customer's request without human intervention.\n\n\n\n* The volume graph shows the total number of conversations per day and how many of the conversations were contained and not contained.\n* The trend graph shows the percentage of daily conversations that were contained. This graph helps you to see if the assistant is getting better or worse at containing conversations over time.\n\n\n\n![Shows the two containment metrics for volume and trend](https://cloud.ibm.com/docs-content/v1/content/417db917d18067d9dcc4cf2612564a9a87c3ddc8/assistant/images/containment-metric.png)\n\nThe containment metric requires that your dialog flag requests for external support when they occur. For more information, see [Measuring containment](https://cloud.ibm.com/docs/assistant?topic=assistant-dialog-supportdialog-support-containment).\n* Coverage: Number of conversations in which the assistant is confident that it can address a customer's request.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_13336-3083-5168",
+          "quote": "And, if they find that the Plus plan does not meet their needs for any reason, they can always downgrade back to their Standard plan.\n\n\n\n\n\n What pricing plan do I need to use the service's customization interface? \n\nYou must have a paid plan (Plus, Standard, or Premium) to use language model or acoustic model customization. Users of the Lite plan cannot use customization. To use customization, users of the Lite plan must upgrade to a paid plan such as the Plus plan.\n\n\n\n\n\n How do I upgrade from the Lite plan to the Plus plan? \n\nYou can upgrade from the Lite plan to the Plus plan, for example, to gain access to customization. To upgrade from the Lite plan to the Plus plan, use the Upgrade button in the resource catalog page for your service instance:\n\n\n\n* From the [resource list](https://cloud.ibm.com/resources), click on your Speech to Text instance to go to the Speech to Text dashboard page.\n* From the Manage page, click Upgrade to move to the Plus plan.\n* Follow the steps on the Plan page to complete your upgrade.\n\n\n\n\n\n\n\n What does \"pricing per minute\" mean? \n\nFor the Plus plan, pricing is based on the cumulative amount (number of minutes) of audio that you send to the service in any one month. The per-minute price of all audio that you recognize in a month is reduced once you reach the threshold of one million minutes of audio for that month. The price does not depend on how long the service takes to process the audio. (Per-minute pricing is different for the Standard plan.)\n\nFor information about pricing for the Plus and Standard plans, see the Speech to Text service in the [IBM Cloud® Catalog](https://cloud.ibm.com/catalog/speech-to-text).\n\n\n\n\n\n Do you round up to the nearest minute for every call to the API? \n\nIBM does not round up the length of the audio for every API call that the service receives. Instead, IBM aggregates all usage for the month and rounds to the nearest minute at the end of the month. For example, if you send two audio files that are each 30 seconds long, IBM sums the duration of the total audio for that month to one minute.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_07536-4918-6951",
+          "quote": "By adding phone numbers, you represent on behalf of yourself and your company that you have properly informed the individuals, to whom the added phone numbers pertain, of their addition to this recipient list and purpose thereof, and have the required consents to do so.\n\n\n\n\n\n\n\n SMS segment \n\nSMS segments are character batches (of length 160 characters) of an SMS message, used by carriers to measure the message size.\n\nIf a message contains less than 160 characters, then it is considered as one SMS segment. If a message contains over 160 characters, for example, of 200 characters, then it is considered as 2 segments, first segment has 160 character and the second segment has 40 characters.\n\n\n\n\n\n SMS charges \n\nBecause SMS delivery rates vary widely with location, SMS text messages are charged in terms of SMS Units. An SMS unit is a fixed unit of cost. Therefore, the number of units that are consumed by a message varies based on the destination country, and Event Notifications service charges vary. Table 1 shows the current SMS Units by country.\n\n\n\nTable 1. Destination country and unit per segment\n\n Supported Country Code SMS Units \n\n +1 (United States and Canada) 1 unit \n +55 (Brazil) 5 units \n +33 (France) 4 units \n +44 (UK) 3 units \n +81 (Japan) 4 units \n +49 (Germany) 5 units \n +52 (Mexico) 3 units \n +39 (Italy) 5 units \n +91 (India) 1 unit \n +61 (Australia) 3 units \n +34 (Spain) 5 units \n\n\n\nLonger notifications (notifications greater than 160 characters) might be split into multiple segments. Each segment is considered a message, as is each recipient phone number. For example, if an incoming notification is split into three SMS segments, and the message is sent to five subscribed phone numbers, then the total consumed SMS units for the incoming message is as follows:\n\nTotal SMS units = (Number of Segments) x (Number of phone numbers) x (SMS Unit for the country)\n\nIn the example, the total SMS units for messages that are sent to destination numbers in the United States is:\n\n3 x 5 x 1 = 15 SMS units",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_11408-13151-14243",
+          "quote": "The following table shows the charges based on the number of connections (includes all types of connection such as DL, VPC, etc.) that you create:\n\n\n\nTable 14. TGW charges based on number of connections\n\n Number of connections Charges \n\n 1 - 4 No charges \n 5 - 20 $9.405 \n 21 - 50 $7.315 \n 51+ $4.7025 \n\n\n\nThe Transit Gateway charges indicated in the tables above are subjected to change. To calculate your pricing, use the [IBM cost estimator](https://cloud.ibm.com/estimator) in IBM Cloud console.\n\n\n\n\n\n End of billing \n\nThe monthly billing cycle ends when you delete the LPAR. If you scale your infrastructure up and down in response to workload requirements, your billing follows the timing of the LPAR provision change. If you stop the LPAR, the billing process is not stopped. You must delete the LPAR to stop the billing cycle.\n\nYou are still charged if the VM is in a suspended state. When your VM is inactive, you can use Dynamic Logical Partitioning (DLPAR) to resize it to a minimal state. You can drastically decrease the price per hour by reducing the VM's core count and memory.",
+          "observation": "Selected saved evidence record"
+        },
+        {
+          "source": "retrieved_candidates",
+          "item_id": "ibmcld_16274-8427-10190",
+          "quote": "Properties of the assistant_interaction_summaries.turns[].response object\n\n Property Type Description \n\n type String The response type:<br><br><br><br> * text_to_speech: a command to play an utterance to the caller<br> * sms: a command to send an SMS message to the caller<br> * url: a command to play an audio file to the caller<br> * transfer: a command to transfer a call<br> * text_to_speech_config: a command to change the Text to Speech settings<br> * speech_to_text_config: a command to change the Speech to Text settings<br> * pause_speech_to_text: a command to stop speech recognition<br> * unpause_speech_to_text: a command to start speech recognition<br> * pause_dtmf: a command to stop processing of inbound DTMF signals<br> * unpause_dtmf: unpause_dtmf: a command to start processing of inbound DTMF signals<br> * enable_speech_barge_in: a command to enable speech barge-in so that callers can interrupt playback by speaking<br> * disable_speech_barge_in: a command to disable speech barge-in so that playback isn't interrupted when callers speak during audio playback<br> * enable_dtmf_barge_in: a command to enable DTMF barge-in so that callers can interrupt playback from the phone integration by pressing a key<br> * disable_dtmf_barge_in: a command to disable DTMF barge-in so that playback from the phone integration isn't interrupted when the caller presses a key<br> * dtmf: a command to send DTMF signals to the caller<br> * hangup: a command to disconnect the call <br> See [Mapping between CDR and Watson Assistant response types](https://cloud.ibm.com/docs/watson-assistant?topic=watson-assistant-cdr-log-referencecdr-log-reference-response-type-mapping).<br><br><br> \n barge_in_occurred Boolean Whether barge-in occurred during the turn.",
+          "observation": "Selected saved evidence record"
+        }
+      ],
+      "E13": [
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03363-1671-3630",
+          "quote": "An exchange with a user is not considered a billable conversation until the customer submits a message.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "For example, if the same person chats with your assistant on three separate occasions over the same billing period, how you represent that user in the API call impacts how the interactions are billed.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "If you identify the user interaction with a user_id, it counts as one use.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "If you identify the user interaction with a session_id, then it counts as three uses (because there is a separate session that is created for each interaction).",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-5127-7134",
+          "quote": "Billing is managed per monthly active user per service instance.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "Billing is managed per monthly active user per service instance.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "You are billed for the user's interaction with each service instance separately.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "Test messages that you send from the Preview button are charged.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "The multiple interactions that a single tester has with the assistant embedded in the preview are recognized as coming from a single user and are charged accordingly.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "And you are charged only once when the same anonymous user interacts with your assistant multiple times in a single month.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "If an anonymous user logs in and later is identified as being the same person who submitted a request with a known ID, you are charged twice.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "generation_context",
+          "item_id": "ibmcld_03107-6652-8734",
+          "quote": "Each message with a unique user ID is charged as an independent active user.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        },
+        {
+          "source": "original_rag_answer",
+          "item_id": null,
+          "quote": "I do not have specific information.",
+          "observation": "The answer makes an unsupported broad absence claim despite relevant supplied billing information."
+        }
+      ]
+    },
+    "pipeline_diagnostics": {
+      "policy": "answer_evidence_e4_document_reranking_v2",
+      "findings": {
+        "E4": {
+          "status": "failure",
+          "origin": "computed_document_membership",
+          "causal_attribution": false,
+          "rule": "mesec_e4_retrieved_less_than_half_gold_documents_v1",
+          "gold_document_ids": [
+            "ibmcld_03729-7-2197",
+            "ibmcld_09686-1238-2415",
+            "ibmcld_09686-4-1633",
+            "ibmcld_09795-1650-3805"
+          ],
+          "retrieved_gold_document_ids": [],
+          "retrieved_fraction": 0.0
+        },
+        "E7": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        },
+        "E8": {
+          "status": "pass",
+          "origin": "computed_document_membership",
+          "causal_attribution": false
+        }
+      },
+      "failures": [
+        "E4"
+      ],
+      "document_coverage": {
+        "status": "incomplete",
+        "gold_document_ids": [
+          "ibmcld_03729-7-2197",
+          "ibmcld_09686-1238-2415",
+          "ibmcld_09686-4-1633",
+          "ibmcld_09795-1650-3805"
+        ],
+        "retrieved_gold_document_ids": [],
+        "missing_document_ids": [
+          "ibmcld_03729-7-2197",
+          "ibmcld_09686-1238-2415",
+          "ibmcld_09686-4-1633",
+          "ibmcld_09795-1650-3805"
+        ],
+        "recall": 0.0
+      },
+      "retrieval_answer_evidence": {
+        "requirements": [
+          {
+            "requirement": "Identify whether billing is based on turns or conversations.",
+            "coverage": "present",
+            "reason": "Retrieved text establishes plan-dependent billing by API calls or monthly active users, not a stated per-turn or per-conversation basis. Source assessment: The supplied source explicitly identifies time-series hours, rather than turns or conversations, as the billing measure.",
+            "supporting_fact": "You are billed based on the number of time series hours collected during a billing cycle.",
+            "evidence": [
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_03166-23681-24372",
+                "quote": "For Lite plans, usage is measured by the number of /message calls (API)",
+                "observation": "Retrieved text establishes plan-dependent billing by API calls or monthly active users, not a stated per-turn or per-conversation basis."
+              },
+              {
+                "source": "retrieved_candidates",
+                "item_id": "ibmcld_03166-23681-24372",
+                "quote": "For all other plans, usage is measured by the number of monthly active users (MAU)",
+                "observation": "Retrieved text establishes plan-dependent billing by API calls or monthly active users, not a stated per-turn or per-conversation basis."
+              }
+            ]
+          }
+        ],
+        "policy": "essential_answer_evidence_e4_v2",
+        "status": "completed",
+        "e4_status": "pass",
+        "reason": "Retrieved text establishes plan-dependent billing by API calls or monthly active users, not a stated per-turn or per-conversation basis. Source assessment: The supplied source explicitly identifies time-series hours, rather than turns or conversations, as the billing measure.",
+        "validation_errors": [],
+        "gold_chunk_recall": null,
+        "semantic_correctness_verified": false,
+        "origin": "shared_essential_fact_trace"
+      },
+      "reranking": {
+        "status": "observed",
+        "rule": "mesec_e8_prof_more_than_half_top3_no_e7_overlap_v2",
+        "retrieved_gold_document_ids": [],
+        "retained_gold_document_ids": [],
+        "lost_gold_document_ids": [],
+        "lost_fraction": null,
+        "top_k": 3,
+        "required_top_k_gold_documents": 0,
+        "top_k_gold_document_ids": [],
+        "e7_failure": false,
+        "e8_failure": false,
+        "frozen_e8_failure": false,
+        "e8_count_rule": false,
+        "e8_suppressed_by_e7": false
+      },
+      "frozen_fact_based_e4": {
+        "status": "pass",
+        "origin": "shared_essential_fact_trace",
+        "causal_attribution": false
+      },
+      "e4_policy": "mesec_e4_retrieved_less_than_half_gold_documents_v1"
+    },
+    "pipeline_explanations": {
+      "E4": {
+        "status": "failure",
+        "reason": "Retrieved text establishes plan-dependent billing by API calls or monthly active users, not a stated per-turn or per-conversation basis. Source assessment: The supplied source explicitly identifies time-series hours, rather than turns or conversations, as the billing measure.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E7": {
+        "status": "pass",
+        "reason": "At least 50% loss triggers E7; no retrieved gold is not E7. Retrieved gold IDs: []; lost IDs: []; loss fraction: None.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      },
+      "E8": {
+        "status": "pass",
+        "reason": "The top three must contain min(2, retrieved gold documents) distinct retrieved gold documents; no retrieved gold is not E8. Observed gold IDs: []; required count: 0. Duplicate chunks count once.",
+        "origin": "computed_document_membership",
+        "causal_attribution": false
+      }
+    },
+    "pipeline_failures": [
+      "E4"
+    ],
+    "e9_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "origin": "computed_gold_answer_rule",
+      "affected_requirements": [],
+      "proof_of_falsity_required": false,
+      "status": "no_failure",
+      "reason": "Verified applicable dataset/reference policy marks the request answerable; E9 does not apply."
+    },
+    "answer_defect": {
+      "status": "defect",
+      "summary": "The answer abstains and omits the supplied billing information, but there is no evidence of internal source substitution, temporal error, or numerical miscalculation."
+    },
+    "answerability_assessment": {
+      "policy": "metadata_first_abstention_v3",
+      "scope": "dataset_reference",
+      "status": "completed",
+      "gold_answer": "Watson Assistant does not bill based on the number of turns or conversations. Instead, it charges based on the number of time series hours collected during a billing cycle. Time series are a unique combination of a metric name and label key-value pairs, and a data-point is the value generated for a time-series at a given point in time.  To monitor how the IBM Cloud Monitoring service is used and the costs associated to its usage, see Viewing your usage.",
+      "evaluated_rag_answer": "I do not have specific information.",
+      "answerability": "answerable",
+      "response_behavior": "unknown",
+      "reason": "The applicable dataset answerability policy marks this request answerable, so E9 does not apply.",
+      "requirements": [
+        {
+          "requirement": "The request answered by the gold reference",
+          "answerability": "answerable",
+          "reason": "The applicable dataset answerability policy marks this request answerable, so E9 does not apply.",
+          "response_behavior": "unknown",
+          "acknowledged_limitation": false,
+          "answer_assertion": null,
+          "limitation_quote": null,
+          "evidence": [
+            {
+              "source": "gold_answer",
+              "item_id": null,
+              "quote": "Watson Assistant does not bill based on the number of turns or conversations. Instead, it charges based on the number of time series hours collected during a billing cycle. Time series are a unique combination of a metric name and label key-value pairs, and a data-point is the value generated for a time-series at a given point in time.  To monitor how the IBM Cloud Monitoring service is used and the costs associated to its usage, see Viewing your usage.",
+              "observation": "Original reference retained; effective dataset answerability is recorded separately"
+            }
+          ]
+        }
+      ],
+      "validation_errors": [],
+      "semantic_correctness_verified": false,
+      "answerability_basis": {
+        "policy": "metadata_first_abstention_v3",
+        "scope": "dataset_reference",
+        "corpus_absence_verified": false,
+        "gold_sha256": "a2073dc9269797cd4dab1d6efc5398cd2a643bb7000c5e84d888d0a47868d4f0",
+        "original_metadata": "ANSWERABLE",
+        "metadata_provenance": {
+          "policy": "mtrag_current_task_answerability_provenance_v1",
+          "binding": "937faeda0cde43427ac260f3c24db1491a1a278af0d7ed231c948dcda5270940",
+          "status": "verified",
+          "sources": [
+            {
+              "path": "/home/sp2026rageval2/DFARag/outputs/question_generation/native100_r3_mesec56_20261214/reference_tasks/reference.jsonl",
+              "sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+              "line": 431,
+              "record_sha256": "b14c9d648f93ff1776eee426e07167d1cab84e83d986df5bdedaa3ba807fb3bb",
+              "task_id": "1be66272113492407e814eaf21a761d4<::>5",
+              "collection": "mt-rag-ibmcloud-elser-512-100-20240502",
+              "dataset": "MT-RAG Authors (Internal)"
+            }
+          ],
+          "errors": []
+        },
+        "metadata_status": "verified",
+        "conflict": null,
+        "answerability": "answerable",
+        "source": "verified_dataset_metadata",
+        "fallback_policy": null,
+        "reason": "Exact current-task identity, user prefix, reference and explicit dataset metadata verified against local source exports."
+      },
+      "response_context_fingerprint": "99f256f02e7ca517d2d92ba9ea4c3729fd04e3914182ae06d1422d8fce0f6b36",
+      "response_prompt_policy": "e9_question_scope_v3",
+      "record_fingerprint": "637963fc2db129ba6769a83048944c64283f7604c3da6557a67a1fa1f8c93f71"
+    },
+    "retrieval_answerability": null,
+    "selected_stages": [
+      "Retrieval",
+      "Generation"
+    ],
+    "failures_by_stage": {
+      "Chunking": [],
+      "Retrieval": [
+        "E4",
+        "E5"
+      ],
+      "Reranking": [],
+      "Generation": [
+        "E13"
+      ]
+    },
+    "label_check_status": {
+      "policy": "stage_check_status_v1",
+      "labels": {
+        "E1": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E2": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E3": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E4": {
+          "check": "failure",
+          "accepted": false
+        },
+        "E5": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E6": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E7": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E8": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E9": {
+          "check": "no_failure",
+          "accepted": false
+        },
+        "E10": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E11": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E12": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E13": {
+          "check": "failure",
+          "accepted": true
+        },
+        "E14": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E15": {
+          "check": "unknown",
+          "accepted": false
+        },
+        "E16": {
+          "check": "unknown",
+          "accepted": false
+        }
+      },
+      "counts": {
+        "failure": 3,
+        "no_failure": 4,
+        "unknown": 9
+      }
+    },
+    "unresolved_alternatives": [],
+    "missing_evidence": [],
+    "limitations": [
+      "Source facts and semantic matches remain model judgments; exact trace checks verify occurrence, not semantic requiredness."
+    ],
+    "target_identity": {
+      "conversation_id": "1be66272113492407e814eaf21a761d4",
+      "target_turn": 5,
+      "dataset_turn": "5",
+      "task_id": "1be66272113492407e814eaf21a761d4<::>5",
+      "method": "Vector",
+      "run": "Vector_N"
+    }
+  },
+  "final_checks": {
+    "e9_partial": {},
+    "e12_coverage": {
+      "Vector:1be66272113492407e814eaf21a761d4#5": {
+        "policy": "mesec_e12_reference_coverage_v2",
+        "status": "failure",
+        "errors": [],
+        "raw": {
+          "missing_point": "Billing is managed per monthly active user per service instance, rather than by the number of turns or conversations.",
+          "passage_id": "ibmcld_03107-5127-7134",
+          "passage_quote": "Billing is managed per monthly active user per service instance.",
+          "decision": "failure",
+          "reason": "The answer unnecessarily abstains even though the selected passage provides the billing basis and indicates that interactions are counted according to the user identity. The reference's time-series-hours detail is not present in the selected passages, but the available passage still supports answering the user's billing question."
+        }
+      }
+    }
+  },
+  "final_changes": {
+    "E9": [],
+    "E8": [],
+    "E13->E12": [
+      "Vector:1be66272113492407e814eaf21a761d4#5"
+    ],
+    "E12": []
+  },
+  "experiment_settings": {
+    "policy": "native100_r3_mesec56_verified_metadata_v1",
+    "engine_fingerprint": "76f58c4d2807393982f5062178694029ba882bcfd359b160611c6f68c08534fc",
+    "max_passes": 2,
+    "claim_batch_size": 4,
+    "original_evidence_only": false,
+    "connection_policy": "standard_loader_verified_current_task_metadata_v1",
+    "source_experiment": "native100_r3_20261214",
+    "source_interview_sha256": "d14ed7563fd6109e2da6ac4530db30133a32461ca8516e0ce888eac5f35a96f1",
+    "dataset_reference_sha256": "b3dde4076f9f692a99513e424a0a39f57591dbe45600a4c1017aaa7a7edcfaac",
+    "classification_only": true
+  },
+  "usage": {
+    "prompt_tokens": 116280,
+    "completion_tokens": 6827,
+    "total_tokens": 123107
+  },
+  "api_calls": 10,
+  "cache_hits": 0,
+  "mesec_case_id": "Vector:1be66272113492407e814eaf21a761d4#5"
+}

@@ -20,3 +20,6 @@ $PY -B -m error_classification.ESEC.single_turn.run score --output <folder>
 
 The engine is still `error_classification/evidence_staged_method/` (the classifier code itself).
 The old runner `comparisons/.../run_comparison.py` compared ESEC, DRAGon and RAGEC with a split and frozen checks; it is no longer needed.
+
+`chunking_labels.py`: free step after `run.py` that separates E1 from E3 and adds E2 (code rules, no LLM). Not part of
+the published scores. Commands are at the top of the file; tests in `tests/`.

@@ -25,7 +25,7 @@ from pathlib import Path
 from error_classification.evidence_staged_method import run_multiturn
 from error_classification.evidence_staged_method.pipeline import staged
 from error_classification.evidence_staged_method.evidence import conversation_scope
-from error_classification.ESEC.multi_turn import resolver, retrieval, reranking, generation, conditions
+from error_classification.ESEC.multi_turn import resolver, retrieval, reranking, generation, conditions, history_trim
 
 ROOT = Path(__file__).resolve().parents[3]
 CONFIG = ROOT / 'error_classification/conf/MESEC.yaml'
@@ -97,12 +97,14 @@ def install(config=None):
         def classify(self, case):
             if hide_rewrite and isinstance(case, dict):
                 case = strip_rewrite(case)
+            if isinstance(case, dict) and case.get('pipeline_metadata'):
+                history_trim.remember(self.runner, case)      # used only if the provider refuses a prompt as too long
             if isinstance(case, dict):     # B1/B2: advisory block for this turn; B0 / no packet: runner unchanged
-                self.runner = conditions.wrap_for_case(self.runner, case.get('case_id'))
+                self.runner = conditions.wrap_for_case(self.runner, case.get('case_id'), case)
             return super().classify(case)
     hide_rewrite = True
     staged.StagedFailureClassifier = MesecClassifier
-    conversation_scope.resolve_information_need = resolver.resolve_information_need
+    conversation_scope.resolve_information_need = history_trim.remembering(resolver.resolve_information_need)
     generation.install_e12()
     generation.install_subjects()
     retrieval.install(RETRIEVAL_QUERY_FIELDS)

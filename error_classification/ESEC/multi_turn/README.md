@@ -43,3 +43,6 @@ Input file, history sidecar, answerability tasks, model, budget and output folde
 automatically. Each run needs a new output folder: change `run.output` or pass `--output`.
 
 Tests (synthetic only): `PYTHONPATH=. .venvs/ragchecker-official/bin/python -B -m unittest discover -s error_classification/ESEC/multi_turn/tests -t .`
+
+## Finding a prompt
+`prompt_map.py` names every LLM prompt by its job (STEP1_UNDERSTAND_REQUEST ... STEP9_FINAL_CHECK_E12_COVERAGE) and points at the file and function or text constant where each part is written. Print it with `python -m error_classification.ESEC.multi_turn.prompt_map`; `tests/test_prompt_map.py` checks it against prompts really sent (saved in `result/error_classification_other/comparison/classification_prompts/full_example/`).

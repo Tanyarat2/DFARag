@@ -25,4 +25,4 @@ RAGEC can also run next to ESEC: `python -m error_classification.ESEC.single_tur
     --mode dry-run|execute --cases all|ID,ID --output FOLDER
 ```
 Saved RAGEC result (235 cases): `dataset/singleturn/RAGEC/ragec_gpt56luna_dragonball.json`; metrics in
-`result/error_classification/ESEC_dragonball/metrics.md`. Tests: `tests/test_ragec_original.py`.
+`result/error_classification_other/ESEC_dragonball/metrics.md`. Tests: `tests/test_ragec_original.py`.

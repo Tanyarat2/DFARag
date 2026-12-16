@@ -15,7 +15,6 @@ Classifies **why an original RAG answer failed**, using the E1–E16 taxonomy. O
 | `ESEC/DEFINITIONS_vs_paper.md` | Our E1–E16 meanings vs the RAGEC paper. |
 | `conf/` | **All settings:** `SESEC.yaml`, `MESEC.yaml`, `RAGEC.yaml` (edit these), `esec_engine_lock.json` (options + file checksums of the locked engine, esec_engine_v2). |
 | `RAGEC/` | Baseline: the original RAGEC (paper code, unchanged, through `adapter.py`). |
-| `evaluation/` | Dragon Ball split maker and scoring helpers. |
 
 ## Kept because other code needs them (do not move or rename)
 

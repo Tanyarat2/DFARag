@@ -1,0 +1,244 @@
+{
+  "status": "approved",
+  "approved_by": "user",
+  "date": "2026-12-07",
+  "run": "raptor20_b0_luna_r1",
+  "what": "B0 multi-turn ESEC pilot on Failure_data/Raptor.json (20 turns), history sidecar",
+  "model": "openai/gpt-5.6-luna",
+  "budget_usd": 2.0,
+  "r1_status": "used ($0.876)",
+  "r2": {
+    "status": "used ($0.707 r2 + $0.152 r2b_turn1 = $0.859)",
+    "date": "2026-12-07",
+    "run": "raptor20_mtv1_luna_r2",
+    "what": "mt_v1 (unanswerable_shortcut + core-need resolver) with --answerability-tasks, cache reused from r1",
+    "budget_usd": 1.1
+  },
+  "r3": {
+    "status": "used ($0.749)",
+    "approved_by": "user (\"go r3 $1.2\")",
+    "date": "2026-12-08",
+    "run": "ESEC_mtrag_raptor",
+    "what": "MESEC (all changes always on, query rewrite hidden) on Failure_data/Raptor.json, 20 turns",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 1.2,
+    "output": "result/error_classification/ESEC_mtrag_raptor"
+  },
+  "raptor25_r1": {
+    "status": "used ($1.20)",
+    "approved_by": "user (\"go raptor25 $1.2\")",
+    "date": "2026-12-08",
+    "run": "ESEC_mtrag_raptor25",
+    "what": "MESEC on the new Failure_data/Raptor.jsonl (25 turns, 2026-12-08 export), recorded generation_history sidecar",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 1.2,
+    "output": "result/error_classification/ESEC_mtrag_raptor25"
+  },
+  "raptor25_r1b": {
+    "status": "used ($1.60)",
+    "approved_by": "user (\"go raptor25 +$1.6\")",
+    "date": "2026-12-08",
+    "run": "ESEC_mtrag_raptor25_b",
+    "what": "Finish the 25-turn MESEC run: new folder, --reuse-cache-from ESEC_mtrag_raptor25 (cached calls not paid again)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 1.6,
+    "output": "result/error_classification/ESEC_mtrag_raptor25_b"
+  },
+  "e9_partial_r1": {
+    "status": "used ($0.004)",
+    "approved_by": "user (\"go E9 partial\")",
+    "date": "2026-12-09",
+    "what": "e9_partial.py on ESEC_mtrag_raptor25_b PARTIAL turns (1 luna call each)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.1
+  },
+  "raptor25_r1c": {
+    "status": "used ($0.124)",
+    "approved_by": "user (\"go raptor 2 turns\")",
+    "date": "2026-12-09",
+    "run": "ESEC_mtrag_raptor25_c",
+    "what": "MESEC on the 2 Raptor turns missing from ESEC_mtrag_raptor25_b (f0d30863#3, f1121a39#1)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.5,
+    "output": "result/error_classification/ESEC_mtrag_raptor25_c"
+  },
+  "e8_llm_r1": {
+    "status": "used ($0.0275)",
+    "approved_by": "user (\"go E8 llm\")",
+    "date": "2026-12-09",
+    "what": "e8_llm.py on ESEC_mtrag_raptor25_final, 25 turns, 1 luna call each",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.3
+  },
+  "cost_test_r1": {
+    "status": "approved",
+    "approved_by": "user (2026-12-09 cost test, ~$0.6 total with B2-H)",
+    "date": "2026-12-09",
+    "what": "MESEC --claim-batch-size 8 on 5 Raptor turns, compare cost/labels with ESEC_mtrag_raptor25_b (batch 4)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.5,
+    "output": "result/error_classification/ESEC_mtrag_raptor25_costtest_batch8"
+  },
+  "raptor_n_changed_r1": {
+    "status": "approved",
+    "approved_by": "user (\"ใช้ RAG_N เป็นข้อมูลหลัก and for raptor check for the turn that was change and rerun that\")",
+    "date": "2026-12-10",
+    "what": "MESEC B0 + finalize on the only Raptor_N turn whose content changed vs Failure_data/Raptor.jsonl (f0d30863#3); the other 22 differ only in metadata",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.3,
+    "output": "result/multi_turn/b0/runs/raptor_n_changed1"
+  },
+  "raptor_n_b2gen_r1": {
+    "status": "approved",
+    "approved_by": "user (\"ok while waiting lets do the b2 now\", 2026-12-11; plan stated: QG ~$0.4 + MESEC B2 ~$0.7)",
+    "date": "2026-12-11",
+    "what": "MESEC B0+B2 (condition B2, lean packets from b2_hypothesis_probe/runs/raptor_n_gen_r2, profile mtrag_gen) on the 18 Raptor_N turns with packets, then finalize",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.8,
+    "output": "result/multi_turn/b2/runs/raptor_n_b2gen_r1"
+  },
+  "raptor_n_b2gen_r1b": {
+    "status": "approved",
+    "approved_by": "user (\"ok go run the remaining 7 turns\", 2026-12-11)",
+    "date": "2026-12-11",
+    "what": "MESEC B0+B2 on the 7 Raptor_N packet turns left when raptor_n_b2gen_r1 hit its $0.80 budget",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.6,
+    "output": "result/multi_turn/b2/runs/raptor_n_b2gen_r1b"
+  },
+  "raptor_n_b0_repeat18_r1": {
+    "status": "approved",
+    "approved_by": "user (\"ok run b0 again on the 18 turns\", 2026-12-11)",
+    "date": "2026-12-11",
+    "what": "MESEC B0 run again on the 18 Raptor_N turns that have B2 packets, to measure run-to-run variation of luna (no B2)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.6,
+    "output": "result/multi_turn/b0/runs/raptor_n_b0_repeat18_r1"
+  },
+  "raptor_n_b0_batch8_rest15_r1": {
+    "status": "approved",
+    "approved_by": "user (\"go ก\", 2026-12-11)",
+    "run": "result/multi_turn/b0/runs/raptor_n_b0_batch8_rest15_r1",
+    "what": "MESEC B0 batch 8 on the 15 Raptor_N turns not in raptor_n_b0_repeat18_r1 (same config)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 1.4
+  },
+  "raptor_n_b2genv2_r1": {
+    "status": "approved",
+    "approved_by": "user (\"go ก\", 2026-12-11)",
+    "run": "result/multi_turn/b2/runs/raptor_n_b2genv2_r1",
+    "what": "MESEC B2 (mtrag_gen_v2, lean finding v2 packets) batch 8 on all 23 Raptor_N turns",
+    "evidence": "question_generation/b2_hypothesis_probe/runs/raptor_n_gen_v2_r2/b2_packets_lean_findingv2.json",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 2.0
+  },
+  "raptor_n_b2genv2_r1b": {
+    "status": "approved",
+    "approved_by": "user (\"ok run that\", 2026-12-11)",
+    "run": "result/multi_turn/b2/runs/raptor_n_b2genv2_r1b",
+    "what": "MESEC B2 v2 on the 1 missing Raptor_N turn f1121a39#1 (r1 stopped at 22/23 when the session ended), same config",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.2
+  },
+  "raptor_n_b2genv5_r1": {
+    "status": "used ($1.730)",
+    "approved_by": "user (\"go run mesec b2 v5 on raptor\", 2026-12-11)",
+    "run": "result/multi_turn/b2/runs/raptor_n_b2genv5_r1",
+    "what": "MESEC B2 (mtrag_gen_v5, lean finding v2 packets) batch 8 on all 23 Raptor_N turns",
+    "evidence": "question_generation/b2_hypothesis_probe/runs/raptor_n_gen_v5_r1/b2_packets_lean_v2finding.json",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 2.5
+  },
+  "raptor_n_b1_r1": {
+    "status": "used ($1.838)",
+    "approved_by": "user (\"go run mesec b1 on raptor\", 2026-12-12)",
+    "run": "result/error_classification/b1/multi_turn/runs/raptor_n_b1_r1",
+    "what": "MESEC B1 (Xie, teammate coverage) batch 8 on all 23 Raptor_N turns",
+    "evidence": "question_generation/b1_xie_method/b1_packages/mtrag_raptor_n/b1_packets.json",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 2.5
+  },
+  "raptor_n_b2genv6_r1": {
+    "status": "used ($1.609)",
+    "approved_by": "user (\"go run mesec b2 v6 on raptor\", 2026-12-12)",
+    "run": "result/multi_turn/b2/runs/raptor_n_b2genv6_r1",
+    "what": "MESEC B2 (mtrag_gen_v6, lean finding v2 packets) batch 8 on all 23 Raptor_N turns",
+    "evidence": "question_generation/b2_hypothesis_probe/runs/raptor_n_gen_v6_r1/b2_packets_lean_v2finding.json",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 2.5
+  },
+  "raptor_n_e14_check_r1": {
+    "status": "used ($0.145)",
+    "approved_by": "user (\"go run e14 check on raptor\", 2026-12-12)",
+    "what": "whole-answer E14 experiment on 23 Raptor_N turns for B0, B1, B2 v6; total cap $0.60 (0.20 per condition)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.2,
+    "output": "result/multi_turn/e14_experiment/raptor_r1"
+  },
+  "open_models_raptor4_b0_r1": {
+    "status": "approved",
+    "approved_by": "user (\"go run both models on the 4 raptor cases\", 2026-12-12)",
+    "what": "MESEC B0 with qwen/qwen3-30b-a3b-instruct-2507 and qwen/qwen4-35b-a3b on the 4 Raptor cases of test_set_16; technical check, choose by technical errors not F1",
+    "model": [
+      "qwen/qwen3-30b-a3b-instruct-2507",
+      "qwen/qwen4-35b-a3b"
+    ],
+    "budget_usd": 0.2,
+    "budget_per_model_usd": 0.1,
+    "output": "result/multi_turn/open_models/"
+  },
+  "open_model_qwen4_35b_r2": {
+    "status": "used",
+    "date": "2026-12-12",
+    "approved_by": "user (\"go run qwen4-35b on the 4 raptor cases again\")",
+    "what": "MESEC B0, 4 Raptor cases of test_set_16, output limit 16000 (run_open_model.py)",
+    "model": "qwen/qwen4-35b-a3b",
+    "budget_usd": 0.15,
+    "run": "raptor4_b0_qwen4_35b_r2",
+    "reported_cost_usd": 0.087775034
+  },
+  "raptor_n_b0_out16k_cut13_r1": {
+    "status": "used ($1.462)",
+    "date": "2026-12-12",
+    "approved_by": "user (\"increase token and rerun 13 case of luna\")",
+    "what": "MESEC B0, 13 Raptor turns cut at 7,000 output tokens, output limit 16,000 (run_long_output.py)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 1.6,
+    "run": "raptor_n_b0_out16k_cut13_r1"
+  },
+  "raptor_n_b1_out16k_cut12_r1": {
+    "status": "used ($1.514)",
+    "date": "2026-12-12",
+    "approved_by": "user (\"yes do that pls\", B1 cut turns + B2 v8, at most $5.80 in all)",
+    "what": "MESEC, output limit 16,000 (run_long_output.py)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 1.9,
+    "run": "raptor_n_b1_out16k_cut12_r1"
+  },
+  "raptor_n_b2genv8_out16k_r1": {
+    "status": "used ($2.187)",
+    "date": "2026-12-12",
+    "approved_by": "user (\"yes do that pls\", B1 cut turns + B2 v8, at most $5.80 in all)",
+    "what": "MESEC, output limit 16,000 (run_long_output.py)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 3.2,
+    "run": "raptor_n_b2genv8_out16k_r1"
+  },
+  "raptor_n_e14_check_b2v8_r1": {
+    "status": "used ($0.043)",
+    "approved_by": "user (\"do that pls\", 2026-12-13)",
+    "what": "locked whole-answer E14 check on 23 Raptor_N turns, B2 v8 only, one run; B0/B1 verdicts reused from raptor_r1 (same prompts)",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.1,
+    "output": "result/multi_turn/e14_experiment/raptor_out16k_r1/B2"
+  },
+  "raptor_n_e14_focus_NAB_r1": {
+    "status": "used ($0.076)",
+    "approved_by": "user (2026-12-13: \"also can u run the one that we got best result on other test set ...\", in reply to the N/A/B request of at most $0.15)",
+    "what": "locked E14 check, B2 v8 packets N / A / B, 23 Raptor_N turns, once each; total cap $0.15",
+    "model": "openai/gpt-5.6-luna",
+    "budget_usd": 0.05,
+    "output": "result/multi_turn/e14_experiment/raptor_out16k_focus_r1",
+    "choice_rule": "highest micro F1 after the check; tie: fewer wrong E14; tie: smaller packet"
+  }
+}

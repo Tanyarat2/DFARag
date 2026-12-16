@@ -13,11 +13,14 @@
 version: MESEC
 run:
   # A flag typed in the terminal wins over these. Paid calls need --execute in the terminal.
-  input: Failure_data/Raptor.jsonl     # 25 turns, 2026-12-08 export (old 20-turn Raptor.json is in the trash)
-  history_evidence: error_classification/ESEC/multi_turn/raptor/history_evidence_raptor25.json
+  # Defaults = RAG_N Raptor (22 turns, main mtRAG data). Other RAGs: pass --input result/multi_turn/b0/inputs_rag_n/<RAG>_genhist.jsonl
+  # and --history-evidence error_classification/ESEC/multi_turn/<rag>/history_evidence_<rag>_n_genhist.json.
+  # Old default (until 2026-12-15): root Failure_data/Raptor.jsonl + history_evidence_raptor25.json (25 turns, before RAG_N).
+  input: dataset/Failure_data/Raptor.jsonl
+  history_evidence: error_classification/ESEC/multi_turn/raptor/history_evidence_raptor_n.json
   answerability_tasks: dataset/mtrag_reference/generation_tasks/reference.jsonl
   all_cases: true
-  output: result/multi_turn/b0/runs/raptor25_new   # must be a new folder each run; final per-RAG file: result/multi_turn/b0/error_classification_{RAG}.json
+  output: result/multi_turn/b0/runs/raptor_n_new   # must be a new folder each run; final per-RAG file: result/multi_turn/b0/error_classification_{RAG}.json
   model: openai/gpt-5.6-luna
   api_base_url: https://openrouter.ai/api/v1
   api_key_env: JEV_API_KEY

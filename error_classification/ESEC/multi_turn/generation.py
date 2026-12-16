@@ -54,8 +54,8 @@ from error_classification.evidence_staged_method.evidence import generation_clai
 from error_classification.evidence_staged_method.evidence import answer_provenance as ap
 from error_classification.evidence_staged_method.evidence.fact_map import catalog
 from error_classification.evidence_staged_method.evidence.history_evidence import enabled
-from error_classification.ESEC.multi_turn.prompts import (E12_EXTENDED, OLD_INSTRUCTION, NEW_INSTRUCTION,
-                                              OLD_OMISSION, NEW_OMISSION)
+from error_classification.ESEC.multi_turn.prompts import (E12_EXTENDED, STEP6_7_E12_RULE_ENGINE_TEXT, STEP6_7_E12_RULE_MESEC_TEXT,
+                                              STEP7_E12_OMISSION_ENGINE_TEXT, STEP7_E12_OMISSION_MESEC_TEXT)
 
 E12_POLICY = 'mt_v1_e12_extended_v2'
 CORRECT_PART_ERROR = 'E12 requires a validated correctly answered part of the requested need'
@@ -136,7 +136,7 @@ def _categories():
 def install_e12():
     if _FROZEN_E12:
         return
-    if OLD_INSTRUCTION not in multiturn_generation.INSTRUCTIONS or OLD_OMISSION not in reliability.OMISSION_INSTRUCTIONS:
+    if STEP6_7_E12_RULE_ENGINE_TEXT not in multiturn_generation.INSTRUCTIONS or STEP7_E12_OMISSION_ENGINE_TEXT not in reliability.OMISSION_INSTRUCTIONS:
         raise RuntimeError('Frozen E12 instruction text not found; refusing to patch')
     _FROZEN_E12.update(FAILURE_CATEGORIES=labels.FAILURE_CATEGORIES,
                    add_omission_contract=reliability.add_omission_contract,
@@ -148,8 +148,8 @@ def install_e12():
             module.FAILURE_CATEGORIES = new
         if getattr(module, 'findings_from_claims', None) is _FROZEN_E12['findings_from_claims']:
             module.findings_from_claims = findings_from_claims
-    multiturn_generation.INSTRUCTIONS = multiturn_generation.INSTRUCTIONS.replace(OLD_INSTRUCTION, NEW_INSTRUCTION)
-    reliability.OMISSION_INSTRUCTIONS = reliability.OMISSION_INSTRUCTIONS.replace(OLD_OMISSION, NEW_OMISSION)
+    multiturn_generation.INSTRUCTIONS = multiturn_generation.INSTRUCTIONS.replace(STEP6_7_E12_RULE_ENGINE_TEXT, STEP6_7_E12_RULE_MESEC_TEXT)
+    reliability.OMISSION_INSTRUCTIONS = reliability.OMISSION_INSTRUCTIONS.replace(STEP7_E12_OMISSION_ENGINE_TEXT, STEP7_E12_OMISSION_MESEC_TEXT)
     reliability.add_omission_contract = add_omission_contract
     multiturn_generation.add_omission_contract = add_omission_contract
     reliability.omission_errors = omission_errors

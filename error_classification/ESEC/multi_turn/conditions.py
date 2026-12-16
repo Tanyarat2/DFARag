@@ -23,6 +23,7 @@ from pathlib import Path
 import sys
 from urllib.parse import quote
 
+
 ROOT = Path(__file__).resolve().parents[3]
 POLICY = 'mesec_condition_evidence_v1'
 CONDITIONS = ('B0', 'B1', 'B2')
@@ -95,7 +96,9 @@ def digest(value):
 def render(stage, prompt, diagnostics):
     """The prompt the classifier sees under a condition (same text as the single-turn condition classifier)."""
     U, _ = _adapter()
-    if diagnostics and stage.startswith(U.DIAGNOSTIC_STAGES) and any(diagnostics.values()):
+    if not stage.startswith(U.DIAGNOSTIC_STAGES):
+        return prompt
+    if diagnostics and any(diagnostics.values()):
         return prompt + U.ADVISORY_MARKER + U.ADVISORY_RULES + U.render_diagnostics(diagnostics)
     return prompt
 
@@ -105,7 +108,8 @@ class AdvisoryRunner:
     def __init__(self, delegate, diagnostics, condition):
         object.__setattr__(self, '_delegate', delegate)
         object.__setattr__(self, '_diagnostics', deepcopy(diagnostics))
-        object.__setattr__(self, '_tag', dict(policy=POLICY, condition=condition, evidence_sha256=digest(diagnostics)))
+        tag = dict(policy=POLICY, condition=condition, evidence_sha256=digest(diagnostics))
+        object.__setattr__(self, '_tag', tag)
         object.__setattr__(self, 'prompt_audit', [])
 
     def __getattr__(self, name):
@@ -147,7 +151,7 @@ def configure(condition, evidence_path=None):
     return STATE
 
 
-def wrap_for_case(runner, case_id):
+def wrap_for_case(runner, case_id, case=None):
     """The runner a turn is classified with: unchanged for B0 or a turn without a packet."""
     packet = STATE['packages'].get(case_id)
     return runner if not packet else AdvisoryRunner(runner, packet, STATE['condition'])

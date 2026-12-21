@@ -1,0 +1,87 @@
+\appendix
+\section{Failure Labels and Evidence}
+\label{app:labels}
+\begin{table}[tb]\centering\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lrr@{}}\toprule
+Stage & Labels & Diagnostic target\\\midrule
+Chunking & E1--E3 & Size and context boundaries\\
+Retrieval & E4--E6 & Coverage and relevance\\
+Reranking & E7--E8 & Retention and ranking\\
+Generation & E9--E16 & Answer behavior\\
+\bottomrule\end{tabular}
+\caption{Stage mapping for the failure labels. Chunking is assessed on DragonBall only.}\label{tab:map}\end{table}
+\section{Evidence Rules and Worked Example}
+\label{app:rules}
+
+\paragraph{Retrieval and reranking.}
+The multi-turn classifier includes document-count checks for retrieval and reranking. E4 indicates that fewer than half of the reference documents were retrieved. E7 indicates that at least half of the retrieved gold documents were dropped before generation. The archived mtRAG baseline runs document an E8 rule for gold retrieved but absent from the selected context. The multi-turn implementation also contains a kept-gold variant with a rank check. The single-turn classifier traces missing facts at the fact level and checks chunking using the full documents.
+
+\paragraph{Generation and final checks.}
+For a factual claim, the classifier distinguishes missing support (E10), supported evidence applied incorrectly (E13), and a supported claim that answers a different request (E14). A required fact present in the selected passages but omitted from the answer can support E12. The multi-turn final checks also examine substantive answers on partially answerable turns, unnecessary abstention, and completeness. These rules were informed by labelled RAPTOR and HippoRAG cases.
+
+\paragraph{B1 example.}
+In a saved case about alternatives to a fixed salary, the original answer recommends a hybrid compensation model. B1 found an answering span for a sub-question about alternatives to fixed pay. It found no answering span for a sub-question comparing hourly pay with fixed salary. These judgments tell the classifier where to look. Whether the original request actually required that comparison still depends on the original question and available evidence.
+
+
+\section{Answer Screening}\label{app:judge}
+Let $r$ denote the reference-based rating on a scale of 1 to 10 and $f$ the fraction of extracted statements supported by the selected passages. We combine the normalized rating and support using their harmonic mean.
+\begin{equation}
+q=r/10,\qquad
+\phi=
+\begin{cases}
+2qf/(q+f), & q+f>0,\\
+0, & q+f=0.
+\end{cases}
+\end{equation}
+When statement support is unavailable, we use $\phi=q$.
+
+Let $I=1$ indicate full abstention according to the IDK judge, and $I\in\{0,0.5\}$ indicate other responses. Using the dataset answerability $a$, the conditioned score is
+\begin{equation}
+s=
+\begin{cases}
+0, & a\in A,\ I=1,\\
+\phi, & a\in A,\ I\ne1,\\
+1, & a\in U,\ I=1,\\
+0, & a\in U,\ I\ne1,\\
+\phi, & a\text{ unknown},
+\end{cases}
+\end{equation}
+where $A$ contains answerable and partially answerable turns, and $U$ contains unanswerable and conversational turns. We flag an answer when $s<0.7$. The harmonic combination, cutoff, and conversational-turn handling are project adaptations. The judge selects cases for review. Failure labels are assigned in the later attribution step.
+
+\section{First-Turn Selection}\label{app:first}
+\begin{table}[tb]\centering\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+System & Openings & Flagged & Retained\\\midrule
+RAPTOR & 27 & 6 & 5\\
+HippoRAG & 81 & 31 & 27\\
+Vector & 110 & 21 & 14\\
+Self-RAG & 110 & 32 & 28\\
+\midrule Total & 328 & 90 & 74\\
+\bottomrule\end{tabular}
+\caption{Turn-1 records on the four archived runs. Flagged opening answers span 49 distinct source conversations. Retained opening answers span 45.}\label{tab:first}\end{table}
+
+We count each system's first answer once per conversation. All 74 retained first turns were flagged by the judge. Counts of distinct conversations use the union of conversation IDs across systems.
+\section{System Configurations}
+All four conversational configurations list Qwen3-8B as the answer generator. The Vector system uses cosine similarity with text-embedding-3-small. RAPTOR uses tree-based retrieval with Multi-QA MPNet. HippoRAG uses a knowledge graph and personalized PageRank with NV-Embed-v2. These three configurations use BGE-Reranker-v2-m3 for selection. The Self-RAG configuration uses dense retrieval with Contriever-MSMARCO and lists Self-RAG Llama2-7B for selection. \section{Per-Label Results}\label{app:detail}
+Table~\ref{tab:labelscores} shows how gains vary within a stage. For generation, B2F leads on E9 and B1 on E13. E15 has only two positive examples, so a single prediction can substantially change its F1.
+\begin{table}[tb]\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Failure & B0 & B1 & B2W & B2F\\\midrule
+E4 & .960 & .960 & .960 & .960\\
+E5 & .137 & .190 & .159 & .222\\
+E6 & .167 & .176 & .235 & .158\\
+E7 & .930 & .930 & .930 & .930\\
+E8 & .840 & .840 & .840 & .840\\
+E9 & .860 & .871 & .893 & .904\\
+E10 & .417 & .424 & .423 & .387\\
+E12 & .624 & .627 & .630 & .630\\
+E13 & .450 & .509 & .488 & .480\\
+E14 & .189 & .270 & .316 & .260\\
+E15 & .333 & .800 & .500 & .333\\
+\bottomrule\end{tabular}
+\caption{Luna 6 per-label F1 in the final multi-turn comparison. E11 and E16 had no displayed per-label F1. }\label{tab:labelscores}
+\end{table}
+
+

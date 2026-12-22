@@ -8,9 +8,14 @@ A follow-up can make the user's intended product explicit. If the chatbot still 
 
 We ask whether adapting questions to previous replies improves failure attribution over checking a fixed set of sub-questions. We extend a single-turn taxonomy to conversational requests, annotate 285 system responses, and compare four evidence conditions. We evaluate the failure type, its pipeline stage, and the number of questions generated.
 \section{Related Work}
-\citet{leung2026ragec} identify 16 RAG failure types. We adapt their taxonomy to dialogue and draw on RAGChecker's claim-level analysis \citep{ru2024ragchecker} to distinguish unsupported statements from supported answers to the wrong request. We combine mtRAG's conversational assessment \citep{katsis2025mtrag} with statement verification from RAGAs \citep{es2024ragas} to select answers for review.
+\paragraph{Evaluating conversational answers.}
+RAGAS checks whether the retrieved passages support individual statements in an answer \citep{es2024ragas}. ARES trains lightweight judges to assess context relevance, answer faithfulness, and answer relevance \citep{saadfalcon2024ares}. In a conversation, an answer can be faithful to a passage yet address the wrong request. The mtRAG benchmark evaluates answers in light of earlier turns \citep{katsis2025mtrag}. We combine its conversational assessment with the statement-level faithfulness check from RAGAS to select answers for human review.
 
-Static coverage tests which sub-questions a response answers \citep{xie2025subquestion}. Interactive evaluation uses replies to guide further questions \citep{kim2025interviewer,yu2024kieval}. Our workflow draws on verification questions \citep{dhuliawala2024cove} and the idea of selecting questions by their expected value \citep{rao2018good}. It uses information gain to choose among probes \citep{hu2024uot}. Each observation informs attribution of the original answer.
+\paragraph{Attributing failures across turns.}
+In simulated conversations where users reveal requirements gradually, \citet{laban2026lost} find that models often persist with mistaken early assumptions. This raises a diagnostic question for RAG systems. Did an early assumption lead retrieval toward the wrong documents, or did the generator misinterpret relevant evidence? We adapt the 16 failure types of \citet{leung2026ragec} to conversational requests and draw on RAGChecker's claim-level analysis \citep{ru2024ragchecker} to trace errors through the original execution.
+
+\paragraph{Probing for diagnostic evidence.}
+Static coverage checks which sub-questions a saved response answers \citep{xie2025subquestion}. Interactive evaluation uses replies to guide subsequent questions \citep{kim2025interviewer,yu2024kieval}. We draw on verification questions \citep{dhuliawala2024cove} and the idea of ranking questions by the expected value of their answers \citep{rao2018good}. Our workflow uses expected information gain \citep{hu2024uot} to select a probe that can distinguish competing explanations for the original failure.
 \section{Data and Annotation}
 \begin{figure*}[t]\centering
 \includegraphics[width=.88\textwidth]{figures/study_pipeline.pdf}

@@ -51,11 +51,11 @@ We generate core, background, and follow-up sub-questions in one batch. On later
 \paragraph{B2W: Dynamic Workflow.}
 On mtRAG, an intent check reads the user's messages without seeing the answer. It restates the request and probes the generator with and without prior history when available. The adaptive stage selects the question with the highest expected information gain about candidate failures, adapting \citet{hu2024uot} to one-step selection. Both stages share a six-question budget.
 
-Figure~\ref{fig:workflow} shows the mtRAG procedure. For candidate question $u$, the workflow considers two outcomes $o$: whether the reply contains the target information. Let $p_e$ denote the current probability of failure label $e$, and $p_{e|o,u}$ its probability after observing outcome $o$. The expected reduction in uncertainty for each label is
+Figure~\ref{fig:workflow} shows the mtRAG procedure. An LLM first assigns each candidate label a prior probability from the trace. For candidate question $u$, the workflow considers two outcomes $o$: whether the reply contains the target information. Let $p_e$ denote the current probability of failure label $e$, and $p_{e|o,u}$ its probability after observing outcome $o$. The expected reduction in uncertainty for each label is
 \begin{equation}
  I_e(u)=H(p_e)-\sum_o P(o\mid u)H(p_{e|o,u}),
 \end{equation}
-where $H$ is binary entropy in bits. The probabilities guide question selection and are withheld from the final classifier.
+where $H$ is binary entropy in bits. The workflow then selects the candidate question that maximizes the summed reduction $\sum_e I_e(u)$. The probabilities guide question selection and are withheld from the final classifier.
 
 On mtRAG the generator answers using the same five passages. The assessor compares each reply with the original answer and code verifies quotations. The classifier receives questions, verified excerpts, and findings. The question generator and reply assessor receive neither human labels nor reference answers. The failure classifier can use reference material to check whether a proposed explanation fits the original trace. This separation matters because providing the expected answer to the question generator could reveal which fact to ask about. DragonBall skips the intent check and allows fresh retrieval (Appendix~\ref{app:b2w}).
 \begin{figure*}[t]\centering
@@ -71,7 +71,7 @@ The mtRAG allocation assigns 97 cases to development and 188 to held-out evaluat
 \paragraph{Classifiers and conditions.}
 All conditions retain B0 inputs. Luna 5.6 classifies DragonBall cases. Luna 6 and Qwen3-32B classify mtRAG turns. For Luna 6, B1 and B2W use a revised prompt requiring verification and explicit attribution of evidence. Qwen uses the original advisory prompt. B0 receives no supplementary evidence.
 \paragraph{Evaluation metrics.}
-A prediction can identify the right stage while confusing the failure types within it. For example, both misinterpretation (E13) and contextual misalignment (E14) map to generation. Multiple labels in the same stage contribute one positive category decision per turn. We score detailed labels (E1--E16 on DragonBall, E4--E16 on mtRAG) and distinct pipeline stages per turn. We compute
+A prediction can identify the right stage while confusing the failure types within it. For example, both misinterpretation (E13) and contextual misalignment (E14) map to generation. Multiple labels in the same stage contribute one positive category decision per turn. On DragonBall the classifier returns one main label per case, chosen by rules where they apply and otherwise by the model. On mtRAG it reports every supported label. We score detailed labels (E1--E16 on DragonBall, E4--E16 on mtRAG) and distinct pipeline stages per turn. We compute
 \begin{equation}
  F_1=\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}.
 \end{equation}

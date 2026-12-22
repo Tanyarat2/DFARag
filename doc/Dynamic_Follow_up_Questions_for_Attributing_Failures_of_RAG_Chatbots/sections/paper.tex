@@ -27,8 +27,11 @@ DragonBall is part of RAGEval \citep{zhu2025rageval}. We use 235 matched cases w
 \paragraph{Conversational cases.}
 We evaluate Vector, RAPTOR \citep{sarthi2024raptor}, HippoRAG 2 \citep{gutierrez2025hipporag}, and Self-RAG \citep{asai2024selfrag} on mtRAG. For each system and conversation, we select the earliest qualifying error. The 285 cases span 106 conversations. Of 328 opening answers, 90 were flagged and 74 retained (Appendix~\ref{app:first}).
 
-\paragraph{Screening and annotation.}
-Qwen3-32B \citep{yang2025qwen} assesses faithfulness, appropriateness, and completeness. We combine the rating with statement support and adjust for answerability and abstention (Appendix~\ref{app:judge}). Scores below 0.7 trigger review. Three annotators independently inspect the question, answer, retrieved and reranked passages, and reference documents and answer. We retain each label selected by at least two reviewers. Multiple labels can apply to the same response. We compute agreement separately for each binary label, then average across labels for each pair of reviewers. Mean per-label Cohen's $\kappa$ \citep{cohen1960} ranges from 0.750 to 0.922 across system and reviewer pairs.
+\paragraph{Answer screening.}
+Qwen3-32B \citep{yang2025qwen} rates faithfulness, appropriateness, and completeness using the mtRAG rubric \citep{katsis2025mtrag}. We combine the normalized rating and RAGAS statement support \citep{es2024ragas} using their harmonic mean, then adjust for answerability and abstention. Scores below 0.7 trigger review (Appendix~\ref{app:judge}). The judge selects answers for review. The failure classifier subsequently predicts which errors occurred.
+
+\paragraph{Human annotation and agreement.}
+Three annotators independently review the dialogue, answer, retrieved and reranked passages, reference documents, and reference answer. We retain each failure label selected by at least two annotators. A turn can have several labels. Before consensus, we compute pairwise Cohen's $\kappa$ \citep{cohen1960} separately for each binary label. Frequency-weighted means range from 0.750 to 0.922 across systems and pairs (Appendix~\ref{app:agreement}).
 \section{Method}
 \subsection{Task definition}
 For turn $t$, let $x_t=(q_t,h_t,a_t,R_t,S_t)$ denote the question, history shown to the generator, original answer, retrieved passages, and selected passages. The classifier uses reference evidence $g_t$ to identify the facts required by the request. Each probing method supplies additional observations $z_t$. We predict

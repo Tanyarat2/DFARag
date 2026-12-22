@@ -11,7 +11,30 @@ E7 discards at least half of the retrieved reference documents. E8 ranks useful 
 \paragraph{Generation.}
 E9 answers when abstention is warranted or abstains despite sufficient evidence. E10 introduces an unsupported claim. E11 relies on prior model knowledge over supplied evidence. E12 omits a required fact available in the selected passages. E13 misinterprets evidence. E14 gives supported information for a different conversational need. E15 contradicts the timeline established by the dialogue or passages. E16 copies, converts, or calculates a quantity incorrectly.
 \section{Answer Screening}\label{app:judge}
-Let $q$ be the reference-based rating divided by ten and $f$ the fraction of supported statements. Use $s=2qf/(q+f)$, with zero for a zero denominator and $s=q$ if support is unavailable. For answerable or partially answerable turns, full abstention sets $s=0$. For unanswerable or conversational turns, only full abstention earns 1 and other answers receive 0.
+The mtRAG judge assigns one reference-based rating from 1 to 10 \citep{katsis2025mtrag}. RAGAS extracts statements $S$ and checks which subset $V$ the passages support \citep{es2024ragas}.
+\begin{equation}
+q=\frac{\mathrm{RB}_{\mathrm{LLM}}}{10},\qquad
+f=\mathrm{RL}_{F}=\frac{|V|}{|S|}\quad (|S|>0).
+\end{equation}
+We combine these signals as follows.
+\begin{equation}
+\phi =
+\begin{cases}
+q & |S|=0,\\
+0 & |S|>0,\ q+f=0,\\
+2qf/(q+f) & \text{otherwise}.
+\end{cases}
+\end{equation}
+Let $d=1$ when the IDK judge detects full abstention and $d=0$ otherwise, including partial abstention. Let $A$ denote answerable or partially answerable turns and $U$ unanswerable or conversational turns. Given answerability $a$, our final score is
+\begin{equation}
+s =
+\begin{cases}
+(1-d)\phi & a\in A,\\
+d & a\in U,\\
+\phi & a\text{ unknown}.
+\end{cases}
+\end{equation}
+We flag $s<0.7$ as incorrect. The combination rule, cutoff, and treatment of conversational and unknown turns are project-specific adaptations.
 \section{First-Turn Selection}\label{app:first}
 \begin{table}[tb]\centering\small
 \setlength{\tabcolsep}{3.5pt}
@@ -48,17 +71,34 @@ E15 & .333 & .800 & .500 & .333\\
 \end{table}
 
 \section{Workflow Details}\label{app:b2w}
-For ambiguous requests the intent check tests one plausible reading and marks it as such. It does not update label probabilities. On mtRAG the adaptive stage targets E10 and E12--E16. For each candidate the model estimates the probability of finding the target information and the resulting label probabilities. The alternative outcome preserves the prior in expectation. An unverifiable reply leaves the prior unchanged. On DragonBall the workflow also tests chunking and retrieval and treats unverifiable replies as missing evidence.
+The intent check tests one plausible reading without updating label probabilities. Adaptive probes target E10 and E12--E16 on mtRAG. The model estimates the chance of a positive finding and the corresponding posterior. The complementary posterior preserves the prior in expectation. Unverified replies leave the prior unchanged on mtRAG and count as missing evidence on DragonBall, which also tests chunking and retrieval.
 
-The workflow stops when the six-question budget is exhausted, no candidate passes validation, the best expected gain falls below 0.02 bits, or no label probability remains between 0.15 and 0.85. Across 284 turns, the intent stage asked questions on 270 turns with Luna and 262 with Qwen. Adaptive probing occurred on 143 and 55 turns, respectively.
+Probing stops after six questions, when no candidate passes validation, when expected gain falls below 0.02 bits for all candidates, or when no probability lies between 0.15 and 0.85. Of 284 turns, the intent stage probed 270 with Luna and 262 with Qwen. The adaptive stage probed 143 and 55, respectively.
 
 \paragraph{Evidence validation.}
-The intent check grounds its interpretation in the user's wording. For an adaptive probe, the assessor compares the reply with the original answer and identifies excerpts supporting its finding. Code checks whether each excerpt occurs in the cited text. A quotation can pass this check and still refer to a different entity. The final classifier therefore checks the interpretation against the user request and the original evidence.
-\paragraph{Prompt sensitivity.}
-The initial prompt presents observations as suggestions. The revised Luna prompt requires the classifier to check each observation against the original material and name any item used in its reasoning. B0 receives the same input under either prompt. On Qwen, no question was asked on 18 turns and no assessment passed quotation checks on 142 turns. Where no observation was available, the classifier received the B0 input. Independent inference can still yield different labels.
-
+Code checks quotations against the source text. The revised Luna prompt also requires checking each finding against the original request and naming the evidence used. Qwen asked no question on 18 turns and returned no verified assessment on 142 others. Missing observations trigger the B0 input.
 \paragraph{Model identifiers.}
 Luna 5.6 and Luna 6 refer to \path{openai/gpt-5.6-luna} and \path{openai/gpt-6-luna} with high reasoning effort. Qwen refers to \path{qwen/qwen3-32b}. The workflow uses the classifier model for question generation and reply assessment.
 
+\section{Inter-Annotator Agreement}\label{app:agreement}
+Before selecting the earliest failure, we match reviews by system, conversation, and turn. Table~\ref{tab:kappa} includes turns where both reviewers recorded labels or explicitly marked no failure.
+\begin{table}[ht]\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lrrr@{}}\toprule
+System & A--B & A--C & B--C\\\midrule
+RAPTOR & .899 (24) & .828 (24) & .816 (24)\\
+HippoRAG 2 & .922 (90) & .885 (86) & .873 (86)\\
+Self-RAG & .819 (99) & .774 (99) & .810 (104)\\
+Vector & .858 (85) & .859 (84) & .750 (102)\\
+\bottomrule\end{tabular}
+\caption{Frequency-weighted mean of per-label Cohen's $\kappa$ for each annotator pair. Parentheses give the number of eligible turns.}\label{tab:kappa}
+\end{table}
+
+For label $e$, let $p_o$ be observed agreement and $p_c$ the agreement expected from the two annotators' marginal selection rates \citep{cohen1960}. We compute
+\begin{equation}
+\kappa_e=\frac{p_o-p_c}{1-p_c},\qquad
+\bar{\kappa}=\frac{\sum_e w_e\kappa_e}{\sum_e w_e}.
+\end{equation}
+The weight $w_e$ counts turns where either reviewer selected $e$. We omit undefined values ($p_c=1$).
 \section{Worked Example of Scoring}\label{app:example}
-For the CIS example in Section~\ref{sec:analysis}, the human labels are E7, E8 and E14. B0 and B1 recover two labels, add one and miss one. Their example-level F1 is $4/(4+1+1)=0.667$. B2W recovers all three and adds two, giving $6/(6+2)=0.750$. At category level, each set reduces to reranking and generation, so all three receive 1.0. This illustrates how a change in detailed attribution can disappear after grouping. The main micro F1 pools counts across turns before computing the ratio.
+In Section~\ref{sec:analysis}, B0 and B1 recover two of three labels and add one, giving F1 of $4/6=0.667$. B2W recovers all three and adds two, giving $6/8=0.750$. All sets reduce to reranking and generation, so category F1 is 1.0 for each.

@@ -1,0 +1,151 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "candidates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "probe_type": {
+            "enum": [
+              "direct_retrieval",
+              "controlled_reformulation",
+              "reference_history",
+              "reference_explicit",
+              "evidence_verification",
+              "answer_coverage"
+            ]
+          },
+          "target_ids": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "hypothesis_ids": {
+            "type": "array",
+            "items": {
+              "enum": [
+                "F1",
+                "F2",
+                "F3",
+                "F4"
+              ]
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "information_need": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "predictions": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "hypothesis_id": {
+                  "enum": [
+                    "F1",
+                    "F2",
+                    "F3",
+                    "F4"
+                  ]
+                },
+                "observation": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "assumptions": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "distinction": {
+                  "type": "string",
+                  "pattern": "\\S"
+                }
+              },
+              "required": [
+                "hypothesis_id",
+                "observation",
+                "assumptions",
+                "distinction"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 1
+          },
+          "evidence_refs": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "pattern": "\\S"
+            },
+            "minItems": 1,
+            "uniqueItems": true
+          },
+          "origins": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "value": {
+                  "type": "string",
+                  "pattern": "\\S"
+                },
+                "source_refs": {
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "pattern": "\\S"
+                  },
+                  "minItems": 1,
+                  "uniqueItems": true
+                },
+                "use": {
+                  "enum": [
+                    "premise",
+                    "reported",
+                    "questioned"
+                  ]
+                }
+              },
+              "required": [
+                "value",
+                "source_refs",
+                "use"
+              ],
+              "additionalProperties": false
+            },
+            "minItems": 0
+          }
+        },
+        "required": [
+          "question",
+          "probe_type",
+          "target_ids",
+          "hypothesis_ids",
+          "information_need",
+          "predictions",
+          "evidence_refs",
+          "origins"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 2,
+      "maxItems": 3
+    }
+  },
+  "required": [
+    "candidates"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,217 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "input.schema.json",
+  "type": "object",
+  "properties": {
+    "dataset": {
+      "enum": [
+        "Dragonball",
+        "mtRAG"
+      ]
+    },
+    "parent_case_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "maxLength": 32
+    },
+    "parent_snapshot_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "maxLength": 32
+    },
+    "parent_snapshot_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "eligibility_status": {
+      "enum": [
+        "eligible",
+        "provisional",
+        "ineligible"
+      ]
+    },
+    "trace": {
+      "$ref": "#/$defs/trace"
+    }
+  },
+  "required": [
+    "dataset",
+    "parent_case_id",
+    "parent_snapshot_id",
+    "parent_snapshot_sha256",
+    "eligibility_status",
+    "trace"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "trace": {
+      "type": "object",
+      "properties": {
+        "q0": {
+          "type": "string",
+          "minLength": 1
+        },
+        "history_status": {
+          "enum": [
+            "recorded",
+            "unknown",
+            "unavailable"
+          ]
+        },
+        "H": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "turn_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$",
+                    "maxLength": 32
+                  },
+                  "role": {
+                    "enum": [
+                      "user",
+                      "assistant"
+                    ]
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "turn_id",
+                  "role",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "a0": {
+          "type": "string"
+        },
+        "q_ret_status": {
+          "enum": [
+            "recorded",
+            "unavailable"
+          ]
+        },
+        "q_ret": {
+          "anyOf": [
+            {
+              "type": "string",
+              "minLength": 1
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "r0_status": {
+          "enum": [
+            "recorded",
+            "partial",
+            "unknown",
+            "unavailable"
+          ]
+        },
+        "R0": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "passage_id": {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{32}$",
+                    "maxLength": 32
+                  },
+                  "rank": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "passage_id",
+                  "rank",
+                  "text"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "c0_status": {
+          "enum": [
+            "verified",
+            "inferred",
+            "unavailable"
+          ]
+        },
+        "C0": {
+          "anyOf": [
+            {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "ordinal": {
+                    "type": "integer",
+                    "minimum": 1
+                  },
+                  "passage_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[0-9a-f]{32}$",
+                      "maxLength": 32
+                    }
+                  },
+                  "effective_text": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "ordinal",
+                  "passage_ids",
+                  "effective_text"
+                ],
+                "additionalProperties": false
+              }
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "q0",
+        "history_status",
+        "H",
+        "a0",
+        "q_ret_status",
+        "q_ret",
+        "r0_status",
+        "R0",
+        "c0_status",
+        "C0"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

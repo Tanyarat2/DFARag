@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "owner": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "enum": [
+            "mtRAG",
+            "Dragonball"
+          ]
+        },
+        "parent_case_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "maxLength": 32
+        },
+        "parent_snapshot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "maxLength": 32
+        },
+        "parent_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "condition_id": {
+          "enum": [
+            "B2-fixed",
+            "B2-adaptive"
+          ]
+        },
+        "variant": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "maxLength": 32
+        },
+        "repeat_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "dataset",
+        "parent_case_id",
+        "parent_snapshot_id",
+        "parent_snapshot_sha256",
+        "condition_id",
+        "variant",
+        "run_id",
+        "repeat_index"
+      ],
+      "additionalProperties": false
+    },
+    "sequence": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "question_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "maxLength": 32
+    },
+    "question": {
+      "type": "string",
+      "pattern": "\\S"
+    },
+    "probe_type": {
+      "enum": [
+        "direct_retrieval",
+        "controlled_reformulation",
+        "reference_history",
+        "reference_explicit",
+        "evidence_verification",
+        "answer_coverage"
+      ]
+    },
+    "context_policy": {
+      "enum": [
+        "fresh",
+        "original_history",
+        "original_trace",
+        "own_history",
+        "q0_only"
+      ]
+    },
+    "execution_status": {
+      "enum": [
+        "completed",
+        "incomplete",
+        "failed"
+      ]
+    },
+    "status": {
+      "enum": [
+        "observed",
+        "partial",
+        "failed"
+      ]
+    },
+    "response": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "q_ret_status": {
+      "enum": [
+        "recorded",
+        "unavailable"
+      ]
+    },
+    "q_ret": {
+      "anyOf": [
+        {
+          "type": "string",
+          "minLength": 1
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "r0_status": {
+      "enum": [
+        "recorded",
+        "partial",
+        "unknown",
+        "unavailable"
+      ]
+    },
+    "R0": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "passage_id": {
+                "type": "string",
+                "pattern": "^[0-9a-f]{32}$",
+                "maxLength": 32
+              },
+              "rank": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "passage_id",
+              "rank",
+              "text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "c0_status": {
+      "enum": [
+        "verified",
+        "inferred",
+        "unavailable"
+      ]
+    },
+    "C0": {
+      "anyOf": [
+        {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "ordinal": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "passage_ids": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{32}$",
+                  "maxLength": 32
+                }
+              },
+              "effective_text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "ordinal",
+              "passage_ids",
+              "effective_text"
+            ],
+            "additionalProperties": false
+          }
+        },
+        {
+          "type": "null"
+        }
+      ]
+    },
+    "reported_values": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source_ref": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "text",
+          "source_ref"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "reported_claims": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "source_ref": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "text",
+          "source_ref"
+        ],
+        "additionalProperties": false
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    }
+  },
+  "required": [
+    "owner",
+    "sequence",
+    "question_id",
+    "question",
+    "probe_type",
+    "context_policy",
+    "execution_status",
+    "status",
+    "response",
+    "q_ret_status",
+    "q_ret",
+    "r0_status",
+    "R0",
+    "c0_status",
+    "C0",
+    "reported_values",
+    "reported_claims"
+  ],
+  "additionalProperties": false
+}

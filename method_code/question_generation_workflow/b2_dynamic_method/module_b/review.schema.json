@@ -1,0 +1,101 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "maxLength": 32
+    },
+    "pairs": {
+      "type": "array",
+      "items": {
+        "type": "array",
+        "items": {
+          "enum": [
+            "F1",
+            "F2",
+            "F3",
+            "F4"
+          ]
+        },
+        "minItems": 2,
+        "maxItems": 2,
+        "uniqueItems": true
+      },
+      "minItems": 0,
+      "uniqueItems": true
+    },
+    "origin_coverage": {
+      "type": "boolean"
+    },
+    "presuppositions_grounded": {
+      "type": "boolean"
+    },
+    "meaning_preserved": {
+      "type": "boolean"
+    },
+    "referents_grounded": {
+      "type": "boolean"
+    },
+    "answerable": {
+      "type": "boolean"
+    },
+    "nonredundant": {
+      "type": "boolean"
+    },
+    "self_contained": {
+      "type": "boolean"
+    },
+    "context_compatible": {
+      "type": "boolean"
+    },
+    "independently_verifiable": {
+      "type": "boolean"
+    },
+    "unsettled": {
+      "type": "boolean"
+    },
+    "value_uses": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": {
+        "type": "object",
+        "properties": {
+          "value": {
+            "type": "string",
+            "pattern": "\\S"
+          },
+          "use": {
+            "enum": [
+              "premise",
+              "reported",
+              "questioned"
+            ]
+          }
+        },
+        "required": [
+          "value",
+          "use"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "candidate_id",
+    "pairs",
+    "origin_coverage",
+    "presuppositions_grounded",
+    "meaning_preserved",
+    "referents_grounded",
+    "answerable",
+    "nonredundant",
+    "self_contained",
+    "context_compatible",
+    "independently_verifiable",
+    "unsettled",
+    "value_uses"
+  ],
+  "additionalProperties": false
+}

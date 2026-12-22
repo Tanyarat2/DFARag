@@ -1,0 +1,122 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "candidate_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$",
+      "maxLength": 32
+    },
+    "draft": {
+      "$ref": "candidates.schema.json#/properties/candidates/items"
+    },
+    "generation_step": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "generation_order": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    },
+    "parent": {
+      "type": "object",
+      "properties": {
+        "dataset": {
+          "enum": [
+            "mtRAG",
+            "Dragonball"
+          ]
+        },
+        "parent_case_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "maxLength": 32
+        },
+        "parent_snapshot_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "maxLength": 32
+        },
+        "parent_snapshot_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$",
+          "maxLength": 64
+        },
+        "condition_id": {
+          "enum": [
+            "B2-fixed",
+            "B2-adaptive",
+            "B1-AC"
+          ]
+        },
+        "variant": {
+          "type": "string",
+          "pattern": "\\S"
+        },
+        "run_id": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{32}$",
+          "maxLength": 32
+        },
+        "repeat_index": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": [
+        "dataset",
+        "parent_case_id",
+        "parent_snapshot_id",
+        "parent_snapshot_sha256",
+        "condition_id",
+        "variant",
+        "run_id",
+        "repeat_index"
+      ],
+      "additionalProperties": false
+    },
+    "context_policy": {
+      "enum": [
+        "fresh",
+        "q0_only",
+        "original_history",
+        "original_trace",
+        "own_history"
+      ]
+    },
+    "prompt_revision": {
+      "type": "string",
+      "minLength": 1
+    },
+    "request_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "question_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    },
+    "prediction_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "maxLength": 64
+    }
+  },
+  "required": [
+    "candidate_id",
+    "draft",
+    "generation_step",
+    "generation_order",
+    "parent",
+    "context_policy",
+    "prompt_revision",
+    "request_sha256",
+    "question_sha256",
+    "prediction_sha256"
+  ],
+  "additionalProperties": false
+}

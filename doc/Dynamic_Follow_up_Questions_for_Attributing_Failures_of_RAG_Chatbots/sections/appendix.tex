@@ -1,54 +1,17 @@
 \appendix
-\section{Failure Labels and Evidence}
-\label{app:labels}
-\begin{table}[tb]\centering\small
-\setlength{\tabcolsep}{4pt}
-\begin{tabular}{@{}lrr@{}}\toprule
-Stage & Labels & Diagnostic target\\\midrule
-Chunking & E1--E3 & Size and context boundaries\\
-Retrieval & E4--E6 & Coverage and relevance\\
-Reranking & E7--E8 & Retention and ranking\\
-Generation & E9--E16 & Answer behavior\\
-\bottomrule\end{tabular}
-\caption{Stage mapping for the failure labels. Chunking is assessed on DragonBall only.}\label{tab:map}\end{table}
-\section{Evidence Rules and Worked Example}
-\label{app:rules}
+\section{Multi-Turn Failure Definitions}\label{app:labels}
+We interpret the taxonomy of \citet{leung2026ragec} against the current request, including constraints from earlier turns. We exclude E1--E3 because mtRAG lacks the original documents needed to assess chunk boundaries.
 
-\paragraph{Retrieval and reranking.}
-The multi-turn classifier includes document-count checks for retrieval and reranking. E4 indicates that fewer than half of the reference documents were retrieved. E7 indicates that at least half of the retrieved gold documents were dropped before generation. The archived mtRAG baseline runs document an E8 rule for gold retrieved but absent from the selected context. The multi-turn implementation also contains a kept-gold variant with a rank check. The single-turn classifier traces missing facts at the fact level and checks chunking using the full documents.
+\paragraph{Retrieval.}
+E4 misses required reference evidence. E5 retrieves passages with little relevance to the request. E6 shifts to another topic or entity, for example by resolving a pronoun incorrectly.
 
-\paragraph{Generation and final checks.}
-For a factual claim, the classifier distinguishes missing support (E10), supported evidence applied incorrectly (E13), and a supported claim that answers a different request (E14). A required fact present in the selected passages but omitted from the answer can support E12. The multi-turn final checks also examine substantive answers on partially answerable turns, unnecessary abstention, and completeness. These rules were informed by labelled RAPTOR and HippoRAG cases.
+\paragraph{Reranking.}
+E7 discards at least half of the retrieved reference documents. E8 ranks useful evidence too low relative to distractors. The archived baseline checks for retrieved evidence absent from the selected set. A later implementation also checks the rank of retained evidence.
 
-\paragraph{B1 example.}
-In a saved case about alternatives to a fixed salary, the original answer recommends a hybrid compensation model. B1 found an answering span for a sub-question about alternatives to fixed pay. It found no answering span for a sub-question comparing hourly pay with fixed salary. These judgments tell the classifier where to look. Whether the original request actually required that comparison still depends on the original question and available evidence.
-
-
+\paragraph{Generation.}
+E9 answers when abstention is warranted or abstains despite sufficient evidence. E10 introduces an unsupported claim. E11 relies on prior model knowledge over supplied evidence. E12 omits a required fact available in the selected passages. E13 misinterprets evidence. E14 gives supported information for a different conversational need. E15 contradicts the timeline established by the dialogue or passages. E16 copies, converts, or calculates a quantity incorrectly.
 \section{Answer Screening}\label{app:judge}
-Let $r$ denote the reference-based rating on a scale of 1 to 10 and $f$ the fraction of extracted statements supported by the selected passages. We combine the normalized rating and support using their harmonic mean.
-\begin{equation}
-q=r/10,\qquad
-\phi=
-\begin{cases}
-2qf/(q+f), & q+f>0,\\
-0, & q+f=0.
-\end{cases}
-\end{equation}
-When statement support is unavailable, we use $\phi=q$.
-
-Let $I=1$ indicate full abstention according to the IDK judge, and $I\in\{0,0.5\}$ indicate other responses. Using the dataset answerability $a$, the conditioned score is
-\begin{equation}
-s=
-\begin{cases}
-0, & a\in A,\ I=1,\\
-\phi, & a\in A,\ I\ne1,\\
-1, & a\in U,\ I=1,\\
-0, & a\in U,\ I\ne1,\\
-\phi, & a\text{ unknown},
-\end{cases}
-\end{equation}
-where $A$ contains answerable and partially answerable turns, and $U$ contains unanswerable and conversational turns. We flag an answer when $s<0.7$. The harmonic combination, cutoff, and conversational-turn handling are project adaptations. The judge selects cases for review. Failure labels are assigned in the later attribution step.
-
+Let $q$ be the reference-based rating divided by ten and $f$ the fraction of supported statements. Use $s=2qf/(q+f)$, with zero for a zero denominator and $s=q$ if support is unavailable. For answerable or partially answerable turns, full abstention sets $s=0$. For unanswerable or conversational turns, only full abstention earns 1 and other answers receive 0.
 \section{First-Turn Selection}\label{app:first}
 \begin{table}[tb]\centering\small
 \setlength{\tabcolsep}{3.5pt}
@@ -62,9 +25,9 @@ Self-RAG & 110 & 32 & 28\\
 \bottomrule\end{tabular}
 \caption{Turn-1 records on the four archived runs. Flagged opening answers span 49 distinct source conversations. Retained opening answers span 45.}\label{tab:first}\end{table}
 
-We count each system's first answer once per conversation. All 74 retained first turns were flagged by the judge. Counts of distinct conversations use the union of conversation IDs across systems.
 \section{System Configurations}
-All four conversational configurations list Qwen3-8B as the answer generator. The Vector system uses cosine similarity with text-embedding-3-small. RAPTOR uses tree-based retrieval with Multi-QA MPNet. HippoRAG uses a knowledge graph and personalized PageRank with NV-Embed-v2. These three configurations use BGE-Reranker-v2-m3 for selection. The Self-RAG configuration uses dense retrieval with Contriever-MSMARCO and lists Self-RAG Llama2-7B for selection. \section{Per-Label Results}\label{app:detail}
+All systems use Qwen3-8B for generation. Vector uses cosine similarity with text-embedding-3-small, RAPTOR uses Multi-QA MPNet, and HippoRAG 2 uses NV-Embed-v2 with personalized PageRank. These systems use BGE-Reranker-v2-m3. Self-RAG uses Contriever-MSMARCO and Self-RAG Llama2-7B for selection.
+\section{Per-Label Results}\label{app:detail}
 Table~\ref{tab:labelscores} shows how gains vary within a stage. For generation, B2F leads on E9 and B1 on E13. E15 has only two positive examples, so a single prediction can substantially change its F1.
 \begin{table}[tb]\centering\small
 \begin{tabular}{@{}lrrrr@{}}\toprule
@@ -84,4 +47,18 @@ E15 & .333 & .800 & .500 & .333\\
 \caption{Luna 6 per-label F1 in the final multi-turn comparison. E11 and E16 had no displayed per-label F1. }\label{tab:labelscores}
 \end{table}
 
+\section{Workflow Details}\label{app:b2w}
+For ambiguous requests the intent check tests one plausible reading and marks it as such. It does not update label probabilities. On mtRAG the adaptive stage targets E10 and E12--E16. For each candidate the model estimates the probability of finding the target information and the resulting label probabilities. The alternative outcome preserves the prior in expectation. An unverifiable reply leaves the prior unchanged. On DragonBall the workflow also tests chunking and retrieval and treats unverifiable replies as missing evidence.
 
+The workflow stops when the six-question budget is exhausted, no candidate passes validation, the best expected gain falls below 0.02 bits, or no label probability remains between 0.15 and 0.85. Across 284 turns, the intent stage asked questions on 270 turns with Luna and 262 with Qwen. Adaptive probing occurred on 143 and 55 turns, respectively.
+
+\paragraph{Evidence validation.}
+The intent check grounds its interpretation in the user's wording. For an adaptive probe, the assessor compares the reply with the original answer and identifies excerpts supporting its finding. Code checks whether each excerpt occurs in the cited text. A quotation can pass this check and still refer to a different entity. The final classifier therefore checks the interpretation against the user request and the original evidence.
+\paragraph{Prompt sensitivity.}
+The initial prompt presents observations as suggestions. The revised Luna prompt requires the classifier to check each observation against the original material and name any item used in its reasoning. B0 receives the same input under either prompt. On Qwen, no question was asked on 18 turns and no assessment passed quotation checks on 142 turns. Where no observation was available, the classifier received the B0 input. Independent inference can still yield different labels.
+
+\paragraph{Model identifiers.}
+Luna 5.6 and Luna 6 refer to \path{openai/gpt-5.6-luna} and \path{openai/gpt-6-luna} with high reasoning effort. Qwen refers to \path{qwen/qwen3-32b}. The workflow uses the classifier model for question generation and reply assessment.
+
+\section{Worked Example of Scoring}\label{app:example}
+For the CIS example in Section~\ref{sec:analysis}, the human labels are E7, E8 and E14. B0 and B1 recover two labels, add one and miss one. Their example-level F1 is $4/(4+1+1)=0.667$. B2W recovers all three and adds two, giving $6/(6+2)=0.750$. At category level, each set reduces to reranking and generation, so all three receive 1.0. This illustrates how a change in detailed attribution can disappear after grouping. The main micro F1 pools counts across turns before computing the ratio.

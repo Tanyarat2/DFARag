@@ -1,40 +1,29 @@
 \begin{abstract}
-When a retrieval-augmented generation (RAG) system gives a wrong answer, a follow-up question can help distinguish missing evidence from misuse of a retrieved passage. We study whether selecting questions in response to earlier replies improves failure attribution over static sub-question coverage. We compare both approaches with a trace-only classifier and a tool-using agent on DragonBall and mtRAG. On mtRAG, the adaptive workflow achieves failure-level micro F1 of 0.657 with Luna and 0.640 with Qwen, compared with 0.656 and 0.638 for static coverage. The workflow generates 2.97 and 1.97 questions per turn on average, compared with 20.10 and 20.50 static sub-questions. On DragonBall, static coverage leads on micro F1 and the trace alone leads on macro F1. We find no consistent advantage in attribution accuracy across metrics. The clearest difference is the number of questions generated.
+Can follow-up questions reveal why a retrieval-augmented generation (RAG) system failed? We compare static sub-question coverage with a dynamic workflow, a free agent, and a trace-only baseline. On mtRAG, workflow and static probing achieve failure-level micro F1 of 0.657 and 0.656 with Luna, and 0.640 and 0.638 with Qwen. Both paired confidence intervals for the difference include zero. The workflow averages two to three questions per turn compared with about twenty static sub-questions. On DragonBall, static coverage leads on micro F1 and the trace alone leads on macro F1. Dynamic probing produces fewer questions without a consistent gain in attribution accuracy.
 \end{abstract}
 \section{Introduction}
-A chatbot gives instructions for updating the wrong software product. Did retrieval return the wrong manual? Did reranking discard the correct passage? Or did the generator select instructions for the wrong product even though the right passage was available? The final answer can look the same in all three cases. In a conversation, even identifying the intended product may require an earlier turn.
+Retrieval-augmented generation combines document retrieval with language generation \citep{lewis2020rag}. When a chatbot gives instructions for the wrong product, the retriever may have missed the manual, the reranker may have discarded it, or the generator may have overlooked it. Even identifying the intended product can require earlier turns.
 
-We study how to attribute an already incorrect answer to failures in the retrieval-augmented generation (RAG) pipeline. Our prediction target is a set of failure labels attached to the original execution. A diagnostic question gives the system a second opportunity to respond. The resulting reply is useful to the extent that it helps a classifier interpret what happened the first time. For instance, a reply that locates a missing fact in a passage can direct attention to how the original answer used that passage.
+A follow-up can make the user's intended product explicit. If the chatbot still gives the same instructions, the reply can help the classifier distinguish an answer to the wrong request from a misreading of the manual. The reply alone cannot establish where the correct manual was lost. That distinction requires checking the documents retrieved and the passages actually supplied to the generator.
 
-We ask whether dynamic probing improves failure attribution over static sub-question coverage. To study this question, we extend a single-turn failure taxonomy to conversational requests, collect human annotations for 285 system responses, and compare four ways of gathering evidence for the same classification task. We assess both the detailed failure type and the pipeline stage. We also measure how many questions each method generates, since two procedures with similar F1 scores may require very different interactions.
-
+We ask whether adapting questions to previous replies improves failure attribution over checking a fixed set of sub-questions. We extend a single-turn taxonomy to conversational requests, annotate 285 system responses, and compare four evidence conditions. We evaluate the failure type, its pipeline stage, and the number of questions generated.
 \section{Related Work}
-\paragraph{Diagnosing RAG failures.}
-\citet{leung2026ragec} classify errors across chunking, retrieval, reranking, and generation. We use their 16 failure types and DragonBall annotations. In a conversation, interpreting these labels requires resolving the current request from earlier turns. A statement can be supported by a passage yet describe the wrong product for the user's task. We draw on the claim-level analysis of RAGChecker \citep{ru2024ragchecker} to distinguish factual support from relevance to the request. We implement the claim checks and evidence validation in our classifier.
+\citet{leung2026ragec} identify 16 RAG failure types. We adapt their taxonomy to dialogue and draw on RAGChecker's claim-level analysis \citep{ru2024ragchecker} to distinguish unsupported statements from supported answers to the wrong request. We combine mtRAG's conversational assessment \citep{katsis2025mtrag} with statement verification from RAGAs \citep{es2024ragas} to select answers for review.
 
-\paragraph{Evaluating conversational answers.}
-The mtRAG benchmark provides conversations, answerability labels, and a protocol for judging answers in context \citep{katsis2025mtrag}. We adapt this protocol to select turns for annotation. The statement verification procedure of \citet{es2024ragas} supplies a complementary measure of passage support. An answer can score poorly under either measure for several reasons. Tracing the required facts through the pipeline helps distinguish those reasons.
-
-\paragraph{Question coverage and interactive evaluation.}
-\citet{xie2025subquestion} assess whether an answer covers the information requested by a set of sub-questions. \citet{kim2025interviewer} use earlier replies to guide subsequent questions during evaluation. We adapt the first approach to identify omissions in a saved answer and draw on the second to design a sequence of diagnostic probes. In our task, each observation must help classify the original answer, even when the chatbot changes its response during the interview.
-
+Static coverage tests which sub-questions a response answers \citep{xie2025subquestion}. Interactive evaluation uses replies to guide further questions \citep{kim2025interviewer,yu2024kieval}. Our workflow draws on verification questions \citep{dhuliawala2024cove} and the idea of selecting questions by their expected value \citep{rao2018good}. It uses information gain to choose among probes \citep{hu2024uot}. Each observation informs attribution of the original answer.
 \section{Data and Annotation}
 \begin{figure*}[t]\centering
-\includegraphics[width=.97\textwidth]{figures/study_pipeline.pdf}
+\includegraphics[width=.88\textwidth]{figures/study_pipeline.pdf}
 \caption{Study overview. Screening selects an original answer for diagnosis. The classifier receives its execution trace and any supplementary observations. Human annotations provide the evaluation target. The collection sizes at left describe the source pools.}
 \label{fig:overview}\end{figure*}
 \paragraph{Single-turn cases.}
-DragonBall provides 235 matched questions with a human main failure label. We pair the saved answer with a reconstructed retrieval trace. The single-turn configuration uses GTE Large English for retrieval, rank-zephyr-7b-v1-full for reranking, and a Llama 3 8B generator. Eight passages enter reranking and five are selected. All matched cases enter the comparison.
+DragonBall is part of RAGEval \citep{zhu2025rageval}. We use 235 matched cases with human failure annotations from \citet{leung2026ragec}. We reconstruct retrieval with GTE Large English and rerank eight passages with rank-zephyr-7b-v1-full. We pair the top five with the saved Llama 3 8B answer.
 
 \paragraph{Conversational cases.}
-We run Vector, RAPTOR, HippoRAG and Self-RAG on mtRAG conversations. For each system and conversation, reviewers inspect judge-flagged turns. We retain the earliest qualifying turn supported by the annotation procedure. Each record contains an original question and answer, the conversation history available to the generator, retrieval candidates, selected passages, and reference evidence. A shared question can elicit different answers under different systems and generate several records.
+We evaluate Vector, RAPTOR \citep{sarthi2024raptor}, HippoRAG 2 \citep{gutierrez2025hipporag}, and Self-RAG \citep{asai2024selfrag} on mtRAG. For each system and conversation, we select the earliest qualifying error. The 285 cases span 106 conversations. Of 328 opening answers, 90 were flagged and 74 retained (Appendix~\ref{app:first}).
 
-The 285 retained cases span 106 distinct source conversations. Of 328 opening answers, the judge flagged 90 and reviewers retained 74. The other 211 retained cases occurred after the first exchange. Thus, an evaluation on the full collection includes both questions with no prior dialogue and questions that may depend on it. Appendix~\ref{app:first} gives the counts by system.
-
-\paragraph{Answer screening.}
-Qwen3-32B rates faithfulness, appropriateness, and completeness against the reference and conversation. We combine the normalized rating with the fraction of supported statements, then adjust the score for answerability and abstention. Scores below 0.7 trigger review. Appendix~\ref{app:judge} defines this procedure.
-\paragraph{Human annotation.}
-Three annotators independently inspect the question, answer, retrieved and reranked passages, reference documents, and reference answer. A label enters the consensus set when at least two annotators select it. Several labels may survive for the same answer. The reported pairwise mean per-label Cohen's $\kappa$ values range from 0.750 to 0.922 across systems and reviewer pairs. Agreement describes consistency among reviewers and is separate from the comparison of a classifier with their consensus.
+\paragraph{Screening and annotation.}
+Qwen3-32B \citep{yang2025qwen} assesses faithfulness, appropriateness, and completeness. We combine the rating with statement support and adjust for answerability and abstention (Appendix~\ref{app:judge}). Scores below 0.7 trigger review. Three annotators independently inspect the question, answer, retrieved and reranked passages, and reference documents and answer. We retain each label selected by at least two reviewers. Multiple labels can apply to the same response. We compute agreement separately for each binary label, then average across labels for each pair of reviewers. Mean per-label Cohen's $\kappa$ \citep{cohen1960} ranges from 0.750 to 0.922 across system and reviewer pairs.
 \section{Method}
 \subsection{Task definition}
 For turn $t$, let $x_t=(q_t,h_t,a_t,R_t,S_t)$ denote the question, history shown to the generator, original answer, retrieved passages, and selected passages. The classifier uses reference evidence $g_t$ to identify the facts required by the request. Each probing method supplies additional observations $z_t$. We predict
@@ -44,78 +33,75 @@ For turn $t$, let $x_t=(q_t,h_t,a_t,R_t,S_t)$ denote the question, history shown
 where $Y_t$ is the human reference set of failure labels. A missed passage and a generation error can occur together, so a turn can receive more than one label. Human labels are reserved for scoring at inference time. Figure~\ref{fig:overview} shows the path from answer screening to evaluation.
 
 \subsection{Tracing evidence through the pipeline}
-The classifier first resolves references in the current question using the history available to the answering system. It then checks answerability, identifies required facts in the reference material, and traces each fact through $R_t$ and $S_t$. For instance, a reference passage present in $R_t$ and missing from $S_t$ directs attention to reranking. A required fact available in $S_t$ but omitted from the answer directs attention to generation.
+The classifier resolves the request from the available history and traces required facts through $R_t$ and $S_t$. A reference passage lost between these sets implicates reranking. A required fact present in $S_t$ but omitted from the answer implicates generation. Code verifies passage IDs and quotations. The classifier evaluates their meaning in context (Appendix~\ref{app:labels}).
+\subsection{Probing Methods}
+\paragraph{B0: Original Trace.}
+The classifier uses the original trace and reference evidence without additional questions. It can already identify failures that depend on passage membership or rank. The other conditions test what supplementary observations add to this evidence.
 
-The classifier checks individual claims and the response as a whole. Code verifies passage identifiers and quoted text. A valid quotation establishes that a passage contains the text. The model must still decide whether it supports the claim in context. On DragonBall, the classifier also examines document boundaries and selects a primary failure among the supported findings. Appendix~\ref{app:labels} maps labels to stages and Appendix~\ref{app:rules} describes the evidence checks.
+\paragraph{B1: Static Coverage.}
+We generate core, background, and follow-up sub-questions in one batch. On later turns we use the rewritten retrieval query. We check each sub-question against the saved answer and the five selected passages, recording answering spans and passage support. For example, a user asks about alternatives to a fixed salary. The saved answer recommends a mix of performance pay and bonuses. One sub-question asks about alternatives and finds an answering span. A second asks how hourly pay compares with a fixed salary and finds none. The classifier must decide whether the user actually required that comparison before assigning an omission label.
+\paragraph{B2W: Dynamic Workflow.}
+On mtRAG, an intent check reads the user's messages without seeing the answer. It restates the request and probes the generator with and without prior history when available. The adaptive stage selects the question with the highest expected information gain about candidate failures, adapting \citet{hu2024uot} to one-step selection. Both stages share a six-question budget.
 
-\subsection{Probing methods}
-\paragraph{B0: original trace.}
-The classifier receives the original answer and trace, including the current question, any exposed history, ranked passages before and after reranking, and shared reference information. B0 provides the baseline for estimating the value of supplementary observations.
-
-\paragraph{B1: static coverage.}
-We generate a batch of core, background, and follow-up sub-questions. For each one, a coverage assessor searches the original answer for an answering span and checks the five selected passages for support. The resulting observations can distinguish a fact omitted from the answer from one absent from the selected passages. All questions are generated before the checks, and the chatbot produces no additional answers in this condition.
-
-\paragraph{B2W: dynamic workflow.}
-The workflow identifies competing explanations for the original failure. At step $j$, it chooses a question $u_j$ using the trace and the observations from previous steps:
+Figure~\ref{fig:workflow} shows the mtRAG procedure. For candidate question $u$, the workflow considers two outcomes $o$: whether the reply contains the target information. Let $p_e$ denote the current probability of failure label $e$, and $p_{e|o,u}$ its probability after observing outcome $o$. The expected reduction in uncertainty for each label is
 \begin{equation}
- u_j=G(x_t,z_{<j}),\quad b_j=A(u_j,S_t).
+ I_e(u)=H(p_e)-\sum_o P(o\mid u)H(p_{e|o,u}),
 \end{equation}
-Here $A$ is the original answering system and $b_j$ is its reply. The generator has access to neither $g_t$ nor $Y_t$. The workflow aims to choose the question most likely to distinguish the remaining hypotheses. The same five passages are used throughout. A reply assessor checks the answer and the code verifies quotations. The workflow revises its hypotheses and either stops or selects the next question. The classifier receives the questions, replies, and checked findings (Figure~\ref{fig:workflow}).
+where $H$ is binary entropy in bits. The probabilities guide question selection and are withheld from the final classifier.
 
+On mtRAG the generator answers using the same five passages. The assessor compares each reply with the original answer and code verifies quotations. The classifier receives questions, verified excerpts, and findings. The question generator and reply assessor receive neither human labels nor reference answers. The failure classifier can use reference material to check whether a proposed explanation fits the original trace. This separation matters because providing the expected answer to the question generator could reveal which fact to ask about. DragonBall skips the intent check and allows fresh retrieval (Appendix~\ref{app:b2w}).
 \begin{figure*}[t]\centering
-\includegraphics[width=.96\textwidth]{figures/attribution_workflow.pdf}
-\caption{Workflow probing (B2W). Each follow-up targets a suspected failure. Reusing the original passages preserves the evidence available to the answering system. The interview record supplements the trace used for the final prediction.}
+\includegraphics[width=.88\textwidth]{figures/attribution_workflow.pdf}
+\caption{Workflow probing (B2W). After the intent check, each follow-up targets a suspected failure. Reusing the original passages preserves the evidence available to the answering system. The interview record supplements the trace used for the final prediction.}
 \label{fig:workflow}\end{figure*}
-\paragraph{B2F: free-agent probing.}
-The free agent chooses among asking the RAG system, inspecting original passages, searching the corpus, and verifying a finding. Tool results enter the next decision. Unlike the fixed-context interview, corpus search can expose documents unavailable during the original execution. A document found later can help explain what was missing, but cannot establish what the generator originally saw. This difference in access matters when comparing the two dynamic methods.
-
+\paragraph{B2F: Free-Agent.}
+The agent can question the chatbot, inspect original passages, search the corpus, or verify a finding. Each tool result informs the next action. Fresh documents can reveal missing information but cannot establish what the generator originally saw.
 \section{Experimental Setup}
 \paragraph{Evaluation sets.}
-The mtRAG allocation assigns 97 cases to development and 188 to held-out evaluation. Each case corresponds to one system's response in one conversation. The final aggregate scores lack case identifiers linking them to a partition. We therefore report these as descriptive comparisons across methods. DragonBall uses all 235 matched cases.
+The mtRAG allocation assigns 97 cases to development and 188 to held-out evaluation. Each case is one system's response in one conversation. The pooled scores span the evaluation collection and cannot be interpreted as held-out results. Removing one conversational turn leaves 284 cases for workflow counts. Two further turns lack consensus, leaving 282 for F1 scoring. DragonBall uses all 235 matched cases.
 
 \paragraph{Classifiers and conditions.}
-We test four evidence conditions: B0, B0+B1, B0+B2W, and B0+B2F. We abbreviate the latter three as B1, B2W, and B2F. Each condition retains the original trace, prediction task, and human reference. The single-turn table uses Luna 5.6. The multi-turn tables report Luna 6 and Qwen3-32B as failure classifiers. Qwen3-32B also serves a separate role as the mtRAG answer judge.
-
+All conditions retain B0 inputs. Luna 5.6 classifies DragonBall cases. Luna 6 and Qwen3-32B classify mtRAG turns. For Luna 6, B1 and B2W use a revised prompt requiring verification and explicit attribution of evidence. Qwen uses the original advisory prompt. B0 receives no supplementary evidence.
 \paragraph{Evaluation metrics.}
-At failure level, the prediction and human reference must agree on the detailed error type. DragonBall uses E1--E16. mtRAG starts at E4 because the pre-chunking documents needed to assess E1--E3 are unavailable. At category level, the target is the stage: chunking, retrieval, reranking, or generation. Two different retrieval errors can agree at category level and disagree at failure level. Several errors in the same stage contribute a single positive stage for that turn.
+A prediction can identify the right stage while confusing the failure types within it. For example, both misinterpretation (E13) and contextual misalignment (E14) map to generation. Multiple labels in the same stage contribute one positive category decision per turn. We score detailed labels (E1--E16 on DragonBall, E4--E16 on mtRAG) and distinct pipeline stages per turn. We compute
 \begin{equation}
-F_1 = \frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}.
+ F_1=\frac{2\,\mathrm{TP}}{2\,\mathrm{TP}+\mathrm{FP}+\mathrm{FN}}.
 \end{equation}
-Micro F1 pools decisions before applying the formula. Macro F1 computes a score for each label and averages the scores. The archived mtRAG failure scorer averages over the fixed 13-label set and assigns zero when the denominator is zero. The averaging conventions for the final single-turn and category tables remain unverified. A change in fine-grained micro F1 alone therefore says little about performance on rare failures.
-
+Micro F1 pools label decisions before computing this ratio. Macro F1 averages over the 11 observed DragonBall main labels or all 13 mtRAG labels, assigning zero for undefined scores in the mtRAG scorer.
 \section{Results}
 \subsection{Single-turn attribution}
 \begin{table}[tb]\centering\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Method & Fail. micro & Fail. macro & Cat. micro & Cat. macro\\\midrule
-B0 & .580 & .378 & .701 & .688\\
-B1 & .586 & .349 & .711 & .697\\
+B0 & .580 & \textbf{.378} & .701 & .688\\
+B1 & \textbf{.586} & .349 & \textbf{.711} & \textbf{.697}\\
 B2W & .582 & .345 & .707 & .695\\
 B2F & .557 & .324 & .704 & .694\\
 \bottomrule\end{tabular}
-\caption{DragonBall F1 on the 235 matched cases. Fail. denotes the detailed label and Cat. its pipeline stage.}\label{tab:db}\end{table}
-Static coverage has the highest failure-level micro F1 and both category scores (Table~\ref{tab:db}). The trace-only baseline leads on failure-level macro F1. The workflow is 0.004 below static coverage on failure-level micro F1. Free-agent probing has the lowest detailed-label scores even though its category scores exceed B0. Thus, identifying the correct stage and identifying the specific failure are empirically different tasks.
-
-Relative to B0, B1 gains 0.006 in micro F1 and loses 0.029 in macro F1. The corresponding differences for B2W are $+0.002$ and $-0.033$. Improvements in the pooled decisions thus coexist with lower average performance across failure types.
+\caption{DragonBall F1 on the 235 matched cases. Bold marks the highest F1 in each column. Fail. and Cat. denote the detailed label and pipeline stage.}\label{tab:db}\end{table}
+B1 leads on failure-level micro F1 and both category measures (Table~\ref{tab:db}). B0 leads on failure-level macro F1. Relative to B0, B1 gains 0.006 in micro F1 and loses 0.029 in macro F1. The pooled improvement therefore coexists with a lower mean across failure types. The distinction matters when a system must diagnose rare errors as well as frequent ones. The paired bootstrap interval for the micro F1 difference between B2W and B1 includes zero ($-0.004$, 95\% CI $[-0.033,0.025]$).
 \subsection{Multi-turn attribution}
 \begin{table}[tb]\centering\small
 \setlength{\tabcolsep}{3.5pt}
 \begin{tabular}{@{}lrrrr@{}}\toprule
 Method & Fail. micro & Fail. macro & Cat. micro & Cat. macro\\\midrule
-\multicolumn{5}{l}{Luna 6}\\ B0 & .640 & .454 & .830 & .834\\
-B1 & .656 & .507 & .822 & .825\\
-B2W & .657 & .490 & .822 & .825\\
+\multicolumn{5}{l}{Luna 6}\\ B0 & .640 & .454 & \textbf{.830} & \textbf{.834}\\
+B1 & .656 & \textbf{.507} & .822 & .825\\
+B2W & \textbf{.657} & .490 & .822 & .825\\
 B2F & .653 & .469 & .822 & .827\\
 \midrule\multicolumn{5}{l}{Qwen3-32B}\\ B0 & .630 & .350 & .776 & .804\\
-B1 & .638 & .364 & .765 & .792\\
-B2W & .640 & .370 & .800 & .824\\
-B2F & .602 & .336 & .794 & .822\\
+B1 & .638 & .364 & .784 & .813\\
+B2W & \textbf{.640} & \textbf{.370} & \textbf{.796} & .821\\
+B2F & .602 & .336 & .794 & \textbf{.822}\\
 \bottomrule\end{tabular}
-\caption{Reported mtRAG F1 against human labels. The scores cannot be attributed to the held-out subset alone.}\label{tab:mt}\end{table}
-On fine-grained micro F1, the workflow exceeds static coverage by 0.001 with Luna and 0.002 with Qwen (Table~\ref{tab:mt}). Both methods exceed the trace-only baseline on this measure. On macro F1, static coverage leads with Luna and the workflow leads with Qwen. The free agent scores below B0 on both fine-grained measures with Qwen. Allowing additional actions is therefore compatible with worse attribution on this classifier.
+\caption{mtRAG F1 against human labels on 282 turns. Bold marks column maxima within each classifier. Luna B1 and B2W use the revised prompt and Qwen uses the original prompt. The scores cannot be attributed to the held-out subset alone.}\label{tab:mt}\end{table}
+B2W exceeds B1 by 0.001 with Luna and 0.002 with Qwen on failure-level micro F1. Paired 95\% bootstrap intervals over turns include zero for both differences ($[-0.014,0.017]$ and $[-0.016,0.021]$). With the earlier Luna prompt, B1 and B2W scored 0.647 and 0.646. Both scores were higher in the revised prompt runs (Table~\ref{tab:mt}). B1 leads on failure-level macro F1 with Luna and B2W with Qwen.
 
-The category results change the ordering again. With Luna, B0 has the highest category micro and macro F1, even though B2W has the highest detailed micro F1. With Qwen, B2W leads on both category measures. These comparisons qualify any recommendation to add probes: the choice depends on whether the intended output is a stage or a detailed failure and on which model reads the evidence.
+\paragraph{Stage attribution.}
+With Qwen, B2W increases category micro F1 from 0.784 to 0.796 relative to B1 and macro F1 from 0.813 to 0.821. B2F has the highest category macro F1 (0.822), just 0.001 above B2W. Yet B2F has the lowest detailed macro F1 (0.336). A system that often identifies the right stage can still confuse the failures within it.
+
+With Luna, B0 leads on both category measures. Relative to B0, B2W gains 0.017 in detailed micro F1 and loses 0.008 in category micro F1. One possible explanation is that a probe corrects a label within an already identified stage while introducing an additional stage elsewhere. Aggregate scores cannot tell us how often each transition occurred.
 \subsection{Question counts}
 \begin{table}[tb]\centering\small
 \setlength{\tabcolsep}{3.5pt}
@@ -129,22 +115,26 @@ Qwen & B1 & 20.50 & 20 & 20--34\\
  & B2F & 8.13 & 8 & 4--10\\
 \bottomrule\end{tabular}
 \caption{Multi-turn question/step counts as recorded for each method. B0 adds zero questions. Free-agent steps may include actions other than asking the RAG system.}\label{tab:q}\end{table}
-The workflow generates about 85\% fewer questions than B1 with Luna and 90\% fewer with Qwen (Table~\ref{tab:q}). The median is two for both models and the observed maximum is six. Each workflow question can require an additional answer and verification, so question counts alone cannot establish cost savings.
-\section{Analysis and Discussion}
+A static sub-question tests coverage of an existing answer. A dynamic question elicits a new reply. Asking the same question with and without history counts as two interactions. The workflow averages use 284 turns, including zero-question cases. The workflow generates about 85\% fewer questions than B1 with Luna and 90\% fewer with Qwen, with a median of two and a maximum of six (Table~\ref{tab:q}). Each workflow question can require an additional answer and verification, so question counts alone cannot establish cost savings.
+\section{Analysis and Discussion}\label{sec:analysis}
 \paragraph{Evidence for individual labels.}
-In the Luna per-label results, workflow probing changes E6 (semantic drift) from 0.176 with B1 to 0.235 and E14 (contextual misalignment) from 0.270 to 0.316. Static coverage leads for E13 (misinterpretation), 0.509 versus 0.488. Scores for E4, E7 and E8 stay fixed across the four conditions at the displayed precision. The trace already records which passages entered and survived retrieval. The probe may reveal how the generator interpreted a passage. The rank and selection of that passage remain fixed (Appendix~\ref{app:detail}).
+In the Luna per-label results, workflow probing changes E6 (semantic drift) from 0.176 with B1 to 0.235 and E14 (contextual misalignment) from 0.270 to 0.316. Static coverage leads for E13 (misinterpretation), 0.509 versus 0.488. Scores for E4, E7 and E8 do not change across the four conditions: the trace already records which passages were retrieved and kept, and a probe cannot change that (Appendix~\ref{app:detail}).
 
 \paragraph{A conversation about the wrong product.}
-One conversation concerns IBM CIS bot management. The user asks how to update machine-learning models. The answer gives instructions for Knowledge Studio. The human labels are E7, E8, and E14. B0 and B1 predict E7, E8, and E13. A follow-up explicitly names CIS bot management. The reply again gives Knowledge Studio instructions. With this evidence the dynamic condition adds E14, correctly identifying the mismatch with the user's intent. It also adds E10 and retains E13, neither present in the human set. Recovering one missed label can therefore coincide with an additional false positive.
+A user asks how to update machine-learning models in IBM CIS bot management, and the answer gives instructions for Knowledge Studio. The human labels are E7, E8, and E14. B0 and B1 predict E7, E8, and E13. A follow-up that names CIS bot management again gets Knowledge Studio instructions, and with this evidence B2W adds the correct E14. It also adds E10 and retains E13, neither in the human set, so correcting one omission also introduces a false positive (Appendix~\ref{app:example}).
 
-\paragraph{How often does a probe add evidence?}
-In a diagnostic audit, 46 of 51 claim checks returned the same claim. In a separate tally, classifier explanations explicitly mentioned B2 evidence in 48 of 282 turns (17\%). Repeated content can reveal persistence, as in the product example, but often supplies little new evidence. An explicit mention measures what was written in the explanation. It cannot establish how often a probe influenced a prediction. These counts refer to separate diagnostic samples.
+\paragraph{How much evidence does a probe add?}
+In 46 of 51 claim checks, follow-ups repeated the original claim. Explanations explicitly mentioned workflow evidence in 48 of 282 turns. In a separate audit of 283 turns, verified observations reached the classifier in 272 cases with Luna and 123 with Qwen. This difference limits comparisons across classifiers. In particular, the Qwen workflow result includes many turns where the classifier had only the baseline input. Comparing aggregate F1 by model therefore mixes differences in the evidence that reached the classifier with differences in how it used that evidence.
 
-\paragraph{Interpreting the comparison.}
-B1 and B2W differ in two respects. B1 checks coverage of a saved answer, while B2W obtains new replies and adapts subsequent questions to them. The comparison therefore measures the combined effect of reply access and question selection. To isolate adaptation, one could fix the number of questions and passages, collect replies in both conditions, and vary only whether the next question can depend on the preceding reply.
+In a separate 75-turn pilot with Luna 5.6, questions alone scored 0.656 versus 0.658 for B0 and 0.691 and 0.675 for two runs with replies. In three repeats on a separate 30-turn sample, predictions differed on 8 to 18 turns across comparisons. These checks illustrate sensitivity to repeated inference. The pilot used a different classifier version and sample, so we analyze it separately from the main experiment.
 
+\paragraph{What does the comparison isolate?}
+The static method assesses a saved answer. The workflow both obtains fresh replies and conditions later questions on earlier observations. A controlled comparison could generate a fixed set of questions before observing any replies, then ask the same number of questions adaptively on matched cases. Both conditions would use the same passages, answering system, and verification rules. This would isolate the effect of choosing a question after seeing a reply.
+
+\paragraph{Uncertainty.}
+The confidence intervals compare B2W and B1 on paired cases. Their inclusion of zero leaves the direction of the performance difference uncertain. A claim of equivalence would also require a prespecified margin for an acceptable loss in F1. For a follow-up evaluation, resampling source conversations together with all associated system outputs would account for shared user requests.
 \section{Conclusion}
-Dynamic probing did not consistently improve failure attribution over static coverage. On mtRAG, the workflow and static coverage both exceeded the trace-only baseline on failure-level micro F1. Their scores differed by at most 0.002 across the two classifiers. The workflow generated about two to three questions per turn compared with about twenty static sub-questions. Whether this reduction translates into lower cost depends on the additional calls needed to generate and verify replies.
+Dynamic probing did not consistently outperform static coverage. Across both mtRAG classifiers, the workflow used roughly two to three questions per turn and came within 0.002 of static coverage on failure-level micro F1. The preferred method changed with the prediction target. On Qwen, for example, the free agent led on category macro F1 and ranked last on detailed macro F1. The practical value of a shorter interview depends on the cost of generating and verifying its replies.
+
 \section*{Limitations}
-Some classifier rules were informed by human labels. DragonBall has no independent test split. The mtRAG systems cover different numbers of conversations and domains. The available records cannot establish whether the development and held-out sets share source conversations or whether the reported results generalize to unseen domains.
-The final dynamic predictions were unavailable for paired comparisons. Repeated runs on matched cases would help quantify variability and assess whether the small observed differences persist across runs.
+Development involved inspecting labels for 110 of 284 workflow turns. The Luna prompt was revised after initial results. The pooled comparison cannot establish held-out performance. DragonBall has no independent split. The four retrieval systems also cover different subsets of the source conversations. A model comparison within this collection cannot establish performance in a new domain. Each main condition ran once. Repeated source conversations can make turn-level bootstrap intervals too narrow.

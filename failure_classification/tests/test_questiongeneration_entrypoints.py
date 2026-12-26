@@ -28,8 +28,9 @@ class QuestionGenerationEntrypointTests(unittest.TestCase):
             args=['dynamic','--input',str(source),'--output-dir',str(root/'out'),'--limit','1',
                   '--model','chosen','--review-model','reviewer','--rag-adapter','custom_rag:ask_rag']
             with patch('sys.argv',args),patch.dict('os.environ',{'OPENAI_API_KEY':'synthetic-test-key'}),\
+                 patch('openai.OpenAI'),\
                  patch('importlib.import_module',return_value=SimpleNamespace(ask_rag=ask)),\
-                 patch('openai.OpenAI'),patch.object(dynamic_followup_q,'DiagnosticModelRunner',return_value=diagnostic),\
+                 patch.object(dynamic_followup_q,'DiagnosticModelRunner',return_value=diagnostic),\
                  patch.object(dynamic_followup_q,'run_dynamic_method') as run:
                 dynamic_followup_q.main()
             self.assertEqual(run.call_args.kwargs['output_dir'],root/'out')

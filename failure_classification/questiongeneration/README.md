@@ -1,8 +1,7 @@
 # Question generation
 
-This is your restored question-generation code. It was previously moved to the
-project-level legacy archive during cleanup; it is active here again. The archive
-copy is retained as historical reference, not used at runtime.
+This folder contains the active question-generation workflows. Classification
+uses their saved diagnostic observations through prepared inputs.
 
 | File | Purpose |
 |---|---|

@@ -167,7 +167,7 @@ class FailureDataTests(unittest.TestCase):
         publish(self.root, output, replace=True)
         self.assertEqual(validate(self.root, output), 1)
         self.assertFalse((output / 'SelfRAG.json').exists())
-        backups = list((self.root / 'outputs/failure_data_backups').glob('*'))
+        backups = list((self.root / 'runtime/failure_data_backups').glob('*'))
         self.assertEqual(len(backups), 1)
         self.assertEqual((backups[0] / 'Raptor.json').read_bytes(), before)
         rows = json.loads((output / 'Raptor.json').read_text())

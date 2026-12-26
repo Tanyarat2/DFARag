@@ -266,7 +266,7 @@ def publish(root, output, methods=None, replace=False):
         validate(root, temporary)
         if output.exists():
             stamp = datetime.now(timezone.utc).strftime('%Y%m%dT%H%M%S%fZ')
-            backup = root / 'outputs/failure_data_backups' / (output.name + '_' + stamp)
+            backup = root / 'runtime/failure_data_backups' / (output.name + '_' + stamp)
             backup.parent.mkdir(parents=True, exist_ok=True)
             os.replace(output, backup)
         try:

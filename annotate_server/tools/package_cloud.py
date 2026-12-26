@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[2]
 
 def package(root=ROOT):
     root = Path(root)
-    output = root / 'outputs/cloud/DFARag-cloud.zip'
+    output = root / 'runtime/cloud/DFARag-cloud.zip'
     output.parent.mkdir(parents=True, exist_ok=True)
     files = {p for p in (root / 'annotate_server').rglob('*') if p.is_file()
              and '__pycache__' not in p.parts and 'tests' not in p.parts

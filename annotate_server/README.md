@@ -74,7 +74,7 @@ all three reviewers; any exclusion, no-failure, correct, uncertain, missing or
 undecided review omits it. Records contain the complete matching native
 `dataset/multi-turn3` generation/retrieval evidence and gold support, without
 human annotation labels, notes, flags or quotes. `--replace` backs up the old
-snapshot under `outputs/failure_data_backups/` before publishing. The Raptor
+snapshot under `runtime/failure_data_backups/` before publishing. The Raptor
 export command is an alias for this same current-RAG pipeline.
 
 ## Checks

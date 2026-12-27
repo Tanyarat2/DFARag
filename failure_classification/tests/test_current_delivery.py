@@ -13,7 +13,8 @@ class CurrentDeliveryTests(unittest.TestCase):
         package = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
-            shutil.copytree(package, root/'failure_classification', ignore=shutil.ignore_patterns('__pycache__'))
+            shutil.copytree(package, root/'failure_classification',
+                            ignore=shutil.ignore_patterns('__pycache__', '.pytest_cache'))
             code = r'''
 import json,sys
 from pathlib import Path

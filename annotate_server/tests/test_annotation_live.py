@@ -87,9 +87,10 @@ class ProgressiveTests(unittest.TestCase):
                     self.assertEqual(data['corpus']['planets']['documents'], [])
                     self.assertEqual(data['corpus']['planets']['document_count'], 35)
                     self.assertEqual(data['rows'][-1]['judges']['mtrag']['conditioned_score'], .95)
-                    # Combined source viewer and review controls remain lazy.
-                    self.assertLess(len(body), 140_000)
-                    self.assertLess(len(gzip.compress(body)), 40_000)
+                    # The bundled renderer is static. Conversation payload stays lazy.
+                    self.assertLess(len(payload), 30_000)
+                    self.assertLess(len(body), 300_000)
+                    self.assertLess(len(gzip.compress(body)), 100_000)
                     status, body = get('/api/conversation/pilot?id=other')
                     self.assertEqual(status, 200)
                     details = json.loads(body)['rows']

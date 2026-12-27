@@ -142,6 +142,9 @@ class ResultReviewTests(unittest.TestCase):
             for method, run in review.RUNS.items():
                 target = root / method
                 target.mkdir()
+                work = root / run
+                work.mkdir()
+                (work / 'input.json').write_text('[]')
                 records = {'PS': [{'id': 'case', 'turn': 1, 'failure_types': ['E4', 'E9', 'E4']},
                                   {'id': 'case', 'turn': 2, 'notes': 'Draft', 'review_complete': True},
                                   {'id': 'case', 'turn': 3, 'failure_types': ['excluded']}],
@@ -155,7 +158,7 @@ class ResultReviewTests(unittest.TestCase):
                         continue
                     (target / f'annotations_{run}_{name}.json').write_text(json.dumps(items))
             data = review.build_review(root, root, lambda _: {
-                'rows': [], 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
+                'rows': [], 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}}, dataset='C_')
             overview = data['overview']
             self.assertEqual({name: person['total'] for name, person in overview['annotators'].items()},
                              {'PS': 3, 'KH': 3, 'WN': 3})
@@ -251,6 +254,8 @@ class ResultReviewTests(unittest.TestCase):
             target = root / 'SelfRAG'
             target.mkdir()
             run = review.RUNS['SelfRAG']
+            (root / run).mkdir()
+            (root / run / 'input.json').write_text('[]')
             records = [{'id': 'case', 'turn': turn, 'annotator': 'KH',
                         'failure_types': ['E12']} for turn in (1, 2)]
             (target / f'annotations_{run}_KH.json').write_text(json.dumps(records))
@@ -268,7 +273,7 @@ class ResultReviewTests(unittest.TestCase):
                                  judges={'mtrag': {'label': label}}))
             with mock.patch.dict(review.RUNS, {'SelfRAG': run}, clear=True):
                 data = review.build_review(root, root, lambda _: {
-                    'rows': list(reversed(rows)), 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}})
+                    'rows': list(reversed(rows)), 'coverage': {'mtrag': {'source': 'out.mtrag.json'}}}, dataset='C_')
             self.assertEqual([(r['conversation_number'],r['turn']) for r in data['rows']],
                              [('C01',1),('C01',2),('C01',3),('C10',1),('C10',2),('C10',3)])
             self.assertEqual([r['judge_label'] for r in data['rows']],

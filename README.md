@@ -4,6 +4,14 @@ Prepare recorded RAG conversations, judge answers, annotate failures, and run
 failure classification with optional probing evidence. Start with the
 [User Guide](USER_GUIDE.md) for setup, commands and troubleshooting.
 
+After installing dependencies, use the root launcher.
+
+    python run.py doctor
+    python run.py annotate
+
+Validate classification without inference with python run.py classify --dry-run.
+Use python run.py --help to list all workflows.
+
 | Folder | Purpose |
 | --- | --- |
 | dataset | Recorded DragonBall and mtRAG traces |

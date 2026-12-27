@@ -169,7 +169,7 @@ class RecoveryTests(unittest.TestCase):
             target.write_text(json.dumps(results))
             return subprocess.CompletedProcess(command, 0 if len(results) == 3 else 1)
 
-        with mock.patch.object(queue, "RUNS", self.root), mock.patch.object(queue, "prepare_records", return_value=copy.deepcopy(self.records)), mock.patch.object(queue.subprocess, "run", side_effect=run):
+        with mock.patch.object(queue, "resolve_source", return_value=self.folder / 'input.json'), mock.patch.object(queue, "RUNS", self.root), mock.patch.object(queue, "prepare_records", return_value=copy.deepcopy(self.records)), mock.patch.object(queue.subprocess, "run", side_effect=run):
             queue.complete_run("vector", 32768, 3)
         results = json.loads(self.output.read_text())
         self.assertEqual([r["id"] for r in results], ["0", "1", "2"])
@@ -182,7 +182,7 @@ class RecoveryTests(unittest.TestCase):
     def test_queue_stops_after_bounded_recovery_passes(self):
         self.output.write_text(json.dumps([self.evaluated(0)]))
         original_bytes = self.output.read_bytes()
-        with mock.patch.object(queue, "RUNS", self.root), mock.patch.object(queue, "prepare_records", return_value=copy.deepcopy(self.records)), mock.patch.object(queue.subprocess, "run", return_value=subprocess.CompletedProcess([], 1)) as run:
+        with mock.patch.object(queue, "resolve_source", return_value=self.folder / 'input.json'), mock.patch.object(queue, "RUNS", self.root), mock.patch.object(queue, "prepare_records", return_value=copy.deepcopy(self.records)), mock.patch.object(queue.subprocess, "run", return_value=subprocess.CompletedProcess([], 1)) as run:
             with self.assertRaisesRegex(ValueError, "still has 2/3 missing"):
                 queue.complete_run("vector", 32768, 2)
         self.assertEqual(run.call_count, 2)

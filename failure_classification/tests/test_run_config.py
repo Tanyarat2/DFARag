@@ -12,6 +12,23 @@ from failure_classification.experiments import run_document_threshold_pilot as e
 
 
 class RunConfigurationTests(unittest.TestCase):
+    def test_dry_run_validates_input_without_model_calls_or_output(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            source = {'query_id': 'preview', 'question': 'What is revenue?',
+                      'answer': '$100 million', 'rag_answer_final': '$100 million',
+                      'retrieved': [], 'reranked': [], 'gold_documents': []}
+            (root / 'input.jsonl').write_text(json.dumps(source) + '\n', encoding='utf8')
+            config = self.config(root)
+            output = io.StringIO()
+            with patch('sys.argv', ['run', '--config', str(config), '--dry-run']), \
+                 patch.object(experiment, 'ClassifierRunner') as runner, \
+                 contextlib.redirect_stdout(output):
+                experiment.main()
+            runner.assert_not_called()
+            self.assertEqual(json.loads(output.getvalue())['cases'], 1)
+            self.assertFalse((root / 'run').exists())
+
     def config(self, root, **values):
         path = root/'settings.yaml'
         path.write_text(yaml.safe_dump({'error_classification': dict(

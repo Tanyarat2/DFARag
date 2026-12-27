@@ -35,7 +35,9 @@ def main():
     parser.add_argument('--api-base-url')
     parser.add_argument('--api-key-env')
     parser.add_argument('--token-limit-parameter', choices=['max_completion_tokens', 'max_tokens'])
+    parser.add_argument('--dry-run', action='store_true', help='Validate config and inputs without writing results or calling a model')
     options = vars(parser.parse_args())
+    dry_run = options.pop('dry_run', False)
     config_path = options.pop('config')
     try:
         settings = load_settings(config_path, overrides=options)
@@ -56,6 +58,14 @@ def main():
         rows = [row for row in rows if str(row.get('query_id', row.get('case_id'))) in args.case_ids]
     rows = rows[:args.limit]
     cases = [build_case_input(row) for row in rows]
+    if not cases:
+        parser.error('No cases matched the input, case IDs and limit')
+    if dry_run:
+        print(json.dumps({'mode': 'dry-run', 'cases': len(cases),
+            'input': str(args.input), 'output': str(out), 'model': args.model,
+            'method': args.method, 'max_failures': args.max_failures,
+            'max_passes': args.max_passes}, ensure_ascii=False, indent=2))
+        return
     write_json(out / 'classifier_inputs.json', cases)
     write_json(out / 'manifest.json', {'model': args.model, 'limit': args.limit,
         'max_passes': args.max_passes, 'max_failures': args.max_failures, 'method': args.method,

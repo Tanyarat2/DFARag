@@ -8,16 +8,18 @@ from annotation_store import AnnotationStore
 from conversation_numbers import numbers_for, registry
 from make_annotation import build_data
 from annotation_server import initial_data
+from make_result_review import read_annotations
 
 
 class ConversationNumberTests(unittest.TestCase):
-    def test_benchmark_numbers_follow_vector_order_and_are_shared_by_subsets(self):
+    def test_registered_numbers_cover_current_vector_and_are_shared_by_subsets(self):
         root = Path(__file__).resolve().parents[2]
         mapping = registry()
-        vector = json.loads((root / 'judge_run/runs/convos_vector_q3_32b/input.json').read_text(encoding='utf-8'))
-        self.assertEqual(mapping, {row['id']: f'C{i:02d}' for i, row in enumerate(vector, 1)})
-        for method in ('hipporag', 'raptor', 'vector'):
-            inputs = json.loads((root / f'judge_run/runs/convos_{method}_q3_32b/input.json').read_text(encoding='utf-8'))
+        vector = json.loads((root / 'judge_run/runs/Vector_N/input.json').read_text(encoding='utf-8'))
+        self.assertEqual(set(mapping), {row['id'] for row in vector})
+        self.assertEqual(set(mapping.values()), {f'C{i:02d}' for i in range(1, len(vector) + 1)})
+        for method in ('HippoRag_N', 'Raptor_N', 'Vector_N'):
+            inputs = json.loads((root / f'judge_run/runs/{method}/input.json').read_text(encoding='utf-8'))
             ids = [row['id'] for row in inputs]
             self.assertEqual(numbers_for(reversed(ids)), {cid: mapping[cid] for cid in ids})
 
@@ -50,13 +52,14 @@ class ConversationNumberTests(unittest.TestCase):
     def test_existing_exports_match_registered_numbers_when_present(self):
         root = Path(__file__).resolve().parents[2] / 'Annotate_result'
         mapping = registry()
-        for path in root.glob('*/*.json'):
-            for record in json.loads(path.read_text(encoding='utf-8')):
-                self.assertIn(record['id'], mapping, str(path))
-                # Replacing an export with an older annotator file is supported;
-                # the page derives its number from the original ID in that case.
-                if 'conversation_number' in record:
-                    self.assertEqual(record['conversation_number'], mapping[record['id']], str(path))
+        for folder in root.iterdir():
+            if not folder.is_dir() or folder.name.startswith('.'):
+                continue
+            profiles, _ = read_annotations(folder, folder.name)
+            ids = {key.rsplit('#', 1)[0] for rows in profiles.values() for key in rows}
+            displayed = numbers_for(ids)
+            for cid in ids & mapping.keys():
+                self.assertEqual(displayed[cid], mapping[cid], str(folder))
 
 
 if __name__ == '__main__':

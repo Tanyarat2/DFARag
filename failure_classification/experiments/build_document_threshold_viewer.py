@@ -18,7 +18,9 @@ if not review_file.exists():
     review_file=run/'gold_label_reviews.json'
 gold_reviews=json.loads(review_file.read_text()) if review_file.exists() else {}
 data=[dict(case=c,prediction=preds[c['case_id']],checks=checks[c['case_id']],
-           gold_review=gold_reviews.get(c['case_id'])) for c in cases]
+           gold_review=gold_reviews.get(c['case_id'])) for c in cases if c['case_id'] in preds]
+if not data:
+    parser.error('No completed predictions to display. Inspect execution_errors.json in the run directory.')
 generation_count=sum(any(int(code[1:])>=9 for code in p.get('supported_failures',[])) for p in preds.values())
 supported_gold=sum(r.get('verdict')=='supported' for r in gold_reviews.values())
 questionable_gold=sum(r.get('verdict')=='questionable' for r in gold_reviews.values())

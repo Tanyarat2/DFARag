@@ -5,7 +5,7 @@ The same classifier (ESEC: MESEC for multi-turn, SESEC for single-turn) runs und
 - **B0**: the dataset case only.
 - **B1**: B0 plus Xie et al. (NAACL 2025) static subquestions and their coverage, given as advisory evidence.
 
-B2 (our dynamic follow-up questions) is still running and will be added later.
+This dated archive contains B0/B1 comparisons. Final B2 comparisons are not included in this snapshot.
 
 ## Models
 
@@ -32,7 +32,7 @@ GitHub rejects files over 100 MB, so files that large are split by case into `_p
 ```python
 import glob, json
 cases = {}
-for path in sorted(glob.glob("Failure_output_new/B0/multi-turn/luna/error_classification_SelfRAG_N_part*.json")):
+for path in sorted(glob.glob("results/Failure_output_new/B0/multi-turn/luna/error_classification_SelfRAG_N_part*.json")):
     cases.update(json.load(open(path, encoding="utf-8")))
 ```
 

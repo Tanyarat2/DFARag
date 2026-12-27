@@ -118,14 +118,24 @@ eligible turn counts can differ. See the
 ## Export failure cases
 
     python run.py export-failures --help
-    python run.py export-failures --output Failure_data
-    python run.py validate-failures --output Failure_data
+    python run.py export-failures --method Raptor --method Vector --method HippoRag --output runtime/failure_data_new
+    python run.py validate-failures --output runtime/failure_data_new
+
+Choose a new output directory each time. These three runs have current native
+evidence and compatible annotation exports. SelfRAG also contains earlier C_ and
+convos_ exports, so exporting every discovered run together can reject mismatched
+annotation ownership. Select the intended runs explicitly.
 
 The current export requires complete reviewer decisions and selects the earliest
 qualifying failure with matching native evidence. Excluded, missing or unresolved
 reviews can omit a case. The earlier RAG_N selection policy is documented in
 Failure_data/RAG_N/README.md. Replacing an existing export requires --replace and
 creates a backup in runtime/failure_data_backups/.
+
+The checked-in Failure_data snapshot currently reports a changed gold_support.json
+source hash. Use a fresh separately named export for current work. A historical
+snapshot can only be validated against its recorded source versions. Do not
+overwrite historical cases to resolve a provenance warning.
 
 ## Run current classification
 
@@ -215,3 +225,16 @@ The built-in live DragonBall adapter requires an external RAG project and models
 If these are unavailable, use a custom adapter. Inspect original evidence and
 manifests before repairing missing-data errors. Keep related source conversations
 together when creating evaluation splits.
+
+## Verified local checks
+
+The latest local audit parsed 217 Python files and checked links in 33 README and
+guide files. No syntax errors or broken local Markdown links were found. The
+default check passed 152 classifier, 98 annotation and 48 judge checks, including
+two explicit skips. Six browser integration checks remain optional and encounter
+browser/profile restrictions in this Windows environment.
+
+The annotation server, individual run, overview, agreement page and conversation
+API responded successfully. Judge and classifier dry runs completed without
+inference. A separate current export validated 196 cases from Raptor, Vector and
+HippoRAG. Paid API calls and the external live RAG backend were not exercised.

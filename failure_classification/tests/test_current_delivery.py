@@ -9,6 +9,38 @@ import unittest
 
 
 class CurrentDeliveryTests(unittest.TestCase):
+    def test_viewer_opens_completed_cases_when_another_case_failed(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            files = {'classifier_inputs.json': [{'case_id': 'ok'}, {'case_id': 'failed'}],
+                     'predictions_by_query.json': {'ok': {'supported_failures': []}},
+                     'threshold_checks.json': {'ok': {}, 'failed': {}},
+                     'execution_errors.json': {'failed': 'RuntimeError'}}
+            for name, value in files.items():
+                (run / name).write_text(json.dumps(value), encoding='utf8')
+            result = subprocess.run([sys.executable, '-m',
+                'failure_classification.experiments.build_document_threshold_viewer',
+                '--run-dir', str(run)], capture_output=True, text=True,
+                env=dict(os.environ, PYTHONUTF8='1'), timeout=30)
+            self.assertEqual(result.returncode, 0, result.stderr)
+            self.assertTrue((run / 'viewer.html').is_file())
+
+    def test_viewer_reports_no_completed_predictions(self):
+        import json
+        with tempfile.TemporaryDirectory() as directory:
+            run = Path(directory)
+            for name, value in {'classifier_inputs.json': [{'case_id': 'failed'}],
+                                'predictions_by_query.json': {}, 'threshold_checks.json': {}}.items():
+                (run / name).write_text(json.dumps(value), encoding='utf8')
+            result = subprocess.run([sys.executable, '-m',
+                'failure_classification.experiments.build_document_threshold_viewer',
+                '--run-dir', str(run)], capture_output=True, text=True,
+                env=dict(os.environ, PYTHONUTF8='1'), timeout=30)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn('No completed predictions', result.stderr)
+            self.assertFalse((run / 'viewer.html').exists())
+
     def test_isolated_copy_runs_classification_gold_review_and_viewer_offline(self):
         package = Path(__file__).resolve().parents[1]
         with tempfile.TemporaryDirectory() as directory:

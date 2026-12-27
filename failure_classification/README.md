@@ -1,5 +1,9 @@
 # RAG failure classification
 
+For the current checkout, start with the root [User Guide](../USER_GUIDE.md).
+Use python run.py classify --dry-run to validate the default input and settings
+without creating a result folder or calling a model.
+
 This folder contains the current classification and question-generation workflows. You can copy or
 push the whole `failure_classification/` folder into another project. Datasets,
 API credentials, caches, saved results, old baselines and unrelated historical tools are
@@ -10,7 +14,7 @@ not part of this source package.
 | Folder | Purpose | Where to start |
 |---|---|---|
 | `errorclassification/` | Classifier components grouped into named folders, each with its own README | `pipeline/classifier.py` |
-| `questiongeneration/` | Your restored B1 subquestions, B2 follow-ups and diagnostic evaluation | `README.md` |
+| `questiongeneration/` | B1 subquestions, B2 follow-ups and diagnostic evaluation | `README.md` |
 | `rag/` | Default Dragonball RAG adapter used by dynamic question generation | `dragonball_rag_adapter.py` |
 | `evidence/` | Source/reconstruction helpers required by diagnostic search | `dragonball_reconstruction.py` |
 | `conf/` | Editable model, failure-limit, path and run settings | `config-classification.yaml` |
@@ -128,26 +132,12 @@ Inside `errorclassification/`, code is separated into `pipeline`, `answerability
 Use the public imports shown in the classifier README; old direct flat-module
 imports now use the corresponding subfolder path.
 
-## Question generation restored
+## Question generation and saved comparisons
 
-`questiongeneration/` was moved to the project-level legacy archive during the
-previous cleanup. It is restored as active source, together with the `rag/` and
-`evidence/` helpers its dynamic workflow needs. See `questiongeneration/README.md`
-for B1 and B2 commands, inputs and optional runtime dependencies. Install Excel
-example support with `python -m pip install './failure_classification[excel]'`.
-The built-in Dragonball adapter requires the separate RAG project and its assets;
-a custom RAG adapter can be supplied instead.
+The active B1/B2 workflows are in questiongeneration/. See its README for adapter
+requirements and workbook support. Classification consumes their saved evidence.
+The separate six-category diagnostic evaluator uses its own labels.
 
-Classification consumes supplied evidence/diagnostic records; it does not
-silently run question generation. The six-category dynamic evaluator and the
-E1–E16 classifier are separate workflows.
-
-## Historical archive
-
-Older baselines/comparisons, annotation app, configs, caches and saved results
-remain outside this source folder in
-`../legacy/failure_classification/project_cleanup_20261108/`.
-Its manifest preserves original paths and hashes. Restored question-generation
-files are active here; archive copies remain as historical snapshots.
-`../legacy/failure_classification/organization_20261108/` records the module moves
-and the restoration. `.gitignore` excludes secrets and generated outputs.
+Earlier ESEC/RAGEC code is in ../error_classification/. Recorded experiments are
+in ../results/. The legacy archive folders mentioned in older revisions have been
+removed.

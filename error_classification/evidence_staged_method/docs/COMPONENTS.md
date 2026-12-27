@@ -285,6 +285,6 @@ Native output is retained in `official_ragchecker.native_result`; our E1–E16
 classification remains separate. Native triplets and entailment labels are
 additional evidence for the existing E-code mapper, which still verifies actual
 answer spans and generator citations. There is no hard checker veto or automatic
-Neutral-to-E10/E13 mapping. E4 and E9 retain their configured rules. See
-[`optional/README.md`](../optional/README.md) for installation, exact source
-versions, model/transport differences, input scope and preserved outputs.
+Neutral-to-E10/E13 mapping. E4 and E9 retain their configured rules. Earlier
+revisions contain the optional integration setup. See the current
+[engine overview](../README.md) for the retained implementation.

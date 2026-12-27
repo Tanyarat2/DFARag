@@ -50,6 +50,7 @@ def main():
     args = parser.parse_args()
     env = dict(os.environ, PYTHONUTF8="1", PYTHONDONTWRITEBYTECODE="1")
     if args.command == "doctor":
+        argparse.ArgumentParser(prog="run.py doctor", description=doctor.__doc__).parse_args(args.arguments)
         return doctor()
     if args.command == "check":
         checks = argparse.ArgumentParser(prog="run.py check")
